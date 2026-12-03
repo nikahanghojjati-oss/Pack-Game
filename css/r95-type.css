@@ -1,0 +1,242 @@
+/* =====================================================================================================
+   r95 · ONE type family for the whole clubhouse: Instrument Sans (variable: weight 400-700, width 75-100, real italic)
+   Chosen by the r95 lead after the type specimens: plain solid colours, no foil, natural widths.
+
+   This file holds the family, the seven-step scale, tracking, the tabular-figure rule, the colour roles and the
+   role classes. Later r95 passes move each screen onto these tokens.
+   Load order: after css/r78-type.css (lazy, with the other r78 sheets; never in the startup bundle).
+   Static CSS only: no animation, no transition, no JS.
+   ===================================================================================================== */
+
+/* font-display:block like "R78 Barlow": a title or button never paints in a stand-in face. A face is only fetched when
+   something on the page uses it. Latin subset, OFL 1.1 (visual-assets/v10_1/shared/fonts/OFL_InstrumentSans.txt). */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: block;
+  src: url("../visual-assets/v10_1/shared/fonts/instrument-sans-latin-wdth-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: block;
+  src: url("../visual-assets/v10_1/shared/fonts/instrument-sans-latin-wght-italic.woff2") format("woff2");
+}
+/* The SAME roman file at its narrowest width (a face whose font-stretch range is one value clamps the width axis to it).
+   Measured: the same line at 100px is 609 px wide here and 602 px in Barlow Condensed, so the old "condensed" slots keep
+   their fit. No extra download. */
+@font-face {
+  font-family: "Instrument Sans Narrow";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 75% 75%;
+  font-display: block;
+  src: url("../visual-assets/v10_1/shared/fonts/instrument-sans-latin-wdth-normal.woff2") format("woff2");
+}
+
+/* Latin Extended (Polish, Czech, Turkish, Romanian ... club and player names): fetched only when a name needs one of these
+   letters. Declared after the latin faces so it wins for its own range. */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: block;
+  src: url("../visual-assets/v10_1/shared/fonts/instrument-sans-latin-ext-wdth-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Sans Narrow";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 75% 75%;
+  font-display: block;
+  src: url("../visual-assets/v10_1/shared/fonts/instrument-sans-latin-ext-wdth-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* family: block-display: nothing paints in a stand-in face; the system stack is only for a file that never arrives */
+  --r95-font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --r95-font-narrow: "Instrument Sans Narrow", "Arial Narrow", sans-serif;
+  --sd-font-display: var(--r95-font);
+
+  /* the seven steps (desktop). Clamp only between two neighbouring steps, never past the ends. */
+  --r95-s0: 13px;  /* label, kicker */
+  --r95-s1: 15px;  /* UI, button */
+  --r95-s2: 17px;  /* reading */
+  --r95-s3: 22px;  /* title 3 */
+  --r95-s4: 32px;  /* title 2 */
+  --r95-s5: 48px;  /* title 1 */
+  --r95-s6: 72px;  /* big number, wordmark size */
+
+  /* width and weight by job (font-stretch picks the wdth axis; the family tops out at weight 700) */
+  --r95-stretch-title: 100%;  --r95-weight-title: 650;
+  --r95-stretch-long: 85%;    /* long titles narrow the width axis instead of squeezing letters */
+  --r95-stretch-label: 85%;   --r95-weight-label: 600;
+  --r95-stretch-read: 100%;   --r95-weight-read: 400;
+
+  /* tracking per step: titles a hair tight, small caps labels open */
+  --r95-track-title: -.01em;
+  --r95-track-label: .12em;
+  --r95-track-ui: .06em;
+  --r95-track-read: 0;
+
+  /* line heights */
+  --r95-lh-title: 1.1;
+  --r95-lh-ui: 1.2;
+  --r95-lh-read: 1.6;
+
+  /* text colour roles. Contrast (WCAG) against the marble tile: mean #100E0C, 99th-percentile vein #342D1D, brightest pixel #48422B */
+  --r95-ink: #F4EFE3;          /* body ivory: 16.8 / 11.5 / 8.8 */
+  --r95-ink-2: #C9BFA8;        /* muted ivory: 10.6 / 7.4 / 5.5 */
+  --r95-kicker-ink: #FFD34D;   /* kicker gold: 13.5 / 9.3 / 7.0 */
+  --r95-gold-ink: #F2C45B;     /* title and label gold, flat: 11.8 / 8.2 / 6.1 */
+  --r95-ink-on-gold: #130E03;  /* dark ink on a gold face: 15.8 on the light end, 7.3 on the dark end of the face */
+  --r95-error-ink: #F59A8F;    /* error text: 9.1 / 6.4 / 4.7 */
+  --r95-success-ink: #7CC48F;  /* success text: 9.3 / 6.5 / 4.9 */
+  --r95-disabled-ink: #BDB5A0; /* disabled text: 9.4 / 6.7 / 4.9, told apart by dimmed weight and no hover, not by low contrast */
+  --r95-error-edge: #A3241D;
+  --r95-success-edge: #2F7D4E;
+}
+
+/* Phones and short landscape windows: the phone column of the scale */
+@media (max-width: 1199px), (max-height: 599px) {
+  :root {
+    --r95-s0: 12px;
+    --r95-s1: 14px;
+    --r95-s2: 16px;
+    --r95-s3: 20px;
+    --r95-s4: 26px;
+    --r95-s5: 36px;
+    --r95-s6: 52px;
+  }
+}
+
+/* Role classes for new markup. Each sets family, width, weight, tracking and size. */
+.r95-title, .r95-label, .r95-ui, .r95-read, .r95-kicker, .r95-num {
+  font-family: var(--r95-font);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+.r95-title {
+  font-stretch: var(--r95-stretch-title);
+  font-weight: var(--r95-weight-title);
+  letter-spacing: var(--r95-track-title);
+  line-height: var(--r95-lh-title);
+  color: var(--r95-gold-ink);
+  text-wrap: balance;
+  margin-block: 0 .5em;   /* title to the next block .5em */
+}
+.r95-title--long { font-stretch: var(--r95-stretch-long); }
+.r95-kicker + .r95-title { margin-top: .35em; }   /* kicker to title .35em of the title */
+.r95-label {
+  font-stretch: var(--r95-stretch-label);
+  font-weight: var(--r95-weight-label);
+  font-size: var(--r95-s0);
+  letter-spacing: var(--r95-track-label);
+  line-height: var(--r95-lh-ui);
+  text-transform: uppercase;
+}
+.r95-ui {
+  font-stretch: var(--r95-stretch-label);
+  font-weight: var(--r95-weight-label);
+  font-size: var(--r95-s1);
+  letter-spacing: var(--r95-track-ui);
+  line-height: var(--r95-lh-ui);
+}
+.r95-read {
+  font-stretch: var(--r95-stretch-read);
+  font-weight: var(--r95-weight-read);
+  font-size: var(--r95-s2);
+  letter-spacing: var(--r95-track-read);
+  line-height: var(--r95-lh-read);
+  max-width: 70ch;       /* 64 to 72 characters a line */
+  text-wrap: pretty;     /* no orphans */
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+/* Kicker: tracked small caps with a thin gold hairline on the title's side; the kicker follows the title's alignment */
+.r95-kicker {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  margin: 0;
+  font-stretch: var(--r95-stretch-label);
+  font-weight: var(--r95-weight-label);
+  font-size: var(--r95-s0);
+  letter-spacing: var(--r95-track-label);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--r95-kicker-ink);
+}
+.r95-kicker::after { content: ""; flex: 0 1 3.2em; height: 1px; background: linear-gradient(90deg, #e8b94a, rgba(232, 185, 74, 0)); }
+.r95-kicker--center { justify-content: center; }
+.r95-kicker--center::before { content: ""; flex: 0 1 3.2em; height: 1px; background: linear-gradient(90deg, rgba(232, 185, 74, 0), #e8b94a); }
+
+/* Figures: tabular lining on every score, timer and overall, so columns and counters never jitter (Instrument Sans has tnum) */
+:root { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+
+/* ---- r95 menus: the old family and colour tokens now point at Instrument Sans and the r95 roles, so every screen that
+   reads them changes at once (Home, Settings, Rule Book, sign-in, errors, waiting, Music, Legacy, stats, Trophy Room ...) ----
+   Body and reading: width 100. The "condensed" slots (labels, buttons, headings) use the narrowest width, which matches
+   Barlow Condensed's width (609 vs 602 px for one line at 100px), so every existing layout keeps its fit. */
+:root {
+  --f17-display: var(--r95-font-narrow);
+  --sd-font-title: var(--r95-font);
+  --r78-font-body: var(--r95-font);
+  --sd-font-body: var(--r95-font);
+  --r78-font-label: var(--r95-font-narrow);
+  --sd-font-condensed: var(--r95-font-narrow);
+  --r78-ivory: var(--r95-ink);
+  --r78-ivory-2: var(--r95-ink-2);
+  --r78-gold: var(--r95-gold-ink);
+  --r78-gold-strong: var(--r95-kicker-ink);
+  --r78-error: var(--r95-error-ink);
+  --r78-success: var(--r95-success-ink);
+}
+
+/* Instrument Sans Narrow is about 3% wider than Barlow Condensed 800 at the tile-label sizes, so a one-word line such as
+   SHOWDOWN or CHAMPION measured 1-2 px wider than its tile at 1024x768 and 844x390. These labels tighten their tracking a hair. */
+:root #app :is(.menuTileLabel, .rv-trophyLabel, .trophyCard .notWonYet) { letter-spacing: -.02em !important; }
+
+/* Legacy season history at 360 wide: Instrument Sans Narrow is a little wider than Barlow Condensed, so the winner's name
+   ran 4 px past its cell. The name tightens its tracking a hair; nothing is hidden or cut. */
+:root #app #legacy .legacyHistoryWinner { letter-spacing: -.05em !important; font-weight: 600 !important; }
+
+/* Instrument Sans Narrow is wider than Barlow Condensed in tracked capitals. At the smallest phone sizes these labels
+   tighten their tracking so each word stays inside its own box (nothing hidden, cut or shrunk below 12px). */
+:root #app :is(.headlineLabel, .headlineTogether, .actionLabel, .trophyCard h3, .trophyCard .managerCounts span, .trophyCard .notWonYet) { letter-spacing: -.04em !important; }
+:root #app .trophyCard .notWonYet { font-family: var(--r95-font-narrow) !important; line-height: 1.1 !important; }
+
+/* ---- r96 look 3: captions on desktop windows (1024px wide and up) are never under 13px; phones and tablets keep 12px.
+   The eyebrow step moves to 13px, and the rules below set a smaller size at desktop widths (found by tools/font-floor-sweep.cjs:
+   the rule that wins at each size under the floor). They sit here with extra weight so they win over the screen sheets and the
+   styles each screen adds when it opens. Nothing is hidden or moved; a caption is one pixel taller. ---- */
+@media (min-width: 1024px) {
+  :root { --sa-type-eyebrow: 13px; }
+  :root:root #app #seasonEntry.seasonScreenV10 .season-review-panel :is(.seasonReviewAchievements span, .seasonReviewWarning) { font-size: max(13px, .65vw); }
+  :root:root #app #seasonEntry.seasonScreenV10 .season-review-panel :is(.seasonReviewIntro, .seasonReviewResult) { font-size: max(13px, .7vw); }
+  :root:root #app #seasonEntry.seasonScreenV10 .seasonResultCard > label { font-size: clamp(13px, .7vw, 14px); }
+  :root:root #app #seasonEntry.v10FinalMode #stage-root .finalWinnerActionsSlot .v10FinalExit .seasonEntryActions button { font-size: 13px; }
+  :root:root #app #careerStatistics.careerScreenV10 .careerTable td, :root:root #app #careerStatistics.careerScreenV10 .rankCrown { font-size: max(13px, calc(var(--cs-u) * .9)); }
+  :root:root #app #careerStatistics.careerScreenV10 .compareRow :is(.dValue, .nValue) { font-size: max(13px, .76vw); }
+  :root:root #app #connectPlayersScreen .connectPlayersTagline { font-size: clamp(13px, min(.68vw, 1.2svh), 20px); }
+  :root:root #connectPlayersScreen .connectPlayersRole > span { font-size: clamp(13px, 1.43vh, 24px); }
+  :root:root #app #legacy[data-rivalry-legacy-v10] .legacyManagerName { font-size: clamp(13px, .72vw, 19px); }
+  :root:root #app #trophyRoom .trophyShelf.is-filtered .managerCounts span { font-size: clamp(13px, .9vw, 20px); }
+  :root:root .rankCrown, :root:root .rv-headStat span, :root:root .sdg-scoreLabel { font-size: 13px; }
+  :root:root .sdg-progress, :root:root .sdg-interim, :root:root .sdg-coverage { font-size: 13px; }
+  :root:root #app #seasonEntry.seasonScreenV10 .seasonResultCard .achievementChecks label, :root:root #app #seasonEntry.seasonScreenV10 .seasonResultCard .achievementChecks label:has(input:checked) { font-size: clamp(13px, .7vw, 14px); }
+}
+/* The Career Statistics headline tiles are 48px tall on a 600px-high window (a two-line 13px label does not fit), so this label waits for 700px of height. */
+@media (min-width:1024px) and (min-height:700px){:root:root #app #careerStatistics.careerScreenV10 .headlineLabel,:root:root .headlineLabel{font-size:max(13px,.72vw);line-height:1}}
+/* r96 look 3: the old app.css desktop captions (the menu and club-assignment legacy rules), kept here so the startup sheet stays under its size pin. */
+@media (min-width:1024px){footer,.fifaMenuEyebrow,.fifaMenuHeadingMeta,.fifaMenuHeadingMeta span,.menuTileCode,.menuTileMeta,.menuCoverTag,.menuCoverTag small,.menuAthleteCredit,.menuBottomStrip,.menuBottomStrip b,.menuBottomStrip strong,.setupBox label,.wheelItem,.clubAssignmentEyebrow,#clubPackStatus,.clubRevealProgress span,.clubRevealIndex,.clubManager,.clubPackBrand small,.clubPackSerial,.clubCardEyebrow,.clubCardLabel,.clubCardState,.clubVs span,.clubRivalryHeadline>span,.clubRivalryHeadline>small,.clubConfirmationSide span,.clubRivalryLockNote,.overviewStatus,.transferOverviewStatus,.showdownScoreboard small,.stateNote,.completionHub p,.transferRulesLine,#transferPhaseStatus,.transferRuleNote,.transferSectionLabel,.signingRow>span,.guessRow>span,.transferResultRow span,.transferEmpty,.seasonEntryHint,.seasonResultCard>label,.achievementChecks label,.formError,.summaryLine,.overallScoreBox span,#appRuntimeNotice{font-size: 13px}}
+@media (min-width:1024px) and (max-height:800px){.fifaMenuHeadingMeta,.fifaMenuHeadingMeta span,.menuTileMeta,.clubAssignmentEyebrow,#clubPackStatus,.clubRevealProgress span,.clubManager,.clubPackBrand small,.clubPackSerial,.clubCardEyebrow,.clubCardLabel,.clubCardState,.clubVs span,.clubRivalryLockNote{font-size: 13px}}
+/* r96 look 3: 1024x768 fit. The Rivalry head-to-head caption (hidden, but it reserves room) wrapped to two lines at 13px and pushed BACK over the seasons panel; the Career Statistics table head gets its tight spacing back. */
+@media (min-width:1024px) and (max-width:1439px){:root:root #app #careerStatistics.careerScreenV10 .careerTable :is(th,td){padding-inline:1px}:root:root #app #careerStatistics.careerScreenV10 .careerTable thead th{letter-spacing:0}}
+@media (min-width:1024px) and (max-width:1279px){:root:root:not(#sa-f1):not(#sa-f2):not(#sa-f3):not(#sa-f4) #app #careerStatistics.careerScreenV10 .careerTablePanel .careerTable thead th:nth-child(3){width:25%}:root:root:not(#sa-f1):not(#sa-f2):not(#sa-f3):not(#sa-f4) #app #careerStatistics.careerScreenV10 .careerTablePanel .careerTable thead th:nth-child(4){width:20%}:root:root #app #statistics .rv-headCaption{letter-spacing:1.2px;line-height:16.8px}}
