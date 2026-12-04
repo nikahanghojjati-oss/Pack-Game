@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pack-game.invalid/schemas/fifa17-fut-card.schema.json",
+  "title": "FIFA 17 FUT exact card item",
+  "description": "One record per exact released FUT item. This schema does not assert that any item is verified or complete.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cardId", "playerId", "fifaVersion", "cardType", "verificationStatus", "dataSources"],
+  "properties": {
+    "cardId": {"type": "string", "minLength": 1},
+    "playerId": {"type": "string", "minLength": 1},
+    "fifaVersion": {"const": 17},
+    "cardType": {"type": "string", "minLength": 1},
+    "cardLabel": {"type": ["string", "null"]},
+    "overall": {"type": ["integer", "null"], "minimum": 1, "maximum": 99},
+    "position": {"type": ["string", "null"]},
+    "faceStats": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["pace", "shooting", "passing", "dribbling", "defending", "physical"],
+      "properties": {
+        "pace": {"type": ["integer", "null"], "minimum": 1, "maximum": 99},
+        "shooting": {"type": ["integer", "null"], "minimum": 1, "maximum": 99},
+        "passing": {"type": ["integer", "null"], "minimum": 1, "maximum": 99},
+        "dribbling": {"type": ["integer", "null"], "minimum": 1, "maximum": 99},
+        "defending": {"type": ["integer", "null"], "minimum": 1, "maximum": 99},
+        "physical": {"type": ["integer", "null"], "minimum": 1, "maximum": 99}
+      }
+    },
+    "clubId": {"type": ["string", "null"]},
+    "leagueId": {"type": ["string", "null"]},
+    "nationId": {"type": ["string", "null"]},
+    "campaign": {"type": ["string", "null"]},
+    "releaseDate": {"type": ["string", "null"], "format": "date"},
+    "availabilityNotes": {"type": ["string", "null"]},
+    "artwork": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["assetKey", "sourceUrl", "rightsStatus"],
+      "properties": {
+        "assetKey": {"type": ["string", "null"]},
+        "sourceUrl": {"type": ["string", "null"], "format": "uri"},
+        "sourceName": {"type": ["string", "null"]},
+        "rightsStatus": {"enum": ["unknown", "permission-confirmed", "public-domain", "original-inspired", "not-for-redistribution", null]}
+      }
+    },
+    "dataSources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceName", "sourceUrl", "retrievedAt", "fieldsSupported", "confidence"],
+        "properties": {
+          "sourceName": {"type": "string", "minLength": 1},
+          "sourceUrl": {"type": "string", "format": "uri"},
+          "retrievedAt": {"type": "string", "format": "date"},
+          "fieldsSupported": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "confidence": {"enum": ["low", "medium", "high"]}
+        }
+      }
+    },
+    "verificationStatus": {"enum": ["unverified", "cross-checked", "verified"]},
+    "verificationNotes": {"type": ["string", "null"]}
+  }
+}
