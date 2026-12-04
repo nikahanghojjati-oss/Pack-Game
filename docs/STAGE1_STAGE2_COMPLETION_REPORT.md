@@ -13,7 +13,7 @@ Audited `data/fifa17/players-170002.0aeb6a8d.json` against `data/fifa17/players-
 - Unique player IDs: **17,597**; duplicate IDs: **0**
 - Blank names: **0**
 - Invalid overall ratings (not integer 1–99): **0**
-- Blank positions: **0**
+- Blank positions: **0**\n- Initial FUT tranche: **18** records; **18** unique card IDs; all 18 player IDs resolve to the imported player dataset
 - Manifest roster version: **170002**; dataset roster version matches
 - Manifest source file SHA-256 is recorded as `f2d35920e5cddb28d750924281c4e4095fdc485a5d8358497cd579b1b7b5e03a`.
 
@@ -23,7 +23,7 @@ Audited `data/fifa17/players-170002.0aeb6a8d.json` against `data/fifa17/players-
 
 **Result: schema, reusable validation tooling, and an initial 18-record source-backed tranche committed.**
 
-- Exact card items are separate records; a footballer can have multiple cards.
+- Exact card items are separate records; a footballer can have multiple cards.\n- Added a CSV normalization entry point: `scripts/normalize-futbin-export.mjs`. It requires explicit card/player IDs and all six face stats, rejects duplicate card IDs, and preserves source provenance.
 - Every item in the tranche has a player ID, card ID, overall, position, six face stats, and FUTBIN source provenance.
 - The tranche includes multiple versions for Cristiano Ronaldo, Neymar, Lionel Messi, and Robert Lewandowski.
 - The tranche is deliberately labeled **initial and non-exhaustive**. It is not the full FIFA 17 FUT card catalogue.
