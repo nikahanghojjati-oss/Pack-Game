@@ -15,7 +15,7 @@ const columnLengths = Object.fromEntries(Object.entries(cols).map(([key, values]
 for (const [key, values] of Object.entries(cols)) {
   if (!Array.isArray(values) || values.length !== players.count) errors.push(`column ${key} length mismatch`);
 }
-const ids = cols.id ?? [];
+const ids = cols.id ?? [];\nconst playerIdSet = new Set(ids.map(String));
 const names = cols.n ?? [];
 const ratings = cols.o ?? [];
 const positions = cols.pos ?? [];
@@ -29,7 +29,7 @@ const cardIds = (cardsDoc.items ?? []).map(item => item.cardId);
 if (new Set(cardIds).size !== cardIds.length) errors.push("duplicate card IDs");
 const stats = ["pace","shooting","passing","dribbling","defending","physical"];
 for (const item of cardsDoc.items ?? []) {
-  if (item.fifaVersion !== 17) errors.push(`wrong FIFA version: ${item.cardId}`);
+  if (item.fifaVersion !== 17) errors.push(`wrong FIFA version: ${item.cardId}`);\n  if (!playerIdSet.has(String(item.playerId))) errors.push(`unknown playerId: ${item.cardId}`);
   if (!item.playerId || !item.cardId) errors.push("missing card/player ID");
   if (!Number.isInteger(item.overall) || item.overall < 1 || item.overall > 99) errors.push(`invalid overall: ${item.cardId}`);
   for (const stat of stats) {
@@ -41,7 +41,7 @@ for (const item of cardsDoc.items ?? []) {
 const report = {
   result: errors.length ? "FAIL" : "PASS",
   playerDataset: { declaredCount: players.count, manifestCount: manifest.players, columns: Object.keys(cols).length, columnLengths, uniqueIds: new Set(ids).size, blankNames: names.filter(v => typeof v !== "string" || !v.trim()).length, invalidOverall: ratings.filter(v => !Number.isInteger(v) || v < 1 || v > 99).length, blankPositions: positions.filter(v => typeof v !== "string" || !v.trim()).length },
-  cardCatalogue: { records: (cardsDoc.items ?? []).length, uniqueCardIds: new Set(cardIds).size, verifiedStatusCount: (cardsDoc.items ?? []).filter(item => item.verificationStatus === "verified").length },
+  cardCatalogue: { records: (cardsDoc.items ?? []).length, uniqueCardIds: new Set(cardIds).size, verifiedStatusCount: (cardsDoc.items ?? []).filter(item => item.verificationStatus === "verified").length, playerLinksValid: (cardsDoc.items ?? []).every(item => playerIdSet.has(String(item.playerId))) },
   errors
 };
 console.log(JSON.stringify(report, null, 2));
