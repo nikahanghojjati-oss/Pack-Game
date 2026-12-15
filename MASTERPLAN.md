@@ -686,3 +686,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The 47 dual-source-gap items now have exact FifaRosters detail evidence: 30 additionally live-confirmed, 17 archive-confirmed only. They remain unmatched by EA exact-ID and Kagafy normalized comparison; this is explicitly distinguished from source absence.
 - Updated docs/STAGE2_SOURCE_RECONCILIATION.md to supersede the stale pre-crawl text. It now records 753/753 list pages, 18,780/18,780 item detail pages, 4,044 eligible item versions, and the current remaining gates.
 - Next major reconciliation task is the **405 Kagafy unmatched rows** (336 one-candidate EA matches, 44 multiple-candidate matches, 25 no-candidate rows), followed by exact campaign/template mapping and resolving the user's latest rating-64 tier correction before Stage 3.
+
+
+### 2026-12-15 — Stage 2 continuation: campaign-to-template coverage matrix
+- Created docs/FIFA17_CAMPAIGN_TEMPLATE_COVERAGE.md covering all **22 exact source campaign labels** in the 4,044-item candidate pool and mapping each to one of the 27 manifest templates.
+- The mapped campaign counts sum to all **4,044** eligible item versions. No candidate source label is left without a template mapping.
+- Explicitly separated domestic MOTM, International MOTM and Confederation MOTM; Futties from Futties Winner; SBC Reward from SBC Premium; TOTY from TOTS.
+- Marked Award Winner → POTY as a provisional design alias and Ultimate Scream → Halloween / Green Team → St Patrick's as source-label aliases. Exact original source labels remain unchanged in item data.
+- This closes label-to-template coverage, not visual acceptance. Next: add a fail-closed renderer mapping test and continue the 405 Kagafy unmatched-row disposition; then complete actual-size visual QA.
