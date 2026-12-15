@@ -97,7 +97,7 @@ The official base-card reveal image shows all six combinations in one reference:
 | Record Breaker | https://fifauteam.com/fifa-17-record-breaker-cards-guide-fut/ | Guide documents red/blue FIFA 17 Record Breaker family; article image is the visual lead. |
 | FUTTIES | https://www.fifarosters.com/futties.php?v=17 | FIFA 17 item archive; use alongside the FIFA 17 card guide's pink FUTTIES description. |
 | Hero / POTM / POTY | https://fifauteam.com/fifa-17-players-cards-guide-colours/ | Historical guide describes purple Hero cards and includes POTM/POTY within this family. |
-| Legend | https://www.ea.com/games/fifa/news/fifa-17-legends | FIFA 17 Legends reference; confirm card-face appearance against game capture / gallery before final approval. |
+| Legend | https://argos-support.co.uk/storage/uploads/5761430_R_D001.pdf | FIFA 17 Legends reference; confirm card-face appearance against game capture / gallery before final approval. |
 
 ### Master index and category verification
 
