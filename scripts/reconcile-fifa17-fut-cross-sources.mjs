@@ -85,9 +85,13 @@ try {
   else unmatchedFifa.push({sourceItemId:String(x.sourceItemId),playerId:String(x.playerId),name:x.playerName,overall:x.overall,position:x.position,campaignLabel:x.campaignLabel,sourceColor:x.sourceColor});
  }
  const remaining=[...counts.values()].reduce((a,b)=>a+b,0);
- const eaNorm=v=>String(v||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const leftover=new Map(counts),unmatchedKagafy=[];
+ for(const x of csv75){const k=signature(x.NAME,x.RATING,x.POSITION),n=leftover.get(k)||0;
+  if(n){unmatchedKagafy.push({name:x.NAME,rating:Number(x.RATING),position:x.POSITION,club:x.CLUB,league:x.LEAGUE});leftover.set(k,n-1);}
+ }
+ const eaNorm=v=>String(v||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const eaCandidatesForKagafy=unmatchedKagafy.map(k=>{
-  const kn=eaNorm(k.name.replace(/\\.\\.\\.$/,""));
+  const kn=eaNorm(k.name.replace(/\.\.\.$/,""));
   const candidates=eaItems.filter(e=>{
    if(Number(e.r)!==Number(k.rating)) return false;
    const en=eaNorm([e.f,e.l].filter(Boolean).join(" "));
@@ -100,10 +104,6 @@ try {
  const eaUniqueKagafyMatches=eaCandidatesForKagafy.filter(x=>x.candidateCount===1).length;
  const eaMultipleKagafyMatches=eaCandidatesForKagafy.filter(x=>x.candidateCount>1).length;
  const eaNoKagafyMatches=eaCandidatesForKagafy.filter(x=>x.candidateCount===0).length;
- const leftover=new Map(counts),unmatchedKagafy=[];
- for(const x of csv75){const k=signature(x.NAME,x.RATING,x.POSITION),n=leftover.get(k)||0;
-  if(n){unmatchedKagafy.push({name:x.NAME,rating:Number(x.RATING),position:x.POSITION,club:x.CLUB,league:x.LEAGUE});leftover.set(k,n-1);}
- }
  const byCampaign={};
  for(const x of unmatchedFifa){const k=x.campaignLabel||"UNRESOLVED";byCampaign[k]=(byCampaign[k]||0)+1;}
  kagafyAudit={
