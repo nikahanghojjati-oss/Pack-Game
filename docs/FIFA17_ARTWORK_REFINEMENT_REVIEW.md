@@ -1,0 +1,67 @@
+# FIFA 17 artwork refinement review — Stage 2
+
+**Updated:** 2026-12-15  
+**Branch:** `main`  
+**Status:** Historical reference research recorded; TOTS SVG refined; full visual QA and owner approval remain open.
+
+## Key design decision: TOTY and TOTS are separate families
+
+Both FIFA 17 campaigns use blue with metallic gold accents, so color alone is not enough to distinguish them. The source references show distinct campaign artwork and the Pack Game templates must preserve that difference:
+
+- **TOTY:** deep midnight/royal blue, harder symmetrical geometry, crisp crystal/faceted motifs, restrained gold edgework and a formal, high-contrast composition.
+- **TOTS:** brighter blue/cyan/teal, flowing layered ribbons and curved seasonal movement, a more luminous field, and a bowed/curved gold nameplate treatment.
+
+The two cards may share the broad FIFA player-card silhouette and common information zones, but their surface pattern, internal framing, energy and silhouette details must remain recognizably different at thumbnail size.
+
+### Reference evidence
+
+| Campaign | Historical reference | Visual observations / what it supports |
+|---|---|---|
+| TOTY | https://www.millenium.org/news/255283.html | FIFA 17 TOTY presentation uses a dark royal-blue field with sharp geometric motifs and gold accents; the article includes the original FIFA 17 campaign imagery. |
+| TOTY | https://www.fifagdl.com/blog/fifa-17-toty-dfc-gk/ | Individual TOTY card examples support the dark blue, gold-edged, faceted treatment. |
+| TOTS | https://www.easports.com/hk/fifa/ultimate-team/news/2017/fut-17-tots-ultimate | Official EA FIFA 17 Ultimate TOTS announcement and squad image; confirms the separate TOTS campaign identity and blue/gold presentation. |
+| TOTS | https://www.easports.com/fifa/ultimate-team/news/2017/fut-17-tots-epl | Official EA FIFA 17 Premier League TOTS squad image. |
+| Ultimate Scream / Halloween | https://www.kicker.de/halloween-event-liefert-neue-fut-karten-663012/artikel | FIFA 17-era Ultimate Scream examples show the dark black/charcoal and orange identity. |
+| Ones to Watch | https://mein-mmo.de/fifa-17-fut-ones-to-watch/ | FIFA 17 OTW was a new dynamic live-item family; reference imagery shows a dark charcoal/black treatment with warm accents. |
+| FUT Birthday | https://es.besoccer.com/noticia/asi-fueron-los-fut-birthday-en-los-anteriores-fifa-973977 | FIFA 17 FUT Birthday examples support a separate bright, celebratory design rather than a generic gold or TOTS recolor. |
+| FUTTIES | https://www.easports.com/fifa/ultimate-team/news/2017/futties | EA confirms pink nominee items and separate boosted Winner items; winner card uses an additional gold-trim distinction. |
+| FUTTIES | https://fifauteam.com/fifa-17-futties-cards-guide-fut-pink/ | Historical guide distinguishes pink nominee items from gold-trimmed winner items. |
+| Movember | https://www.easports.com/fifa/ultimate-team/news/2016/fut-17-movember | Official EA campaign reference supports a dedicated Movember identity; player-card examples show the moustache motif. |
+| Team of the Tournaments / Group Stage | https://www.easports.com/es/fifa/ultimate-team/news/2017/team-of-the-knockout-stage | Official EA FIFA 17 tournament squad imagery supports a bright blue tournament family and a tournament-specific visual identity. |
+| General FIFA 17 family taxonomy | https://fifauteam.com/fifa-17-players-cards-guide-colours/ | Historical taxonomy reference for card family color identities, including TOTY, TOTS, MOTM, Hero, Record Breaker, OTW, Halloween, Movember, St Patrick's, FUT Birthday, TOGS and Legend. |
+
+These sources are historical visual references, not permission to copy or redistribute EA artwork, player photos, club crests, national flags, typography, or source images. Pack Game templates remain original-authored interpretations; commercial distribution requires legal review.
+
+## Current Pack Game template inventory
+
+The current `visual-assets/fifa17-card-templates/` manifest contains 24 player-free SVG templates:
+
+- Base: Common Gold, Rare Gold.
+- Special/reward: TOTW, TOTY, TOTS, Hero, MOTM, FUTTIES, Record Breaker, Pro Player, OTW, Halloween/Ultimate Scream, Movember, St Patrick's/Green Team, FUT Birthday, TOGS, Legend, Storymode/Journey, FUT Champions, SBC Reward, International MOTM, TOTT, FUTTIES Winner, POTM and POTY.
+
+This is a design-template inventory, not a claim that all 24 labels represent separate released FIFA 17 item families. Alias/subtype review remains governed by the campaign coverage matrix. POTM/POTY and other provisional labels must not be assigned to production items until exact FIFA 17 item evidence supports them.
+
+## Refinement committed in this pass
+
+- Updated `visual-assets/fifa17-card-templates/tots.svg` to design version 3.
+- TOTS now uses a luminous cyan/teal-blue field, broad flowing layered ribbons, curved portrait aperture, and bowed gold nameplate treatment.
+- TOTY remains the darker midnight/royal-blue template with symmetrical crystal/facet geometry and sharper formal lines.
+- Updated `visual-assets/fifa17-card-templates/manifest.json` to describe the distinction and mark TOTS v3 as awaiting card-size render and Nik approval.
+- No third-party image, logo, player portrait or copied EA artwork was embedded.
+
+## Remaining visual acceptance work
+
+1. Render every template at actual pack/card display size and compare side-by-side against the FIFA 17 historical references.
+2. Verify that each evidenced campaign family has its own recognizable pattern, not merely a hue swap.
+3. Check card silhouette, portrait aperture, rating/position hierarchy, name strip, six-stat grid, spacing, edge quality and small-size legibility.
+4. Confirm that every manifest family maps to exact source labels without merging distinct item families or inventing unsupported ones.
+5. Record Nik's visual approval per template. All templates remain unapproved until that review.
+6. Keep all original assets player-free and preserve provenance/rights notes.
+
+## Explicit no-go conditions
+
+- Do not make TOTY and TOTS identical except for color.
+- Do not make TOTW, OTW and Ultimate Scream generic black cards with the same pattern.
+- Do not merge FUTTIES nominee and Winner treatments; Winner has a distinct gold-trim award treatment.
+- Do not use generic gradients as a substitute for campaign-specific geometry.
+- Do not claim the artwork is an official EA template or use EA marks as Pack Game branding.
