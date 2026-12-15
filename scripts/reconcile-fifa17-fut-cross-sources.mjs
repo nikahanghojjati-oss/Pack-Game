@@ -11,13 +11,18 @@ async function getJson(url){
   if(!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
   return r.json();
 }
-const [roster,ea]=await Promise.all([getJson(ROSTER_URL),getJson(EA_URL)]);
+// The pinned player roster is required for player-identity coverage.
+// The legacy EA item index is an independent optional check: its retirement
+// must not prevent the roster reconciliation from completing.
+const roster=await getJson(ROSTER_URL);
+let ea=null,eaFetchError=null;
+try { ea=await getJson(EA_URL); } catch(e) { eaFetchError=String(e); }
 const rosterIds=new Set((roster.cols?.id||[]).map(String));
-const eaItems=[...(ea.Players||[]),...(ea.LegendsPlayers||[])];
+const eaItems=ea?[...(ea.Players||[]),...(ea.LegendsPlayers||[])]:[];
 const eaById=new Map(eaItems.filter(x=>x.id!==undefined).map(x=>[String(x.id),x]));
 const playerIds=new Set(items.map(x=>String(x.playerId)));
-const itemIdMatches=items.filter(x=>eaById.has(String(x.sourceItemId)));
-const itemIdMissing=items.filter(x=>!eaById.has(String(x.sourceItemId)));
+const itemIdMatches=ea?items.filter(x=>eaById.has(String(x.sourceItemId))):[];
+const itemIdMissing=ea?items.filter(x=>!eaById.has(String(x.sourceItemId))):[];
 const ratingConflicts=[];
 for(const x of itemIdMatches){
   const ref=eaById.get(String(x.sourceItemId));
@@ -27,7 +32,7 @@ for(const x of itemIdMatches){
 }
 const playerIdMatches=[...playerIds].filter(id=>rosterIds.has(id));
 const playerIdMissing=[...playerIds].filter(id=>!rosterIds.has(id));
-const eligible=items.filter(x=>x.fifaVersion===17&&x.overall>=75);
+const eligible=items.filter(x=>x.fifaVersion===17&&Number(x.overall)>=75);
 const eligiblePlayerIds=new Set(eligible.map(x=>String(x.playerId)));
 const eligibleMissing=[...eligiblePlayerIds].filter(id=>!rosterIds.has(id));
 const audit={
@@ -43,24 +48,28 @@ const audit={
  eligible75PlusDistinctPlayers:eligiblePlayerIds.size,
  eligible75PlusPlayerIdsMissingFromPinnedRoster:eligibleMissing.length,
  eligibleMissingPlayerIds:eligibleMissing,
- eaIndexPlayers:ea.Players?.length||0,
- eaIndexLegends:ea.LegendsPlayers?.length||0,
+ eaIndexStatus:ea?"available":"unavailable",
+ eaIndexFetchError,
+ eaIndexPlayers:ea?.Players?.length||0,
+ eaIndexLegends:ea?.LegendsPlayers?.length||0,
  eaIndexTotalItems:eaItems.length,
- exactSourceItemIdMatchesToEA: itemIdMatches.length,
- exactSourceItemIdNotFoundInEA:itemIdMissing.length,
+ exactSourceItemIdMatchesToEA:ea?itemIdMatches.length:null,
+ exactSourceItemIdNotFoundInEA:ea?itemIdMissing.length:null,
  eaItemIdMissingSamples:itemIdMissing.slice(0,50).map(x=>({sourceItemId:x.sourceItemId,playerId:x.playerId,overall:x.overall,sourceColor:x.sourceColor,name:x.playerName})),
- eaRatingConflicts:ratingConflicts.length,
+ eaRatingConflicts:ea?ratingConflicts.length:null,
  eaRatingConflictSamples:ratingConflicts.slice(0,100)
 };
 await fs.writeFile(OUT+"/fifa17-fut-cross-source-reconciliation.json",JSON.stringify(audit,null,2)+"\n");
 console.log("CROSS-SOURCE RECONCILIATION "+JSON.stringify({
  fifaRostersItems:audit.fifaRostersItems,
+ pinnedRosterIds:audit.pinnedRosterIds,
  playerIdsMatchedToPinnedRoster:audit.playerIdsMatchedToPinnedRoster,
  playerIdsMissingFromPinnedRoster:audit.playerIdsMissingFromPinnedRoster,
  eligible75PlusItems:audit.eligible75PlusItems,
  eligible75PlusDistinctPlayers:audit.eligible75PlusDistinctPlayers,
+ eaIndexStatus:audit.eaIndexStatus,
  eaIndexTotalItems:audit.eaIndexTotalItems,
  exactSourceItemIdMatchesToEA:audit.exactSourceItemIdMatchesToEA,
- exactSourceItemIdNotFoundInEA:audit.exactSourceItemItemIdNotFoundInEA,
+ exactSourceItemIdNotFoundInEA:audit.exactSourceItemIdNotFoundInEA,
  eaRatingConflicts:audit.eaRatingConflicts
 }));
