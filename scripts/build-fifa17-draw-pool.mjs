@@ -44,15 +44,18 @@ export function buildDrawPool(catalogue) {
       excludedConcepts.push(item);
       continue;
     }
+    if (!sourceItemId) {
+      invalid.push(`${where}: released FUT item is missing its exact sourceItemId`);
+      continue;
+    }
+    if (!Array.isArray(item.dataSources) || item.dataSources.length === 0) {
+      invalid.push(`${where}: released FUT item is missing source provenance`);
+      continue;
+    }
     if (item.overall < 75) {
       belowThreshold.push(item);
       continue;
     }
-    if (!sourceItemId) {
-      invalid.push(`${where}: eligible 75+ item is missing its exact sourceItemId`);
-      continue;
-    }
-
     eligible.push({
       drawId: `fifa17-${sourceItemId}`,
       sourceItemId,
@@ -87,17 +90,19 @@ export function buildDrawPool(catalogue) {
     a.sourceItemId.localeCompare(b.sourceItemId)
   );
 
+  const versionsByPlayer = new Map();
+  for (const item of eligible) versionsByPlayer.set(item.playerId, (versionsByPlayer.get(item.playerId) ?? 0) + 1);
+
   return {
     schemaVersion: 1,
     fifaVersion: 17,
-    status: "generated-from-reconciled-catalogue",
+    status: "generated-from-validated-exact-item-catalogue",
     eligibilityRule: "Every distinct released FIFA 17 FUT item with its own overall rating >= 75; include normal/base and special items; do not deduplicate by playerId.",
     threshold: { minOverallInclusive: 75, packGameTier: "Gold" },
     sourceCatalogueRecordCount: catalogue.items.length,
     eligibleDrawEntryCount: eligible.length,
     distinctFootballerCount: new Set(eligible.map(x => x.playerId)).size,
-    multipleVersionFootballers: [...new Set(eligible.map(x => x.playerId))]
-      .filter(id => eligible.filter(x => x.playerId === id).length > 1).length,
+    multipleVersionFootballers: [...versionsByPlayer.values()].filter(count => count > 1).length,
     excludedBelow75Count: belowThreshold.length,
     excludedConceptCount: excludedConcepts.length,
     entries: eligible
