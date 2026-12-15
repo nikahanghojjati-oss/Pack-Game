@@ -114,3 +114,26 @@ The initial status and next-action list above were written before the exhaustive
 4. Resolve the game's tier boundary explicitly before Stage 3: prior written tier note and later user correction differ on the treatment of rating 64. Do not silently assign 64 to silver or bronze until the canonical tier rule is reconciled with the user's latest instruction.
 5. Complete visual-size QA of all campaign templates and obtain owner approval. CI currently validates SVG structure/inventory, not visual authenticity.
 6. Run final production-pool acceptance only after the above gates are closed.
+
+
+## 9. Kagafy unmatched-row deep triage (2026-12-15)
+
+The 405 Kagafy rows that did not have a direct normalized-composite match were reviewed using EA candidate counts, EA resource IDs, FifaRosters player IDs, exact FUT item IDs where available, and full name/OVR/position/club/league metadata. The result is intentionally conservative:
+
+| Disposition class | Rows | Interpretation |
+|---|---:|---|
+| Single EA candidate with exact resource + OVR + position | 282 | Useful player/item-row pairing to an existing FifaRosters item; does not create another FUT item. |
+| Multi-candidate EA rows resolved by exact FUT item ID | 18 | Exact item-ID evidence resolves the ambiguity; 16 distinct FUT item IDs. |
+| No EA candidate but unique full-metadata match | 3 | Strong metadata pairing only; not exact FUT item-ID proof. |
+| **Useful pairings total** | **303** | These are source-row reconciliations, not additional draw entries. |
+| Same resource + rating but position differs | 24 | Unresolved conflict; no automatic match. |
+| Same resource + position but rating differs | 9 | Unresolved conflict; do not substitute EA rating fields. |
+| Single candidate but no exact item match | 21 | Unresolved. |
+| Multiple candidates, still ambiguous | 18 | Unresolved. |
+| Multiple candidates, no exact match | 8 | Unresolved. |
+| No candidate and no unique full-metadata match | 22 | Unresolved. |
+| **Unresolved total** | **102** | Preserved for manual/source-coverage review; no automatic additions or removals. |
+
+The 303 useful pairings do not imply that 303 new FUT item versions should be imported. They explain how Kagafy rows relate to already extracted FifaRosters items. The 102 unresolved rows remain in the discrepancy report with per-row rationale. The canonical FifaRosters detail archive remains the source of exact item identity for the candidate pool.
+
+The discrepancy CI enforces these counts and the 47 dual-source-gap retention policy. A successful run is recorded at https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49664336331.
