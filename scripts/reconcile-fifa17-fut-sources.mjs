@@ -76,7 +76,7 @@ function buildRosterMap(roster){
   return map;
 }
 
-export function reconcileSources(fifaRows, roster, candidates, lookups=null){
+export function reconcileSources(fifaRows, roster, candidates, lookups=null, extractionSummary=null){
   const rosterMap=buildRosterMap(roster);
   const candidateIndex=new Map();
   for(const candidate of candidates){
@@ -211,7 +211,12 @@ export function reconcileSources(fifaRows, roster, candidates, lookups=null){
   counts.productionCatalogueItems=catalogueItems.length;
   const report={
     schemaVersion:1,fifaVersion:17,status:"reconciled-source-candidate-catalogue-not-yet-accepted",
-    sourceRows:fifaRows.length,productionCatalogueItems:catalogueItems.length,
+    sourceRows:fifaRows.length,uniqueItemRecords:fifaRows.length,
+    sourceListingRows:extractionSummary?.rowsCaptured??fifaRows.length,
+    duplicateListingRowCount:extractionSummary?.duplicateListingRowCount??0,
+    duplicateSourceItemIdCount:extractionSummary?.duplicateSourceItemIdCount??0,
+    extractionCompleteness:extractionSummary?.completenessChecks??null,
+    productionCatalogueItems:catalogueItems.length,
     excludedConcepts:excludedConcepts.length,unresolvedRecords:unresolved.length,
     counts,byCardType,byCardLabel,byCandidateStatus,
     sourceCoverage:{
@@ -234,16 +239,17 @@ export function reconcileSources(fifaRows, roster, candidates, lookups=null){
 }
 
 async function main(){
-  const [itemsPath,csvPath,rosterPath,outPath,reportPath,lookupPath]=process.argv.slice(2);
+  const [itemsPath,csvPath,rosterPath,outPath,reportPath,lookupPath,summaryPath]=process.argv.slice(2);
   if(!itemsPath||!csvPath||!rosterPath||!outPath||!reportPath){
-    console.error("Usage: node scripts/reconcile-fifa17-fut-sources.mjs <fifarosters-items.jsonl> <kafagy.csv> <pinned-roster.json> <catalogue.json> <report.json> [lookups.json]");
+    console.error("Usage: node scripts/reconcile-fifa17-fut-sources.mjs <fifarosters-items.jsonl> <kafagy.csv> <pinned-roster.json> <catalogue.json> <report.json> [lookups.json] [extraction-summary.json]");
     process.exit(2);
   }
   const rows=(await fs.readFile(itemsPath,"utf8")).split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x));
   const candidates=parseCandidates(await fs.readFile(csvPath,"utf8"));
   const roster=JSON.parse(await fs.readFile(rosterPath,"utf8"));
   const lookups=lookupPath?JSON.parse(await fs.readFile(lookupPath,"utf8")):null;
-  const result=reconcileSources(rows,roster,candidates,lookups);
+  const extractionSummary=summaryPath?JSON.parse(await fs.readFile(summaryPath,"utf8")):null;
+  const result=reconcileSources(rows,roster,candidates,lookups,extractionSummary);
   await fs.writeFile(outPath,JSON.stringify(result.catalogue,null,2)+"\n");
   await fs.writeFile(reportPath,JSON.stringify({
     ...result.catalogue,
