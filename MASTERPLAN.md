@@ -197,3 +197,13 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Critical limitation: the observed JSON does not expose campaign/type labels, positions, club/league, or the six face stats in the visible fields. It is therefore not a complete gameplay catalogue by itself. It may provide stable EA item/resource IDs and an independent rating/name baseline that can be joined to other sources.
 - The 2016 developer discussion also explicitly notes that this `players.json` lacks all player attributes; the historical paginated FUT item API was discussed separately. Do not overstate its completeness. Source: https://github.com/trydis/FIFA-Ultimate-Team-Toolkit/issues/285
 - Next extraction experiment: establish a reproducible way to retrieve and parse the full JSON response, count `Players` and `LegendsPlayers`, inspect duplicate player IDs/ratings, and compare its IDs to the 22 current starter records. Then investigate whether the legacy paginated item API or another archived dataset supplies the missing card type and stat fields.
+
+
+### 2026-12-15 — Stage 2: historical paginated item API lead
+- Further research found archived developer references to the legacy EA FUT item API:
+  - `https://www.easports.com/fifa/ultimate-team/api/fut/item?page=1`
+  - Older examples show the page parameter inside `jsonParamObject`: `?jsonParamObject=%7B%22page%22:1%7D`.
+  - Historical scraping examples report a `totalPages` field and a page-level `items` array, with hundreds of pages in the 2016 FIFA 17 discussion. Another old script demonstrates looping through page numbers and extracting player attributes.
+- This is a stronger potential source for item-level detail than `players.json`, because the old API was used to enumerate paginated FUT items and item objects. However, the live endpoint could not be retrieved in the current web session, and there is no verified evidence yet that the archived service still responds or that its FIFA 17 result set is complete.
+- Research references: https://github.com/trydis/FIFA-Ultimate-Team-Toolkit/issues/285 and https://gist.github.com/dan-gamble/43e5477651ac8e8b654c
+- Next action: test the endpoint from a browser or command-line environment with URL encoding and inspect a single response for `totalPages`, `items`, item IDs, resource IDs, rating, position, and six face stats. If accessible, build a rate-limited immutable page-by-page exporter and reconcile the resulting item IDs against the EA `players.json` index and WeFUT/FUTBIN.
