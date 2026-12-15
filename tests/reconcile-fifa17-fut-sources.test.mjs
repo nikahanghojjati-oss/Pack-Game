@@ -22,7 +22,8 @@ test("reconciles exact item IDs while preserving two versions of one player", ()
   assert.equal(result.catalogue.productionCatalogueItems,2);
   assert.deepEqual(result.catalogue.items.map(x=>x.sourceItemId),["1001","1002"]);
   assert.equal(result.catalogue.items[0].playerId,"123");
-  assert.equal(result.catalogue.items[0].playerName,"Lionel Andrés Messi Cuccittini");
+  assert.equal(result.catalogue.items[0].playerName,"Messi");
+  assert.equal(result.catalogue.items[0].fullName,"Lionel Andrés Messi Cuccittini");
   assert.equal(result.catalogue.items[0].verificationStatus,"cross-checked");
   assert.equal(result.catalogue.counts.eligible75Plus,2);
   assert.equal(result.catalogue.counts.candidateCrossChecked,1);
