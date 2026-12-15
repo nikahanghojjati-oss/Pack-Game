@@ -200,3 +200,14 @@ Robben and Kane were already present in `fifarosters-toty-tots-discovery-batch2.
 ### Updated combined discovery validation
 
 Re-fetched eight discovery JSON files and pinned roster snapshot `170002`. The combined sample now has **30 records with 30 unique `futid` values**. All 30 have exactly six required face-stat keys, integer values 0–99, and player IDs resolving in the pinned roster. Capture status: 26 detail-page records, 4 archive-row-only TOTW17 records. Tier split: 21 Gold, 9 Silver, 0 Bronze. Campaign split: 10 TOTY, 8 TOTW, 7 TOTS, 5 iMOTM. This remains structural validation of a sample, not independent second-source verification or full archive completeness. Production catalogue remains 22 records and unchanged.
+## TOTS page 3 extraction (2026-12-15)
+
+Opened `https://www.fifarosters.com/tots.php?pageNum=3&v=17`; the archive reports rows 51–75 of 401. Six detail links were attempted. Two were accessible:
+- Iago Aspas 92 ST, `futid=151187573`, player 192629, stats 90/95/89/95/45/82.
+- David Luiz 92 CB, `futid=117620456`, player 179944, stats 85/80/87/88/95/92.
+
+Saved in `data/fifa17/fifarosters-tots-page3-discovery.json`. Four other attempted links (Bernardo Silva, Kanté, Dost, Gómez) returned reader access errors; no detail records were invented from those failures. FifaRosters profile ages are one year higher than pinned roster ages for both accessible records; pinned roster metadata is used for clue age.
+
+### Updated combined discovery validation
+
+Re-fetched nine discovery JSON files and pinned roster 170002. The sample now contains **32 records with 32 unique source `futid` values**. All 32 have the six required stat keys, integer values 0–99, and player IDs resolving in the pinned roster. 28 are detail-page captures and 4 are archive-row-only TOTW17 records. Tier split: 23 Gold, 9 Silver, 0 Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 9, iMOTM 5. This is structural validation only; source cross-checking and complete archive reconciliation remain open.
