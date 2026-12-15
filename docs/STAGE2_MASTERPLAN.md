@@ -337,3 +337,9 @@ When continuing this project in a new chat:
 - Added two new detail records: Icardi 94 ST (`184750775`) and Kroos 94 CM (`100845817`) in `data/fifa17/fifarosters-tots-page2-discovery.json`.
 - Revalidated eight discovery files against pinned roster 170002: 30 rows, 30 unique futid, six valid 0–99 face stats each, all player IDs resolve. 26 detail captures + 4 archive-row-only; 21 Gold, 9 Silver, no Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 7, iMOTM 5.
 - Production catalogue remains 22 records; no promotion. Full TOTS archive extraction and independent cross-check remain open.
+
+
+### 2026-12-15 — TOTS page 3 detail capture and combined validation
+- Opened `https://www.fifarosters.com/tots.php?pageNum=3&v=17` (rows 51–75 of 401). Two linked detail pages succeeded: Iago Aspas 92 ST (`151187573`) and David Luiz 92 CB (`117620456`). Four attempted links returned reader access errors. Saved two new records in `data/fifa17/fifarosters-tots-page3-discovery.json`.
+- Combined validation across nine discovery files: 32 records, 32 unique `futid`, all six face stats integer 0–99, all player IDs resolve in pinned roster 170002. 28 detail captures + 4 archive-row-only. Tiers: 23 Gold, 9 Silver, no Bronze. Campaigns: TOTY 10, TOTW 8, TOTS 9, iMOTM 5.
+- TOTS pages 1–3 are now directly inspectable via pageNum; only selected linked details have been captured, and several page 3 links were inaccessible. Full archive extraction remains open. Production catalogue remains 22 and unchanged.
