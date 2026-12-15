@@ -101,3 +101,10 @@ Direct archive page: https://www.fifarosters.com/totw?v=17. It identifies FIFA 1
 This is a **4-item sample**, not 1,140 extracted records. The 1,140 figure is the archive's reported row count and has not been reconciled to unique item IDs. The page 2 link was visible but its destination was inaccessible in this session.
 
 Roster reconciliation found age differences between FifaRosters detail bios and the pinned FIFA 17 roster (Messi 30/29, Neymar 25/24, Lewandowski 29/27). One Neymar detail page also reports PSG while the pinned roster links him to Barcelona, paired with Spain Primera Division. Use the pinned FIFA 17 roster for player identity and clue fields unless a separately verified card-era source resolves the discrepancy. Keep the four samples out of the production catalogue for now.
+## TOTS and Legends archive checks (2026-12-15)
+
+FifaRosters FIFA 17 TOTS page reports 401 rows (25 per page); one detail-linked Messi 99 RW TOTS item (`futid=151152967`) with six face stats was saved in `data/fifa17/fifarosters-tots-page1-discovery.json`. Its detail bio age (30) differs from pinned roster age (29).
+
+FifaRosters FIFA 17 Legends page reports 76 rows (25 per page); the first visible page includes the well-known Legends list, but no detail item IDs were captured yet.
+
+These are campaign archive row counts, not unique special-item counts. They are not added together or to the 18,805 mixed FUT list. Both require complete item-ID extraction and overlap reconciliation.
