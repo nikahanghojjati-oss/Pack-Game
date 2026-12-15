@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTY/TOTS archive list rows and linked item-detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Second discovery batch of exact FUT item IDs and six face stats. Not production data; keep separate until source cross-check, archive coverage, and clue-field reconciliation are complete.",
+  "items": [
+    {
+      "futid": "84062660",
+      "playerId": 176580,
+      "playerName": "Luis Suárez",
+      "overall": 98,
+      "position": "ST",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 93,
+        "shooting": 99,
+        "passing": 92,
+        "dribbling": 97,
+        "defending": 60,
+        "physical": 93
+      },
+      "pinnedRoster": {
+        "playerId": 176580,
+        "name": "L. Suárez",
+        "age": 29,
+        "positions": "ST",
+        "clubId": 210,
+        "nationId": 155
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84062660&player=176580&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FifaRosters detail page identifies this exact item as 98 ST Team of the Year. Pinned roster age/club/nation are used for clues."
+      ]
+    },
+    {
+      "futid": "67266887",
+      "playerId": 158023,
+      "playerName": "Lionel Messi",
+      "overall": 98,
+      "position": "RW",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 97,
+        "shooting": 99,
+        "passing": 97,
+        "dribbling": 99,
+        "defending": 45,
+        "physical": 80
+      },
+      "pinnedRoster": {
+        "playerId": 158023,
+        "name": "L. Messi",
+        "age": 29,
+        "positions": "RW",
+        "clubId": 210,
+        "nationId": 5
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=67266887&player=158023&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FifaRosters detail page identifies this exact item as 98 RW Team of the Year."
+      ]
+    },
+    {
+      "futid": "167781174",
+      "playerId": 9014,
+      "playerName": "Arjen Robben",
+      "overall": 95,
+      "position": "RM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 94,
+        "shooting": 96,
+        "passing": 95,
+        "dribbling": 98,
+        "defending": 51,
+        "physical": 83
+      },
+      "pinnedRoster": {
+        "playerId": 9014,
+        "name": "A. Robben",
+        "age": 32,
+        "positions": "RM,RW",
+        "clubId": 212,
+        "nationId": 105
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=167781174&player=9014&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Detail page reached from TOTS archive page 2 (rows 26–50)."
+      ]
+    },
+    {
+      "futid": "251860366",
+      "playerId": 202126,
+      "playerName": "Harry Kane",
+      "overall": 94,
+      "position": "ST",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 85,
+        "shooting": 98,
+        "passing": 94,
+        "dribbling": 95,
+        "defending": 62,
+        "physical": 96
+      },
+      "pinnedRoster": {
+        "playerId": 202126,
+        "name": "H. Kane",
+        "age": 22,
+        "positions": "ST",
+        "clubId": 569,
+        "nationId": 45
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=251860366&player=202126&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Detail page reached from TOTS archive page 2 (rows 26–50)."
+      ]
+    },
+    {
+      "futid": "184740247",
+      "playerId": 190871,
+      "playerName": "Neymar",
+      "overall": 98,
+      "position": "LW",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 97,
+        "shooting": 98,
+        "passing": 97,
+        "dribbling": 99,
+        "defending": 48,
+        "physical": 83
+      },
+      "pinnedRoster": {
+        "playerId": 190871,
+        "name": "Neymar",
+        "age": 24,
+        "positions": "LW",
+        "clubId": 210,
+        "nationId": 19
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=184740247&player=190871&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Detail page reached from TOTS archive page 1. Neymar has multiple FIFA 17 versions; retain this separate futid."
+      ]
+    },
+    {
+      "futid": "218292353",
+      "playerId": 188545,
+      "playerName": "Robert Lewandowski",
+      "overall": 98,
+      "position": "ST",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 89,
+        "shooting": 99,
+        "passing": 93,
+        "dribbling": 98,
+        "defending": 57,
+        "physical": 97
+      },
+      "pinnedRoster": {
+        "playerId": 188545,
+        "name": "R. Lewandowski",
+        "age": 27,
+        "positions": "ST",
+        "clubId": 212,
+        "nationId": 120
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=218292353&player=188545&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Detail page reached from TOTS archive page 1. Keep distinct from this player's TOTW item and other special versions."
+      ]
+    }
+  ],
+  "limitations": [
+    "Six items only: two TOTY and four TOTS. This is a sample, not exhaustive campaign extraction.",
+    "No goalkeeper was added because the game data contract requires six outfield face stats (PAC/SHO/PAS/DRI/DEF/PHY); goalkeepers expose DIV/HAN/KIC/REF/SPD/POS instead.",
+    "FifaRosters futid is source-specific and is not assumed to equal an EA resource/item ID.",
+    "Player clue fields are copied from pinned roster 170002; source detail bio fields are not used where known to conflict.",
+    "Do not merge into production catalogue until all records pass the full audit and independent source reconciliation."
+  ]
+}
