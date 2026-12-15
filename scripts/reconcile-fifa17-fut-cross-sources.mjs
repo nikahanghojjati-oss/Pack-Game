@@ -66,7 +66,7 @@ const audit={
  eligible75PlusItems:eligible.length,
  eligible75PlusDistinctPlayers:eligiblePlayerIds.size,
  eligible75PlusPlayerIdsMissingFromPinnedRoster:eligibleMissing.length,
- eligibleMissingPlayerDetails,
+ eligibleMissingPlayerDetails:eligibleMissingDetails,
  pinnedRosterCoverageNote:"The pinned roster is a standard player-roster source, not a complete FUT item roster. FIFA 17 Icons/Legends and later FUT additions can be absent; all such FUT items remain in the source catalogue and must not be dropped solely for this reason.",
  eaIndexStatus:ea?"available":"unavailable",
  eaIndexFetchError:eaFetchError,
