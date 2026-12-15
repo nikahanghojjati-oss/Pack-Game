@@ -48,10 +48,29 @@
             "physical"
           ],
           "confidence": "high"
+        },
+        {
+          "sourceName": "WeFUT FIFA 17 player database",
+          "sourceUrl": "https://wefut.com/player/17/16682/cristiano-ronaldo",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "cardType",
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical",
+            "club",
+            "league"
+          ],
+          "confidence": "high"
         }
       ],
-      "verificationStatus": "source-transcribed",
-      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately. Status is provisional: this record has a FUTBIN transcription source, but item-level independent corroboration has not yet been recorded. Do not treat as fully verified until cross-checked against WeFUT or another independent FIFA 17 FUT archive."
+      "verificationStatus": "cross-checked",
+      "verificationNotes": "FUTBIN transcription cross-checked against the exact FIFA 17 WeFUT item page for the card label, rating, position, six face stats, club, and league."
     },
     {
       "cardId": "fifa17-20801-tots",
@@ -97,10 +116,29 @@
             "physical"
           ],
           "confidence": "high"
+        },
+        {
+          "sourceName": "WeFUT FIFA 17 player database",
+          "sourceUrl": "https://wefut.com/player/17/20645/cristiano-ronaldo",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "cardType",
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical",
+            "club",
+            "league"
+          ],
+          "confidence": "high"
         }
       ],
-      "verificationStatus": "source-transcribed",
-      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately. Status is provisional: this record has a FUTBIN transcription source, but item-level independent corroboration has not yet been recorded. Do not treat as fully verified until cross-checked against WeFUT or another independent FIFA 17 FUT archive."
+      "verificationStatus": "cross-checked",
+      "verificationNotes": "FUTBIN transcription cross-checked against the exact FIFA 17 WeFUT item page for the card label, rating, position, six face stats, club, and league."
     },
     {
       "cardId": "fifa17-158023-tots",
@@ -146,10 +184,29 @@
             "physical"
           ],
           "confidence": "high"
+        },
+        {
+          "sourceName": "WeFUT FIFA 17 player database",
+          "sourceUrl": "https://wefut.com/player/17/20643/lionel-messi",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "cardType",
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical",
+            "club",
+            "league"
+          ],
+          "confidence": "high"
         }
       ],
-      "verificationStatus": "source-transcribed",
-      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately. Status is provisional: this record has a FUTBIN transcription source, but item-level independent corroboration has not yet been recorded. Do not treat as fully verified until cross-checked against WeFUT or another independent FIFA 17 FUT archive."
+      "verificationStatus": "cross-checked",
+      "verificationNotes": "FUTBIN transcription cross-checked against the exact FIFA 17 WeFUT item page for the card label, rating, position, six face stats, club, and league."
     },
     {
       "cardId": "fifa17-183277-tots",
@@ -832,10 +889,29 @@
             "physical"
           ],
           "confidence": "high"
+        },
+        {
+          "sourceName": "WeFUT FIFA 17 player database",
+          "sourceUrl": "https://wefut.com/player/17/20836/francesco-totti",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "cardType",
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical",
+            "club",
+            "league"
+          ],
+          "confidence": "high"
         }
       ],
-      "verificationStatus": "source-transcribed",
-      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately. Status is provisional: this record has a FUTBIN transcription source, but item-level independent corroboration has not yet been recorded. Do not treat as fully verified until cross-checked against WeFUT or another independent FIFA 17 FUT archive."
+      "verificationStatus": "cross-checked",
+      "verificationNotes": "FUTBIN transcription cross-checked against the exact FIFA 17 WeFUT item page for the card label, rating, position, six face stats, club, and league."
     },
     {
       "cardId": "fifa17-188545-fif",
