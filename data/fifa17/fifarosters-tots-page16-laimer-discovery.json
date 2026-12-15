@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTS archive page 16 and linked player detail page",
+  "retrievedAt": "2026-12-15",
+  "purpose": "One full detail-page capture of a 64-rated TOTS Bronze card; discovery-only.",
+  "archivePage": "https://www.fifarosters.com/tots.php?pageNum=16&v=17",
+  "archiveScope": "Page 16 reports rows 376–400 of the 401-row archive. Konrad Laimer's detail page was accessible and exposes the card label, rating, position, six face stats, and player profile.",
+  "items": [
+    {
+      "futid": "50557023",
+      "playerId": 225375,
+      "playerName": "Konrad Laimer",
+      "overall": 64,
+      "position": "CM",
+      "cardLabel": "Team of the Season Bronze",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 77,
+        "shooting": 70,
+        "passing": 72,
+        "dribbling": 75,
+        "defending": 52,
+        "physical": 65
+      },
+      "pinnedRoster": {
+        "playerId": 225375,
+        "name": "K. Laimer",
+        "age": 19,
+        "positions": "CM,RM",
+        "clubId": 232,
+        "nationId": 9
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50557023&player=225375&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Detail page labels the item Team of the Season Bronze. Pack Game's own rating bands classify 64 as Silver (64–74); preserve source card label and game tier as separate fields.",
+        "FifaRosters profile age 20 differs from pinned roster age 19; use pinned roster age for game clues.",
+        "The same detail page lists another FUT 17 version at 63 CM with a separate item link; do not merge that version with this 64 CM item."
+      ]
+    }
+  ],
+  "limitations": [
+    "One selected detail item, not full page extraction.",
+    "Independent WeFUT/FUTBIN cross-check is still pending.",
+    "Record remains discovery-only."
+  ]
+}
