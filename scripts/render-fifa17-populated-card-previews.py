@@ -209,14 +209,17 @@ def main() -> int:
         flag_code = nation_alpha2(item["nation"])
         flag = fetch_icon(f"https://flagcdn.com/w40/{flag_code}.png",
                           f"{item['nation']} national flag")
-        crest = fetch_icon([
-            f"https://cdn.sofifa.org/24/17/teams/{item['sourceClubId']}.png",
-            f"https://cdn.sofifa.net/teams/{item['sourceClubId']}/60.png",
-        ], f"{item['club'] or 'FUT Legends'} club crest")
         flag_xy = draw_contained_icon(draw, flag, (94, 218, 130, 242))
         card.alpha_composite(flag, flag_xy)
-        crest_xy = draw_contained_icon(draw, crest, (96, 248, 128, 280))
-        card.alpha_composite(crest, crest_xy)
+        # FIFA 17 Icons/Legends have no domestic club. Keep the crest slot empty
+        # rather than inventing a club or substituting an unrelated badge.
+        if item.get("club") and str(item.get("sourceClubId")) != "112658":
+            crest = fetch_icon([
+                f"https://cdn.sofifa.org/24/17/teams/{item['sourceClubId']}.png",
+                f"https://cdn.sofifa.net/teams/{item['sourceClubId']}/60.png",
+            ], f"{item['club']} club crest")
+            crest_xy = draw_contained_icon(draw, crest, (96, 248, 128, 280))
+            card.alpha_composite(crest, crest_xy)
 
         filename = f"sample-{key}-{safe_name(item['playerName'])}.png"
         out_path = OUT / filename
