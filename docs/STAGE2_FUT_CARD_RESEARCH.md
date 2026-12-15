@@ -143,3 +143,12 @@ The new batch contains six distinct FifaRosters `futid` values. Each has an expl
 2. Capture all six TOTS pages, preserving raw row and detail-link evidence; use the visible page 2 request pattern as a lead, not an assumption for other campaigns.
 3. Capture the Legends archive detail pages and item IDs.
 4. Then process the 42 TOTW weeks, with unique `futid` reconciliation across all campaign archives and the 18,805-row mixed FUT list.
+## TOTY outfield detail capture expanded (2026-12-15)
+
+Followed seven more TOTY item links and saved them in `data/fifa17/fifarosters-toty-discovery-batch2.json`: Sergio Ramos 96 CB (`84041942`, 85/77/86/87/97/96), Luka Modrić 96 CM (`67285867`, 80/85/96/97/83/80), Piqué 95 CB (`50484377`, 74/75/83/76/95/87), Toni Kroos 95 CM (`50514169`, 60/90/98/88/80/80), Iniesta 95 CM (`50331689`, 80/82/97/97/70/72), Marcelo 93 LB (`84062756`, 90/80/94/94/92/90), and Dani Alves 93 RB (`84032610`, 95/84/90/93/89/82).
+
+Across the two TOTY discovery batches, nine of the 11 visible archive items now have complete outfield card summaries and exact source `futid` values. Neuer is a goalkeeper and requires a separate GK stat schema; Cristiano Ronaldo's linked detail page could not be retrieved in this session. Do not treat the nine captured items as a proof that the 11-item archive is exhaustive.
+
+### Structural validation
+
+Re-fetched the two TOTY discovery batches, the earlier TOTW sample, and pinned roster snapshot `170002`. Across those three campaign samples there are 17 rows and 17 distinct FifaRosters `futid` values. Every row has exactly six integer face stats in 0–99 and a player ID that resolves in the pinned roster. This is a structural/link check only; it does not independently verify every value or establish archive completeness. The production catalogue remains untouched.
