@@ -658,3 +658,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Confirmed all 13 EA `r`-field discrepancy records against the exact-item detail archive. All 13 archived detail records have `detailStatus=ok` and the same item OVR as the candidate pool.
 - 10 remain marked as live-browser confirmed. The other 3 (Mustafi, Jovetić, Embolo) are now explicitly marked archive-detail verified, not live-verified.
 - The item-level OVR is authoritative for the 75+ eligibility gate; the EA index `r` field is retained as a discrepant secondary field and must not overwrite the item OVR.
+
+
+### 2026-12-15 — Stage 2 continuation: full catalogue CI passed
+- Full catalogue validation passed in [run 49663495459](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49663495459): 18,780 unique FIFA 17 FUT item versions, all detail extractions successful; all 30 campaign label counts match the exhaustive detail audit; every item has player/OVR/position/campaign/detail URL and six valid position-specific stats.
+- CI independently confirms the user-locked Pack Game tier counts: Bronze 5,806 (45–64), Silver 8,930 (65–74), Gold 4,044 (75+). In particular, 64 is Bronze.
+- The strengthened exact-source 75+ pool equality check also passed in [run 49663352880](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49663352880), including exact source IDs and field-by-field item metadata/stat comparison.
