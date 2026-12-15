@@ -524,3 +524,10 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Production approval remains blocked pending exact item-level spot checks, complete discrepancy dispositions, campaign taxonomy/artwork evidence, and automated acceptance tests. The candidate pool is still provisional.
 - Tier boundary confirmed in this masterplan: Bronze 45–64, Silver 65–74, Gold 75+ (Nik's correction: 64 is Bronze).
 - **Next action:** inspect the full 13 rating-difference item detail records and systematically sample/verify unmatched campaign families, then complete the FIFA 17 card-family visual reference matrix and art implementation review.
+
+
+### 2026-12-15 — Stage 2 continuation: rating-difference item evidence
+- Enriched all 13 EA `r`-field discrepancy rows in `data/fifa17/fifa17-cross-source-discrepancy-review.json` by joining them to the exact item records in the 4,044-entry candidate pool.
+- All 13 discrepancy IDs resolve to a candidate record with the item-level OVR, campaign family, position, player ID, face stats, and exact FifaRosters detail URL. The candidate records preserve the item-specific OVR; EA `r` remains a separate secondary field and is not substituted for the item's OVR.
+- This is a traceable source-record join, not a claim that all 13 live pages were independently re-fetched in this session. The remaining gate is to spot-check those linked pages and preserve any live-source changes as explicit exceptions.
+- **Next action:** review the campaign-family inventory and artwork references, ensuring TOTY and TOTS use visibly distinct authentic FIFA 17 structures and that all other 75+ special campaigns have their own historically grounded treatment.
