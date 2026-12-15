@@ -451,3 +451,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Added `scripts/extract-fifarosters-fifa17-details.mjs` to fetch all distinct item detail pages after list extraction, enrich campaign title and nation/league/club metadata, and reconcile by exact FifaRosters `futid`. The detail crawl has not yet been run.
 - Hard draw policy remains locked: every FIFA 17 FUT item with its own OVR >=75 qualifies, including normal/base and special/reward items; every exact item version remains a separate draw entry; never deduplicate by player ID. Below-75 items remain in the complete catalogue but outside the draw.
 - **Next:** finish and audit the 753-page list crawl; inspect row/ID/stat completeness; run full detail enrichment; reconcile list/detail and pinned roster identity; then generate and audit the 75+ pool. Do not use discovery samples or an incomplete crawl as production draw data.
+
+### 2026-12-15 — Stage 2: full FIFA 17 list crawl completed
+- Full 753-page FifaRosters list crawl completed successfully in GitHub Actions run https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49637420890.
+- Exact results: 18,805 source rows parsed; 753/753 pages succeeded; 0 page failures; 18,780 distinct FifaRosters `futid` values; 25 source-list IDs appeared twice. All distinct rows have OVR, player ID, player name, and a complete six-stat set (16,785 outfield / 1,995 goalkeeper).
+- Initial list-level filter finds **4,044 unique items rated 75+**. This includes common Gold, rare Gold, and special item source colors. This is a candidate count, not the final production draw count until detail and identity reconciliation is complete.
+- Full source-color counts, candidate breakdown and limitations are documented in `docs/FIFA17_FULL_LIST_EXTRACTION_AUDIT.md`.
+- Downloadable audit artifact from the completed first crawl: `fifa17-fut-full-list-extraction`, run 49637420890 (retention through 2027-01-14).
+- Updated the GitHub Actions workflow to commit the list-level catalogue and then fetch/reconcile every distinct item detail page. The second end-to-end run is active: https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49638342521.
+- Do not mark Stage 2 complete yet: campaign labels, nation/league/club detail, 25 duplicate-list entries, cross-source identity checks, and the final 75+ draw audit remain open.
