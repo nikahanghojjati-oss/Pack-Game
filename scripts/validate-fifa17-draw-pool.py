@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "fifa17"
 POOL_FILE = DATA / "fifa17-75plus-draw-pool-candidate.json"
 AUDIT_FILE = DATA / "fifa17-75plus-draw-pool-candidate-audit.json"
+SOURCE_FILE = DATA / "fifa17-fut-items-reconciled.json"
 
 def fail(message):
     print(f"ERROR: {message}")
@@ -16,6 +17,13 @@ def fail(message):
 
 pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
 audit = json.loads(AUDIT_FILE.read_text(encoding="utf-8"))
+source = json.loads(SOURCE_FILE.read_text(encoding="utf-8"))
+if not isinstance(source, list) or len(source) != 18780:
+    fail("complete source detail archive must contain exactly 18,780 item versions")
+source_by_id = {str(x.get("sourceItemId")): x for x in source}
+if len(source_by_id) != len(source):
+    fail("source detail archive contains duplicate FUT item IDs")
+expected_source_ids = {str(x["sourceItemId"]) for x in source if isinstance(x.get("overall"), (int, float)) and x["overall"] >= 75}
 if not isinstance(pool, list) or not pool:
     fail("candidate pool must be a non-empty array")
 
@@ -24,6 +32,12 @@ if any(not x for x in ids):
     fail("one or more records have no sourceItemId")
 if len(ids) != len(set(ids)):
     fail("duplicate sourceItemId values; distinct FUT versions must remain distinct records")
+
+pool_id_set = set(ids)
+if pool_id_set != expected_source_ids:
+    missing = sorted(expected_source_ids - pool_id_set)
+    extra = sorted(pool_id_set - expected_source_ids)
+    fail("candidate pool is not the exact source-archive OVR>=75 set; missing=%s (%s total); extra=%s (%s total)" % (missing[:10], len(missing), extra[:10], len(extra)))
 
 players = Counter(str(x.get("playerId", "")) for x in pool)
 if "" in players:
@@ -52,6 +66,19 @@ for index, item in enumerate(pool):
     if missing:
         fail(f"{prefix}: missing item stats {missing}")
     campaigns[item["cardFamily"]] += 1
+    source_item = source_by_id[str(item["sourceItemId"])]
+    comparisons = {
+        "playerId": str(item["playerId"]) == str(source_item.get("playerId")),
+        "overall": item["overall"] == source_item.get("overall"),
+        "position": item["position"] == source_item.get("position"),
+        "campaign": item["cardFamily"] == source_item.get("campaignLabel"),
+        "detailUrl": item["detailUrl"] == source_item.get("detailUrl"),
+        "faceStats": item.get("faceStats") == source_item.get("faceStats"),
+        "goalkeeperStats": item.get("goalkeeperStats") == source_item.get("goalkeeperStats"),
+    }
+    mismatches = [field for field, matches in comparisons.items() if not matches]
+    if mismatches:
+        fail("%s: differs from exact source archive fields %s" % (prefix, mismatches))
 
 expected = audit.get("drawPoolItems")
 if expected != len(pool):
@@ -68,6 +95,8 @@ if audit.get("productionApproved") is not False:
     fail("candidate pool must remain explicitly provisional until manual gates pass")
 
 print(f"PASS: {len(pool)} unique FIFA 17 FUT item versions, all rated 75+.")
+print(f"PASS: candidate IDs exactly equal all {len(expected_source_ids)} source-archive item IDs with OVR >=75; no missing or extra versions.")
+print("PASS: each candidate record matches the exact source archive player, OVR, position, campaign, URL and stats.")
 print(f"PASS: {len(players)} players; {sum(1 for n in players.values() if n > 1)} retain multiple eligible versions.")
 print(f"PASS: all item records have campaign, player, position, detail URL and six position-appropriate stats.")
 print(f"PASS: campaign totals match audit; pool remains provisional (not production-approved).")
