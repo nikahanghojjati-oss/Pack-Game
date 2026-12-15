@@ -1,0 +1,23 @@
+name: Validate FIFA 17 cross-source dispositions
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/fifa17/fifa17-cross-source-discrepancy-review.json"
+      - "data/fifa17/fifa17-fut-items-reconciled.json"
+      - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
+      - "scripts/validate-fifa17-discrepancy-review.py"
+      - ".github/workflows/validate-fifa17-discrepancy-review.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-dispositions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate item-level discrepancy dispositions
+        run: python scripts/validate-fifa17-discrepancy-review.py
