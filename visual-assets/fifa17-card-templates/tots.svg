@@ -1,23 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
 <title id="title">Pack Game original Team of the Season player-free card face</title>
-<desc id="desc">Original decorative card background for Team of the Season. No player portrait, rating, text fields, club, nation, badge or statistics are included.</desc>
+<desc id="desc">Original vivid sky-blue and teal seasonal design with layered flowing ribbons, leaf-like forms and fine stipple texture. No player portrait, rating, text, club, nation, badge or statistics.</desc>
 <defs>
- <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#082c58"/><stop offset=".52" stop-color="#287bb5"/><stop offset="1" stop-color="#082c58"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7b96a" stop-opacity=".9"/><stop offset=".5" stop-color="#d7b96a" stop-opacity=".12"/><stop offset="1" stop-color="#d7b96a" stop-opacity=".65"/></linearGradient>
- <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18L18 0" stroke="#d7b96a" stroke-opacity=".12" stroke-width="1"/></pattern>
- <clipPath id="clip"><path d="M70 18H530L580 100V740L530 822H70L20 740V100Z"/></clipPath>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06334b"/><stop offset=".46" stop-color="#087eaa"/><stop offset="1" stop-color="#042b48"/></linearGradient>
+ <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f3e5" stop-opacity=".9"/><stop offset=".5" stop-color="#4cc3d5" stop-opacity=".24"/><stop offset="1" stop-color="#e4d18a" stop-opacity=".75"/></linearGradient>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#d5f5ef" opacity=".25"/></pattern>
+ <clipPath id="clip"><path d="M72 18H528L580 102V738L528 822H72L20 738V102Z"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
  <rect width="600" height="840" fill="url(#base)"/>
- <rect width="600" height="840" fill="url(#grain)"/>
- <path d="M-40 180L300 -30L640 180L640 300L300 90L-40 300Z" fill="url(#metal)" opacity=".45"/>
- <path d="M-50 610L300 400L650 610L650 700L300 490L-50 700Z" fill="url(#metal)" opacity=".24"/>
- <path d="M70 0L300 170L530 0M70 840L300 670L530 840" fill="none" stroke="#d7b96a" stroke-opacity=".6" stroke-width="3"/>
- <path d="M42 112L300 255L558 112M42 728L300 585L558 728" fill="none" stroke="#d7b96a" stroke-opacity=".35" stroke-width="2"/>
- <circle cx="300" cy="420" r="205" fill="none" stroke="#d7b96a" stroke-opacity=".12" stroke-width="2"/>
- <circle cx="300" cy="420" r="176" fill="none" stroke="#d7b96a" stroke-opacity=".1" stroke-width="1"/>
- <path d="M95 280L505 560M505 280L95 560" stroke="#d7b96a" stroke-opacity=".08" stroke-width="2"/>
- <rect x="45" y="45" width="510" height="750" rx="12" fill="none" stroke="#d7b96a" stroke-width="5" stroke-opacity=".75"/>
- <rect x="57" y="57" width="486" height="726" rx="8" fill="none" stroke="#d7b96a" stroke-width="1.5" stroke-opacity=".5"/>
+ <rect width="600" height="840" fill="url(#dots)"/>
+ <path d="M-70 235C85 90 190 110 305 225S510 365 680 175V325C520 485 405 430 285 320S90 230-70 390Z" fill="url(#ribbon)" opacity=".8"/>
+ <path d="M-80 565C70 400 185 430 300 545S505 680 680 485V630C525 795 400 745 280 640S80 550-80 720Z" fill="url(#ribbon)" opacity=".65"/>
+ <path d="M90 40C190 175 165 270 75 370M510 40C410 175 435 270 525 370M90 800C190 665 165 570 75 470M510 800C410 665 435 570 525 470" fill="none" stroke="#b9eee6" stroke-width="5" stroke-opacity=".48"/>
+ <g fill="none" stroke="#e5d69a" stroke-opacity=".65">
+  <path d="M20 165C180 285 420 285 580 165" stroke-width="3"/>
+  <path d="M20 675C180 555 420 555 580 675" stroke-width="3"/>
+  <path d="M65 205C190 295 410 295 535 205M65 635C190 545 410 545 535 635" stroke-width="1.5"/>
+ </g>
+ <g fill="#b9eee6" opacity=".24">
+  <path d="M300 120C390 205 390 300 300 365C210 300 210 205 300 120Z"/>
+  <path d="M300 720C390 635 390 540 300 475C210 540 210 635 300 720Z"/>
+ </g>
+ <path d="M70 82Q300 20 530 82V758Q300 820 70 758Z" fill="none" stroke="#d9eee1" stroke-width="6"/>
+ <path d="M86 100Q300 48 514 100V740Q300 792 86 740Z" fill="none" stroke="#e5d69a" stroke-width="2" stroke-opacity=".8"/>
+ <path d="M105 420C205 380 395 380 495 420" fill="none" stroke="#d5f5ef" stroke-width="2" stroke-opacity=".45"/>
 </g>
 </svg>
