@@ -420,11 +420,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designVersion": 2,
+      "designVersion": 3,
       "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
       "owner": "Pack Game project",
       "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
-      "designNotes": "Green field with an interlocking geometric pattern and muted metallic trim."
+      "designNotes": "Blue-purple FIFA 17-era SBC reward interpretation with interlocking geometric pattern and cool metallic trim; original Pack Game artwork, not an EA source asset."
     },
     {
       "key": "international-motm",
@@ -512,7 +512,7 @@
     },
     {
       "key": "poty",
-      "label": "Player of the Year / Player of the Season",
+      "label": "Award Winner / Player of the Year",
       "file": "visual-assets/fifa17-card-templates/poty.svg",
       "artworkType": "original-pack-game-inspired",
       "rightsStatus": "original-authored-in-repository",
@@ -525,11 +525,53 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Purple/bronze award field with paired engraved laurel arcs; separate provisional design, not a shared Hero/POTM frame. Historical FIFA 17 taxonomy needs verification.",
+      "designNotes": "Purple award-family treatment with engraved laurel arcs; mapped to FIFA 17 Award Winner/POTY items. Exact source family confirmed by FIFA 17 WeFUT Award Winner archive and historical purple POTY card references.",
       "designVersion": 2,
-      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "visualReviewStatus": "mapped-to-award-winner-awaiting-card-size-render-and-Nik-approval",
       "owner": "Pack Game project",
       "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
+    },
+    {
+      "key": "confederation-motm",
+      "label": "Confederation MOTM",
+      "file": "visual-assets/fifa17-card-templates/confederation-motm.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added",
+      "designVersion": 1,
+      "visualReviewStatus": "provisional-reference-needed-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Dedicated confederation-tournament award frame with a navy/orange split, circular tournament medallion geometry and gold trim. Kept separate from domestic MOTM and International MOTM; exact clean FIFA 17 frame reference remains to be confirmed."
+    },
+    {
+      "key": "sbc-premium",
+      "label": "Squad Builder Premium",
+      "file": "visual-assets/fifa17-card-templates/sbc-premium.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added",
+      "designVersion": 1,
+      "visualReviewStatus": "provisional-reference-needed-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Dedicated premium SBC reward interpretation using a violet-blue field, gold premium edging and layered diamond/medallion geometry. Kept separate from standard SBC reward; exact clean FIFA 17 frame reference remains to be confirmed."
     }
   ],
   "catalogueFamilies": [
