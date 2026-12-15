@@ -278,3 +278,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Discovered and used the observed FifaRosters pagination URL `tots.php?pageNum=2&v=17` (rows 26–50 of 401). Followed four detail links.
 - Robben (`167781174`) and Kane (`251860366`) were duplicate sightings already recorded; did not double count. Added two new unique TOTS records: Icardi 94 ST (`184750775`) and Kroos 94 CM (`100845817`).
 - Combined discovery sample now 30 records / 30 unique futid; 26 detail-page captures and four archive-row-only; 21 Gold, 9 Silver, no Bronze. All records pass structural stat and pinned-roster link checks. Production catalogue remains 22 and unchanged.
+### 2026-12-15 — Stage 2: TOTS page 3 detail extraction
+- Opened FifaRosters TOTS page 3 (`tots.php?pageNum=3&v=17`, rows 51–75). Captured Iago Aspas 92 ST (`151187573`) and David Luiz 92 CB (`117620456`) from linked details; four other attempted links were inaccessible.
+- Combined discovery sample now 32 records / 32 unique futid, 28 detail-page captures and 4 archive-row-only, 23 Gold + 9 Silver, no Bronze. All pass six-stat range and pinned-roster link checks.
+- TOTS pages 1–3 are now directly addressable by the observed `pageNum` pagination pattern. Only selected details are extracted; full archive remains incomplete. Production catalogue remains 22.
