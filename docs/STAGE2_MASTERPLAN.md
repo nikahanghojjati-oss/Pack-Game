@@ -315,3 +315,9 @@ When continuing this project in a new chat:
 - Additional archive inventory: FUT Birthday 23 rows; TOTT 45 rows across two pages; FUTTIES 30 rows across two pages; Movember campaign confirmed but no count. TOTT/FUT Birthday/FUTTIES have not had detail IDs captured in this tranche.
 - Tier coverage now Gold + Silver. No validated Bronze outfield special item yet. Do not mistake Zambo Anguissa's 58 CM alternate version for an iMOTM item.
 - Updated source register, research report, coverage report. Production catalogue remains 22 items; new records remain discovery-only.
+### 2026-12-15 — TOTW17 low-rating sample
+- Inspected `https://www.fifarosters.com/totw.php?totw=17&v=17`: 23 players, including four 64-rated outfield rows (R. Santos, K. Guthrie, E. Harrison, M. Godden). Captured their source item IDs, linked player IDs, stats, and detail URLs in `data/fifa17/fifarosters-totw17-low-rating-discovery.json`.
+- The four linked detail pages were inaccessible; classify these as archive-row-only, not detail-verified. Do not promote to production until details or a second provider confirms them.
+- Filtered TOTS result pages show additional 64-rated cards, demonstrating rating-tier bias in the unfiltered first page. Need deduplication against the main 401-row TOTS archive.
+- Current candidate discovery sample: 28 outfield rows, 19 Gold + 9 Silver (5 detail-captured iMOTM, 4 archive-row-only TOTW17). No Bronze 45–63 special outfield item validated.
+- Production catalogue remains 22 records. Stage 2 remains open.
