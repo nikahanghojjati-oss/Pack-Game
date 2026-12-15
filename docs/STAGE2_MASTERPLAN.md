@@ -386,3 +386,12 @@ When continuing this project in a new chat:
 - The 401-row TOTS archive implies 17 pages at 25/page, but page 17 could not be opened; final row remains unverified. Page 7 also remains inaccessible.
 - Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed). No discovery-only promotion. Node audit and repository tests were not run.
 - Next exact action: inspect page 17 with another capture path, then resolve remaining 5 title/ID-only entries with missing stats and independently cross-check the 7 archive-row-only entries before expanding production.
+
+
+### 2026-12-15 — TOTS page 17 confirmed and final-row detail captured
+- Reopened page 17 using reordered query parameters: `https://www.fifarosters.com/tots.php?v=17&pageNum=17`. It explicitly reports 401 of 401 and shows one final row, confirming 17 pages at 25 rows/page with a single last item. Page 7 remains inaccessible.
+- Captured Pablo Guiñazú 64 CDM (`futid=50493116`, player 161468) from the final row and linked detail page. Saved in `data/fifa17/fifarosters-tots-page17-guinazu-discovery.json`. FifaRosters labels the card TOTS Bronze; Pack Game's rating band places 64 in Silver. Preserve card-color label and game tier separately.
+- Revalidated all 14 discovery files against pinned roster 170002: 49 records / 49 unique source `futid`; 37 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 44 records with six integer 0–99 stats; all 49 player IDs resolve; 44 have both valid stats and resolved player links; no duplicate IDs.
+- Sample counts: campaigns TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5; rating bands 35 Gold, 14 Silver, no Pack Game Bronze. Sample-only, not archive totals.
+- Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed). No discovery-only promotion. No Node audit or repository tests run.
+- Next exact action: resolve the five title/item-ID-only records with missing six-stat payloads and independently cross-check the seven archive-row-only records. Then broaden other campaign coverage and only promote items after evidence review.
