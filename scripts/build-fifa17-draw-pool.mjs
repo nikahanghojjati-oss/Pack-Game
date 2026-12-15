@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 export function buildDrawPool(catalogue) {
   if (catalogue?.fifaVersion !== 17 || !Array.isArray(catalogue.items)) {
@@ -122,6 +124,6 @@ async function main() {
   }, null, 2));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch(error => { console.error(error.message); process.exit(1); });
 }
