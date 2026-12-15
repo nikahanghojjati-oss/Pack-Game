@@ -716,3 +716,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Cross-source disposition validator passed in [run 49664336331](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49664336331): all 47 dual-source-gap items have explicit retain dispositions and exact item-detail archive support; all 13 EA rating-field discrepancies match exact archived item OVR; all 405 Kagafy unmatched rows reconcile to 303 useful pairings and 102 explicitly unresolved secondary-source rows; no dual-source-gap item was removed from the 4,044-item candidate pool.
 - The pool validator's first expanded run exposed a field-name issue (candidate records store source labels in cardFamily). That was corrected. It was then redirected to the repository's canonical detailed campaign map to avoid duplicate sources of truth. Latest CI result must be checked after this commit.
 - Correction to an earlier note: the 64-rating tier boundary is already resolved and owner-confirmed in this masterplan: Bronze 45–64, Silver 65–74, Gold 75+. The current 75+ draw candidate is Gold only by design; 64 remains Bronze.
+
+
+### 2026-12-15 — Stage 2 continuation: Kagafy unmatched-row disposition report
+- Expanded docs/STAGE2_SOURCE_RECONCILIATION.md with all 405 Kagafy unmatched-row outcomes: 303 useful pairings (282 exact resource+OVR+position, 18 exact FUT item-ID resolutions, 3 unique full-metadata pairings) and 102 still unresolved rows across six explicit conflict/ambiguity buckets.
+- Clarified that a useful Kagafy pairing does not create an additional draw entry. It only relates a secondary-source row to an existing exact FifaRosters item; no new item is imported from a Kagafy row alone.
+- The 102 unresolved rows remain preserved with per-row rationale. They do not justify changing the canonical exact-item pool absent stronger item identity evidence.
