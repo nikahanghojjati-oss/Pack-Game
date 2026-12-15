@@ -429,3 +429,9 @@ When continuing this project in a new chat:
 - Latest 17-file inventory: 65 unique source IDs; 53 full detail captures, 7 archive-row-only, 5 title/ID-only; 60 six-stat records; 64 roster-linked; 59 with both stats and roster link; no duplicate IDs.
 - Pack Game tiers: 6 Bronze, 8 Silver, 51 Gold. Sample campaigns include TOTT 5 and FUT Birthday 10; see coverage report for full sample split.
 - Production catalogue remains 22; no discovery promotion.
+
+
+### Discovery audit script scope correction (2026-12-15)
+- The discovery validator's file filter was corrected to include every `fifarosters-*discovery*.json` file, including `fifarosters-discovery-sample.json` and `fifarosters-toty-tots-discovery-batch2.json` (the earlier suffix-only filter would have missed these two files).
+- Latest manual combined in-memory validation remains 17 files / 65 unique `futid` values: 53 full detail, 7 archive-row-only, 5 title/ID-only; 60 six-stat records, 64 roster-linked, 59 with both; no duplicate IDs or tier mismatches.
+- Node execution remains pending.
