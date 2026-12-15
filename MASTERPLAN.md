@@ -298,3 +298,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Stage 2 production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery promotion. No Node audit/CI run.
 - Stage 2 branch documentation updated: `docs/STAGE2_COVERAGE_REPORT.md`, `docs/STAGE2_FUT_CARD_RESEARCH.md`, `docs/STAGE2_MASTERPLAN.md`, and `data/fifa17/fut-archive-sources.json`.
 - Next exact action: resolve/quarantine seven unlinked source rows, continue TOTS pages 7 and 9–17, and independently cross-check detail records before any promotion.
+
+
+### 2026-12-15 — Stage 2: TOTS lower-tier discovery and 48-item recheck
+- Continued TOTS archive review through pages 9–16; pages 1–6 and 8–16 have now been directly inspected. Page 7 and page 17 remain inaccessible. The archive reports 401 rows and 25 per page; 17 pages are implied, but the final row is not verified.
+- Page 12 showed 74-rated items; pages 15–16 showed 64-rated items. Added three 74-rated page-12 archive-row-only candidates (Benlamri, Theo Hernández, Ascacíbar) and one page-16 full detail capture for Konrad Laimer 64 CM (`50557023`). FifaRosters calls Laimer's item TOTS Bronze, but Pack Game classifies 64 as Silver. The distinct 63 CM Laimer version must remain separate.
+- Added discovery files `fifarosters-tots-page12-silver-discovery.json` and `fifarosters-tots-page16-laimer-discovery.json`; resolved seven Ronaldo sample rows to player ID 20801 using their exact source detail URLs.
+- Rechecked all 13 discovery files against pinned roster 170002: 48 unique source item IDs; 36 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 43 with six valid integer 0–99 face stats; all 48 player IDs resolve; 43 have both valid stats and resolved roster links; no duplicate IDs.
+- Sample counts: 35 Gold, 13 Silver, no Pack Game Bronze; campaigns TOTY 3, TOTS 26, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Not archive totals.
+- Production catalogue remains 22 (7 cross-checked, 15 source-transcribed), unchanged. No Node audit or repository tests run. Stage 2 remains open.
