@@ -57,3 +57,14 @@ Stage 2 has a researched taxonomy, a source register, and a 22-item starter tran
 - Lionel Messi TOTY — 98 RW, cross-checked against WeFUT and FUTBIN.
 - Cristiano Ronaldo Record Breaker — 98 LW, cross-checked against WeFUT and FUTBIN.
 - Cristiano Ronaldo MOTM — 98 ST, stats cross-match, but WeFUT labels the version MOTM while FUTBIN labels the matching 98 ST version CMOTM. This record remains source-transcribed until the exact historical label is resolved. Do not silently normalize away this discrepancy.
+
+
+## Expanded archive discovery (2026-12-15)
+
+FifaRosters search-indexed historical archive pages expose the following row counts: TOTW 1,140 (weeks 1–42); TOTS 401; Legends 76; FUT Birthday 23; Team of the Tournaments 45; FUTTIES 30. These are archive row counts, not unique player counts or proof of complete card coverage. The pages and counts are recorded in `data/fifa17/fut-archive-sources.json`.
+
+The FIFA 17 WeFUT database exposes card-type filters for the major special and reward categories. FifaRosters also exposes separate card detail pages with FIFA item IDs in the URL and an “Other FUT 17 Versions” section, which is useful for distinguishing multiple versions belonging to the same player. Example detail page: https://www.fifarosters.com/players?futid=117672259&player=231747&v=17.
+
+### Bulk extraction limitation
+
+The current connected GitHub integration can read and write Pack Game repository content, but it cannot retrieve arbitrary FifaRosters/WeFUT HTML pages or their paginated data directly. The public search index exposes selected result snippets, not a complete export. Therefore it would be unsafe to fabricate the remaining hundreds/thousands of item records from search snippets or from the base FIFA 17 roster. Bulk extraction still requires an accessible archive export or a browser/HTTP extraction session. Until the source rows can be captured and reconciled, the catalogue cannot honestly be marked exhaustive or Stage 2 accepted.
