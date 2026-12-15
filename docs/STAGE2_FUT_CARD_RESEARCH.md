@@ -279,3 +279,10 @@ Five more linked detail records were added: Daniel Sturridge 86 ST (`50503481`),
 Latest 16-file combined inventory: 60 unique source `futid` values, no duplicates; 48 full detail captures, 7 archive-row-only, 5 title/ID-only; 55 six-stat records; 59 roster-linked; 54 with both six stats and roster link. One Legend item (van Basten) remains unlinked. Pack Game rating tiers: 6 Bronze, 8 Silver, 46 Gold. Campaign counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, Legend 1, FUT Birthday 10. Sample only; production catalogue remains 22.
 
 Added `scripts/audit-fifarosters-discovery.mjs` for repeatable source-ID, six-stat, roster-link, and Pack Game tier checks. Execution under Node remains pending.
+
+
+## Team of the Tournaments detail sample (2026-12-15)
+
+Captured five TOTT page-1 outfield detail items: Ibrahimović 95 ST (`151036180`), Neymar 94 LW (`84076951`), Messi 94 RW (`50489671`), Lewandowski 92 ST (`84074625`), and Dybala 91 ST (`218314918`). All five player IDs resolve to pinned roster 170002 and all six face stats are recorded. Source profile ages are one year higher than pinned roster ages; use pinned roster clue metadata. The archive reports 45 rows across two pages; 40 remain unextracted. Goalkeeper listings use separate attributes and are outside the current outfield schema. Discovery file: `fifarosters-tott-page1-discovery.json`.
+
+Current 17-file discovery inventory: 65 unique source `futid` values, no duplicates; 53 full detail captures, 7 archive-row-only, 5 title/ID-only; 60 records with six valid stats; 64 roster-linked; 59 with both six stats and roster link. Pack Game tier sample: 6 Bronze, 8 Silver, 51 Gold. Campaign counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, Legend 1, FUT Birthday 10, TOTT 5. These are discovery sample counts only; production catalogue remains 22.
