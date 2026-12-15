@@ -35,7 +35,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item summary and six stats from linked detail page. FifaRosters age 33 differs from pinned roster age 32."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "151004620",
@@ -65,7 +66,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item summary and six stats from linked detail page. FifaRosters age 36 differs from pinned roster age 35."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "168003907",
@@ -95,7 +97,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item position ST is retained separately from pinned roster position LW. FifaRosters age 18 differs from pinned roster age 17."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "84098603",
@@ -125,7 +128,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item summary and six stats from linked detail page. FifaRosters age 23 differs from pinned roster age 22."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "134429916",
@@ -155,7 +159,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item summary and six stats from linked detail page. FifaRosters age 21 differs from pinned roster age 20."
-      ]
+      ],
+      "packGameTier": "Gold"
     }
   ],
   "limitations": [
