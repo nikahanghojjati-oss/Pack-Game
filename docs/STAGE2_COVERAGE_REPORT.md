@@ -139,3 +139,8 @@ TOTW17 archive reports 23 players and exposes four 64-rated outfield rows: R. Sa
 Filtered TOTS results show additional 64-rated cards (Onyekuru, Dimata, Lerager), demonstrating that page-one unfiltered TOTS results overrepresent high ratings; filtered result IDs must be reconciled against the unfiltered archive.
 
 Current sampled candidate distribution: 28 outfield rows, 19 Gold and 9 Silver (5 detail-page iMOTM + 4 archive-row-only TOTW17). No validated Bronze special outfield record yet.
+## Combined 28-row structural check (2026-12-15)
+
+Across seven discovery JSON files, 28 candidate outfield records were checked: 28 unique `futid`, six valid 0–99 face stats each, and all player IDs resolve against pinned roster 170002. 24 are detail-page captures; four TOTW17 rows are archive-row-only.
+
+Sampled tiers: 19 Gold, 9 Silver, zero Bronze. Sample campaign split: TOTY 10, TOTW 8, TOTS 5, iMOTM 5. This is not full archive coverage or independent source verification.
