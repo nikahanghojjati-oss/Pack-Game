@@ -47,7 +47,7 @@ function imageId(images, folder) {
   }
   return null;
 }
-function labelFromAlt(alt) {
+function labelFromAlt(alt){if(!alt)return null;const match=String(alt).match(/\sFIFA 17\s(.+)$/i);return match?match[1].trim()||null:null;}
   if (!alt) return null;
   const marker = " FIFA 17 ";
   const at = alt.toLowerCase().lastIndexOf(marker.toLowerCase());
