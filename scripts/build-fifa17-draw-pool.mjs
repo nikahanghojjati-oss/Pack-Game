@@ -56,6 +56,10 @@ export function buildDrawPool(catalogue) {
       belowThreshold.push(item);
       continue;
     }
+    if (!item.clubName || !item.leagueName || !item.nationName) {
+      invalid.push(`${where}: eligible 75+ item is missing item-specific club, league or nationality clue names`);
+      continue;
+    }
     if (item.rosterLinkStatus !== "linked") {
       invalid.push(`${where}: eligible 75+ item is not linked to the pinned FIFA 17 roster`);
       continue;
