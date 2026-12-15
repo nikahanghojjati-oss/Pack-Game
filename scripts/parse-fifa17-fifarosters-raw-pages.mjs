@@ -187,28 +187,36 @@ async function main(){
  };
  const summary={
   generatedAt:retrievedAt,source:"FifaRosters FIFA 17 FUT Players List",sourceUrl:"https://www.fifarosters.com/futplayerslist?v=17",
-  reportedTotalRows:original.reportedTotalRows,expectedPages:original.expectedPages,pagesFetched:updatedPages.length,rowsCaptured:totalItems,
-  uniqueSourceItemIds:idCounts.size,duplicateSourceItemIdCount:duplicates.length,duplicateSourceItemIds:duplicates,
+  reportedTotalRows:original.reportedTotalRows,expectedPages:original.expectedPages,pagesFetched:updatedPages.length,
+  rowsCaptured:sourceRowsCaptured,uniqueItemRecords,uniqueSourceItemIds:seenItems.size,
+  duplicateSourceItemIdCount:duplicateDetails.length,duplicateListingRowCount,
+  duplicateSourceItemIds:duplicateDetails,conflictingDuplicateSourceItemIds:conflictingDuplicates,
+  missingSourceItemIdCount:missingItemRecords.length,
   eligible75PlusCount:eligible75Plus,eligible75PlusByKind:{base:base75Plus,special:special75Plus,unclassified:unclassified75Plus},
   tierCounts,itemKindCounts,goalkeeperCount,conceptCount,qualityCounts,cardLabelCounts:labelCounts,sourceColorCounts:colorCounts,detailValidation,
   completenessChecks:{
    allExpectedPagesFetched:updatedPages.length===original.expectedPages,
-   allReportedRowsCaptured:totalItems===original.reportedTotalRows,
-   everyRowHasUniqueSourceItemId:idCounts.size===totalItems&&duplicates.length===0,
+   allReportedRowsCaptured:sourceRowsCaptured===original.reportedTotalRows,
+   allSourceRowsAccountedFor:sourceRowsCaptured===uniqueItemRecords+duplicateListingRowCount+missingItemRecords.length,
+   everyUniqueSourceItemIdHasOneCanonicalRecord:seenItems.size===uniqueItemRecords,
+   duplicateListingsAreExactCopies:conflictingDuplicates.length===0,
+   noMissingSourceItemIds:missingItemRecords.length===0,
    finalPageHasExpectedRows:updatedPages.at(-1)?.itemRows===original.reportedTotalRows-(original.expectedPages-1)*25,
    allPagesMatchOriginalSha256:updatedPages.every((p,i)=>p.sha256===original.pages[i].sha256)
   },
   pages:updatedPages
  };
  await fs.writeFile(path.join(outputDir,"extraction-summary.json"),JSON.stringify(summary,null,2)+"\n");
- await fs.writeFile(path.join(outputDir,"duplicate-source-item-ids.json"),JSON.stringify(duplicates,null,2)+"\n");
+ await fs.writeFile(path.join(outputDir,"duplicate-source-item-ids.json"),JSON.stringify({
+  duplicateSourceItemIds:duplicateDetails,conflictingDuplicateSourceItemIds:conflictingDuplicates,missingSourceItemIds:missingItemRecords
+ },null,2)+"\n");
  console.log(JSON.stringify({
-  reportedTotalRows:summary.reportedTotalRows,pagesFetched:summary.pagesFetched,rowsCaptured:totalItems,
-  uniqueSourceItemIds:idCounts.size,duplicateSourceItemIdCount:duplicates.length,
+  reportedTotalRows:summary.reportedTotalRows,pagesFetched:summary.pagesFetched,rowsCaptured:sourceRowsCaptured,
+  uniqueItemRecords,uniqueSourceItemIds:seenItems.size,duplicateSourceItemIdCount:duplicateDetails.length,duplicateListingRowCount,
   eligible75PlusCount:eligible75Plus,eligible75PlusByKind:summary.eligible75PlusByKind,
   tierCounts,qualityCounts,detailValidation,completenessChecks:summary.completenessChecks
  },null,2));
- if(totalItems!==summary.reportedTotalRows||idCounts.size!==totalItems||duplicates.length||detailValidation.status!=="passed"||qualityCounts.pageRowCountMismatch){
+ if(sourceRowsCaptured!==summary.reportedTotalRows||uniqueItemRecords!==seenItems.size||conflictingDuplicates.length||missingItemRecords.length||detailValidation.status!=="passed"||qualityCounts.pageRowCountMismatch){
   throw new Error("Parsed raw FifaRosters archive failed completeness or identity checks.");
  }
 }
