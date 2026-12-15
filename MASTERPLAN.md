@@ -570,3 +570,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Revised `sbc-reward.svg` from green to blue-purple based on historical FIFA 17 SBC reward references. This remains an original Pack Game interpretation, not copied EA artwork.
 - Updated the manifest and artwork review document. The manifest now contains 27 templates. Confederation MOTM and Squad Builder Premium family existence is confirmed by the FIFA 17 selector/item sources, but exact clean historical face references remain pending; both new treatments are marked provisional and not approved.
 - **Next action:** verify the latest artwork CI run, then review all 22 campaign labels against the 27 templates and source aliases. Continue exact detail-page review of mismatches before production approval.
+
+
+### 2026-12-15 — Stage 2 continuation: 27-template artwork validation
+- Final artwork validation passed in [run 49662169770](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49662169770): 27 manifest templates parse as valid player-free 600×840 SVGs; exact manifest/file inventory match; no linked or raster artwork; no duplicate SVG IDs; TOTY/TOTS distinct markers present.
+- Two intermediate CI runs failed while the new Confederation MOTM and SBC Premium SVGs had been committed before their manifest entries. The subsequent manifest commit resolved the inventory mismatch and the final run passed. No final template is omitted from the manifest.
+- The pool validator remains green from run 49661874464. Candidate data remains provisional pending full discrepancy resolution and manual source/visual acceptance.
