@@ -405,7 +405,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The current runtime cannot reach FifaRosters directly and the connected browser context is unavailable. No full 18,805-row extraction has been completed. No production catalogue records or draw-pool entries were fabricated.
 - **Locked draw rule reaffirmed:** every distinct released FIFA 17 FUT item with its own overall rating >=75 is eligible, normal/base and special alike. No player-ID deduplication. 64 remains Bronze; 65–74 Silver; 75+ Gold.
 - Latest main commits for this work include source archive `863f6a71d702e88484d4f233a12c8886eabf19bc`, draw-pool builder `7183534f5f8a530003d904a57d27cc4165543e0b`, and reconciliation report `7edbd12556be5a7dbbc4695cfe8287f35bd7a122`.
-- **Next action:** obtain a working HTTP/browser execution route for the FifaRosters archive; validate pagination and detail-page parsing from raw HTML, then build the checkpointed full crawler. Do not publish the 4,001 candidate count as the final 75+ draw count.
+- **Superseded 2026-12-15:** the 753-page FifaRosters route and raw HTML capture were verified. Continue from the duplicate-aware raw-page parser, item-specific lookup enrichment, and reconciliation workflow logged below. Do not publish the 4,001 Kagafy candidate count as the final 75+ draw count.
 
 
 ### 2026-12-15 — Stage 2: 75+ candidate tranche and taxonomy correction
