@@ -5,6 +5,7 @@ on:
     paths:
       - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
       - "data/fifa17/fifa17-75plus-draw-pool-candidate-audit.json"
+      - "data/fifa17/fifa17-fut-items-reconciled.json"
       - "scripts/validate-fifa17-draw-pool.py"
       - ".github/workflows/validate-fifa17-draw-pool.yml"
   workflow_dispatch:
