@@ -167,3 +167,21 @@ Combined sample across 11 discovery files: 41 records / 41 unique `futid`; six v
 Opened FifaRosters TOTS page 5 (rows 101–125), page 6 (rows 126–150), and page 8 (rows 176–200). Page 7 returned an access error. The visible ratings were 89–90 on page 5, 88–89 on page 6, and 87 on page 8; these observed listings remain Gold under Pack Game's 75+ rule and do not establish the distribution of the full 401-row archive. Page 6 yielded three additional detail-page records—Hirving Lozano 88 LW (`84108072`), Youri Tielemans 88 CM (`84102473`), and Bruno Soriano 89 CM (`67292984`)—stored in `data/fifa17/fifarosters-tots-page6-discovery.json`. All three resolve to pinned roster IDs; each FifaRosters profile age is one year higher than the pinned roster age. They remain discovery-only.
 
 The combined discovery sample increases from 41 to **44 unique FifaRosters item IDs**: 40 detail-page captures and 4 archive-row-only records; campaign counts are TOTY 10, TOTW 8, TOTS 21, iMOTM 5. Structural validation is still pending for the newly expanded full set; these counts are a file-level inventory based on the existing 41-record validation plus three newly captured detail records. The production catalogue remains 22 records and unchanged. No completion percentage is justified.
+
+
+## Current discovery inventory correction — 2026-12-15
+
+A fresh combined inventory of all 11 discovery JSON files on `stage2/fut-card-catalogue`, including the new page-6 batch, contains **44 unique FifaRosters `futid` values**. This is a broader file inventory than the previously reported 41-row validated subset and should not be confused with 44 complete card records:
+
+| Evidence / linkage status | Count |
+|---|---:|
+| Full detail-page captures with card summary and six face stats | 35 |
+| Archive-row-only records with six face stats; detail unavailable | 4 |
+| Detail title/item ID captured, but full six-stat record not captured | 5 |
+| Total unique source item IDs | 44 |
+| Six-stat records with all six values integer 0–99 | 39 |
+| Records whose player ID resolves in pinned roster 170002 | 37 |
+| Records with both six valid face stats and a resolved roster link | 37 |
+| Records still missing a resolved player ID | 7 |
+
+The 39 records with six valid face stats comprise 35 detail captures and 4 archive-row-only records. Two of the detail captures have no resolved player ID; five title/ID-only records lack the six-stat payload. Therefore the current usable, linked discovery subset is **37 records**, not 44. All 44 source IDs are unique across the 11 files. The earlier 41-row count referred to a different validated subset and should not be reused as the current total. Campaign distribution across all 44 source IDs: TOTY 3, TOTS 22, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. These are sample counts only; the regular item is not part of the special-card pool. No production catalogue records were added.
