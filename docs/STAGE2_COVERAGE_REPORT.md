@@ -1,5 +1,8 @@
 # Stage 2 — initial catalogue coverage report
 
+> **Current Pack Game rating rule (owner-confirmed 2026-12-15): Bronze 45–64, Silver 65–74, Gold 75+. Rating 64 is Bronze. Any earlier dated tier counts or 64-as-Silver notes below are historical snapshots and are superseded by the latest inventory section. Source card colour labels remain separate from Pack Game rating tiers.**
+
+
 **Date:** 2026-12-15  
 **Branch:** `stage2/fut-card-catalogue`  
 **Status:** Initial tranche only; not exhaustive.
