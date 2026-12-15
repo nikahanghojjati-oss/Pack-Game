@@ -260,7 +260,7 @@ def main() -> int:
                     else:
                         save_raster(data,target)
                 else:
-                    save_raster(page_image(url),target)
+                    sportslogos_image(url,target,"anzhi" if cid == "100766" else "terek")
                 results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url})
             else:
                 raise FileNotFoundError("No verified source SVG or fallback")
