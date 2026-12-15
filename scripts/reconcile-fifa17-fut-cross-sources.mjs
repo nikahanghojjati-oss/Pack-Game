@@ -19,6 +19,8 @@ try { ea=await getJson(EA_URL); } catch(e) { eaFetchError=String(e); }
 const rosterIds=new Set((roster.cols?.id||[]).map(String));
 const eaItems=ea?[...(ea.Players||[]),...(ea.LegendsPlayers||[])]:[];
 const eaById=new Map(eaItems.filter(x=>x.id!==undefined).map(x=>[String(x.id),x]));
+const fifaItemIds=new Set(items.map(x=>String(x.sourceItemId)));
+const eaIndexExtras=eaItems.filter(x=>x.id!==undefined&&!fifaItemIds.has(String(x.id)));
 const playerIds=new Set(items.map(x=>String(x.playerId)));
 const itemIdMatches=ea?items.filter(x=>eaById.has(String(x.sourceItemId))):[];
 const itemIdMissing=ea?items.filter(x=>!eaById.has(String(x.sourceItemId))):[];
@@ -130,6 +132,9 @@ const audit={
  eaIndexPlayers:ea?.Players?.length||0,
  eaIndexLegends:ea?.LegendsPlayers?.length||0,
  eaIndexTotalItems:eaItems.length,
+ eaIndexObjectFields:eaItems[0]?Object.keys(eaItems[0]):[],
+ eaIndexItemsNotInFifaRostersCount:eaIndexExtras.length,
+ eaIndexItemsNotInFifaRostersSamples:eaIndexExtras.slice(0,40),
  exactSourceItemIdMatchesToEA:ea?itemIdMatches.length:null,
  exactSourceItemIdNotFoundInEA:ea?itemIdMissing.length:null,
  eaItemIdMatchRate:ea?Number((itemIdMatches.length/items.length*100).toFixed(2)):null,
