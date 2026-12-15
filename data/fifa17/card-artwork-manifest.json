@@ -285,9 +285,63 @@
       "articleUrl": "https://mein-mmo.de/en/fifa-17-tots-rest-of-the-world-the-team-of-the-season%2C161665/",
       "verification": "historical card image shows blue/gold TOTS variants including lower-tier versions",
       "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-totw-week4",
+      "campaign": "Team of the Week",
+      "sourceName": "EA SPORTS official FIFA 17 TOTW 4",
+      "url": "https://media.contentapi.ea.com/content/www-easports/en_US/fifa/ultimate-team/news/2016/team-of-the-week-4/_jcr_content/par/image_1.img.jpg",
+      "articleUrl": "https://www.easports.com/fifa/ultimate-team/news/2016/team-of-the-week-4",
+      "verification": "official campaign gallery; black/gold special face",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-otw-lineup",
+      "campaign": "Ones to Watch",
+      "sourceName": "Historical FIFA 17 OTW lineup image",
+      "url": "https://images.mein-mmo.de/magazin/medien/2016/09/fifa-onestowatch.jpg",
+      "articleUrl": "https://mein-mmo.de/en/fifa-17-fut-ones-to-watch%2C118903/",
+      "verification": "historical lineup image; black/gold-edged OTW face",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-tots-ultimate",
+      "campaign": "Team of the Season",
+      "sourceName": "EA SPORTS official FIFA 17 TOTS Ultimate",
+      "url": "https://media.contentapi.ea.com/content/www-easports/zh_HK/fifa/ultimate-team/news/2017/fut-17-tots-ultimate/_jcr_content/par/image.img.jpg",
+      "articleUrl": "https://www.easports.com/hk/fifa/ultimate-team/news/2017/fut-17-tots-ultimate",
+      "verification": "official campaign gallery; blue/gold design",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-green-team",
+      "campaign": "St. Patrick's Day / Green Team",
+      "sourceName": "FIFPlay FIFA 17 Green Team gallery",
+      "url": "https://www.fifplay.com/img/public/fifa-17-the-green-team.jpeg",
+      "articleUrl": "https://www.fifplay.com/fifa-17-st-patricks-day/",
+      "verification": "historical campaign gallery; green design",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-ultimate-scream",
+      "campaign": "Ultimate Scream / Halloween",
+      "sourceName": "FUTBIN anniversary repost of FIFA 17 Ultimate Scream squad",
+      "url": "https://pbs.twimg.com/media/G3xabLAX0AAwr_K.jpg",
+      "articleUrl": "https://x.com/FUTBIN/status/1980635190327406968",
+      "verification": "retrospective repost; visual lead only, contemporaneous original still needed",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-tott-knockout",
+      "campaign": "Team of the Tournaments",
+      "sourceName": "EA SPORTS official Team of the Knockout Stage",
+      "url": "https://www.easports.com/fifa/ultimate-team/news/2017/team-of-the-knockout-stage",
+      "articleUrl": "https://www.easports.com/fifa/ultimate-team/news/2017/team-of-the-knockout-stage",
+      "verification": "official campaign page; open embedded images to inspect card face",
+      "rightsStatus": "reference-only-no-redistribution-permission"
     }
   ],
-  "visualInspectionConclusion": "The five existing local JPGs are usable as generic Pack Game visual assets only after internal rights review, but they are not the original FIFA 17 plain card designs. The FIFPlay reference gallery image visibly shows the six FIFA 17 base designs; EA campaign images provide exact visual references for TOTW, OTW, Movember and FUT Birthday. These web images are references only and must not be redistributed as game assets without permission.",
+  "visualInspectionConclusion": "The five existing local JPGs are usable as generic Pack Game visual assets only after internal rights review, but they are not the original FIFA 17 plain card designs. The FIFPlay reference gallery image visibly shows the six FIFA 17 base designs; EA campaign images provide exact visual references for TOTW, OTW, Movember and FUT Birthday. These web images are references only and must not be redistributed as game assets without permission. Expanded 2026-12-15 reference index now includes contemporaneous/historical visual leads for TOTW, OTW, TOTS, Movember, FUT Birthday, Green Team, Ultimate Scream and Team of the Tournaments, plus guide-based references for FUT Champions, SBC rewards, Record Breaker, Heroes and Legends. Several designs still need clean single-card close-ups and visual confirmation.",
   "nextArtworkSteps": [
     "Use the FIFPlay six-card image as a visual reference and create six separately named editable templates matching the FIFA 17 silhouette and layout only if permitted; otherwise create clearly original inspired designs.",
     "For each special family, compare official EA campaign images and record whether the family has a unique design, a tiered variant, or shares a template.",
