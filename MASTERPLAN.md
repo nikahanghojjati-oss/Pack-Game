@@ -274,3 +274,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Combined structural validation now covers 28 discovery rows across TOTY/TOTW/TOTS/iMOTM: 28 unique source `futid`, six valid face stats (0–99), and every linked player ID resolves in pinned roster 170002.
 - Tier sample: 19 Gold, 9 Silver, no Bronze. Provenance: 24 detail-page records and 4 archive-row-only TOTW17 rows. Campaign split: TOTY 10, TOTW 8, TOTS 5, iMOTM 5.
 - Structural validation only; no independent second-source verification, archive-completeness reconciliation, or Node audit run. Production catalogue remains 22 records.
+### 2026-12-15 — Stage 2: TOTS page 2 extraction
+- Discovered and used the observed FifaRosters pagination URL `tots.php?pageNum=2&v=17` (rows 26–50 of 401). Followed four detail links.
+- Robben (`167781174`) and Kane (`251860366`) were duplicate sightings already recorded; did not double count. Added two new unique TOTS records: Icardi 94 ST (`184750775`) and Kroos 94 CM (`100845817`).
+- Combined discovery sample now 30 records / 30 unique futid; 26 detail-page captures and four archive-row-only; 21 Gold, 9 Silver, no Bronze. All records pass structural stat and pinned-roster link checks. Production catalogue remains 22 and unchanged.
