@@ -321,3 +321,11 @@ When continuing this project in a new chat:
 - Filtered TOTS result pages show additional 64-rated cards, demonstrating rating-tier bias in the unfiltered first page. Need deduplication against the main 401-row TOTS archive.
 - Current candidate discovery sample: 28 outfield rows, 19 Gold + 9 Silver (5 detail-captured iMOTM, 4 archive-row-only TOTW17). No Bronze 45–63 special outfield item validated.
 - Production catalogue remains 22 records. Stage 2 remains open.
+
+
+### 2026-12-15 — Combined 28-row validation
+- Re-fetched seven discovery JSON files plus pinned roster snapshot 170002 and ran a combined in-memory check over all records with six face stats and explicit player IDs.
+- Result: 28 candidate outfield rows, 28 unique FifaRosters `futid` values, six required stat keys present, all stat values integer 0–99, and all linked player IDs resolve in the pinned roster.
+- Tier distribution: 19 Gold (75+) and 9 Silver (64–74); no Bronze (45–63) special outfield record in this sample. Capture provenance: 24 detail-page captures and 4 archive-row-only TOTW17 entries whose detail pages could not be opened.
+- Campaign split: 10 TOTY, 8 TOTW, 5 TOTS, 5 iMOTM. Counts refer only to current sampled records, not archive totals.
+- This is structural validation, not independent source cross-checking, archive completeness proof, or execution of the repository Node audit. Production catalogue remains 22 records and unchanged.
