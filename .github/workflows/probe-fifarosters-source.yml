@@ -1,5 +1,5 @@
 name: Build exact FIFA 17 FUT draw pool
-run-name: Reconcile exact items and validate the complete 75+ pool
+run-name: Reconcile exact items and validate the complete 75+ pool (full-name fallback fix)
 
 on:
   push:
