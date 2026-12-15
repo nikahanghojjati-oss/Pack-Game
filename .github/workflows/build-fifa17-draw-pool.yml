@@ -24,14 +24,22 @@ jobs:
           node-version: "20"
       - name: Run independent source reconciliation
         run: node scripts/reconcile-fifa17-fut-cross-sources.mjs
-      - name: Build and audit exact-item 75-plus pool
-        run: node scripts/build-fifa17-75plus-draw-pool.mjs
-      - name: Commit audited 75-plus draw pool
+      - name: Commit cross-source audit before pool build
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fifa17/fifa17-75plus-draw-pool-candidate.json data/fifa17/fifa17-75plus-draw-pool-candidate-audit.json
-          git commit -m "Add provisional FIFA 17 75-plus FUT candidate pool" || echo "No draw-pool changes to commit"
+          git add data/fifa17/fifa17-fut-cross-source-reconciliation.json
+          git commit -m "Add FIFA 17 FUT cross-source reconciliation" || echo "No cross-source audit changes"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - name: Build and audit exact-item 75-plus candidate pool
+        run: node scripts/build-fifa17-75plus-draw-pool.mjs
+      - name: Commit audited 75-plus candidate pool
+        if: always()
+        run: |
+          git add data/fifa17/fifa17-75plus-draw-pool-candidate.json data/fifa17/fifa17-75plus-draw-pool-candidate-audit.json data/fifa17/fifa17-75plus-pool-blockers.json || true
+          git commit -m "Add provisional FIFA 17 75-plus FUT candidate pool" || echo "No candidate-pool changes to commit"
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
