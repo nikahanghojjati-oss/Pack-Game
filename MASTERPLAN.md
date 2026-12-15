@@ -29,6 +29,10 @@ Build a polished two-player game for Nik and Daniel in which players open specia
 - Bronze: overall rating 45–64.
 - Silver: overall rating 65–74.
 - Gold: overall rating 75+.
+- **Draw eligibility (locked by Nik, 2026-12-15): include every FIFA 17 FUT item with an item overall rating of 75 or higher, whether it is a normal/base item or a special/campaign item.**
+- A player with multiple qualifying items contributes each distinct item/version as its own separate draw entry. Do not collapse versions or deduplicate by player identity.
+- FUT items rated below 75 remain in the wider catalogue but are excluded from the Pack Game draw pool.
+- Apply the threshold to the exact FUT item's rating, not the player's base roster rating. A player's normal item and special items may therefore have different draw eligibility.
 - Special FUT items are distinct card records. One player can have multiple separate special cards; never collapse different versions into one generic record.
 
 ### Progressive guessing round
@@ -360,3 +364,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Current discovery inventory: 70 unique source item IDs across 18 files; 58 full detail, 7 archive-row-only, 5 title/ID-only; 65 six-stat records; 69 roster-linked; 64 with both; no duplicates or tier mismatches. Van Basten Legend is the only unlinked item.
 - Pack Game tier sample: 6 Bronze, 8 Silver, 56 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
 - Production catalogue remains 22; Stage 2 remains open.
+
+
+### 2026-12-15 — draw-pool eligibility rule locked
+- Nik confirmed that the Pack Game player draw will use **all FIFA 17 FUT items rated 75+**, including both normal/base and special items.
+- Eligibility is evaluated per exact FUT item/version using that item's own overall rating. Every distinct qualifying item is a separate draw entry, even when several items belong to the same footballer.
+- Items rated 45–74 remain part of the wider catalogue and rating-tier system but are not eligible for the draw. Gold begins at 75.
+- The catalogue/importer and future random draw engine must filter by fifaVersion = 17 and item overall >= 75, without filtering out normal cards or collapsing multiple versions by playerId.
+- This is a locked product rule, not a claim that the complete item catalogue or draw engine is already implemented.
