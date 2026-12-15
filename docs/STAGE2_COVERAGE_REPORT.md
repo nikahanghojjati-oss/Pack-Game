@@ -154,3 +154,10 @@ Combined sample across eight discovery files: 30 records / 30 unique `futid`; al
 Opened TOTS page 3 (rows 51–75 of 401). Two detail links were accessible: Iago Aspas 92 ST (`151187573`) and David Luiz 92 CB (`117620456`), saved in `fifarosters-tots-page3-discovery.json`. Four other links returned access errors and were not treated as captured records.
 
 Across nine discovery files: 32 records / 32 unique `futid`; all six face stats valid (integer 0–99); all player IDs resolve in pinned roster 170002. 28 detail-page records and 4 archive-row-only. Tiers: 23 Gold, 9 Silver, no Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 9, iMOTM 5. Structural validation only.
+## TOTS pages 4–5 and 41-item validation (2026-12-15)
+
+Page 4 (rows 76–100): four new detail records — Acuña (`100887630`), Al Soma (`134441355`), Salah (`167981491`), Ziyech (`151203614`). Page 5 (rows 101–125): five new detail records — Quaresma (`83906855`), Eto'o (`151004620`), Mbappé (`168003907`), Talisca (`84098603`), Werner (`134429916`). Saved in the corresponding page4/page5 discovery JSON files. A small number of attempted detail links were inaccessible and were not recorded as complete items.
+
+Listings through page 9 (rows 201–225) were inspected; visible overall ratings are still 87–99 (Gold). This does not prove the rating distribution of all TOTS rows.
+
+Combined sample across 11 discovery files: 41 records / 41 unique `futid`; six valid 0–99 stats each; all player IDs resolve in pinned roster 170002. 37 detail-page captures, four archive-row-only. Tiers: 32 Gold, 9 Silver, zero Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 18, iMOTM 5. Structural check only.
