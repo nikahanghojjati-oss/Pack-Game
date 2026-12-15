@@ -119,11 +119,34 @@
       "sourceColor": "tots_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "83887259",
+        "playerId": "1179",
+        "fullPlayerName": "Buffon",
+        "overall": 95,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "detailTitle": "Gianluigi Buffon 95 GK | Team of the Season Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 96,
+          "HAN": 97,
+          "KIC": 80,
+          "REF": 95,
+          "SPD": 62,
+          "POS": 98
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=1179&futid=83887259&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "184737943",
@@ -303,11 +326,34 @@
       "sourceColor": "tots_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "84002574",
+        "playerId": "116494",
+        "fullPlayerName": "Carrasso",
+        "overall": 90,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "detailTitle": "Cédric Carrasso 90 GK | Team of the Season Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 90,
+          "HAN": 92,
+          "KIC": 91,
+          "REF": 92,
+          "SPD": 50,
+          "POS": 90
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=116494&futid=84002574&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "151158531",
@@ -517,11 +563,34 @@
       "sourceColor": "tots_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "100818250",
+        "playerId": "154954",
+        "fullPlayerName": "Belenov",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "detailTitle": "Alexandr Belenov 89 GK | Team of the Season Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 88,
+          "HAN": 84,
+          "KIC": 86,
+          "REF": 92,
+          "SPD": 68,
+          "POS": 91
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=154954&futid=100818250&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "84096337",
@@ -783,11 +852,34 @@
       "sourceColor": "tots_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "84062999",
+        "playerId": "176919",
+        "fullPlayerName": "Guzmán",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "detailTitle": "Nahuel Guzmán 88 GK | Team of the Season Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 87,
+          "HAN": 88,
+          "KIC": 82,
+          "REF": 90,
+          "SPD": 60,
+          "POS": 89
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=176919&futid=84062999&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "50337127",
@@ -1010,11 +1102,34 @@
       "sourceColor": "tots_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50505505",
+        "playerId": "173857",
+        "fullPlayerName": "Andújar",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "detailTitle": "Mariano Andújar 87 GK | Team of the Season Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 86,
+          "HAN": 85,
+          "KIC": 70,
+          "REF": 87,
+          "SPD": 53,
+          "POS": 88
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=173857&futid=50505505&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "84072178",
@@ -1058,11 +1173,34 @@
       "sourceColor": "imotm",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "100837839",
+        "playerId": "174543",
+        "fullPlayerName": "Bravo",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Int'l Man of the Match",
+        "detailTitle": "Claudio Bravo 87 GK | Int'l Man of the Match | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 89,
+          "HAN": 90,
+          "KIC": 92,
+          "REF": 91,
+          "SPD": 65,
+          "POS": 86
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=174543&futid=100837839&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "50546232",
@@ -1259,11 +1397,34 @@
       "sourceColor": "tots_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50532446",
+        "playerId": "200798",
+        "fullPlayerName": "Marafona",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "detailTitle": "Marafona 87 GK | Team of the Season Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 87,
+          "HAN": 80,
+          "KIC": 75,
+          "REF": 84,
+          "SPD": 45,
+          "POS": 87
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=200798&futid=50532446&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "50520172",
@@ -1275,11 +1436,34 @@
       "sourceColor": "tots_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50520172",
+        "playerId": "188524",
+        "fullPlayerName": "Babacan",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "detailTitle": "Volkan Babacan 87 GK | Team of the Season Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 89,
+          "HAN": 85,
+          "KIC": 78,
+          "REF": 88,
+          "SPD": 60,
+          "POS": 90
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=188524&futid=50520172&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "67288647",
@@ -1758,11 +1942,34 @@
       "sourceColor": "purple",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50524689",
+        "playerId": "193041",
+        "fullPlayerName": "Navas",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Hero",
+        "detailTitle": "Keylor Navas 86 GK | Hero | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 89,
+          "HAN": 85,
+          "KIC": 77,
+          "REF": 88,
+          "SPD": 66,
+          "POS": 84
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=193041&futid=50524689&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "50509331",
@@ -2050,11 +2257,34 @@
       "sourceColor": "totw_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "117587464",
+        "playerId": "146952",
+        "fullPlayerName": "Iván Cuéllar",
+        "overall": 84,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "detailTitle": "Iván Cuéllar 84 GK | Team of the Week Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 83,
+          "HAN": 85,
+          "KIC": 84,
+          "REF": 85,
+          "SPD": 67,
+          "POS": 83
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=146952&futid=117587464&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "50347902",
@@ -2079,11 +2309,34 @@
       "sourceColor": "totw_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50471941",
+        "playerId": "140293",
+        "fullPlayerName": "Mirante",
+        "overall": 84,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "detailTitle": "Antonio Mirante 84 GK | Team of the Week Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 85,
+          "HAN": 87,
+          "KIC": 68,
+          "REF": 85,
+          "SPD": 48,
+          "POS": 82
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=140293&futid=50471941&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "50489769",
@@ -2267,11 +2520,34 @@
       "sourceColor": "totw_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "117595466",
+        "playerId": "154954",
+        "fullPlayerName": "Belenov",
+        "overall": 84,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "detailTitle": "Alexandr Belenov 84 GK | Team of the Week Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 85,
+          "HAN": 80,
+          "KIC": 81,
+          "REF": 88,
+          "SPD": 63,
+          "POS": 86
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=154954&futid=117595466&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "50495235",
@@ -2919,11 +3195,34 @@
       "sourceColor": "totw_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50508198",
+        "playerId": "176550",
+        "fullPlayerName": "Ospina",
+        "overall": 82,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "detailTitle": "David Ospina 82 GK | Team of the Week Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 86,
+          "HAN": 74,
+          "KIC": 81,
+          "REF": 86,
+          "SPD": 37,
+          "POS": 82
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=176550&futid=50508198&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "50562269",
@@ -2948,11 +3247,34 @@
       "sourceColor": "totw_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50524632",
+        "playerId": "192984",
+        "fullPlayerName": "Casteels",
+        "overall": 82,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "detailTitle": "Koen Casteels 82 GK | Team of the Week Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 84,
+          "HAN": 74,
+          "KIC": 78,
+          "REF": 86,
+          "SPD": 49,
+          "POS": 79
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=192984&futid=50524632&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "203042",
@@ -3350,11 +3672,34 @@
       "sourceColor": "totw_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50470446",
+        "playerId": "138798",
+        "fullPlayerName": "Lux",
+        "overall": 81,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "detailTitle": "Germán Lux 81 GK | Team of the Week Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 80,
+          "HAN": 77,
+          "KIC": 84,
+          "REF": 82,
+          "SPD": 34,
+          "POS": 80
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=138798&futid=50470446&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "84072233",
@@ -3418,11 +3763,34 @@
       "sourceColor": "totw_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
-      "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "50526552",
+        "playerId": "194904",
+        "fullPlayerName": "Hamid",
+        "overall": 81,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "detailTitle": "Bill Hamid 81 GK | Team of the Week Gold | FIFA 17 | FifaRosters",
+        "faceStats": null,
+        "goalkeeperStats": {
+          "DIV": 82,
+          "HAN": 78,
+          "KIC": 70,
+          "REF": 84,
+          "SPD": 55,
+          "POS": 75
+        },
+        "detailUrl": "https://www.fifarosters.com/players?player=194904&futid=50526552&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "189117",
@@ -3619,11 +3987,34 @@
       "sourceColor": "totw_gold",
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_absent_from_pinned_standard_roster",
-      "disposition": "retain_roster_coverage_exception",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
-      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "disposition": "retain_confirmed_by_exact_item_detail_archive",
+      "rationale": "Exact FUT item ID exists in the exhaustive FIFA 17 detail extraction (18,780/18,780 successful pages). Archived detail title, campaign, OVR, position and position-specific stats match this discrepancy record and the 75+ candidate. Absence from EA/Kagafy secondary indexes is a source coverage limitation, not a reason to exclude the item.",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "fifaVersion": 17,
+        "sourceItemId": "67316872",
+        "playerId": "208008",
+        "fullPlayerName": "Vitinho",
+        "overall": 81,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "detailTitle": "Vitinho 81 ST | Team of the Week Gold | FIFA 17 | FifaRosters",
+        "faceStats": {
+          "PAC": 81,
+          "SHO": 83,
+          "PAS": 72,
+          "DRI": 84,
+          "DEF": 32,
+          "PHY": 60
+        },
+        "goalkeeperStats": null,
+        "detailUrl": "https://www.fifarosters.com/players?player=208008&futid=67316872&v=17",
+        "detailStatus": "ok",
+        "limitation": "The exact page could not be opened interactively during the retry; verification is from the previously completed exact-item detail extraction archive, not a new live browser visit."
+      }
     },
     {
       "sourceItemId": "67309959",
@@ -15192,6 +15583,10 @@
     "explanation": "All 66 Icon/Legend rows unmatched by Kagafy have exact item-ID matches in the EA index but their player IDs are absent from the pinned standard roster. This is expected standard-roster-versus-FUT-legend coverage, not a missing FUT item.",
     "liveDetailPagesOpenedAndConfirmed": 30,
     "liveDetailPagesNotAccessible": 17,
-    "liveConfirmedValuesMatchCandidatePool": true
+    "liveConfirmedValuesMatchCandidatePool": true,
+    "archiveDetailConfirmedRemaining": 17,
+    "remainingDualSourceGapItemsWithExactItemDetailEvidence": 47,
+    "unresolvedDualSourceGapItems": 0,
+    "note": "All 47 records missing from the EA exact-ID index and Kagafy normalized comparison have now been reviewed against the exact item records in the successful exhaustive FifaRosters detail archive. 30 were also confirmed in live browser review; the remaining 17 could not be opened interactively but are confirmed by archived detail extraction. These are FifaRosters source confirmations, not independent EA/Kagafy confirmations."
   }
 }
