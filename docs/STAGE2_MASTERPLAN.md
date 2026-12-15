@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-15  
 **Repository:** `nikahanghojjati-oss/Pack-Game`  
 **Working branch:** `stage2/fut-card-catalogue`  
-**Branch head before this checkpoint:** `6c8cb939628ebd928c63fb328ed74f17cc9874d1`  
+**Checkpoint commit adding this masterplan:** `c3a0f951aeb8f500f934fa38e69b94e1a212128b`  
 **Status:** IN PROGRESS — Stage 2 is not complete and is not accepted.
 
 > This document is the durable handoff for the next ChatGPT session. Update this file after every meaningful Stage 2 work session. Do not treat a source inventory, starter tranche, or estimated archive count as a complete catalogue.
@@ -241,5 +241,5 @@ When continuing this project in a new chat:
 - Rechecked public leads: WeFUT FIFA 17 database, FUTBIN FIFA 17 player database, historical `kafagy/fifa-FUT-Data` FIFA17 CSV, current FUT-DB API documentation, and an unofficial FUTBIN SDK.
 - No newly verified bulk FIFA 17 item-level card export was established by this research. The historical CSV is a player-data/stat cross-check lead, not a version-complete item archive; the current FUT-DB API's historical FIFA 17 coverage is unverified.
 - No new card records were added because search snippets do not establish enough exact item-level facts to create trustworthy records.
-- This masterplan is being added as the persistent continuation document. Update it again only after confirming the write/commit result.
+- Added and re-fetched this persistent continuation document successfully. File blob SHA: `ad2eda41fd0384cc6a5303013e35c69f347ba77c`. Masterplan commit: `c3a0f951aeb8f500f934fa38e69b94e1a212128b`.
 - Next action: test Work-mode browser or obtain a structured FIFA 17 card-item export; otherwise build the importer/reconciliation tooling while preserving the evidence boundary.
