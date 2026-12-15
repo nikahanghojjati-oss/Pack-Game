@@ -90,3 +90,7 @@ Example detail chain: https://www.fifarosters.com/players?futid=201347393&player
 ## Coverage impact
 
 This is a material improvement in archive discovery: the source exposes a broad paginated FUT item list and item-specific detail pages with version chains. It does **not** yet establish complete special-card coverage, exact totals by card type, or full extraction. Stage 2 remains unaccepted.
+
+## Additional FifaRosters search route (2026-12-15)
+
+A second FifaRosters discovery interface is now identified: https://fifarosters.com/fut-search.php?v=17. Its indexed page is explicitly labelled FIFA 17 FUT Player Search and exposes name, nation, league, club, position, rating, and card-color filters. The same interface on other versioned pages displays paginated rows with overall, position, and six face stats, making it a potentially useful route for systematic extraction. The FIFA 17 result rows, pagination parameters, and exact item links have not yet been captured, so this adds no production records and does not change any coverage count. Treat it as an unverified extraction lead.
