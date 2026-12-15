@@ -113,3 +113,19 @@ A reproducible preview pipeline is now committed:
 3. Final confirmation that the visual family mappings and alias notes are acceptable.
 
 Do not mark any template `approved` or Stage 2 fully accepted until owner review is recorded.
+
+
+## Owner feedback and typography/layout refinement — 2026-12-15
+
+Nik accepted the overall campaign-card design direction as the foundation and requested refinement specifically to information presentation: stat and text placement, text color/contrast, and font selection. This is not a request to replace the card-family artwork direction.
+
+The populated-preview renderer has been revised on `stage2/text-layout-refinement`:
+
+- OVR and position now use a consistent left-rail alignment, with ink selected from the actual local background luminance.
+- Player names use a condensed bold uppercase face, fit to a fixed nameplate width, with adaptive dark/light ink and a restrained outline.
+- The previous single-line stat strings have been replaced by a two-column, three-row grid. Stat abbreviations are smaller labels; values have stronger size and weight.
+- The stat grid sits on a quiet translucent dark panel with a subtle divider, improving contrast across bright and dark campaign treatments.
+- Nation and club remain in a centered, fitted footer line.
+- The renderer continues to use a generic silhouette and exact candidate-pool item data for QA only. No catalogue, item identity, or draw-pool records are modified.
+
+The next visual QA pass must render all 22 campaign examples and inspect both the contact sheet and full-size cards. If any campaign has poor contrast or overlap, adjust that specific template's text-safe zone or renderer treatment rather than changing the approved overall design direction. This refinement is awaiting its fresh workflow artifact and Nik's review.
