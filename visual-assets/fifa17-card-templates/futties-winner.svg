@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="t d"><title id="t">Pack Game original FUTTIES Winner card face</title><desc id="d">Original rose-magenta and warm-gold winner design with layered laurel arcs, celebratory radial ribbons and a faceted award medallion. No player or card data.</desc><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4c123f"/><stop offset=".5" stop-color="#c32d80"/><stop offset="1" stop-color="#3d123d"/></linearGradient><linearGradient id="g"><stop stop-color="#ffe9b1"/><stop offset=".5" stop-color="#d19a43"/><stop offset="1" stop-color="#fff0c8"/></linearGradient><clipPath id="cut"><path d="M72 18H528L580 102V738L528 822H72L20 738V102Z"/></clipPath></defs><g clip-path="url(#cut)"><rect width="600" height="840" fill="url(#b)"/><g fill="none" stroke="url(#g)" stroke-width="5" opacity=".8"><path d="M150 570C55 440 90 250 240 185M450 570C545 440 510 250 360 185"/><path d="M170 560C105 445 130 300 245 220M430 560C495 445 470 300 355 220"/><path d="M300 115L340 275L505 315L340 355L300 520L260 355L95 315L260 275Z"/></g><g fill="#ffe8b5" opacity=".3"><path d="M300 120L350 300L530 350L350 400L300 580L250 400L70 350L250 300Z"/></g><circle cx="300" cy="420" r="155" fill="none" stroke="url(#g)" stroke-width="8"/><circle cx="300" cy="420" r="132" fill="none" stroke="#ffe6bd" stroke-width="2"/><path d="M70 95L300 30L530 95V745L300 810L70 745Z" fill="none" stroke="url(#g)" stroke-width="7"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
+<title id="title">Pack Game FUTTIES Winner — refined FIFA 17-inspired blank card face</title>
+<desc id="desc">Original player-free FUTTIES Winner card background. No player portrait, rating, name, position, nationality, club, badge or statistics are baked in.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2=".88" y2="1"><stop stop-color="#7e124d"/><stop offset=".48" stop-color="#f16ab1"/><stop offset="1" stop-color="#46082e"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0cc"/><stop offset=".28" stop-color="#c28a42"/><stop offset=".55" stop-color="#fff0cc"/><stop offset=".82" stop-color="#c28a42"/><stop offset="1" stop-color="#fff0cc"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0cc" stop-opacity=".9"/><stop offset=".5" stop-color="#c28a42" stop-opacity=".55"/><stop offset="1" stop-color="#fff0cc" stop-opacity=".78"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".42" r=".68"><stop stop-color="#fff0cc" stop-opacity=".17"/><stop offset=".7" stop-color="#fff0cc" stop-opacity=".035"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></radialGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+ <clipPath id="clip"><path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z"/></clipPath>
+</defs>
+<path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="#000" opacity=".45" filter="url(#shadow)" transform="translate(0 7)"/>
+<g clip-path="url(#clip)">
+ <rect width="600" height="840" fill="url(#bg)"/>
+ <rect width="600" height="840" fill="url(#glow)"/>
+ <path d="M95 210L155 120L225 205L300 95L375 205L445 120L505 210L475 350H125Z" fill="#fff0cc" opacity=".13"/><path d="M95 210L155 120L225 205L300 95L375 205L445 120L505 210" fill="none" stroke="#fff0cc" stroke-opacity=".48" stroke-width="5"/><path d="M75 570H525M95 610H505" stroke="#fff0cc" stroke-opacity=".3" stroke-width="3"/>
+ <path d="M54 106L92 48H508L546 106V690L300 788L54 690Z" fill="none" stroke="#fff0cc" stroke-opacity=".2" stroke-width="2"/>
+ <path d="M76 125H524V508H76Z" fill="none" stroke="#fff0cc" stroke-opacity=".18" stroke-width="1.5"/>
+ <path d="M76 520L300 546L524 520V575L300 600L76 575Z" fill="url(#plate)" opacity=".5"/>
+ <path d="M76 520L300 546L524 520M76 575L300 600L524 575" fill="none" stroke="#fff0cc" stroke-opacity=".76" stroke-width="2"/>
+ <path d="M82 592H518V770L300 798L82 770Z" fill="#000" opacity=".08"/>
+ <path d="M92 610H508M92 690H508" stroke="#fff0cc" stroke-opacity=".25" stroke-width="1.5"/>
+ <path d="M300 610V770" stroke="#fff0cc" stroke-opacity=".22" stroke-width="1.2"/>
+ <path d="M88 48L300 28L512 48M58 700L300 810L542 700" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+ <path d="M50 105L68 72H532L550 105V688L300 798L50 688Z" fill="none" stroke="url(#rim)" stroke-width="10"/>
+ <path d="M63 109L79 84H521L537 109V680L300 784L63 680Z" fill="none" stroke="#fff0cc" stroke-opacity=".92" stroke-width="2.5"/>
+ <path d="M73 115L87 96H513L527 115V672L300 772L73 672Z" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
+ <path d="M44 108L65 65M556 108L535 65M52 687L300 798L548 687" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2"/>
+ <path d="M80 130H520M80 505H520M80 585H520" stroke="#000" stroke-opacity=".14" stroke-width="1"/>
+</g>
+</svg>
