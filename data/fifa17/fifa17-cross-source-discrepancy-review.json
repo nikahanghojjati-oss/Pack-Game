@@ -14746,5 +14746,308 @@
     "liveDetailPagesNotAccessible": 3,
     "verifiedItemOVRMatchesCandidatePool": true,
     "interpretation": "The live-verified FifaRosters page OVRs match the candidate pool for all 10 pages opened. The EA index r field is therefore not a safe substitute for exact item OVR. Three pages remain unverified live."
+  },
+  "fifaRostersUnmatchedByCampaign": [
+    {
+      "campaign": "Non Rare Gold",
+      "total": 145,
+      "eaExact": 145,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Rare Gold",
+      "total": 99,
+      "eaExact": 99,
+      "eaMissing": 0,
+      "rosterMissing": 1,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Team of the Week Gold",
+      "total": 76,
+      "eaExact": 60,
+      "eaMissing": 16,
+      "rosterMissing": 2,
+      "eaMissingExamples": [
+        {
+          "itemId": "151158531",
+          "name": "Schmeichel",
+          "ovr": 89
+        },
+        {
+          "itemId": "84079121",
+          "name": "Navas",
+          "ovr": 87
+        },
+        {
+          "itemId": "67288647",
+          "name": "Fährmann",
+          "ovr": 87
+        },
+        {
+          "itemId": "50482372",
+          "name": "Hart",
+          "ovr": 86
+        },
+        {
+          "itemId": "117587464",
+          "name": "Iván Cuéllar",
+          "ovr": 84
+        }
+      ]
+    },
+    {
+      "campaign": "Icon / Legend",
+      "total": 66,
+      "eaExact": 66,
+      "eaMissing": 0,
+      "rosterMissing": 66,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Team of the Season Gold",
+      "total": 23,
+      "eaExact": 4,
+      "eaMissing": 19,
+      "rosterMissing": 0,
+      "eaMissingExamples": [
+        {
+          "itemId": "100863685",
+          "name": "Oblak",
+          "ovr": 94
+        },
+        {
+          "itemId": "285380336",
+          "name": "Higuaín",
+          "ovr": 98
+        },
+        {
+          "itemId": "67276359",
+          "name": "Neuer",
+          "ovr": 97
+        },
+        {
+          "itemId": "83887259",
+          "name": "Buffon",
+          "ovr": 95
+        },
+        {
+          "itemId": "184737943",
+          "name": "Aubameyang",
+          "ovr": 95
+        }
+      ]
+    },
+    {
+      "campaign": "Team of the Tournaments",
+      "total": 5,
+      "eaExact": 5,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Confederation MOTM",
+      "total": 5,
+      "eaExact": 5,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Int'l Man of the Match",
+      "total": 5,
+      "eaExact": 0,
+      "eaMissing": 5,
+      "rosterMissing": 0,
+      "eaMissingExamples": [
+        {
+          "itemId": "100837839",
+          "name": "Bravo",
+          "ovr": 87
+        },
+        {
+          "itemId": "117657451",
+          "name": "Blake",
+          "ovr": 83
+        },
+        {
+          "itemId": "84096841",
+          "name": "Pizarro",
+          "ovr": 82
+        },
+        {
+          "itemId": "50488060",
+          "name": "Corona",
+          "ovr": 81
+        },
+        {
+          "itemId": "84103019",
+          "name": "Blake",
+          "ovr": 80
+        }
+      ]
+    },
+    {
+      "campaign": "Man of the Match",
+      "total": 4,
+      "eaExact": 4,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Futties",
+      "total": 4,
+      "eaExact": 0,
+      "eaMissing": 4,
+      "rosterMissing": 1,
+      "eaMissingExamples": [
+        {
+          "itemId": "50504371",
+          "name": "Begović",
+          "ovr": 83
+        },
+        {
+          "itemId": "84075023",
+          "name": "Trapp",
+          "ovr": 83
+        },
+        {
+          "itemId": "50534690",
+          "name": "Butland",
+          "ovr": 82
+        },
+        {
+          "itemId": "134448394",
+          "name": "Gabriel Jesus",
+          "ovr": 78
+        }
+      ]
+    },
+    {
+      "campaign": "Squad Builder Reward",
+      "total": 3,
+      "eaExact": 3,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Ones to Watch",
+      "total": 3,
+      "eaExact": 3,
+      "eaMissing": 0,
+      "rosterMissing": 1,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Futties Winner",
+      "total": 2,
+      "eaExact": 0,
+      "eaMissing": 2,
+      "rosterMissing": 1,
+      "eaMissingExamples": [
+        {
+          "itemId": "67311906",
+          "name": "Butland",
+          "ovr": 86
+        },
+        {
+          "itemId": "151225610",
+          "name": "Gabriel Jesus",
+          "ovr": 85
+        }
+      ]
+    },
+    {
+      "campaign": "Hero",
+      "total": 2,
+      "eaExact": 1,
+      "eaMissing": 1,
+      "rosterMissing": 0,
+      "eaMissingExamples": [
+        {
+          "itemId": "50524689",
+          "name": "Navas",
+          "ovr": 86
+        }
+      ]
+    },
+    {
+      "campaign": "Green Team",
+      "total": 2,
+      "eaExact": 2,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Team of the Year",
+      "total": 1,
+      "eaExact": 1,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "FUT Birthday",
+      "total": 1,
+      "eaExact": 1,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Movember",
+      "total": 1,
+      "eaExact": 1,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    },
+    {
+      "campaign": "Ultimate Scream",
+      "total": 1,
+      "eaExact": 1,
+      "eaMissing": 0,
+      "rosterMissing": 0,
+      "eaMissingExamples": []
+    }
+  ],
+  "triage": {
+    "summary": "Of the 448 items unmatched by Kagafy normalized surname+OVR+position comparison, 401 have an exact item ID in the independent EA index. The remaining 47 are not found by exact ID in EA and are the highest-priority manual review set; absence in either secondary source is not a reason to delete them.",
+    "eaExactIdConfirmed": 401,
+    "eaExactIdMissing": 47,
+    "priorityCampaigns": [
+      {
+        "campaign": "Team of the Season Gold",
+        "count": 19
+      },
+      {
+        "campaign": "Team of the Week Gold",
+        "count": 16
+      },
+      {
+        "campaign": "Int'l Man of the Match",
+        "count": 5
+      },
+      {
+        "campaign": "Futties",
+        "count": 4
+      },
+      {
+        "campaign": "Futties Winner",
+        "count": 2
+      },
+      {
+        "campaign": "Hero",
+        "count": 1
+      }
+    ],
+    "explainedRosterCoverageExceptions": 66,
+    "explanation": "All 66 Icon/Legend rows unmatched by Kagafy have exact item-ID matches in the EA index but their player IDs are absent from the pinned standard roster. This is expected standard-roster-versus-FUT-legend coverage, not a missing FUT item."
   }
 }
