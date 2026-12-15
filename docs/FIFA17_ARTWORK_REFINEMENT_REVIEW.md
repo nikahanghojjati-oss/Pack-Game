@@ -113,3 +113,51 @@ A reproducible preview pipeline is now committed:
 3. Final confirmation that the visual family mappings and alias notes are acceptable.
 
 Do not mark any template `approved` or Stage 2 fully accepted until owner review is recorded.
+
+
+## Owner feedback and typography/layout refinement — 2026-12-15
+
+Nik accepted the overall campaign-card design direction as the foundation and requested refinement specifically to information presentation: stat and text placement, text color/contrast, and font selection. This is not a request to replace the card-family artwork direction.
+
+The populated-preview renderer has been revised on `stage2/text-layout-refinement`:
+
+- OVR and position now use a consistent left-rail alignment, with ink selected from the actual local background luminance.
+- Player names use a condensed bold uppercase face, fit to a fixed nameplate width, with adaptive dark/light ink and a restrained outline.
+- The previous single-line stat strings have been replaced by a two-column, three-row grid. Stat abbreviations are smaller labels; values have stronger size and weight.
+- The stat grid sits on a quiet translucent dark panel with a subtle divider, improving contrast across bright and dark campaign treatments.
+- Nation and club remain in a centered, fitted footer line.
+- The renderer continues to use a generic silhouette and exact candidate-pool item data for QA only. No catalogue, item identity, or draw-pool records are modified.
+
+The next visual QA pass must render all 22 campaign examples and inspect both the contact sheet and full-size cards. If any campaign has poor contrast or overlap, adjust that specific template's text-safe zone or renderer treatment rather than changing the approved overall design direction. This refinement is awaiting its fresh workflow artifact and Nik's review.
+
+
+## FIFA 17 nationality and club identity placement — owner direction, 2026-12-15
+
+Nik requested that nationality and club not appear as a text footer. The populated card must use the original FIFA 17 player-card information rail:
+
+- National flag directly below the player position, rendered as a very small image.
+- Club crest directly below the flag, also very small.
+- Preserve the familiar left-side vertical sequence: overall rating, position, national flag, club crest.
+- Remove the nationality/club text footer entirely.
+
+The populated-preview renderer now resolves the nation to its country flag image and the FIFA 17 club ID to its SoFIFA club crest image. The 22 representative campaign previews must be regenerated and checked for correct assets, scale, alignment and contrast. Icon/Legend items have no domestic club in the source data; their crest slot is intentionally left empty rather than inventing a club or substituting an unrelated badge. If a source image cannot be resolved, fail the preview job rather than silently substitute text or a generic icon.
+
+Asset provenance: national flags are loaded at render time from FlagCDN (`flagcdn.com`); FIFA 17 club crests are loaded from the historical SoFIFA FIFA 17 team-image endpoint, with a current SoFIFA CDN fallback. These images are not embedded in the original-authored blank SVG templates. They are not embedded in the original-authored blank SVG templates. Their use is limited to preview/QA pending rights review; commercial distribution requires legal review.
+
+This refinement changes presentation only. It does not alter item identities, source IDs, ratings, card-family mapping or the 75+ draw-pool candidate data.
+
+
+The first identity-rail render exposed a horizontal stat divider crossing the second stat row. That divider has been removed; the final stat grid keeps the vertical column separator only, leaving all three rows unobstructed.
+
+
+## Full player-pool identity coverage and contrast — 2026-12-15
+
+Nik requested larger national flags and club crests, and that dark badges must never disappear against dark card art. The renderer now gives dark crests (including Juventus-style black marks) a solid white backing; lighter and multicolour marks receive a pale neutral backing with a light edge. Identity assets are larger and remain in the FIFA 17 left-side order: rating, position, flag, team crest.
+
+A dedicated asset-build step now enumerates every identity represented in the complete reconciled FUT catalogue and downloads/verifies the complete image set before any populated sample is rendered. Coverage is now built from the complete reconciled FUT catalogue, not just the 75+ Gold candidate pool: 18,780 item versions, 14,640 distinct player IDs, 162 nationalities, and 612 team IDs. The 612 include all clubs and special teams represented in the complete FUT item catalogue, including Atlanta United (ID 112885), Minnesota United FC (ID 111138), and the FIFA 17 Legends team (ID 112658). Because Legends items have no domestic club crest in FUT, the pipeline creates a clearly identified original Legends-team mark for those Icon items; it is not represented as an official EA crest. No team ID is silently skipped. Any missing flag or crest fails the workflow and is listed in the generated manifest.
+
+The verified local cache and manifest are packaged with the preview artifact so the full set can be audited, not just the 22 representative campaign examples. This changes identity presentation and resolves missing team metadata only; it does not change player ratings, item versions, card-family mapping, or the 75+ selection rule. Rights review is still required before commercial redistribution of third-party club marks and flags.
+
+The initial Gold-pool-only pass exposed the unavailable Legends team crest (ID 112658). A dedicated original Legends-team mark was added for that exceptional non-club case; it is clearly marked as original Pack Game artwork.
+
+The full-catalogue workflow has now completed successfully: 162/162 flags and 612/612 team marks verified, with zero missing images. The 75+ campaign sample renderer still uses the 22 representative Gold-pool examples; the identity cache itself covers all FIFA 17 FUT items from 45 through 99 OVR, including Bronze and Silver tiers.
