@@ -222,3 +222,14 @@ Listings for pages 4–9 (rows 76–225) were opened; the visible ratings across
 ### Updated combined discovery validation
 
 Re-fetched 11 discovery JSON files and pinned roster 170002. The combined sample now contains **41 records with 41 unique source `futid` values**. All records have the six required stat keys, integer values 0–99, and player IDs resolving in the pinned roster. 37 are detail-page captures and 4 are archive-row-only TOTW17 records. Tier split: 32 Gold, 9 Silver, 0 Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 18, iMOTM 5. This is structural validation only; no independent source cross-check or archive completeness claim. Production catalogue remains 22 and unchanged.
+
+## TOTS archive continuation — pages 5, 6 and 8 (2026-12-15)
+
+Opened page 5 (rows 101–125), page 6 (126–150), and page 8 (176–200) of the 401-row TOTS archive. Page 7 was inaccessible in this pass. Visible page ratings were 89–90, 88–89, and 87 respectively; all observed items are Gold under the project's 75+ threshold. This is only a listing sample and does not establish the archive-wide rating distribution.
+
+Added three page-6 linked detail captures to `data/fifa17/fifarosters-tots-page6-discovery.json`:
+- Hirving Lozano — 88 LW, futid `84108072`, player ID `221992`, six face stats captured.
+- Youri Tielemans — 88 CM, futid `84102473`, player ID `216393`, six face stats captured.
+- Bruno Soriano — 89 CM, futid `67292984`, player ID `184120`, six face stats captured.
+
+All three player IDs resolve against pinned roster 170002. FifaRosters profile ages (21, 20, 33) differ from pinned roster ages (20, 19, 32); use pinned roster ages for game clues. Exact card positions remain independent from the base roster positions. These are discovery-only records pending independent second-source comparison and archive-wide reconciliation. The production catalogue remains 22 records, with no discovery promotion.
