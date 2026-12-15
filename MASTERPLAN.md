@@ -266,3 +266,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Captured five FIFA 17 iMOTM outfield items from archive page 3: Zambo Anguissa 73, Jordan Morris 72, Darren Mattocks 71, Marcel de Jong 71, Marcos Ureña 70. New file: `data/fifa17/fifarosters-imotm-page3-discovery.json` on Stage 2 branch.
 - iMOTM archive reports 58 rows over three pages. Wider campaign inventory confirmed FUT Birthday 23, TOTT 45, FUTTIES 30, and Movember page (count unknown).
 - Gold and Silver special-card sample coverage now exists; no validated Bronze outfield special item yet. Production catalogue unchanged at 22 records.
+### 2026-12-15 — Stage 2: TOTW17 low-rating and tier coverage
+- Added four 64-rated TOTW17 archive rows (R. Santos, K. Guthrie, E. Harrison, M. Godden) to `data/fifa17/fifarosters-totw17-low-rating-discovery.json`. Exact item IDs/player IDs/stats are present, but detail pages were inaccessible; archive-row-only, not production-ready.
+- Filtered TOTS results also reveal 64-rated items, so first-page samples are rating-biased and filtered results must be reconciled to the 401-row archive.
+- Candidate sample now 28 rows: 19 Gold, 9 Silver (5 detail-level iMOTM + 4 archive-row-only TOTW17). No validated Bronze 45–63 special outfield item yet.
