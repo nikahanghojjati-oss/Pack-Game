@@ -182,3 +182,8 @@ A filtered TOTS result set for `leagueid=4` also exposes multiple 64-rated items
 ### Updated sampled tier distribution
 
 Across the current discovery batches there are 28 candidate outfield rows: 19 Gold (75+) and 9 Silver (64–74). Five Silver rows are detail-page captured iMOTM items; four Silver rows are TOTW17 archive-row-only. No Bronze (45–63) special outfield item has been validated.
+## Combined discovery validation update (2026-12-15)
+
+After adding the four TOTW17 archive-row-only records, the combined discovery validation now covers 28 candidate outfield rows across seven JSON files. All 28 have unique FifaRosters `futid` values, exactly six required face-stat keys, integer stat values in the 0–99 range, and player IDs resolving in pinned roster 170002.
+
+Tier distribution: 19 Gold (75+) and 9 Silver (64–74); no Bronze (45–63) special outfield item captured. Provenance: 24 detail-page captures, four archive-row-only TOTW17 entries. Campaign split: TOTY 10, TOTW 8, TOTS 5, iMOTM 5. These are discovery sample counts only. No independent second-provider verification, full archive reconciliation, or repository Node audit execution has occurred.
