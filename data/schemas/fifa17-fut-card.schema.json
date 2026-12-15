@@ -533,6 +533,14 @@
         "null"
       ],
       "format": "uri"
+    },
+    "fullNameSource": {
+      "enum": [
+        "pinned-roster",
+        "fut-roster-extension",
+        "card-display-fallback",
+        null
+      ]
     }
   }
 }
