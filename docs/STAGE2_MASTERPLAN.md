@@ -375,3 +375,14 @@ When continuing this project in a new chat:
 - Tier inventory across 44 items: 35 Gold, 9 Silver, 0 Bronze. The four Silver archive-row-only TOTW17 items remain lower-confidence than detail captures. No Bronze special-card item has been validated.
 - Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery-only record promoted. Node audit and CI tests were not run.
 - Next action: resolve the seven missing player IDs or explicitly quarantine those rows; then continue TOTS pages 7 and 9–17 and obtain item-level independent cross-checks. Keep the masterplan current.
+
+
+### 2026-12-15 — TOTS lower-tier discovery and 48-item inventory recheck
+- Inspected TOTS pages 9–16 (pages 1–6 and 8–16 have now been directly inspected; page 7 and page 17 remain inaccessible). Page 12 shows 74-rated entries, page 15 shows 64-rated entries, and page 16 shows 64-rated entries.
+- Added three page-12 archive-row-only 74-rated TOTS items (Benlamri `50567147`, Theo Hernández `67341520`, Ascacíbar `50563892`) and one full detail-page capture for Konrad Laimer 64 CM (`50557023`) from page 16. Laimer's source label is TOTS Bronze, but Pack Game's rating tier is Silver at 64. A distinct 63 CM Laimer version must remain separate.
+- Added/updated discovery files: `fifarosters-tots-page12-silver-discovery.json`, `fifarosters-tots-page16-laimer-discovery.json`. Resolved all seven Ronaldo sample entries to pinned roster player ID 20801 from their exact detail URLs.
+- Revalidated all 13 discovery JSON files against pinned roster 170002: 48 records / 48 unique source `futid`; 36 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 43 records have six integer 0–99 face stats; all 48 player IDs resolve; 43 have both six valid stats and a resolved roster link; no duplicate source IDs.
+- Sample campaigns: TOTY 3, TOTS 26, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Rating bands: 35 Gold, 13 Silver, no Pack Game Bronze (45–63). These are discovery sample counts, not archive totals.
+- The 401-row TOTS archive implies 17 pages at 25/page, but page 17 could not be opened; final row remains unverified. Page 7 also remains inaccessible.
+- Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed). No discovery-only promotion. Node audit and repository tests were not run.
+- Next exact action: inspect page 17 with another capture path, then resolve remaining 5 title/ID-only entries with missing stats and independently cross-check the 7 archive-row-only entries before expanding production.
