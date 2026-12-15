@@ -4,11 +4,12 @@ import { buildDrawPool } from "../scripts/build-fifa17-draw-pool.mjs";
 
 const source = [{sourceName:"test fixture",sourceUrl:"https://example.com/fifa17/item",retrievedAt:"2026-12-15",fieldsSupported:["overall"],confidence:"high"}];
 const faceStats = {pace:80,shooting:80,passing:80,dribbling:80,defending:80,physical:80};
+const clues = {clubName:"Real Madrid",leagueName:"LaLiga",nationName:"Portugal"};
 
 const fixture = {
   fifaVersion: 17,
   items: [
-    {sourceItemId:"1001",playerId:"p1",playerName:"Example Player",fifaVersion:17,overall:82,cardType:"Regular",cardLabel:"Rare Gold",dataSources:source,rosterLinkStatus:"linked",faceStats},
+    {sourceItemId:"1001",playerId:"p1",playerName:"Example Player",fifaVersion:17,overall:82,cardType:"Regular",cardLabel:"Rare Gold",dataSources:source,rosterLinkStatus:"linked",faceStats,...clues},
     {sourceItemId:"1002",playerId:"p1",playerName:"Example Player",fifaVersion:17,overall:91,cardType:"Team of the Week",cardLabel:"TOTW Gold",dataSources:source,rosterLinkStatus:"linked",faceStats},
     {sourceItemId:"1003",playerId:"p2",playerName:"Another Player",fifaVersion:17,overall:74,cardType:"Regular",cardLabel:"Rare Silver",dataSources:source,rosterLinkStatus:"linked",faceStats},
     {sourceItemId:"1004",playerId:"p3",playerName:"Concept Player",fifaVersion:17,overall:99,cardType:"Concept",cardLabel:"Concept Card"}
@@ -39,6 +40,12 @@ test("requires provenance for every released catalogue item", () => {
   const broken = structuredClone(fixture);
   broken.items[1].dataSources = [];
   assert.throws(() => buildDrawPool(broken), /missing source provenance/);
+});
+
+test("requires item-specific club, league and nationality clue names", () => {
+  const broken = structuredClone(fixture);
+  broken.items[0].clubName = null;
+  assert.throws(() => buildDrawPool(broken), /missing item-specific club, league or nationality clue names/);
 });
 
 test("requires an exact pinned-roster link for every 75+ item", () => {
