@@ -14,7 +14,7 @@ function parseAttributes(tag){const out={};for(const m of tag.matchAll(/([\w:-]+
 function classText(html,className){const re=new RegExp("<([a-z0-9]+)\\b(?=[^>]*\\bclass=\"[^\"]*\\b"+className+"\\b[^\"]*\")[^>]*>([\\s\\S]*?)<\\/\\1>","i");const m=html.match(re);return m?stripTags(m[2]):null;}
 function imageRecords(block){return [...block.matchAll(/<img\b[^>]*>/gi)].map(m=>parseAttributes(m[0]));}
 function imageId(images,folder){for(const img of images){const m=(img.src??"").match(new RegExp("/"+folder+"/fifa17/(\\d+)\\.png(?:\\?|$)","i"));if(m)return m[1];}return null;}
-function labelFromAlt(alt){if(!alt)return null;const marker=" FIFA 17 ";const at=alt.toLowerCase().lastIndexOf(marker.toLowerCase());return at>=0?(alt.slice(at+marker.length).trim()||null):null;}
+function labelFromAlt(alt){if(!alt)return null;const match=String(alt).match(/\sFIFA 17\s(.+)$/i);return match?match[1].trim()||null:null;}
 function classifyLabel(label){
  if(!label)return "Unclassified";
  const rules=[
