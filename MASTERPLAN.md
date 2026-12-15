@@ -406,3 +406,10 @@ The first testable version is a **local two-player alpha**, not the final comple
 - **Locked draw rule reaffirmed:** every distinct released FIFA 17 FUT item with its own overall rating >=75 is eligible, normal/base and special alike. No player-ID deduplication. 64 remains Bronze; 65–74 Silver; 75+ Gold.
 - Latest main commits for this work include source archive `863f6a71d702e88484d4f233a12c8886eabf19bc`, draw-pool builder `7183534f5f8a530003d904a57d27cc4165543e0b`, and reconciliation report `7edbd12556be5a7dbbc4695cfe8287f35bd7a122`.
 - **Next action:** obtain a working HTTP/browser execution route for the FifaRosters archive; validate pagination and detail-page parsing from raw HTML, then build the checkpointed full crawler. Do not publish the 4,001 candidate count as the final 75+ draw count.
+
+
+### 2026-12-15 — Stage 2: 75+ candidate tranche and taxonomy correction
+- Generated `data/fifa17/candidates/fifa17-fut-75plus-candidates.csv` with all 4,001 rows rated 75+ from the preserved Kagafy CSV. Each row retains the upstream source row number and is explicitly marked `candidate-no-source-item-id`; this is a reconciliation worklist, not the draw pool.
+- Updated the source archive README and reconciliation report to link the 4,001-row candidate tranche.
+- Corrected the Stage 2 research-branch taxonomy and handoff: Pro Player is no longer blanket-excluded; any released FIFA 17 item in that family qualifies when its exact item rating is 75+. Concepts/unreleased placeholders remain excluded.
+- No final draw-pool count is published. The 4,001 candidate rows still need exact item-ID mapping, campaign/version identification, duplicate reconciliation and source coverage checks.
