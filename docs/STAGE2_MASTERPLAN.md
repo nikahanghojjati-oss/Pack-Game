@@ -37,12 +37,13 @@ Stage 2 must produce a trustworthy, auditable item-level catalogue of eligible F
 - Source URL(s), evidence notes, retrieval date, and verification status.
 - Artwork source/reference and rights/usage status before artwork is shipped.
 
-A player may have several eligible special items. Every distinct version remains its own card. Concept cards and non-released concepts are not released items. Pro-player cards remain excluded by default unless the project owner explicitly changes the eligibility rule.
+A player may have several eligible special items. Every distinct version remains its own card. Concept cards and non-released concepts are not released items. Pro Player is not blanket-excluded: include every released FIFA 17 FUT item rated 75+ under Nik's locked all-items rule. Exclude only concepts and unreleased placeholders.
 
 ## 3. Game rules already established
 
 - Player database: full FIFA 17 roster, approximately 17.6K players (Stage 1 snapshot has 17,597).
 - Rating tiers: Bronze 45–64; Silver 65–74; Gold 75+.
+- **Locked draw rule (Nik, 2026-12-15): every distinct released FIFA 17 FUT item with its own overall rating >=75 is eligible, including normal/base and special items. Keep multiple versions of one player as separate draw entries; never deduplicate by playerId.**
 - Progressive clue round scoring: 10 down to 1. Current agreed clue progression:
   1. Position + first face stat
   2. Nationality
@@ -186,7 +187,7 @@ Do not claim that the blocker is resolved unless the actual data is accessible a
 - [ ] Reconcile overlapping categories and duplicate listings.
 - [ ] Track per-campaign expected/source-observed/imported/verified counts and explicit gaps.
 - [ ] Investigate lower-rated cards and coverage across Bronze/Silver/Gold; do not assume high-profile cards represent full coverage.
-- [ ] Keep excluded types (concept/non-released and Pro Player by default) separately documented.
+- [ ] Keep concepts and unreleased placeholders separately documented; do not blanket-exclude Pro Player items.
 
 ### P3 — Independent verification and data quality
 - [ ] Independently cross-check each item against a second source where possible.
