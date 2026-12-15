@@ -3,7 +3,7 @@
   "game": "FIFA 17 FUT",
   "project": "Pack Game",
   "updatedDate": "2026-12-15",
-  "policy": "All SVGs are original Pack Game artwork informed by FIFA 17's broad card-design language, not EA assets or exact reproductions. Preserve the classic FUT player-item silhouette, metallic framing, restrained gradients and campaign-appropriate surface patterning. No player, portrait, rating, name, position, nation, club, badge or face stats are baked in. SVG dimensions are 600x840; backgrounds are opaque. Confirm legal review before commercial distribution.",
+  "policy": "Original Pack Game artwork informed by historical FIFA 17 FUT card references. Preserve the FIFA 17-era player-item silhouette, segmented portrait/name/stat layout, pale metallic base-card materials, campaign-specific period colors, and restrained engraved patterns. Do not copy EA artwork, exact textures, logos, badges, player likenesses, or proprietary marks. All templates remain player-free 600x840 opaque SVGs. Visual review and Nik approval are pending; legal review is required before any commercial distribution.",
   "ratingRule": "Include each exact FIFA 17 FUT item with its own overall >= 75. Do not deduplicate by player identity. Families with lower-rated items are represented only by qualifying versions.",
   "assets": [
     {
@@ -20,7 +20,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "FIFA 17 base Common Gold reference: warm pale champagne-gold face, softly shaded gold perimeter, understated horizontal brushed finish, clear portrait/name/stat panel structure. Kept quieter and flatter than Rare Gold."
     },
     {
       "key": "rare-gold",
@@ -36,7 +41,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "FIFA 17 base Rare Gold reference: brighter reflective gold face, deeper metallic edge, fine diagonal foil engraving and stronger highlight contrast. Same base-card structure as Common Gold but visibly more premium."
     },
     {
       "key": "totw",
@@ -52,7 +62,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Near-black In Form treatment with restrained diagonal engraved striping and antique-gold edgework; preserve high contrast and the classic player-card panel structure."
     },
     {
       "key": "toty",
@@ -69,7 +84,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Classic FIFA FUT card silhouette; deep blue field, fine angular crystal facets and gold metallic frame. Distinct from TOTS without changing the overall card system."
+      "designNotes": "Midnight/royal blue with sharp, symmetrical crystal geometry and champagne-gold metallic trim. Geometric and formal; must not borrow TOTS flowing bands.",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     },
     {
       "key": "tots",
@@ -86,7 +105,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Classic FIFA FUT card silhouette; brighter blue field, layered sweeping bands and fine diagonal engraving with gold metallic frame. Distinct from TOTY without botanical or unrelated motifs."
+      "designNotes": "Brighter blue/teal with layered flowing seasonal ribbons and fine diagonal surface engraving. Organic and luminous; distinct from TOTY's angular geometry.",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     },
     {
       "key": "hero",
@@ -103,7 +126,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Separate Hero family template; purple satin bands and restrained metallic edging. Not shared with POTM or POTY."
+      "designNotes": "Deep purple satin field with broad restrained bands and pale metallic trim; distinct from the award variants.",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     },
     {
       "key": "motm",
@@ -119,7 +146,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Orange-red match-award field with angular match-energy shards and warm metallic edgework."
     },
     {
       "key": "futties",
@@ -135,7 +167,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Rose-magenta nominee treatment with a restrained diamond geometry and pale pink metallic trim."
     },
     {
       "key": "record-breaker",
@@ -151,7 +188,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Blue field with red-gold accenting and a radial record-burst composition."
     },
     {
       "key": "pro-player",
@@ -167,7 +209,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Cyan/teal field with fine technical grid pattern and cool metallic trim; separate from campaign cards."
     },
     {
       "key": "otw",
@@ -183,7 +230,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Charcoal/black field with warm gold accents and a rising diagonal split treatment."
     },
     {
       "key": "halloween",
@@ -199,7 +251,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Dark plum/charcoal seasonal field with muted orange geometric web/ray accents; restrained, not cartoonish."
     },
     {
       "key": "movember",
@@ -215,7 +272,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Dark brown/burgundy field with copper trim and fine herringbone engraving."
     },
     {
       "key": "st-patricks",
@@ -231,7 +293,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Deep green field with pale green metallic trim and restrained Celtic-inspired geometric curves; no copied shamrock logo."
     },
     {
       "key": "fut-birthday",
@@ -247,7 +314,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Blue/purple field with rose-pink and gold celebratory confetti accents; controlled and card-like, not party clip-art."
     },
     {
       "key": "togs",
@@ -263,7 +335,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Deep blue field with cool silver trim and a restrained starfield/competition motif."
     },
     {
       "key": "legend",
@@ -279,7 +356,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Warm ivory/champagne field with engraved pale-metal detailing and a dignified antique finish."
     },
     {
       "key": "storymode",
@@ -295,7 +377,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Navy/teal field with a subtle journey/road motif and cool metallic edging."
     },
     {
       "key": "fut-champions",
@@ -311,7 +398,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Deep red/black field with a formal shield geometry and gold reward trim."
     },
     {
       "key": "sbc-reward",
@@ -327,7 +419,12 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending",
+      "designNotes": "Green field with an interlocking geometric pattern and muted metallic trim."
     },
     {
       "key": "international-motm",
@@ -344,7 +441,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Distinct copper-orange globe/orbit motif; separate from domestic MOTM."
+      "designNotes": "Brighter amber/orange field with a radial international-match burst; distinct from the domestic MOTM shard pattern.",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     },
     {
       "key": "tott",
@@ -361,7 +462,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Distinct indigo/cyan stadium-light and tournament-pennant motif; retained separately from TOGS pending archive taxonomy reconciliation."
+      "designNotes": "Blue/indigo tournament field with framed bracket/pennant geometry; keep separate from TOGS until archive taxonomy is reconciled.",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     },
     {
       "key": "futties-winner",
@@ -378,7 +483,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Distinct rose-magenta and gold laurel/award motif; separate from nominee template."
+      "designNotes": "Brighter magenta winner treatment with a stronger gold award crest/crown geometry; distinct from nominee.",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     },
     {
       "key": "potm",
@@ -395,7 +504,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Separate purple award template with fine diagonal engraving; distinct from Hero and POTY."
+      "designNotes": "Deep plum/purple award field with a centered radiating award geometry; provisional family identity pending confirmation of FIFA 17 item taxonomy.",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     },
     {
       "key": "poty",
@@ -412,7 +525,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Separate purple award template with angular layered panels and pale metallic sweep; distinct from Hero and POTM."
+      "designNotes": "Purple/bronze award field with paired engraved laurel arcs; separate provisional design, not a shared Hero/POTM frame. Historical FIFA 17 taxonomy needs verification.",
+      "designVersion": 2,
+      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "owner": "Pack Game project",
+      "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     }
   ],
   "catalogueFamilies": [
@@ -472,9 +589,11 @@
     }
   ],
   "designReviewNotes": [
-    "TOTY is distinguished by a symmetrical centered starburst, sharp radial geometry, midnight navy/royal-blue base, and gold metallic framing.",
-    "TOTS is distinguished by flowing seasonal ribbons, leaf-like forms, stipple texture, and brighter ocean-blue/teal palette.",
-    "Do not reuse the same geometry or composition between TOTY and TOTS even when both use blue.",
-    "Continue checking all remaining campaign templates for distinct silhouettes, borders, textures and pattern language."
+    "All templates were rebuilt around one consistent FIFA 17-era shield/card silhouette and layered metallic frame. The card face is structured into portrait, name-band and lower-stat regions without baking in player data.",
+    "Common Gold and Rare Gold share the same base-item structure but differ in foil brightness, edge finish and surface engraving. Bronze/Silver normal-card designs were the original six-card visual benchmark only; current production pack scope remains Common Gold and Rare Gold.",
+    "TOTY uses sharp centered crystal geometry and midnight navy/champagne gold; TOTS uses brighter blue/teal flowing ribbons and diagonal engraving. Their pattern systems must remain visibly different.",
+    "Special campaign colors and motifs are restrained and integrated into the shared card construction. Avoid unrelated symbols, modern esports effects, excessive ornament, and new card silhouettes.",
+    "Every asset remains player-free. Do not bake portrait, OVR, player name, position, nation, club, crest, face stats or EA marks into these templates.",
+    "All revised assets require actual card-size visual rendering and Nik's review before being marked approved. The SVG source has not been browser-render-tested in this commit."
   ]
 }
