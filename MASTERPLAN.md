@@ -262,3 +262,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Updated the original Ronaldo 99 LW TOTY discovery sample (`futid=117461313`) with player ID 20801 and pinned roster clue metadata. Its six face stats were already captured.
 - TOTY now has detail-level outfield summaries for 10 of the 11 visible archive entries; Neuer is the goalkeeper exception.
 - Current sampled detail total is 19 outfield items: 4 TOTW, 5 TOTS, 10 TOTY. This is not an exhaustive special-card archive count. Combined validation across all 19 remains pending.
+### 2026-12-15 — Stage 2: iMOTM Silver-tier tranche
+- Captured five FIFA 17 iMOTM outfield items from archive page 3: Zambo Anguissa 73, Jordan Morris 72, Darren Mattocks 71, Marcel de Jong 71, Marcos Ureña 70. New file: `data/fifa17/fifarosters-imotm-page3-discovery.json` on Stage 2 branch.
+- iMOTM archive reports 58 rows over three pages. Wider campaign inventory confirmed FUT Birthday 23, TOTT 45, FUTTIES 30, and Movember page (count unknown).
+- Gold and Silver special-card sample coverage now exists; no validated Bronze outfield special item yet. Production catalogue unchanged at 22 records.
