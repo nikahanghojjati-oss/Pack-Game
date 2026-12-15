@@ -80,7 +80,7 @@ def nation_alpha2(nation: str) -> str:
         "Curacao": "CW", "Curaçao": "CW", "Czech Republic": "CZ",
         "DR Congo": "CD", "England": "GB-ENG", "Ivory Coast": "CI",
         "Côte d'Ivoire": "CI", "Korea DPR": "KP", "Korea Republic": "KR",
-        "Kosovo": "XK", "North Macedonia": "MK", "Northern Ireland": "GB-NIR",
+        "Kosovo": "XK", "New Caledonia": "NC", "North Macedonia": "MK", "Northern Ireland": "GB-NIR",
         "Holland": "NL", "Palestine": "PS", "Republic of Ireland": "IE",
         "Russia": "RU", "Scotland": "GB-SCT", "São Tomé & Príncipe": "ST",
         "Taiwan": "TW", "Turkey": "TR", "United States": "US", "Wales": "GB-WLS",
