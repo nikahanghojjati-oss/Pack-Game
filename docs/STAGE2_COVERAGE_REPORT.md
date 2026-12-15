@@ -144,3 +144,8 @@ Current sampled candidate distribution: 28 outfield rows, 19 Gold and 9 Silver (
 Across seven discovery JSON files, 28 candidate outfield records were checked: 28 unique `futid`, six valid 0–99 face stats each, and all player IDs resolve against pinned roster 170002. 24 are detail-page captures; four TOTW17 rows are archive-row-only.
 
 Sampled tiers: 19 Gold, 9 Silver, zero Bronze. Sample campaign split: TOTY 10, TOTW 8, TOTS 5, iMOTM 5. This is not full archive coverage or independent source verification.
+## TOTS page 2 and 30-item validation (2026-12-15)
+
+Opened TOTS archive page 2 (rows 26–50 of 401) and followed four links. Robben (`167781174`) and Kane (`251860366`) were duplicate sightings already recorded in another discovery file; they were not counted twice. Two new detail captures were retained: Icardi 94 ST (`184750775`) and Kroos 94 CM (`100845817`) in `fifarosters-tots-page2-discovery.json`.
+
+Combined sample across eight discovery files: 30 records / 30 unique `futid`; all six face stats valid (integer 0–99); all player IDs resolve in pinned roster 170002. 26 detail-page captures, four archive-row-only. Tiers: 21 Gold, 9 Silver, 0 Bronze. Campaigns: TOTY 10, TOTW 8, TOTS 7, iMOTM 5. Structural validation only; not full archive coverage or independent verification.
