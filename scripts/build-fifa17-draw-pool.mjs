@@ -104,6 +104,8 @@ export function buildDrawPool(catalogue) {
       playerId: String(item.playerId),
       playerName: item.playerName,
       fullName: item.fullName ?? null,
+      fullNameSource: item.fullNameSource ?? null,
+      answerAliases: [...new Set([item.playerName,item.fullName,item.rosterDisplayName].filter(value => typeof value === "string" && value.trim()))],
       playerDisplayName: item.playerDisplayName ?? item.rosterDisplayName ?? null,
       age: item.age ?? null,
       clubName: item.clubName ?? item.rosterClubName ?? null,
