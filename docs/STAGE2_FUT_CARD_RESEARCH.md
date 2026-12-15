@@ -1,0 +1,52 @@
+# Stage 2 — FIFA 17 FUT special-card archive research
+
+**Status: IN PROGRESS — source taxonomy established; initial 18 records are source-transcribed, not independently verified.**  
+**Branch:** `stage2/fut-card-catalogue`  
+**Research snapshot date:** 2026-12-15
+
+## Decision and integrity rules
+
+Stage 2 builds an archive of actual FIFA 17 Ultimate Team player items, not just a list of footballers. Each distinct released item has its own immutable `cardId`. A player can therefore have a regular card, several TOTW in-forms, a TOTY, a TOTS, and campaign/SBC cards without any record overwriting another.
+
+A player identity is linked through the FIFA 17 roster's `playerId`; card-specific position, club, league, nation, rating, six face stats, campaign, platform availability, and release details must come from evidence for that exact item. Do not copy those fields blindly from the base player.
+
+## Evidence reviewed
+
+| Source | What it establishes | Limits |
+|---|---|---|
+| FUTBIN FIFA 17 player database — https://www.futbin.com/17/players | Historical player table exposes exact card version label, rating, position, and PAC/SHO/PAS/DRI/DEF/PHY. Examples include Ronaldo TOTY/TOTS/RB/CMOTM/TIF and Messi TOTY/TOTS/Hero. | Dynamic archive page; table rows must be captured with item-level evidence and date. |
+| WeFUT FIFA 17 database — https://server1.wefut.com/player-database/17 | FIFA 17 archive exposes a Card Type filter and six face-stat fields. The visible type filters include Award Winner, FUT Birthday, FUT Champions Reward, FUTTIES, FUTTIES Winner, Hero, Legend, MOTM, Movember, Non-Rare, Ones to Watch, Premium SBC Reward, Rare, Record Breaker, SBC Reward, St. Patrick's Day, Team of the Season, Team of the Tournaments, Team of the Week, Team of the Year, The Journey Reward, Ultimate Scream, and iMOTM. | Search/filter and item-by-item extraction still required; existence of a filter is not proof of a particular card. |
+| EA — FIFA 17 FUT Birthday, 31 March 2017 — https://www.easports.com/fifa/ultimate-team/news/2017/fut-17-birthday | Officially confirms a 23-player FUT Birthday squad with new item type and three separate Premium SBC items. | Does not by itself supply every player's six stats. |
+| EA — FIFA 17 Movember, 1 November 2016 — https://www.easports.com/fifa/ultimate-team/news/2016/fut-17-movember | Officially confirms a dedicated Movember special-item campaign and named participants. | Individual card stats still need FUT-specific database evidence. |
+| FIFAUTeam — FIFA 17 card categories — https://fifauteam.com/fifa-17-players-cards-guide-colours/ | Historical guide documents FIFA 17 categories and distinctions: TOTW, TOTY, TOTS, POTM/POTY/Hero, MOTM/iMOTM, FUTTIES, Record Breaker, Pro Players, OTW, Halloween, Movember, St Patrick's, FUT Birthday, Group Stage, Legends, FUT Champions, SBC and Journey rewards. | Secondary historical guide; useful for taxonomy and campaign interpretation, not a substitute for exact item records. |
+| kafagy/fifa-FUT-Data FIFA17.csv — https://github.com/kafagy/fifa-FUT-Data/blob/master/FIFA17.csv | 18,327-line historical FUT player export with club, league, position, rating, and six face stats. Repository README says its scripts collect data from Futhead and detailed data from FUTBIN. | No card-version column in the CSV. It is a stat cross-check/discovery source only, not an item catalogue or independent source for version labels. Not imported as authoritative card records. |
+
+## FIFA 17 item taxonomy
+
+The canonical research taxonomy is in `data/fifa17/fut-card-types.json`. It includes regular/rare and non-rare cards as well as special categories so the archive can preserve context, while the game can filter to special items.
+
+Important distinctions:
+- `TOTW` in-forms are separate records; abbreviations such as IF/SIF/TIF/FIF must be resolved to exact historical labels where possible.
+- FUT Birthday squad items and the three Premium SBC items are different items, even for the same player.
+- FUTTIES nominee and winner are separate items; the nominee must not be silently upgraded in place.
+- Team of the Tournaments / Group Stage, MOTM / iMOTM / domestic cup MOTM, Hero / award-winner, and SBC reward subtypes must remain distinguishable.
+- Legends must retain platform restrictions. Pro Player cards are tracked but excluded from the default pool. Concept cards are not released items and are excluded.
+- A campaign's existence is not evidence that a particular footballer received a card in that campaign.
+
+## Initial tranche status correction
+
+`data/fifa17/fut-cards.initial.json` contains 18 records. Their face stats and version labels were initially transcribed from FUTBIN. Because the repository does not yet contain item-level independent corroboration for all 18 records, all 18 have been reclassified as `source-transcribed`. They are not approved as `verified` yet. Existing source links and raw values are preserved.
+
+## Remaining Stage 2 work
+
+1. Capture WeFUT/FUTBIN item-level results by FIFA 17 card type and campaign.
+2. Resolve each item to the canonical roster player ID; record unresolved/ambiguous player links separately.
+3. Record exact card label, campaign, release window/date where supported, platform, overall, displayed position, club/league/nation and all six face stats.
+4. Cross-check every candidate against a second FUT-specific source where available; preserve disagreements rather than silently selecting a value.
+5. Add separate records for every distinct item version, including repeated in-forms and nominee/winner pairs.
+6. Add source-level retrieval metadata and artwork provenance. No downloaded card art is bundled until redistribution rights are clear.
+7. Run catalogue validation and produce a coverage report by card type/campaign and verification status.
+
+## Current honest completion statement
+
+Stage 2 has a researched taxonomy, a source register, and an initial 18-item tranche whose evidence status has been corrected. It is **not complete**: no exhaustive card count or full campaign-by-campaign archive has yet been established. Do not use this initial tranche as a claim of a complete FIFA 17 special-card pool.
