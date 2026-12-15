@@ -625,3 +625,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - **76** single-candidate rows have no exact OVR+position item match (73 have no corresponding playerId record in the FifaRosters archive; 3 have records but neither attribute matches).
 - **44** rows have multiple EA resource candidates and remain ambiguous. **25** have no EA resource candidate and remain unresolved.
 - Added per-row evidence and a summary in `data/fifa17/fifa17-cross-source-discrepancy-review.json`. No item was added, removed, merged, or deduplicated as a result of this comparison.
+
+
+### 2026-12-15 — Stage 2 continuation: campaign map CI and Kagafy triage correction
+- Campaign mapping CI passed in [run 49663020760](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49663020760): all 22 exact source campaign labels map to existing templates; counts reconcile to all 4,044 eligible item versions; key campaign distinctions are protected; Team of the Tournaments maps to TOTT, not TOGS.
+- **Correction to the preliminary Kagafy triage note above:** the first diagnostic pass joined only EA resource IDs to FifaRosters player IDs and reported 232 exact matches. The completed pass also checked whether the EA candidate ID itself was a FifaRosters source item ID, which resolves additional rows. The authoritative final buckets in the discrepancy JSON are: **282 exact EA-resource/item OVR+position pairings; 24 same resource+OVR but different position; 9 same resource+position but different OVR; 21 single-candidate rows with no exact item match; 44 multiple-candidate ambiguous rows; 25 with no EA candidate.** These sum to all 405 Kagafy-unmatched rows.
+- The 282 exact pairings explain the original name-normalized comparison misses; they point to existing item rows and must not create duplicates. The remaining 123 are not exact item-level matches and remain explicitly unresolved/ambiguous rather than being forced into the pool.
