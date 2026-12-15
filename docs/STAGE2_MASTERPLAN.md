@@ -421,3 +421,11 @@ When continuing this project in a new chat:
 - Correct rating tiers: 6 Bronze, 8 Silver, 46 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
 - Added `scripts/audit-fifarosters-discovery.mjs`; it has not yet run under Node.
 - Production catalogue remains 22. No discovery promotion.
+
+
+### 2026-12-15 — Team of the Tournaments detail sample
+- Captured five TOTT page-1 outfield detail records: Ibrahimović 95 ST (`151036180`), Neymar 94 LW (`84076951`), Messi 94 RW (`50489671`), Lewandowski 92 ST (`84074625`), Dybala 91 ST (`218314918`). All five resolve to pinned roster 170002 and have six face stats; source ages are one year above pinned roster ages.
+- TOTT archive reports 45 rows across two pages; 40 remain unextracted. Goalkeepers use a different attribute schema and are excluded from the six-outfield-stat batch.
+- Latest 17-file inventory: 65 unique source IDs; 53 full detail captures, 7 archive-row-only, 5 title/ID-only; 60 six-stat records; 64 roster-linked; 59 with both stats and roster link; no duplicate IDs.
+- Pack Game tiers: 6 Bronze, 8 Silver, 51 Gold. Sample campaigns include TOTT 5 and FUT Birthday 10; see coverage report for full sample split.
+- Production catalogue remains 22; no discovery promotion.
