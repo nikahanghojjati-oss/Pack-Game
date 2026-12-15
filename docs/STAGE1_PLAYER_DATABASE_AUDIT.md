@@ -49,8 +49,8 @@ Tier assignment is based only on the FIFA 17 overall rating, never potential:
 
 | Tier | Overall | Players |
 |---|---:|---:|
-| Bronze | 45–63 | 6,046 |
-| Silver | 64–74 | 9,464 |
+| Bronze | 45–64 | 7,040 |
+| Silver | 65–74 | 8,470 |
 | Gold | 75–99 | 2,087 |
 | Outside playable tiers | Below 45 | 0 |
 | **Total** | | **17,597** |
@@ -95,3 +95,8 @@ node scripts/audit-fifa17-data.mjs \
 - [ ] Independently download and recompute the upstream CSV SHA-256.
 
 The two unchecked items are follow-up verification tasks, not reasons to block building the game against the accepted, versioned snapshot. Any future source refresh must repeat the audit and update the source manifest; do not silently overwrite this snapshot.
+
+
+### Rating-tier boundary correction (2026-12-15)
+
+Nik confirmed the intended Pack Game rule: **64 is Bronze**. The canonical boundaries are Bronze 45–64, Silver 65–74, Gold 75–99. Recalculated directly from all 17,597 overall ratings in pinned roster 170002: Bronze 7,040; Silver 8,470; Gold 2,087. Exactly 994 roster players have an overall of 64; exactly 1,023 have an overall of 65. The previous Bronze 45–63 / Silver 64–74 counts are superseded. The roster snapshot itself is unchanged.
