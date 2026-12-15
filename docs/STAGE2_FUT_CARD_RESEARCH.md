@@ -270,3 +270,12 @@ FifaRosters FUT Birthday archive reports 23 players. Five outfield details captu
 FifaRosters Legends archive reports 76 rows. One detail capture, Marco van Basten 91 ST Icon/Legend (`192181`), is stored in `fifarosters-legends-page1-discovery.json`. The source player ID does not exist in pinned roster 170002. The record is retained for research but quarantined from game use pending a reliable mapping; its page age/nation/league are not approved as game clues.
 
 Across 16 discovery files: 55 unique `futid` values; 43 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 50 records with six integer 0–99 stats; 54 linked to pinned roster; 49 with both full stats and roster link; no duplicate source IDs. Pack Game tiers: 6 Bronze, 8 Silver, 41 Gold. These are sample counts only; production catalogue remains 22.
+
+
+## FUT Birthday sample expanded to ten detail records (2026-12-15)
+
+Five more linked detail records were added: Daniel Sturridge 86 ST (`50503481`), Ashley Cole 86 LB (`50365727`), Antonio Candreva 85 RW (`50504869`), Luis Muriel 84 ST (`84085190`), and Emmanuel Emenike 84 ST (`50531483`). All five resolve to pinned roster 170002 and have six face stats. Four source profile ages are one year higher than pinned roster ages; Emenike's age matches. Total FUT Birthday sample: 10 of 23 archive rows.
+
+Latest 16-file combined inventory: 60 unique source `futid` values, no duplicates; 48 full detail captures, 7 archive-row-only, 5 title/ID-only; 55 six-stat records; 59 roster-linked; 54 with both six stats and roster link. One Legend item (van Basten) remains unlinked. Pack Game rating tiers: 6 Bronze, 8 Silver, 46 Gold. Campaign counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, Legend 1, FUT Birthday 10. Sample only; production catalogue remains 22.
+
+Added `scripts/audit-fifarosters-discovery.mjs` for repeatable source-ID, six-stat, roster-link, and Pack Game tier checks. Execution under Node remains pending.
