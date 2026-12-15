@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 FUT Birthday archive page and linked player detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Five full detail-page FUT Birthday item captures from the first archive page; discovery-only.",
+  "archivePage": "https://www.fifarosters.com/fut-birthday?v=17",
+  "archiveScope": "The archive reports 23 players on a single page. Five outfield item detail pages were accessible and captured. This is a selected sample, not full archive extraction.",
+  "items": [
+    {
+      "futid": "100672972",
+      "playerId": 9676,
+      "playerName": "Samuel Eto'o",
+      "overall": 90,
+      "position": "ST",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 93,
+        "shooting": 89,
+        "passing": 84,
+        "dribbling": 89,
+        "defending": 45,
+        "physical": 80
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 9676,
+        "name": "S. Eto'o",
+        "age": 35,
+        "positions": "ST",
+        "clubId": 46,
+        "nationId": 22
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=100672972&player=9676&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 36,
+        "nation": "Cameroon",
+        "league": "Turkey Süper Lig",
+        "club": "Antalyaspor"
+      },
+      "notes": [
+        "Detail page exposes six face stats and a separate FUT Birthday item ID. Player has multiple distinct FUT 17 versions; retain this futid as its own record.",
+        "FifaRosters profile age 36 differs from pinned roster age 35; use pinned roster metadata for game clues."
+      ]
+    },
+    {
+      "futid": "67222286",
+      "playerId": 113422,
+      "playerName": "David Villa",
+      "overall": 89,
+      "position": "ST",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 87,
+        "shooting": 93,
+        "passing": 83,
+        "dribbling": 89,
+        "defending": 40,
+        "physical": 79
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 113422,
+        "name": "David Villa",
+        "age": 34,
+        "positions": "ST",
+        "clubId": 390,
+        "nationId": 139
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=67222286&player=113422&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 35,
+        "nation": "Spain",
+        "league": "USA Major League Soccer",
+        "club": "New York City FC"
+      },
+      "notes": [
+        "Detail page labels 89 ST FUT Birthday and exposes six face stats.",
+        "FifaRosters profile age 35 differs from pinned roster age 34; use pinned roster metadata for game clues."
+      ]
+    },
+    {
+      "futid": "83935449",
+      "playerId": 49369,
+      "playerName": "Fernando Torres",
+      "overall": 88,
+      "position": "ST",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 89,
+        "shooting": 89,
+        "passing": 78,
+        "dribbling": 88,
+        "defending": 38,
+        "physical": 80
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 49369,
+        "name": "Fernando Torres",
+        "age": 32,
+        "positions": "ST",
+        "clubId": 58,
+        "nationId": 139
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=83935449&player=49369&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 33,
+        "nation": "Spain",
+        "league": "Spain Primera Division",
+        "club": "Atlético de Madrid"
+      },
+      "notes": [
+        "Detail page labels 88 ST FUT Birthday and exposes six face stats.",
+        "FifaRosters profile age 33 differs from pinned roster age 32; use pinned roster metadata for game clues."
+      ]
+    },
+    {
+      "futid": "84066024",
+      "playerId": 179944,
+      "playerName": "David Luiz",
+      "overall": 87,
+      "position": "CB",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 80,
+        "shooting": 73,
+        "passing": 81,
+        "dribbling": 80,
+        "defending": 89,
+        "physical": 86
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 179944,
+        "name": "David Luiz",
+        "age": 29,
+        "positions": "CB",
+        "clubId": 131,
+        "nationId": 19
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84066024&player=179944&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 30,
+        "nation": "Brazil",
+        "league": "England Premier League",
+        "club": "Chelsea"
+      },
+      "notes": [
+        "Detail page labels 87 CB FUT Birthday and exposes six face stats.",
+        "FifaRosters profile age 30 differs from pinned roster age 29; use pinned roster metadata for game clues."
+      ]
+    },
+    {
+      "futid": "50470716",
+      "playerId": 139068,
+      "playerName": "Nani",
+      "overall": 87,
+      "position": "LM",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 90,
+        "shooting": 84,
+        "passing": 85,
+        "dribbling": 90,
+        "defending": 30,
+        "physical": 70
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 139068,
+        "name": "Nani",
+        "age": 29,
+        "positions": "LW,RW,CAM",
+        "clubId": 588,
+        "nationId": 121
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50470716&player=139068&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 30,
+        "nation": "Portugal",
+        "league": "Spain Primera Division",
+        "club": "Valencia CF"
+      },
+      "notes": [
+        "Detail page labels 87 LM FUT Birthday and exposes six face stats; exact item position LM is retained separately from base roster positions.",
+        "FifaRosters profile age 30 differs from pinned roster age 29; use pinned roster metadata for game clues."
+      ]
+    }
+  ],
+  "limitations": [
+    "Five of 23 archive items captured; 18 remain unextracted.",
+    "Archive has at least 23 records on one page; GK item Sirigu uses goalkeeper stats and is outside the six-outfield-stat discovery schema.",
+    "No independent WeFUT/FUTBIN item-level cross-check has been completed for these five items.",
+    "All five records remain discovery-only; no production catalogue promotion."
+  ]
+}
