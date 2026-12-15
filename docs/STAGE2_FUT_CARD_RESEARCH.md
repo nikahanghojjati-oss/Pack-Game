@@ -289,3 +289,10 @@ Added `scripts/audit-fifarosters-discovery.mjs` for repeatable source-ID, six-st
 Captured five TOTT page-1 outfield detail items: Ibrahimović 95 ST (`151036180`), Neymar 94 LW (`84076951`), Messi 94 RW (`50489671`), Lewandowski 92 ST (`84074625`), and Dybala 91 ST (`218314918`). All five player IDs resolve to pinned roster 170002 and all six face stats are recorded. Source profile ages are one year higher than pinned roster ages; use pinned roster clue metadata. The archive reports 45 rows across two pages; 40 remain unextracted. Goalkeeper listings use separate attributes and are outside the current outfield schema. Discovery file: `fifarosters-tott-page1-discovery.json`.
 
 Current 17-file discovery inventory: 65 unique source `futid` values, no duplicates; 53 full detail captures, 7 archive-row-only, 5 title/ID-only; 60 records with six valid stats; 64 roster-linked; 59 with both six stats and roster link. Pack Game tier sample: 6 Bronze, 8 Silver, 51 Gold. Campaign counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, Legend 1, FUT Birthday 10, TOTT 5. These are discovery sample counts only; production catalogue remains 22.
+
+
+## TOTT page 2 captures and latest inventory (2026-12-15)
+
+Added five page-2 detail captures: Aboubakar 86 ST (`84085149`), Giuliano 86 ST (`100848238`), Džeko 86 ST (`84067010`), Mahrez 86 RM (`50536133`), and Varane 86 CB (`50533183`). All five resolve to pinned roster 170002 and have six face stats. Source ages are one year higher than pinned roster ages. TOTT sample is now 10 of 45 rows; 35 remain uncaptured. The page-2 header says “Showing 26–50 of 45 players,” which conflicts with the 45-row archive count; this inconsistency is documented rather than normalized.
+
+Latest 18-file inventory: 70 unique `futid` values, no duplicates; 58 full detail, 7 archive-row-only, 5 title/ID-only; 65 with six valid stats; 69 roster-linked; 64 with both stats and roster link. One Legend record remains unlinked. Pack Game tiers: 6 Bronze, 8 Silver, 56 Gold. Campaign sample counts include TOTT 10 and FUT Birthday 10; see coverage report for full split. Production catalogue remains 22.
