@@ -35,7 +35,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Silver tier under Pack Game rating bands. FifaRosters bio age 21 differs from pinned roster age 20; use pinned roster clue age."
-      ]
+      ],
+      "packGameTier": "Silver"
     },
     {
       "futid": "50557683",
@@ -65,7 +66,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Silver tier under Pack Game rating bands. FifaRosters bio age 22 differs from pinned roster age 21; use pinned roster clue age."
-      ]
+      ],
+      "packGameTier": "Silver"
     },
     {
       "futid": "50538278",
@@ -95,7 +97,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Silver tier under Pack Game rating bands. FifaRosters bio age 26 differs from pinned roster age 25; use pinned roster clue age."
-      ]
+      ],
+      "packGameTier": "Silver"
     },
     {
       "futid": "50496229",
@@ -125,7 +128,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Silver tier under Pack Game rating bands. FifaRosters page position LW differs from pinned roster primary positions LB/LM; retain item position LW for the card and pinned roster position list for player identity."
-      ]
+      ],
+      "packGameTier": "Silver"
     },
     {
       "futid": "67311760",
@@ -155,7 +159,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Silver tier under Pack Game rating bands. FifaRosters bio age 27 differs from pinned roster age 26; use pinned roster clue age."
-      ]
+      ],
+      "packGameTier": "Silver"
     }
   ],
   "limitations": [
