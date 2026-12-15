@@ -1,33 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
-<title id="title">Pack Game Team of the Season — refined FIFA 17-inspired blank card face</title>
-<desc id="desc">Original player-free Team of the Season card background. No player portrait, rating, name, position, nationality, club, badge or statistics are baked in.</desc>
+<title id="title">Pack Game Team of the Season — flowing FIFA 17-era inspired blank card face</title>
+<desc id="desc">Original player-free Team of the Season face. It uses a luminous blue field, flowing layered seasonal ribbons and gold accents, distinct from the angular crystal geometry of the Team of the Year face.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2=".88" y2="1"><stop stop-color="#07508b"/><stop offset=".48" stop-color="#1686bf"/><stop offset="1" stop-color="#06345f"/></linearGradient>
- <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5dc98"/><stop offset=".28" stop-color="#a77e3f"/><stop offset=".55" stop-color="#f5dc98"/><stop offset=".82" stop-color="#a77e3f"/><stop offset="1" stop-color="#f5dc98"/></linearGradient>
- <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5dc98" stop-opacity=".88"/><stop offset=".5" stop-color="#a77e3f" stop-opacity=".55"/><stop offset="1" stop-color="#f5dc98" stop-opacity=".76"/></linearGradient>
- <radialGradient id="portraitGlow" cx=".5" cy=".42" r=".68"><stop stop-color="#f5dc98" stop-opacity=".17"/><stop offset=".7" stop-color="#f5dc98" stop-opacity=".035"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#0879b7"/><stop offset=".34" stop-color="#20a8d4"/><stop offset=".7" stop-color="#07528c"/><stop offset="1" stop-color="#032c58"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".25" stop-color="#c79a4c"/><stop offset=".52" stop-color="#f6d98f"/><stop offset=".78" stop-color="#9d7132"/><stop offset="1" stop-color="#f8dfa0"/></linearGradient>
+ <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#bdeeff" stop-opacity=".08"/><stop offset=".48" stop-color="#e7f9ff" stop-opacity=".34"/><stop offset="1" stop-color="#f4d58d" stop-opacity=".13"/></linearGradient>
+ <linearGradient id="nameplate" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a97934"/><stop offset=".45" stop-color="#f3d58c"/><stop offset="1" stop-color="#9c7137"/></linearGradient>
+ <radialGradient id="portraitGlow" cx=".48" cy=".34" r=".74"><stop stop-color="#dff8ff" stop-opacity=".28"/><stop offset=".62" stop-color="#5ed0ed" stop-opacity=".08"/><stop offset="1" stop-color="#001b3b" stop-opacity=".28"/></radialGradient>
  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
  <clipPath id="clip"><path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z"/></clipPath>
- <pattern id="tex" width="30" height="24" patternUnits="userSpaceOnUse"><path d="M0 12Q7 0 15 12T30 12" fill="none" stroke="#f5dc98" stroke-opacity=".2" stroke-width="1.5"/></pattern>
+ <pattern id="engrave" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M-6 24L24 -6M6 30L30 6" stroke="#d9f4ff" stroke-opacity=".13" stroke-width="1"/></pattern>
 </defs>
-<path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="#000" opacity=".45" filter="url(#shadow)" transform="translate(0 7)"/>
+<path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="#000" opacity=".42" filter="url(#shadow)" transform="translate(0 7)"/>
 <g clip-path="url(#clip)">
  <rect width="600" height="840" fill="url(#bg)"/>
- <rect width="600" height="840" fill="url(#tex)"/>
  <rect width="600" height="840" fill="url(#portraitGlow)"/>
- <g fill="none" stroke="#f5dc98" stroke-opacity=".34"><path d="M35 180Q300 345 565 180M35 220Q300 385 565 220M35 620Q300 455 565 620M35 660Q300 495 565 660" stroke-width="3"/></g>
- <path d="M54 106L92 48H508L546 106V690L300 788L54 690Z" fill="none" stroke="#f5dc98" stroke-opacity=".2" stroke-width="2"/>
- <path d="M76 125H524V508H76Z" fill="none" stroke="#f5dc98" stroke-opacity=".18" stroke-width="1.5"/>
- <path d="M76 520L300 546L524 520V575L300 600L76 575Z" fill="url(#plate)" opacity=".44"/>
- <path d="M76 520L300 546L524 520M76 575L300 600L524 575" fill="none" stroke="#f5dc98" stroke-opacity=".72" stroke-width="2"/>
- <path d="M82 592H518V770L300 798L82 770Z" fill="#000" opacity=".08"/>
- <path d="M92 610H508M92 690H508" stroke="#f5dc98" stroke-opacity=".22" stroke-width="1.5"/>
- <path d="M300 610V770" stroke="#f5dc98" stroke-opacity=".2" stroke-width="1.2"/>
- <path d="M88 48L300 28L512 48M58 700L300 810L542 700" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
- <path d="M50 105L68 72H532L550 105V688L300 798L50 688Z" fill="none" stroke="url(#rim)" stroke-width="10"/>
- <path d="M63 109L79 84H521L537 109V680L300 784L63 680Z" fill="none" stroke="#f5dc98" stroke-opacity=".9" stroke-width="2.5"/>
- <path d="M73 115L87 96H513L527 115V672L300 772L73 672Z" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
- <path d="M44 108L65 65M556 108L535 65M52 687L300 798L548 687" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
- <path d="M80 130H520M80 505H520M80 585H520" stroke="#000" stroke-opacity=".14" stroke-width="1"/>
+ <rect width="600" height="840" fill="url(#engrave)"/>
+ <!-- TOTS identity: broad, flowing seasonal ribbons rather than TOTY's hard crystal facets. -->
+ <path d="M-40 150C95 70 175 88 276 158S454 262 650 130L650 220C468 350 384 300 264 232S92 168 -40 250Z" fill="url(#wave)"/>
+ <path d="M-40 185C100 110 178 130 280 198S456 302 650 172" fill="none" stroke="#dff8ff" stroke-opacity=".55" stroke-width="5"/>
+ <path d="M-40 215C105 145 190 164 288 228S456 330 650 205" fill="none" stroke="url(#gold)" stroke-opacity=".8" stroke-width="3"/>
+ <path d="M-40 570C108 465 198 470 302 535S472 650 650 520L650 625C476 750 386 680 280 620S104 545 -40 660Z" fill="url(#wave)" opacity=".72"/>
+ <path d="M-40 590C105 500 196 510 300 570S472 682 650 555" fill="none" stroke="#dff8ff" stroke-opacity=".4" stroke-width="4"/>
+ <path d="M-40 625C112 535 202 545 308 602S474 715 650 590" fill="none" stroke="url(#gold)" stroke-opacity=".72" stroke-width="2.5"/>
+ <!-- Portrait aperture and central card architecture -->
+ <path d="M75 112Q300 75 525 112V505Q300 535 75 505Z" fill="#00365f" fill-opacity=".12" stroke="#d7f4ff" stroke-opacity=".38" stroke-width="2"/>
+ <path d="M86 125Q300 94 514 125V494Q300 520 86 494Z" fill="none" stroke="url(#gold)" stroke-opacity=".42" stroke-width="2"/>
+ <path d="M76 518Q300 548 524 518V578Q300 610 76 578Z" fill="url(#nameplate)" opacity=".88"/>
+ <path d="M76 518Q300 548 524 518M76 578Q300 610 524 578" fill="none" stroke="#fff0bd" stroke-opacity=".9" stroke-width="2"/>
+ <path d="M82 594Q300 620 518 594V770L300 798L82 770Z" fill="#032b50" fill-opacity=".68"/>
+ <path d="M92 618Q300 642 508 618M92 690H508" stroke="#d9f4ff" stroke-opacity=".34" stroke-width="1.5"/>
+ <path d="M300 620V770" stroke="#d9f4ff" stroke-opacity=".22" stroke-width="1.2"/>
+ <!-- Gold frame and distinctive curved shoulders -->
+ <path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="none" stroke="url(#gold)" stroke-width="11"/>
+ <path d="M112 31H488Q512 31 525 52L554 110V680Q554 705 538 718L300 805L62 718Q46 705 46 680V110L75 52Q88 31 112 31Z" fill="none" stroke="#eaf9ff" stroke-opacity=".72" stroke-width="2"/>
+ <path d="M57 105Q300 66 543 105M57 690Q300 790 543 690" fill="none" stroke="#fff0bd" stroke-opacity=".62" stroke-width="2"/>
+ <path d="M66 115Q300 82 534 115" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.5"/>
 </g>
 </svg>
