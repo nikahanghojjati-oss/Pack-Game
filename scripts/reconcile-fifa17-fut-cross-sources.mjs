@@ -42,7 +42,9 @@ const eligibleMissingDetails=eligibleMissing.map(id=>{
  const first=versions[0]||{};
  return {playerId:id,playerName:first.playerName||null,eligibleItems:versions.map(x=>({sourceItemId:String(x.sourceItemId),overall:x.overall,campaignLabel:x.campaignLabel,sourceColor:x.sourceColor}))};
 });
-const missingByColor={},missingByCampaign={};
+const missingByColor={},missingByCampaign={},eligibleEaMissingByCampaign={};
+const eligibleEaMissing=itemIdMissing.filter(x=>x.fifaVersion===17&&Number(x.overall)>=75);
+for(const x of eligibleEaMissing){const k=x.campaignLabel||"UNRESOLVED";eligibleEaMissingByCampaign[k]=(eligibleEaMissingByCampaign[k]||0)+1;}
 for(const x of itemIdMissing){
  const c=x.sourceColor||"MISSING",f=x.campaignLabel||"UNRESOLVED";
  missingByColor[c]=(missingByColor[c]||0)+1;
@@ -78,6 +80,10 @@ const audit={
  eaItemIdMatchRate:ea?Number((itemIdMatches.length/items.length*100).toFixed(2)):null,
  eaItemIdMissingBySourceColor:missingByColor,
  eaItemIdMissingByCampaign:missingByCampaign,
+ eligible75PlusItemsMissingFromEA:eligibleEaMissing.length,
+ eligible75PlusItemsMissingFromEAByCampaign:eligibleEaMissingByCampaign,
+ eligible75PlusItemsMatchedToEA:ea?eligible.length-eligibleEaMissing.length:null,
+ eligible75PlusEAItemIdMatchRate:ea?Number(((eligible.length-eligibleEaMissing.length)/eligible.length*100).toFixed(2)):null,
  eaItemIdMissingDetails:itemIdMissing.map(x=>({sourceItemId:String(x.sourceItemId),playerId:String(x.playerId),overall:x.overall,sourceColor:x.sourceColor,campaignLabel:x.campaignLabel,name:x.playerName})),
  eaRatingFieldDifferences:ea?ratingDifferences.length:null,
  eaRatingFieldDifferencesBySourceColor:ratingDiffByColor,
