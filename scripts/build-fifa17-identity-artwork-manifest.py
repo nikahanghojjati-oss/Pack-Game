@@ -20,7 +20,7 @@ def main() -> None:
     manifest = {
         "schemaVersion": 1,
         "source": "data/fifa17/fifa17-75plus-draw-pool-candidate.json",
-        "poolPlayerVersions": len(players),
+        "poolPlayerVersions": len(players),\n        "fullRosterPlayers": roster.get("count"),\n        "fullRosterClubCount": len(clubs),\n        "fullRosterNationalityCount": len(nations),
         "assetPolicy": {
             "format": "PNG with transparent background",
             "clubPath": "visual-assets/fifa17-identity/clubs/{slug}.png",
@@ -41,7 +41,7 @@ def main() -> None:
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
-    print(f"Manifest written: {len(clubs)} clubs, {len(nations)} nationalities, {len(players)} player versions.")
+    print(f"Manifest written: {len(clubs)} roster clubs, {len(nations)} roster nationalities, {len(players)} draw-pool player versions.")
 
 if __name__ == "__main__":
     main()
