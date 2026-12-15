@@ -73,6 +73,26 @@ function buildRosterMap(roster,extensions=[]){
       rosterNationName:Number.isInteger(nationId)?roster.nations?.[nationId]??null:null
     });
   }
+  for(const extension of extensions){
+    const id=String(extension.playerId??"");
+    if(!id||map.has(id))continue;
+    map.set(id,{
+      playerId:id,
+      displayName:extension.displayName??extension.playerName??extension.fullName??null,
+      fullName:extension.fullName??null,
+      age:Number.isInteger(extension.age)?extension.age:null,
+      rosterClubId:extension.clubId??null,
+      rosterClubName:extension.clubName??null,
+      rosterLeagueId:extension.leagueId??null,
+      rosterLeagueName:extension.leagueName??null,
+      rosterNationId:extension.nationId??null,
+      rosterNationName:extension.nationName??null,
+      source:"FifaRosters FUT roster extension",
+      sourceName:extension.sourceName??"FifaRosters FIFA 17 player detail",
+      sourceUrl:extension.sourceUrl??null,
+      retrievedAt:extension.retrievedAt??null
+    });
+  }
   return map;
 }
 
