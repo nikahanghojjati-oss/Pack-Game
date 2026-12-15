@@ -531,3 +531,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 - All 13 discrepancy IDs resolve to a candidate record with the item-level OVR, campaign family, position, player ID, face stats, and exact FifaRosters detail URL. The candidate records preserve the item-specific OVR; EA `r` remains a separate secondary field and is not substituted for the item's OVR.
 - This is a traceable source-record join, not a claim that all 13 live pages were independently re-fetched in this session. The remaining gate is to spot-check those linked pages and preserve any live-source changes as explicit exceptions.
 - **Next action:** review the campaign-family inventory and artwork references, ensuring TOTY and TOTS use visibly distinct authentic FIFA 17 structures and that all other 75+ special campaigns have their own historically grounded treatment.
+
+
+### 2026-12-15 — Stage 2 continuation: campaign artwork distinction
+- Added `docs/FIFA17_ARTWORK_REFINEMENT_REVIEW.md` with historical FIFA 17 reference links, a 24-template inventory, rights caveats, and visual acceptance checks.
+- Confirmed from historical campaign imagery that TOTY and TOTS both use blue/gold but have distinct visual identities. The Pack Game templates must differ in geometry and internal composition, not only hue.
+- Refined `visual-assets/fifa17-card-templates/tots.svg` to version 3: luminous cyan/teal-blue, flowing layered seasonal ribbons, curved portrait aperture, and bowed gold nameplate. TOTY remains dark royal/midnight blue with symmetrical crystal geometry and sharp facets.
+- Updated the artwork manifest. The TOTS template is still marked for card-size rendering and Nik approval; no template is being called approved. No third-party images, EA marks, club crests, flags, or player likenesses were copied into the SVG.
+- Reference checks also reinforce separate identities for black/orange Ultimate Scream, charcoal OTW, pink FUTTIES nominee versus gold-trimmed winner, and Movember. See the artwork review for exact source URLs.
+- **Next action:** render and inspect all 24 SVGs at actual card size, then refine any families that remain generic/recolor-only. Continue exact source-label-to-template mapping and the full discrepancy dispositions before approving the 75+ pool.
