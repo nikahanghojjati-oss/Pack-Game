@@ -129,3 +129,19 @@ The populated-preview renderer has been revised on `stage2/text-layout-refinemen
 - The renderer continues to use a generic silhouette and exact candidate-pool item data for QA only. No catalogue, item identity, or draw-pool records are modified.
 
 The next visual QA pass must render all 22 campaign examples and inspect both the contact sheet and full-size cards. If any campaign has poor contrast or overlap, adjust that specific template's text-safe zone or renderer treatment rather than changing the approved overall design direction. This refinement is awaiting its fresh workflow artifact and Nik's review.
+
+
+## FIFA 17 nationality and club identity placement — owner direction, 2026-12-15
+
+Nik requested that nationality and club not appear as a text footer. The populated card must use the original FIFA 17 player-card information rail:
+
+- National flag directly below the player position, rendered as a very small image.
+- Club crest directly below the flag, also very small.
+- Preserve the familiar left-side vertical sequence: overall rating, position, national flag, club crest.
+- Remove the nationality/club text footer entirely.
+
+The populated-preview renderer now resolves the nation to its country flag image and the FIFA 17 club ID to its SoFIFA club crest image. The 22 representative campaign previews must be regenerated and checked for correct assets, scale, alignment and contrast. Icon/Legend items have no domestic club in the source data; their source team ID is retained for the special-item crest slot rather than inventing a club name. If a source image cannot be resolved, fail the preview job rather than silently substitute text or a generic icon.
+
+Asset provenance: flags and club crests are loaded at render time from the SoFIFA image CDN (`cdn.sofifa.net/flags/` and `cdn.sofifa.net/teams/`). They are not embedded in the original-authored blank SVG templates. Their use is limited to preview/QA pending rights review; commercial distribution requires legal review.
+
+This refinement changes presentation only. It does not alter item identities, source IDs, ratings, card-family mapping or the 75+ draw-pool candidate data.
