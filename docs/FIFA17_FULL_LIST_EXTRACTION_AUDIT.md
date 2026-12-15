@@ -6,6 +6,20 @@
 **Artifact:** `fifa17-fut-full-list-extraction` (30-day retention)  
 **Extractor commit:** `147f1ca61e5edbc35e30349331cf7c5cfd92f9e5`
 
+## Current status update (2026-12-15)
+
+This document began as a list-crawl run report. The subsequent full detail crawl, reconciliation and candidate-pool build have now completed:
+
+- 753/753 list pages fetched; 18,805 listing rows parsed.
+- 18,780 unique exact FUT item IDs retained; 25 repeated appearances are reconciled and do not create duplicate catalogue entries.
+- 18,780/18,780 exact item detail pages succeeded, with zero failures and zero missing campaign labels.
+- The canonical reconciled catalogue contains 18,780 distinct item versions.
+- The Gold (OVR 75+) candidate pool contains 4,044 exact item versions, including normal/base and special/reward items. 945 players have multiple eligible versions, all preserved.
+- Owner-confirmed tiers: Bronze 45–64 (5,806), Silver 65–74 (8,930), Gold 75+ (4,044). Rating 64 is Bronze.
+- The pool is automated-validation complete but remains provisional until all 27 card templates pass actual-size visual review and Nik approves the artwork.
+
+The initial extraction tables and limitations below are retained as the original run record; they should not be read as the current outstanding-work list.
+
 ## Crawl result
 
 | Measure | Result |
