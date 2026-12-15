@@ -403,3 +403,12 @@ When continuing this project in a new chat:
 - Recalculated the 49-item discovery sample: 6 Bronze, 8 Silver, 35 Gold. All 49 discovery records now include a derived `packGameTier`; original source `cardLabel` is preserved independently.
 - Updated the player normalizer, player audit script, boundary tests, Stage 1 audit docs and discovery files. Node tests have not yet been executed; do not claim runtime test success.
 - Next: continue Legend/FUT Birthday/TOTT item extraction, preserve non-roster Icon link limitations, and resolve incomplete discovery records.
+
+
+### 2026-12-15 — FUT Birthday and Legends sample expansion
+- Captured five full FUT Birthday detail records (Eto'o, David Villa, Fernando Torres, David Luiz, Nani) from the 23-row archive. All five link to pinned roster 170002 and have six face stats. Their source profile ages are each one year higher than pinned roster ages; use pinned roster clue data.
+- Captured one 91 ST Marco van Basten Icon/Legend detail record from the 76-row Legends archive. It has six stats but its source player ID 192181 does not resolve in pinned roster 170002. Quarantine it from game use until an identity/metadata mapping is justified.
+- Latest 16-file discovery inventory: 55 unique source item IDs; 43 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 50 six-stat records; 54 roster-linked; 49 with both full stats and a roster link; no duplicate IDs.
+- Correct tier sample: 6 Bronze, 8 Silver, 41 Gold using Bronze 45–64, Silver 65–74, Gold 75+.
+- Campaign sample: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, FUT Birthday 5, Legend 1. Sample only.
+- Production catalogue remains 22 records. No new discovery-only records promoted. Stage 2 remains open.
