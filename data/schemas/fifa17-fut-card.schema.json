@@ -339,6 +339,186 @@
           "maximum": 99
         }
       }
+    },
+    "fullName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "playerDisplayName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rosterDisplayName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "age": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "clubName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "leagueName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nationName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rosterClubId": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rosterClubName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rosterLeagueId": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rosterLeagueName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rosterNationId": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "rosterNationName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "itemLookupStatus": {
+      "enum": [
+        "complete",
+        "missing",
+        null
+      ]
+    },
+    "rosterLinkStatus": {
+      "enum": [
+        "linked",
+        "unresolved",
+        null
+      ]
+    },
+    "candidateMatchStatus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "candidateSourceRow": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sourcePage": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "sourcePageRow": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "sourceGlobalRow": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "sourcePageUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "sourcePageSha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceItemUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "sourceColor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "itemKind": {
+      "enum": [
+        "base",
+        "special",
+        "unclassified",
+        null
+      ]
+    },
+    "releaseStatus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceCardClasses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceRowParseStatus": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   }
 }
