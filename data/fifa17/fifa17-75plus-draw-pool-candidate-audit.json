@@ -1,0 +1,5856 @@
+{
+  "generatedAt": "2026-12-15T22:14:22.937Z",
+  "status": "provisional",
+  "productionApproved": false,
+  "pendingManualReview": {
+    "eaIndexStatus": "available",
+    "eligibleItemsMissingFromEA": 517,
+    "eaEligibleItemIdMatchRate": 87.22,
+    "eligibleFifaRostersItemsUnmatchedToKagafy": 448,
+    "kagafyEligibleRowsUnmatched": 405,
+    "pinnedRosterEligiblePlayerIdsMissing": 69,
+    "note": "Secondary-source gaps are retained for review and never used to delete FifaRosters item versions."
+  },
+  "rule": "fifaVersion === 17 && overall >= 75",
+  "crossSourceAuditStatus": "completed-with-review-items",
+  "crossSourceReconciliationStatus": "completed",
+  "pinnedRosterMissingEligiblePlayerIds": 69,
+  "pinnedRosterMissingEligiblePlayerDetails": [
+    {
+      "playerId": "190043",
+      "playerName": "Pelé",
+      "eligibleItems": [
+        {
+          "sourceItemId": "190043",
+          "overall": 95,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "168473",
+      "playerName": "Beckenbauer",
+      "eligibleItems": [
+        {
+          "sourceItemId": "168473",
+          "overall": 93,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "166906",
+      "playerName": "Baresi",
+      "eligibleItems": [
+        {
+          "sourceItemId": "166906",
+          "overall": 92,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1109",
+      "playerName": "Maldini",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1109",
+          "overall": 92,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "192181",
+      "playerName": "van Basten",
+      "eligibleItems": [
+        {
+          "sourceItemId": "192181",
+          "overall": 91,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "191189",
+      "playerName": "Matthäus",
+      "eligibleItems": [
+        {
+          "sourceItemId": "191189",
+          "overall": 91,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "226764",
+      "playerName": "Best",
+      "eligibleItems": [
+        {
+          "sourceItemId": "226764",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "214100",
+      "playerName": "Gullit",
+      "eligibleItems": [
+        {
+          "sourceItemId": "214100",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "191695",
+      "playerName": "Butragueño",
+      "eligibleItems": [
+        {
+          "sourceItemId": "191695",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "190053",
+      "playerName": "Schmeichel",
+      "eligibleItems": [
+        {
+          "sourceItemId": "190053",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "13038",
+      "playerName": "Puyol",
+      "eligibleItems": [
+        {
+          "sourceItemId": "13038",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "10264",
+      "playerName": "van Nistelrooy",
+      "eligibleItems": [
+        {
+          "sourceItemId": "10264",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "5589",
+      "playerName": "Luís Figo",
+      "eligibleItems": [
+        {
+          "sourceItemId": "5589",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "4833",
+      "playerName": "Stoichkov",
+      "eligibleItems": [
+        {
+          "sourceItemId": "4833",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "4000",
+      "playerName": "Bergkamp",
+      "eligibleItems": [
+        {
+          "sourceItemId": "4000",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1088",
+      "playerName": "Nesta",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1088",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1075",
+      "playerName": "Del Piero",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1075",
+          "overall": 90,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "222481",
+      "playerName": "Blanc",
+      "eligibleItems": [
+        {
+          "sourceItemId": "222481",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "222000",
+      "playerName": "Laudrup",
+      "eligibleItems": [
+        {
+          "sourceItemId": "222000",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "214267",
+      "playerName": "Lineker",
+      "eligibleItems": [
+        {
+          "sourceItemId": "214267",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "190044",
+      "playerName": "Moore",
+      "eligibleItems": [
+        {
+          "sourceItemId": "190044",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "166124",
+      "playerName": "Hagi",
+      "eligibleItems": [
+        {
+          "sourceItemId": "166124",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "164000",
+      "playerName": "Weah",
+      "eligibleItems": [
+        {
+          "sourceItemId": "164000",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "161840",
+      "playerName": "Fernando Hierro",
+      "eligibleItems": [
+        {
+          "sourceItemId": "161840",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "51539",
+      "playerName": "van der Sar",
+      "eligibleItems": [
+        {
+          "sourceItemId": "51539",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "6235",
+      "playerName": "Nedvěd",
+      "eligibleItems": [
+        {
+          "sourceItemId": "6235",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1183",
+      "playerName": "Cannavaro",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1183",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1116",
+      "playerName": "Desailly",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1116",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "246",
+      "playerName": "Scholes",
+      "eligibleItems": [
+        {
+          "sourceItemId": "246",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "241",
+      "playerName": "Giggs",
+      "eligibleItems": [
+        {
+          "sourceItemId": "241",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "51",
+      "playerName": "Shearer",
+      "eligibleItems": [
+        {
+          "sourceItemId": "51",
+          "overall": 89,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "222257",
+      "playerName": "Laudrup",
+      "eligibleItems": [
+        {
+          "sourceItemId": "222257",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "214649",
+      "playerName": "Šuker",
+      "eligibleItems": [
+        {
+          "sourceItemId": "214649",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "214098",
+      "playerName": "Rijkaard",
+      "eligibleItems": [
+        {
+          "sourceItemId": "214098",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "13128",
+      "playerName": "Shevchenko",
+      "eligibleItems": [
+        {
+          "sourceItemId": "13128",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "7518",
+      "playerName": "Verón",
+      "eligibleItems": [
+        {
+          "sourceItemId": "7518",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "7289",
+      "playerName": "Ferdinand",
+      "eligibleItems": [
+        {
+          "sourceItemId": "7289",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "5681",
+      "playerName": "Overmars",
+      "eligibleItems": [
+        {
+          "sourceItemId": "5681",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "5680",
+      "playerName": "Kluivert",
+      "eligibleItems": [
+        {
+          "sourceItemId": "5680",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "5673",
+      "playerName": "Litmanen",
+      "eligibleItems": [
+        {
+          "sourceItemId": "5673",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "5419",
+      "playerName": "Owen",
+      "eligibleItems": [
+        {
+          "sourceItemId": "5419",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1605",
+      "playerName": "Pirès",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1605",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1419",
+      "playerName": "Vieira",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1419",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1041",
+      "playerName": "Zanetti",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1041",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1040",
+      "playerName": "Roberto Carlos",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1040",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1025",
+      "playerName": "Rui Costa",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1025",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "805",
+      "playerName": "Lehmann",
+      "eligibleItems": [
+        {
+          "sourceItemId": "805",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "240",
+      "playerName": "Keane",
+      "eligibleItems": [
+        {
+          "sourceItemId": "240",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1",
+      "playerName": "Seaman",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1",
+          "overall": 88,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "215732",
+      "playerName": "Bierhoff",
+      "eligibleItems": [
+        {
+          "sourceItemId": "215732",
+          "overall": 87,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "214101",
+      "playerName": "Paulo Futre",
+      "eligibleItems": [
+        {
+          "sourceItemId": "214101",
+          "overall": 87,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "166120",
+      "playerName": "Brehme",
+      "eligibleItems": [
+        {
+          "sourceItemId": "166120",
+          "overall": 87,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "156353",
+      "playerName": "Hernández",
+      "eligibleItems": [
+        {
+          "sourceItemId": "156353",
+          "overall": 87,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "117106",
+      "playerName": "Pauleta",
+      "eligibleItems": [
+        {
+          "sourceItemId": "117106",
+          "overall": 87,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "195",
+      "playerName": "Fowler",
+      "eligibleItems": [
+        {
+          "sourceItemId": "195",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "244",
+      "playerName": "Neville",
+      "eligibleItems": [
+        {
+          "sourceItemId": "244",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "388",
+      "playerName": "Campbell",
+      "eligibleItems": [
+        {
+          "sourceItemId": "388",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "393",
+      "playerName": "Sheringham",
+      "eligibleItems": [
+        {
+          "sourceItemId": "393",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "1845",
+      "playerName": "Solskjær",
+      "eligibleItems": [
+        {
+          "sourceItemId": "1845",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "5467",
+      "playerName": "Carragher",
+      "eligibleItems": [
+        {
+          "sourceItemId": "5467",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "6975",
+      "playerName": "Ljungberg",
+      "eligibleItems": [
+        {
+          "sourceItemId": "6975",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "7743",
+      "playerName": "Donovan",
+      "eligibleItems": [
+        {
+          "sourceItemId": "7743",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "46747",
+      "playerName": "Lalas",
+      "eligibleItems": [
+        {
+          "sourceItemId": "46747",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "177845",
+      "playerName": "De Boer",
+      "eligibleItems": [
+        {
+          "sourceItemId": "177845",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "215558",
+      "playerName": "Effenberg",
+      "eligibleItems": [
+        {
+          "sourceItemId": "215558",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "222680",
+      "playerName": "Valderrama",
+      "eligibleItems": [
+        {
+          "sourceItemId": "222680",
+          "overall": 86,
+          "campaignLabel": "Icon / Legend",
+          "sourceColor": "legend"
+        }
+      ]
+    },
+    {
+      "playerId": "230666",
+      "playerName": "Gabriel Jesus",
+      "eligibleItems": [
+        {
+          "sourceItemId": "151225610",
+          "overall": 85,
+          "campaignLabel": "Futties Winner",
+          "sourceColor": "futties_winner"
+        },
+        {
+          "sourceItemId": "67339530",
+          "overall": 82,
+          "campaignLabel": "Ones to Watch",
+          "sourceColor": "ones_to_watch"
+        },
+        {
+          "sourceItemId": "84116746",
+          "overall": 82,
+          "campaignLabel": "Team of the Week Gold",
+          "sourceColor": "totw_gold"
+        },
+        {
+          "sourceItemId": "134448394",
+          "overall": 78,
+          "campaignLabel": "Futties",
+          "sourceColor": "pink"
+        },
+        {
+          "sourceItemId": "50562314",
+          "overall": 78,
+          "campaignLabel": "Rare Gold",
+          "sourceColor": "rare_gold"
+        }
+      ]
+    },
+    {
+      "playerId": "208008",
+      "playerName": "Vitinho",
+      "eligibleItems": [
+        {
+          "sourceItemId": "67316872",
+          "overall": 81,
+          "campaignLabel": "Team of the Week Gold",
+          "sourceColor": "totw_gold"
+        }
+      ]
+    },
+    {
+      "playerId": "213051",
+      "playerName": "Elneny",
+      "eligibleItems": [
+        {
+          "sourceItemId": "50544699",
+          "overall": 77,
+          "campaignLabel": "Rare Gold",
+          "sourceColor": "rare_gold"
+        }
+      ]
+    }
+  ],
+  "eligible75PlusItemsMissingFromEA": 517,
+  "eligible75PlusEAItemIdMatchRate": 87.22,
+  "pinnedRosterMissingEligiblePlayerIdsRetained": true,
+  "eaIndexStatus": "available",
+  "eaItemIdMatchRate": 95.84,
+  "eaItemIdsNotFound": 781,
+  "eaRatingFieldDifferencesInformational": 13,
+  "kagafyComparison": {
+    "status": "available",
+    "repository": "kafagy/fifa-FUT-Data",
+    "csvRows": 18326,
+    "csv75PlusRows": 4001,
+    "fifaRosters75PlusItems": 4044,
+    "multisetMatchesByNormalizedSurnameRatingPosition": 3596,
+    "fifaRosters75PlusUnmatched": 448,
+    "kagafy75PlusUnmatched": 405,
+    "unmatchedKagafySamples": [
+      {
+        "name": "Philipp Lahm",
+        "rating": 95,
+        "position": "RB",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Pierre-Emerick Aubame...",
+        "rating": 95,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Steven Gerrard",
+        "rating": 94,
+        "position": "CM",
+        "club": "LA Galaxy",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Frank Lampard",
+        "rating": 94,
+        "position": "CM",
+        "club": "New York City Football Club",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Xabi Alonso",
+        "rating": 94,
+        "position": "CDM",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Neymar",
+        "rating": 92,
+        "position": "LW",
+        "club": "Paris Saint-Germain",
+        "league": "Ligue 1"
+      },
+      {
+        "name": "David Villa",
+        "rating": 92,
+        "position": "ST",
+        "club": "New York City Football Club",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Sebastian Giovinco",
+        "rating": 91,
+        "position": "CF",
+        "club": "Toronto FC",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Michael Bradley",
+        "rating": 90,
+        "position": "CDM",
+        "club": "Toronto FC",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Bastian Schweinsteiger",
+        "rating": 90,
+        "position": "CM",
+        "club": "Chicago Fire Soccer Club",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Dirk Kuyt",
+        "rating": 90,
+        "position": "RW",
+        "club": "Feyenoord",
+        "league": "Eredivisie"
+      },
+      {
+        "name": "Pierre-Emerick Aubame...",
+        "rating": 90,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Pierre-Emerick Aubame...",
+        "rating": 89,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Nemanja Nikolić",
+        "rating": 88,
+        "position": "ST",
+        "club": "Chicago Fire Soccer Club",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Pepe",
+        "rating": 88,
+        "position": "CB",
+        "club": "Beşiktaş JK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Pierre-Emerick Aubame...",
+        "rating": 88,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Pierre-Emerick Aubame...",
+        "rating": 88,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Giovani dos Santos",
+        "rating": 87,
+        "position": "CF",
+        "club": "LA Galaxy",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Diego Valeri",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Portland Timbers",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Ignacio Piatti",
+        "rating": 87,
+        "position": "LM",
+        "club": "Montreal Impact",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Miguel Almirón",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Atlanta United FC",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Kaká",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Orlando City Soccer Club",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "James Rodríguez",
+        "rating": 87,
+        "position": "CAM",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Leonardo Bonucci",
+        "rating": 87,
+        "position": "CB",
+        "club": "Milan",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Tiquinho Soares",
+        "rating": 87,
+        "position": "ST",
+        "club": "FC Porto",
+        "league": "Liga NOS"
+      },
+      {
+        "name": "Pierre-Emerick Aubame...",
+        "rating": 87,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "David Alaba",
+        "rating": 87,
+        "position": "LB",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Ángel Di María",
+        "rating": 87,
+        "position": "RW",
+        "club": "Paris Saint-Germain",
+        "league": "Ligue 1"
+      },
+      {
+        "name": "Ivan Rakitić",
+        "rating": 87,
+        "position": "CM",
+        "club": "FC Barcelona",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Karim Benzema",
+        "rating": 87,
+        "position": "ST",
+        "club": "Real Madrid CF",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "David Silva",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Manchester City",
+        "league": "Premier League"
+      },
+      {
+        "name": "James Rodríguez",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Real Madrid CF",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Mats Hummels",
+        "rating": 87,
+        "position": "CB",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Thomas Müller",
+        "rating": 87,
+        "position": "CF",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Leonardo Bonucci",
+        "rating": 87,
+        "position": "CB",
+        "club": "Juventus",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Arjen Robben",
+        "rating": 87,
+        "position": "RM",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Alexis Sánchez",
+        "rating": 87,
+        "position": "LW",
+        "club": "Arsenal",
+        "league": "Premier League"
+      },
+      {
+        "name": "Sergio Busquets",
+        "rating": 87,
+        "position": "CDM",
+        "club": "FC Barcelona",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Arturo Vidal",
+        "rating": 87,
+        "position": "CM",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Jozy Altidore",
+        "rating": 86,
+        "position": "ST",
+        "club": "Toronto FC",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Jelle Van Damme",
+        "rating": 86,
+        "position": "CB",
+        "club": "LA Galaxy",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Pierre-Emerick Aubame...",
+        "rating": 86,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Gabriel Fernando de J...",
+        "rating": 85,
+        "position": "ST",
+        "club": "Manchester City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Dani Alves",
+        "rating": 85,
+        "position": "RB",
+        "club": "Paris Saint-Germain",
+        "league": "Ligue 1"
+      },
+      {
+        "name": "Alexandre Lacazette",
+        "rating": 85,
+        "position": "ST",
+        "club": "Arsenal",
+        "league": "Premier League"
+      },
+      {
+        "name": "Nemanja Matić",
+        "rating": 84,
+        "position": "CDM",
+        "club": "Manchester United",
+        "league": "Premier League"
+      },
+      {
+        "name": "Douglas Costa",
+        "rating": 84,
+        "position": "LM",
+        "club": "Juventus",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Wayne Rooney",
+        "rating": 84,
+        "position": "CAM",
+        "club": "Everton",
+        "league": "Premier League"
+      },
+      {
+        "name": "Romelu Lukaku",
+        "rating": 84,
+        "position": "ST",
+        "club": "Manchester United",
+        "league": "Premier League"
+      },
+      {
+        "name": "Éver Banega",
+        "rating": 84,
+        "position": "CAM",
+        "club": "Sevilla FC",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Ömer Toprak",
+        "rating": 84,
+        "position": "CB",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Michy Batshuayi",
+        "rating": 84,
+        "position": "ST",
+        "club": "Chelsea",
+        "league": "Premier League"
+      },
+      {
+        "name": "Wesley Sneijder",
+        "rating": 83,
+        "position": "CAM",
+        "club": "OGC Nice",
+        "league": "Ligue 1"
+      },
+      {
+        "name": "Gonzalo Rodríguez",
+        "rating": 83,
+        "position": "CB",
+        "club": "San Lorenzo de Almagro",
+        "league": "Primera División"
+      },
+      {
+        "name": "Nolito",
+        "rating": 83,
+        "position": "LW",
+        "club": "Sevilla FC",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Javier Hernández",
+        "rating": 83,
+        "position": "ST",
+        "club": "West Ham United",
+        "league": "Premier League"
+      },
+      {
+        "name": "Vitolo",
+        "rating": 83,
+        "position": "RM",
+        "club": "UD Las Palmas",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Borja Valero",
+        "rating": 83,
+        "position": "CAM",
+        "club": "Inter",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Ricardo Rodríguez",
+        "rating": 83,
+        "position": "CB",
+        "club": "Milan",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Mateo Musacchio",
+        "rating": 83,
+        "position": "CB",
+        "club": "Milan",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Dele Alli",
+        "rating": 83,
+        "position": "CAM",
+        "club": "Tottenham Hotspur",
+        "league": "Premier League"
+      },
+      {
+        "name": "Gary Medel",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Beşiktaş JK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Giuliano",
+        "rating": 82,
+        "position": "CAM",
+        "club": "Fenerbahçe SK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Simon Kjær",
+        "rating": 82,
+        "position": "CB",
+        "club": "Sevilla FC",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Adil Rami",
+        "rating": 82,
+        "position": "CB",
+        "club": "Olympique de Marseille",
+        "league": "Ligue 1"
+      },
+      {
+        "name": "Lucas Biglia",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Milan",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Marko Arnautović",
+        "rating": 82,
+        "position": "LM",
+        "club": "West Ham United",
+        "league": "Premier League"
+      },
+      {
+        "name": "Morata",
+        "rating": 82,
+        "position": "ST",
+        "club": "Chelsea",
+        "league": "Premier League"
+      },
+      {
+        "name": "Rodolfo Pizarro",
+        "rating": 82,
+        "position": "CM",
+        "club": "Guadalajara",
+        "league": "LIGA Bancomer MX"
+      },
+      {
+        "name": "Sven Bender",
+        "rating": 82,
+        "position": "CB",
+        "club": "Bayer 04 Leverkusen",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Kyle Walker",
+        "rating": 82,
+        "position": "RB",
+        "club": "Manchester City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Andrés Guardado",
+        "rating": 82,
+        "position": "CM",
+        "club": "Real Betis Balompié",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Iborra",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Leicester City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Roque Mesa",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Swansea City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Luiz Gustavo",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Olympique de Marseille",
+        "league": "Ligue 1"
+      },
+      {
+        "name": "Pablo Zabaleta",
+        "rating": 82,
+        "position": "RB",
+        "club": "West Ham United",
+        "league": "Premier League"
+      },
+      {
+        "name": "John Terry",
+        "rating": 82,
+        "position": "CB",
+        "club": "Aston Villa",
+        "league": "EFL Championship"
+      },
+      {
+        "name": "Bernardo Silva",
+        "rating": 82,
+        "position": "RM",
+        "club": "Manchester City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Mohamed Salah",
+        "rating": 82,
+        "position": "RW",
+        "club": "Liverpool",
+        "league": "Premier League"
+      },
+      {
+        "name": "Gabriel Fernando de J...",
+        "rating": 82,
+        "position": "ST",
+        "club": "Manchester City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Gabriel Fernando de J...",
+        "rating": 82,
+        "position": "ST",
+        "club": "Manchester City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Yunus Mallı",
+        "rating": 82,
+        "position": "CAM",
+        "club": "1. FSV Mainz 05",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Negredo",
+        "rating": 81,
+        "position": "ST",
+        "club": "Beşiktaş JK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Nicolas Nkoulou",
+        "rating": 81,
+        "position": "CB",
+        "club": "Torino",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Keisuke Honda",
+        "rating": 81,
+        "position": "RW",
+        "club": "Pachuca",
+        "league": "LIGA Bancomer MX"
+      },
+      {
+        "name": "Jérémy Mathieu",
+        "rating": 81,
+        "position": "CB",
+        "club": "Sporting CP",
+        "league": "Liga NOS"
+      },
+      {
+        "name": "Camacho",
+        "rating": 81,
+        "position": "CDM",
+        "club": "VfL Wolfsburg",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Maxime Gonalons",
+        "rating": 81,
+        "position": "CDM",
+        "club": "Roma",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Deulofeu",
+        "rating": 81,
+        "position": "LW",
+        "club": "FC Barcelona",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Jermain Defoe",
+        "rating": 81,
+        "position": "ST",
+        "club": "Bournemouth",
+        "league": "Premier League"
+      },
+      {
+        "name": "Niklas Süle",
+        "rating": 81,
+        "position": "CB",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Victor Vinícius Coelh...",
+        "rating": 81,
+        "position": "ST",
+        "club": "CSKA Moscow",
+        "league": "Sogaz Russian Football Championship"
+      },
+      {
+        "name": "Kevin Vogt",
+        "rating": 81,
+        "position": "CB",
+        "club": "TSG 1899 Hoffenheim",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Soldado",
+        "rating": 80,
+        "position": "ST",
+        "club": "Fenerbahçe SK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Sofiane Feghouli",
+        "rating": 80,
+        "position": "RW",
+        "club": "Galatasaray SK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Jesús Navas",
+        "rating": 80,
+        "position": "RM",
+        "club": "Sevilla FC",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Jonathan dos Santos",
+        "rating": 80,
+        "position": "CM",
+        "club": "LA Galaxy",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Gaël Clichy",
+        "rating": 80,
+        "position": "LB",
+        "club": "Medipol Başakşehir FK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Kurt Zouma",
+        "rating": 80,
+        "position": "CB",
+        "club": "Stoke City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Lucas Leiva",
+        "rating": 80,
+        "position": "CDM",
+        "club": "Lazio",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Federico Bernardeschi",
+        "rating": 80,
+        "position": "RM",
+        "club": "Juventus",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Borja Bastón",
+        "rating": 80,
+        "position": "ST",
+        "club": "Málaga CF",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Josip Iličić",
+        "rating": 80,
+        "position": "CF",
+        "club": "Atalanta",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Hakan Çalhanoğlu",
+        "rating": 80,
+        "position": "LM",
+        "club": "Milan",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Christian Noboa",
+        "rating": 80,
+        "position": "CM",
+        "club": "Zenit St. Petersburg",
+        "league": "Sogaz Russian Football Championship"
+      },
+      {
+        "name": "Héctor Moreno",
+        "rating": 80,
+        "position": "CB",
+        "club": "Roma",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Lukas Podolski",
+        "rating": 80,
+        "position": "ST",
+        "club": "Vissel Kobe",
+        "league": "Meiji Yasuda J1 League"
+      },
+      {
+        "name": "Davy Klaassen",
+        "rating": 80,
+        "position": "CAM",
+        "club": "Everton",
+        "league": "Premier League"
+      },
+      {
+        "name": "Bruma",
+        "rating": 80,
+        "position": "LM",
+        "club": "RB Leipzig",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Corentin Tolisso",
+        "rating": 80,
+        "position": "CM",
+        "club": "FC Bayern München",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Aurélien Chedjou",
+        "rating": 80,
+        "position": "CB",
+        "club": "Medipol Başakşehir FK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Javi García",
+        "rating": 79,
+        "position": "CDM",
+        "club": "Real Betis Balompié",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Tomás Pina",
+        "rating": 79,
+        "position": "CM",
+        "club": "Deportivo Alavés",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Pedro Santos",
+        "rating": 79,
+        "position": "RM",
+        "club": "Columbus Crew SC",
+        "league": "Major League Soccer"
+      },
+      {
+        "name": "Ryad Boudebouz",
+        "rating": 79,
+        "position": "CAM",
+        "club": "Real Betis Balompié",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Fernando",
+        "rating": 79,
+        "position": "CDM",
+        "club": "Galatasaray SK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Holger Badstuber",
+        "rating": 79,
+        "position": "CB",
+        "club": "VfB Stuttgart",
+        "league": "Bundesliga 2"
+      },
+      {
+        "name": "Jeremain Lens",
+        "rating": 79,
+        "position": "RM",
+        "club": "Beşiktaş JK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Danilo",
+        "rating": 79,
+        "position": "RB",
+        "club": "Manchester City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Aleksandar Kolarov",
+        "rating": 79,
+        "position": "LB",
+        "club": "Roma",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Christophe Jallet",
+        "rating": 79,
+        "position": "RB",
+        "club": "OGC Nice",
+        "league": "Ligue 1"
+      },
+      {
+        "name": "Jetro Willems",
+        "rating": 79,
+        "position": "LB",
+        "club": "Eintracht Frankfurt",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Mariano",
+        "rating": 79,
+        "position": "RB",
+        "club": "Galatasaray SK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Paulo Oliveira",
+        "rating": 79,
+        "position": "CB",
+        "club": "SD Eibar",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Bruno",
+        "rating": 79,
+        "position": "CB",
+        "club": "Getafe CF",
+        "league": "LaLiga 1 I 2 I 3"
+      },
+      {
+        "name": "Matthias Ginter",
+        "rating": 79,
+        "position": "CB",
+        "club": "Borussia Mönchengladbach",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Antonio Rüdiger",
+        "rating": 79,
+        "position": "CB",
+        "club": "Chelsea",
+        "league": "Premier League"
+      },
+      {
+        "name": "Mathieu Bodmer",
+        "rating": 79,
+        "position": "CDM",
+        "club": "Amiens SC",
+        "league": "Domino’s Ligue 2"
+      },
+      {
+        "name": "André Hahn",
+        "rating": 79,
+        "position": "ST",
+        "club": "Hamburger SV",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Sven Kums",
+        "rating": 79,
+        "position": "CM",
+        "club": "RSC Anderlecht",
+        "league": "Belgium Pro League"
+      },
+      {
+        "name": "Håvard Nordtveit",
+        "rating": 79,
+        "position": "CB",
+        "club": "TSG 1899 Hoffenheim",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Klaas-Jan Huntelaar",
+        "rating": 79,
+        "position": "ST",
+        "club": "Ajax",
+        "league": "Eredivisie"
+      },
+      {
+        "name": "Jérémy Ménez",
+        "rating": 79,
+        "position": "ST",
+        "club": "Antalyaspor",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Teófilo Gutiérrez",
+        "rating": 79,
+        "position": "ST",
+        "club": "Junior FC",
+        "league": "Liga Dimayor"
+      },
+      {
+        "name": "Bruno Alves",
+        "rating": 79,
+        "position": "CB",
+        "club": "Rangers FC",
+        "league": "Scottish Premiership"
+      },
+      {
+        "name": "Nicolas Lombaerts",
+        "rating": 79,
+        "position": "CB",
+        "club": "KV Oostende",
+        "league": "Belgium Pro League"
+      },
+      {
+        "name": "John Brooks",
+        "rating": 79,
+        "position": "CB",
+        "club": "VfL Wolfsburg",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Valère Germain",
+        "rating": 79,
+        "position": "ST",
+        "club": "Olympique de Marseille",
+        "league": "Ligue 1"
+      },
+      {
+        "name": "Seydou Doumbia",
+        "rating": 79,
+        "position": "ST",
+        "club": "Sporting CP",
+        "league": "Liga NOS"
+      },
+      {
+        "name": "Mahmoud Dahoud",
+        "rating": 79,
+        "position": "CM",
+        "club": "Borussia Dortmund",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Mathieu Valbuena",
+        "rating": 79,
+        "position": "LW",
+        "club": "Fenerbahçe SK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Jeremain Lens",
+        "rating": 79,
+        "position": "RM",
+        "club": "Sunderland",
+        "league": "Premier League"
+      },
+      {
+        "name": "Gökhan Töre",
+        "rating": 79,
+        "position": "RM",
+        "club": "Beşiktaş JK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Demba Ba",
+        "rating": 79,
+        "position": "ST",
+        "club": "Beşiktaş JK",
+        "league": "Süper Lig"
+      },
+      {
+        "name": "Eric Maxim Choupo-Moting",
+        "rating": 78,
+        "position": "LM",
+        "club": "Stoke City",
+        "league": "Premier League"
+      },
+      {
+        "name": "Xandão",
+        "rating": 78,
+        "position": "CB",
+        "club": "Real Sporting de Gijón",
+        "league": "LaLiga Santander"
+      },
+      {
+        "name": "Marten de Roon",
+        "rating": 78,
+        "position": "CM",
+        "club": "Atalanta",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Paul Verhaegh",
+        "rating": 78,
+        "position": "RB",
+        "club": "VfL Wolfsburg",
+        "league": "Bundesliga"
+      },
+      {
+        "name": "Felipe Caicedo",
+        "rating": 78,
+        "position": "ST",
+        "club": "Lazio",
+        "league": "Calcio A"
+      },
+      {
+        "name": "Davy Pröpper",
+        "rating": 78,
+        "position": "CM",
+        "club": "Brighton & Hove Albion",
+        "league": "EFL Championship"
+      }
+    ],
+    "eaNameRatingUniqueMatchesForKagafyExtras": 336,
+    "eaNameRatingMultipleMatchesForKagafyExtras": 44,
+    "eaNameRatingNoMatchesForKagafyExtras": 25,
+    "eaNameRatingCandidateMatchesForKagafyExtras": [
+      {
+        "kagafyName": "Philipp Lahm",
+        "rating": 95,
+        "position": "RB",
+        "club": "FC Bayern München",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Pierre-Emerick Aubame...",
+        "rating": 95,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Steven Gerrard",
+        "rating": 94,
+        "position": "CM",
+        "club": "LA Galaxy",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Frank Lampard",
+        "rating": 94,
+        "position": "CM",
+        "club": "New York City Football Club",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Xabi Alonso",
+        "rating": 94,
+        "position": "CDM",
+        "club": "FC Bayern München",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Neymar",
+        "rating": 92,
+        "position": "LW",
+        "club": "Paris Saint-Germain",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "190871",
+            "firstName": "Neymar",
+            "lastName": "da Silva Santos Jr.",
+            "cardName": "Neymar",
+            "eaRating": 92,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "David Villa",
+        "rating": 92,
+        "position": "ST",
+        "club": "New York City Football Club",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Sebastian Giovinco",
+        "rating": 91,
+        "position": "CF",
+        "club": "Toronto FC",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Michael Bradley",
+        "rating": 90,
+        "position": "CDM",
+        "club": "Toronto FC",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Bastian Schweinsteiger",
+        "rating": 90,
+        "position": "CM",
+        "club": "Chicago Fire Soccer Club",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Dirk Kuyt",
+        "rating": 90,
+        "position": "RW",
+        "club": "Feyenoord",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Pierre-Emerick Aubame...",
+        "rating": 90,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "151183511",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 90,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Pierre-Emerick Aubame...",
+        "rating": 89,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "117629079",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 89,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "134406295",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 89,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Nemanja Nikolić",
+        "rating": 88,
+        "position": "ST",
+        "club": "Chicago Fire Soccer Club",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Pepe",
+        "rating": 88,
+        "position": "CB",
+        "club": "Beşiktaş JK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "120533",
+            "firstName": "Képler Laveran",
+            "lastName": "Lima Ferreira",
+            "cardName": "Pepe",
+            "eaRating": 88,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Pierre-Emerick Aubame...",
+        "rating": 88,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "candidateCount": 3,
+        "candidates": [
+          {
+            "eaResourceId": "50520215",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 88,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "67297431",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 88,
+            "alreadyInFifaRosters": false
+          },
+          {
+            "eaResourceId": "84074647",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 88,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Pierre-Emerick Aubame...",
+        "rating": 88,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "candidateCount": 3,
+        "candidates": [
+          {
+            "eaResourceId": "50520215",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 88,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "67297431",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 88,
+            "alreadyInFifaRosters": false
+          },
+          {
+            "eaResourceId": "84074647",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 88,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Giovani dos Santos",
+        "rating": 87,
+        "position": "CF",
+        "club": "LA Galaxy",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Diego Valeri",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Portland Timbers",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Ignacio Piatti",
+        "rating": 87,
+        "position": "LM",
+        "club": "Montreal Impact",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Miguel Almirón",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Atlanta United FC",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Kaká",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Orlando City Soccer Club",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "James Rodríguez",
+        "rating": 87,
+        "position": "CAM",
+        "club": "FC Bayern München",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "198710",
+            "firstName": "James",
+            "lastName": "Rodríguez",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Leonardo Bonucci",
+        "rating": 87,
+        "position": "CB",
+        "club": "Milan",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "184344",
+            "firstName": "Leonardo",
+            "lastName": "Bonucci",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Tiquinho Soares",
+        "rating": 87,
+        "position": "ST",
+        "club": "FC Porto",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Pierre-Emerick Aubame...",
+        "rating": 87,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "100851863",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "David Alaba",
+        "rating": 87,
+        "position": "LB",
+        "club": "FC Bayern München",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "197445",
+            "firstName": "David",
+            "lastName": "Alaba",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Ángel Di María",
+        "rating": 87,
+        "position": "RW",
+        "club": "Paris Saint-Germain",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "183898",
+            "firstName": "Ángel",
+            "lastName": "Di María",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Ivan Rakitić",
+        "rating": 87,
+        "position": "CM",
+        "club": "FC Barcelona",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "168651",
+            "firstName": "Ivan",
+            "lastName": "Rakitić",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Karim Benzema",
+        "rating": 87,
+        "position": "ST",
+        "club": "Real Madrid CF",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "165153",
+            "firstName": "Karim",
+            "lastName": "Benzema",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "David Silva",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Manchester City",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "168542",
+            "firstName": "David Josué",
+            "lastName": "Jimenez Silva",
+            "cardName": "David Silva",
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "James Rodríguez",
+        "rating": 87,
+        "position": "CAM",
+        "club": "Real Madrid CF",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "198710",
+            "firstName": "James",
+            "lastName": "Rodríguez",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Mats Hummels",
+        "rating": 87,
+        "position": "CB",
+        "club": "FC Bayern München",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "178603",
+            "firstName": "Mats",
+            "lastName": "Hummels",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Thomas Müller",
+        "rating": 87,
+        "position": "CF",
+        "club": "FC Bayern München",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "189596",
+            "firstName": "Thomas",
+            "lastName": "Müller",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Leonardo Bonucci",
+        "rating": 87,
+        "position": "CB",
+        "club": "Juventus",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "184344",
+            "firstName": "Leonardo",
+            "lastName": "Bonucci",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Arjen Robben",
+        "rating": 87,
+        "position": "RM",
+        "club": "FC Bayern München",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "9014",
+            "firstName": "Arjen",
+            "lastName": "Robben",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Alexis Sánchez",
+        "rating": 87,
+        "position": "LW",
+        "club": "Arsenal",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "184941",
+            "firstName": "Alexis",
+            "lastName": "Sánchez",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Sergio Busquets",
+        "rating": 87,
+        "position": "CDM",
+        "club": "FC Barcelona",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "189511",
+            "firstName": "Sergio",
+            "lastName": "Busquets Burgos",
+            "cardName": "Sergio Busquets",
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Arturo Vidal",
+        "rating": 87,
+        "position": "CM",
+        "club": "FC Bayern München",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "181872",
+            "firstName": "Arturo",
+            "lastName": "Vidal",
+            "cardName": null,
+            "eaRating": 87,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jozy Altidore",
+        "rating": 86,
+        "position": "ST",
+        "club": "Toronto FC",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Jelle Van Damme",
+        "rating": 86,
+        "position": "CB",
+        "club": "LA Galaxy",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Pierre-Emerick Aubame...",
+        "rating": 86,
+        "position": "ST",
+        "club": "Borussia Dortmund",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "188567",
+            "firstName": "Pierre-Emerick",
+            "lastName": "Aubameyang",
+            "cardName": null,
+            "eaRating": 86,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Gabriel Fernando de J...",
+        "rating": 85,
+        "position": "ST",
+        "club": "Manchester City",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Dani Alves",
+        "rating": 85,
+        "position": "RB",
+        "club": "Paris Saint-Germain",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "146530",
+            "firstName": "Daniel",
+            "lastName": "Alves da Silva",
+            "cardName": "Dani Alves",
+            "eaRating": 85,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Alexandre Lacazette",
+        "rating": 85,
+        "position": "ST",
+        "club": "Arsenal",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "193301",
+            "firstName": "Alexandre",
+            "lastName": "Lacazette",
+            "cardName": null,
+            "eaRating": 85,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Nemanja Matić",
+        "rating": 84,
+        "position": "CDM",
+        "club": "Manchester United",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "191202",
+            "firstName": "Nemanja",
+            "lastName": "Matić",
+            "cardName": null,
+            "eaRating": 84,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Douglas Costa",
+        "rating": 84,
+        "position": "LM",
+        "club": "Juventus",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "190483",
+            "firstName": "Douglas",
+            "lastName": "Costa de Souza",
+            "cardName": "Douglas Costa",
+            "eaRating": 84,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Wayne Rooney",
+        "rating": 84,
+        "position": "CAM",
+        "club": "Everton",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "54050",
+            "firstName": "Wayne",
+            "lastName": "Rooney",
+            "cardName": null,
+            "eaRating": 84,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Romelu Lukaku",
+        "rating": 84,
+        "position": "ST",
+        "club": "Manchester United",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "192505",
+            "firstName": "Romelu",
+            "lastName": "Lukaku",
+            "cardName": null,
+            "eaRating": 84,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Éver Banega",
+        "rating": 84,
+        "position": "CAM",
+        "club": "Sevilla FC",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "178562",
+            "firstName": "Éver",
+            "lastName": "Banega",
+            "cardName": null,
+            "eaRating": 84,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Ömer Toprak",
+        "rating": 84,
+        "position": "CB",
+        "club": "Borussia Dortmund",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "185239",
+            "firstName": "Ömer",
+            "lastName": "Toprak",
+            "cardName": null,
+            "eaRating": 84,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Michy Batshuayi",
+        "rating": 84,
+        "position": "ST",
+        "club": "Chelsea",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Wesley Sneijder",
+        "rating": 83,
+        "position": "CAM",
+        "club": "OGC Nice",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "139869",
+            "firstName": "Wesley",
+            "lastName": "Sneijder",
+            "cardName": null,
+            "eaRating": 83,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Gonzalo Rodríguez",
+        "rating": 83,
+        "position": "CB",
+        "club": "San Lorenzo de Almagro",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "142780",
+            "firstName": "Gonzalo",
+            "lastName": "Rodríguez",
+            "cardName": null,
+            "eaRating": 83,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Nolito",
+        "rating": 83,
+        "position": "LW",
+        "club": "Sevilla FC",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "199561",
+            "firstName": "Manuel",
+            "lastName": "Agudo Durán",
+            "cardName": "Nolito",
+            "eaRating": 83,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Javier Hernández",
+        "rating": 83,
+        "position": "ST",
+        "club": "West Ham United",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "178224",
+            "firstName": "Javier",
+            "lastName": "Hernández",
+            "cardName": null,
+            "eaRating": 83,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Vitolo",
+        "rating": 83,
+        "position": "RM",
+        "club": "UD Las Palmas",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50531363",
+            "firstName": "Víctor",
+            "lastName": "Machín Pérez",
+            "cardName": "Vitolo",
+            "eaRating": 83,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Borja Valero",
+        "rating": 83,
+        "position": "CAM",
+        "club": "Inter",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "161956",
+            "firstName": "Borja",
+            "lastName": "Valero Iglesias",
+            "cardName": "Borja Valero",
+            "eaRating": 83,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Ricardo Rodríguez",
+        "rating": 83,
+        "position": "CB",
+        "club": "Milan",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "193352",
+            "firstName": "Ricardo",
+            "lastName": "Rodríguez",
+            "cardName": null,
+            "eaRating": 83,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Mateo Musacchio",
+        "rating": 83,
+        "position": "CB",
+        "club": "Milan",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "186547",
+            "firstName": "Mateo",
+            "lastName": "Musacchio",
+            "cardName": null,
+            "eaRating": 83,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Dele Alli",
+        "rating": 83,
+        "position": "CAM",
+        "club": "Tottenham Hotspur",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "84097197",
+            "firstName": "Dele",
+            "lastName": "Alli",
+            "cardName": null,
+            "eaRating": 83,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Gary Medel",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Beşiktaş JK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50525180",
+            "firstName": "Gary",
+            "lastName": "Medel",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Giuliano",
+        "rating": 82,
+        "position": "CAM",
+        "club": "Fenerbahçe SK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "117625454",
+            "firstName": "Giuliano Victor",
+            "lastName": "de Paula",
+            "cardName": "Giuliano",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Simon Kjær",
+        "rating": 82,
+        "position": "CB",
+        "club": "Sevilla FC",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "179645",
+            "firstName": "Simon",
+            "lastName": "Kjær",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Adil Rami",
+        "rating": 82,
+        "position": "CB",
+        "club": "Olympique de Marseille",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "183280",
+            "firstName": "Adil",
+            "lastName": "Rami",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Lucas Biglia",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Milan",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "158963",
+            "firstName": "Lucas",
+            "lastName": "Biglia",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Marko Arnautović",
+        "rating": 82,
+        "position": "LM",
+        "club": "West Ham United",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "184200",
+            "firstName": "Marko",
+            "lastName": "Arnautović",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Morata",
+        "rating": 82,
+        "position": "ST",
+        "club": "Chelsea",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "201153",
+            "firstName": "Alvaro Borja",
+            "lastName": "Morata Martín",
+            "cardName": "Morata",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "50532801",
+            "firstName": "Alvaro Borja",
+            "lastName": "Morata Martín",
+            "cardName": "Morata",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Rodolfo Pizarro",
+        "rating": 82,
+        "position": "CM",
+        "club": "Guadalajara",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Sven Bender",
+        "rating": 82,
+        "position": "CB",
+        "club": "Bayer 04 Leverkusen",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "177458",
+            "firstName": "Sven",
+            "lastName": "Bender",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Kyle Walker",
+        "rating": 82,
+        "position": "RB",
+        "club": "Manchester City",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "100851673",
+            "firstName": "Kyle",
+            "lastName": "Walker",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Andrés Guardado",
+        "rating": 82,
+        "position": "CM",
+        "club": "Real Betis Balompié",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "171897",
+            "firstName": "Andrés",
+            "lastName": "Guardado",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Iborra",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Leicester City",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "189560",
+            "firstName": "Vicente",
+            "lastName": "Iborra de la Fuente",
+            "cardName": "Iborra",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Roque Mesa",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Swansea City",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50535925",
+            "firstName": "Roque",
+            "lastName": "Mesa Quevedo",
+            "cardName": "Roque Mesa",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Luiz Gustavo",
+        "rating": 82,
+        "position": "CDM",
+        "club": "Olympique de Marseille",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "67294085",
+            "firstName": "Luiz Gustavo",
+            "lastName": "Dias",
+            "cardName": "Luiz Gustavo",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Pablo Zabaleta",
+        "rating": 82,
+        "position": "RB",
+        "club": "West Ham United",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "142784",
+            "firstName": "Pablo",
+            "lastName": "Zabaleta",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "John Terry",
+        "rating": 82,
+        "position": "CB",
+        "club": "Aston Villa",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50345380",
+            "firstName": "John",
+            "lastName": "Terry",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Bernardo Silva",
+        "rating": 82,
+        "position": "RM",
+        "club": "Manchester City",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "151213611",
+            "firstName": "Bernardo Mota",
+            "lastName": "Carvalho e Silva",
+            "cardName": "Bernardo Silva",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Mohamed Salah",
+        "rating": 82,
+        "position": "RW",
+        "club": "Liverpool",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "67318195",
+            "firstName": "Mohamed",
+            "lastName": "Salah",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "151204275",
+            "firstName": "Mohamed",
+            "lastName": "Salah",
+            "cardName": null,
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Gabriel Fernando de J...",
+        "rating": 82,
+        "position": "ST",
+        "club": "Manchester City",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "84116746",
+            "firstName": "Gabriel",
+            "lastName": "Fernando de Jesus",
+            "cardName": "Gabriel Jesus",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "117671178",
+            "firstName": "Gabriel",
+            "lastName": "Fernando de Jesus",
+            "cardName": "Gabriel Jesus",
+            "eaRating": 82,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Gabriel Fernando de J...",
+        "rating": 82,
+        "position": "ST",
+        "club": "Manchester City",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "84116746",
+            "firstName": "Gabriel",
+            "lastName": "Fernando de Jesus",
+            "cardName": "Gabriel Jesus",
+            "eaRating": 82,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "117671178",
+            "firstName": "Gabriel",
+            "lastName": "Fernando de Jesus",
+            "cardName": "Gabriel Jesus",
+            "eaRating": 82,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Yunus Mallı",
+        "rating": 82,
+        "position": "CAM",
+        "club": "1. FSV Mainz 05",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Negredo",
+        "rating": 81,
+        "position": "ST",
+        "club": "Beşiktaş JK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50478087",
+            "firstName": "Álvaro",
+            "lastName": "Negredo Sánchez",
+            "cardName": "Negredo",
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Nicolas Nkoulou",
+        "rating": 81,
+        "position": "CB",
+        "club": "Torino",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "188829",
+            "firstName": "Nicolas",
+            "lastName": "Nkoulou",
+            "cardName": null,
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Keisuke Honda",
+        "rating": 81,
+        "position": "RW",
+        "club": "Pachuca",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "186581",
+            "firstName": "Keisuke",
+            "lastName": "Honda",
+            "cardName": null,
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jérémy Mathieu",
+        "rating": 81,
+        "position": "CB",
+        "club": "Sporting CP",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "112316",
+            "firstName": "Jérémy",
+            "lastName": "Mathieu",
+            "cardName": null,
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Camacho",
+        "rating": 81,
+        "position": "CDM",
+        "club": "VfL Wolfsburg",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "188005",
+            "firstName": "Ignacio",
+            "lastName": "Camacho Barnola",
+            "cardName": "Camacho",
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Maxime Gonalons",
+        "rating": 81,
+        "position": "CDM",
+        "club": "Roma",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "193116",
+            "firstName": "Maxime",
+            "lastName": "Gonalons",
+            "cardName": null,
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Deulofeu",
+        "rating": 81,
+        "position": "LW",
+        "club": "FC Barcelona",
+        "candidateCount": 3,
+        "candidates": [
+          {
+            "eaResourceId": "202477",
+            "firstName": "Gerard",
+            "lastName": "Deulofeu Lázaro",
+            "cardName": "Deulofeu",
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "50534125",
+            "firstName": "Gerard",
+            "lastName": "Deulofeu Lázaro",
+            "cardName": "Deulofeu",
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "67311341",
+            "firstName": "Gerard",
+            "lastName": "Deulofeu Lázaro",
+            "cardName": "Deulofeu",
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jermain Defoe",
+        "rating": 81,
+        "position": "ST",
+        "club": "Bournemouth",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "100713838",
+            "firstName": "Jermain",
+            "lastName": "Defoe",
+            "cardName": null,
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Niklas Süle",
+        "rating": 81,
+        "position": "CB",
+        "club": "FC Bayern München",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "212190",
+            "firstName": "Niklas",
+            "lastName": "Süle",
+            "cardName": null,
+            "eaRating": 81,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Victor Vinícius Coelh...",
+        "rating": 81,
+        "position": "ST",
+        "club": "CSKA Moscow",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Kevin Vogt",
+        "rating": 81,
+        "position": "CB",
+        "club": "TSG 1899 Hoffenheim",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      {
+        "kagafyName": "Soldado",
+        "rating": 80,
+        "position": "ST",
+        "club": "Fenerbahçe SK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "146758",
+            "firstName": "Roberto",
+            "lastName": "Soldado Rillo",
+            "cardName": "Soldado",
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Sofiane Feghouli",
+        "rating": 80,
+        "position": "RW",
+        "club": "Galatasaray SK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "184881",
+            "firstName": "Sofiane",
+            "lastName": "Feghouli",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jesús Navas",
+        "rating": 80,
+        "position": "RM",
+        "club": "Sevilla FC",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "146536",
+            "firstName": "Jesús",
+            "lastName": "Navas González",
+            "cardName": "Jesús Navas",
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jonathan dos Santos",
+        "rating": 80,
+        "position": "CM",
+        "club": "LA Galaxy",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "170370",
+            "firstName": "Jonathan",
+            "lastName": "dos Santos",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Gaël Clichy",
+        "rating": 80,
+        "position": "LB",
+        "club": "Medipol Başakşehir FK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "152554",
+            "firstName": "Gaël",
+            "lastName": "Clichy",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Kurt Zouma",
+        "rating": 80,
+        "position": "CB",
+        "club": "Stoke City",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "204311",
+            "firstName": "Kurt",
+            "lastName": "Zouma",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Lucas Leiva",
+        "rating": 80,
+        "position": "CDM",
+        "club": "Lazio",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "176266",
+            "firstName": "Lucas",
+            "lastName": "Pezzini Leiva",
+            "cardName": "Lucas Leiva",
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Federico Bernardeschi",
+        "rating": 80,
+        "position": "RM",
+        "club": "Juventus",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "84098484",
+            "firstName": "Federico",
+            "lastName": "Bernardeschi",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Borja Bastón",
+        "rating": 80,
+        "position": "ST",
+        "club": "Málaga CF",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "194996",
+            "firstName": "Borja",
+            "lastName": "González Tomás",
+            "cardName": "Borja Bastón",
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Josip Iličić",
+        "rating": 80,
+        "position": "CF",
+        "club": "Atalanta",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "200647",
+            "firstName": "Josip",
+            "lastName": "Iličić",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Hakan Çalhanoğlu",
+        "rating": 80,
+        "position": "LM",
+        "club": "Milan",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "208128",
+            "firstName": "Hakan",
+            "lastName": "Çalhanoğlu",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Christian Noboa",
+        "rating": 80,
+        "position": "CM",
+        "club": "Zenit St. Petersburg",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "187457",
+            "firstName": "Christian",
+            "lastName": "Noboa",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Héctor Moreno",
+        "rating": 80,
+        "position": "CB",
+        "club": "Roma",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "173432",
+            "firstName": "Héctor",
+            "lastName": "Moreno",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Lukas Podolski",
+        "rating": 80,
+        "position": "ST",
+        "club": "Vissel Kobe",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "150516",
+            "firstName": "Lukas",
+            "lastName": "Podolski",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Davy Klaassen",
+        "rating": 80,
+        "position": "CAM",
+        "club": "Everton",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "203483",
+            "firstName": "Davy",
+            "lastName": "Klaassen",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Bruma",
+        "rating": 80,
+        "position": "LM",
+        "club": "RB Leipzig",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "195363",
+            "firstName": "Jeffrey",
+            "lastName": "Bruma",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "50543016",
+            "firstName": "Armindo",
+            "lastName": "Tué Na Bangna",
+            "cardName": "Bruma",
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Corentin Tolisso",
+        "rating": 80,
+        "position": "CM",
+        "club": "FC Bayern München",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50551331",
+            "firstName": "Corentin",
+            "lastName": "Tolisso",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Aurélien Chedjou",
+        "rating": 80,
+        "position": "CB",
+        "club": "Medipol Başakşehir FK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "183284",
+            "firstName": "Aurélien",
+            "lastName": "Chedjou",
+            "cardName": null,
+            "eaRating": 80,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Javi García",
+        "rating": 79,
+        "position": "CDM",
+        "club": "Real Betis Balompié",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "161754",
+            "firstName": "Fran. Javier",
+            "lastName": "García Fernández",
+            "cardName": "Javi García",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Tomás Pina",
+        "rating": 79,
+        "position": "CM",
+        "club": "Deportivo Alavés",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "198368",
+            "firstName": "Tomás",
+            "lastName": "Pina Isla",
+            "cardName": "Tomás Pina",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Pedro Santos",
+        "rating": 79,
+        "position": "RM",
+        "club": "Columbus Crew SC",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50542767",
+            "firstName": "Pedro Miguel",
+            "lastName": "Martins Santos",
+            "cardName": "Pedro Santos",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Ryad Boudebouz",
+        "rating": 79,
+        "position": "CAM",
+        "club": "Real Betis Balompié",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "188388",
+            "firstName": "Ryad",
+            "lastName": "Boudebouz",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Fernando",
+        "rating": 79,
+        "position": "CDM",
+        "club": "Galatasaray SK",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "162131",
+            "firstName": "Fernando Javier",
+            "lastName": "Llorente Torres",
+            "cardName": "Llorente",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "184134",
+            "firstName": "Fernando",
+            "lastName": "Reges",
+            "cardName": "Fernando",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Holger Badstuber",
+        "rating": 79,
+        "position": "CB",
+        "club": "VfB Stuttgart",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "192620",
+            "firstName": "Holger",
+            "lastName": "Badstuber",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "50524268",
+            "firstName": "Holger",
+            "lastName": "Badstuber",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jeremain Lens",
+        "rating": 79,
+        "position": "RM",
+        "club": "Beşiktaş JK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "178416",
+            "firstName": "Jeremain",
+            "lastName": "Lens",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Danilo",
+        "rating": 79,
+        "position": "RB",
+        "club": "Manchester City",
+        "candidateCount": 4,
+        "candidates": [
+          {
+            "eaResourceId": "166072",
+            "firstName": "Danilo",
+            "lastName": "Larangeira",
+            "cardName": "Danilo",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "223517",
+            "firstName": "Danilo Barbosa",
+            "lastName": "da Silva",
+            "cardName": "Danilo",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "50530952",
+            "firstName": "Danilo Luiz",
+            "lastName": "da Silva",
+            "cardName": "Danilo",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "50555165",
+            "firstName": "Danilo Barbosa",
+            "lastName": "da Silva",
+            "cardName": "Danilo",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Aleksandar Kolarov",
+        "rating": 79,
+        "position": "LB",
+        "club": "Roma",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "185103",
+            "firstName": "Aleksandar",
+            "lastName": "Kolarov",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Christophe Jallet",
+        "rating": 79,
+        "position": "RB",
+        "club": "OGC Nice",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "150590",
+            "firstName": "Christophe",
+            "lastName": "Jallet",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jetro Willems",
+        "rating": 79,
+        "position": "LB",
+        "club": "Eintracht Frankfurt",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "205995",
+            "firstName": "Jetro",
+            "lastName": "Willems",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Mariano",
+        "rating": 79,
+        "position": "RB",
+        "club": "Galatasaray SK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "184949",
+            "firstName": "Mariano",
+            "lastName": "Ferreira Filho",
+            "cardName": "Mariano",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Paulo Oliveira",
+        "rating": 79,
+        "position": "CB",
+        "club": "SD Eibar",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "210679",
+            "firstName": "Paulo André",
+            "lastName": "Rodrigues Oliveira",
+            "cardName": "Paulo Oliveira",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Bruno",
+        "rating": 79,
+        "position": "CB",
+        "club": "Getafe CF",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "138110",
+            "firstName": "Bruno Eduardo",
+            "lastName": "Regufe Alves",
+            "cardName": "Bruno Alves",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "200228",
+            "firstName": "Bruno",
+            "lastName": "González Cabrera",
+            "cardName": "Bruno",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Matthias Ginter",
+        "rating": 79,
+        "position": "CB",
+        "club": "Borussia Mönchengladbach",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50539510",
+            "firstName": "Matthias",
+            "lastName": "Ginter",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Antonio Rüdiger",
+        "rating": 79,
+        "position": "CB",
+        "club": "Chelsea",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50537100",
+            "firstName": "Antonio",
+            "lastName": "Rüdiger",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Mathieu Bodmer",
+        "rating": 79,
+        "position": "CDM",
+        "club": "Amiens SC",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "eaResourceId": "51123",
+            "firstName": "Mathieu",
+            "lastName": "Bodmer",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          },
+          {
+            "eaResourceId": "50382771",
+            "firstName": "Mathieu",
+            "lastName": "Bodmer",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "André Hahn",
+        "rating": 79,
+        "position": "ST",
+        "club": "Hamburger SV",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "211862",
+            "firstName": "André",
+            "lastName": "Hahn",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Sven Kums",
+        "rating": 79,
+        "position": "CM",
+        "club": "RSC Anderlecht",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "176009",
+            "firstName": "Sven",
+            "lastName": "Kums",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Håvard Nordtveit",
+        "rating": 79,
+        "position": "CB",
+        "club": "TSG 1899 Hoffenheim",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "182888",
+            "firstName": "Håvard",
+            "lastName": "Nordtveit",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Klaas-Jan Huntelaar",
+        "rating": 79,
+        "position": "ST",
+        "club": "Ajax",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "50480451",
+            "firstName": "Klaas-Jan",
+            "lastName": "Huntelaar",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jérémy Ménez",
+        "rating": 79,
+        "position": "ST",
+        "club": "Antalyaspor",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "160766",
+            "firstName": "Jérémy",
+            "lastName": "Ménez",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Teófilo Gutiérrez",
+        "rating": 79,
+        "position": "ST",
+        "club": "Junior FC",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "196150",
+            "firstName": "Teófilo",
+            "lastName": "Gutiérrez",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Bruno Alves",
+        "rating": 79,
+        "position": "CB",
+        "club": "Rangers FC",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "138110",
+            "firstName": "Bruno Eduardo",
+            "lastName": "Regufe Alves",
+            "cardName": "Bruno Alves",
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Nicolas Lombaerts",
+        "rating": 79,
+        "position": "CB",
+        "club": "KV Oostende",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "163492",
+            "firstName": "Nicolas",
+            "lastName": "Lombaerts",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "John Brooks",
+        "rating": 79,
+        "position": "CB",
+        "club": "VfL Wolfsburg",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "204082",
+            "firstName": "John",
+            "lastName": "Brooks",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Valère Germain",
+        "rating": 79,
+        "position": "ST",
+        "club": "Olympique de Marseille",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "203280",
+            "firstName": "Valère",
+            "lastName": "Germain",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Seydou Doumbia",
+        "rating": 79,
+        "position": "ST",
+        "club": "Sporting CP",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "188428",
+            "firstName": "Seydou",
+            "lastName": "Doumbia",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Mahmoud Dahoud",
+        "rating": 79,
+        "position": "CM",
+        "club": "Borussia Dortmund",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "218339",
+            "firstName": "Mahmoud",
+            "lastName": "Dahoud",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Mathieu Valbuena",
+        "rating": 79,
+        "position": "LW",
+        "club": "Fenerbahçe SK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "177326",
+            "firstName": "Mathieu",
+            "lastName": "Valbuena",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Jeremain Lens",
+        "rating": 79,
+        "position": "RM",
+        "club": "Sunderland",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "178416",
+            "firstName": "Jeremain",
+            "lastName": "Lens",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Gökhan Töre",
+        "rating": 79,
+        "position": "RM",
+        "club": "Beşiktaş JK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "191032",
+            "firstName": "Gökhan",
+            "lastName": "Töre",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Demba Ba",
+        "rating": 79,
+        "position": "ST",
+        "club": "Beşiktaş JK",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "177134",
+            "firstName": "Demba",
+            "lastName": "Ba",
+            "cardName": null,
+            "eaRating": 79,
+            "alreadyInFifaRosters": false
+          }
+        ]
+      },
+      {
+        "kagafyName": "Eric Maxim Choupo-Moting",
+        "rating": 78,
+        "position": "LM",
+        "club": "Stoke City",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "183569",
+            "firstName": "Eric Maxim",
+            "lastName": "Choupo-Moting",
+            "cardName": null,
+            "eaRating": 78,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Xandão",
+        "rating": 78,
+        "position": "CB",
+        "club": "Real Sporting de Gijón",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "190756",
+            "firstName": "Alexandre Luiz",
+            "lastName": "Reame",
+            "cardName": "Xandão",
+            "eaRating": 78,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Marten de Roon",
+        "rating": 78,
+        "position": "CM",
+        "club": "Atalanta",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "208461",
+            "firstName": "Marten",
+            "lastName": "de Roon",
+            "cardName": null,
+            "eaRating": 78,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Paul Verhaegh",
+        "rating": 78,
+        "position": "RB",
+        "club": "VfL Wolfsburg",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "148839",
+            "firstName": "Paul",
+            "lastName": "Verhaegh",
+            "cardName": null,
+            "eaRating": 78,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Felipe Caicedo",
+        "rating": 78,
+        "position": "ST",
+        "club": "Lazio",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "175254",
+            "firstName": "Felipe",
+            "lastName": "Caicedo",
+            "cardName": null,
+            "eaRating": 78,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      },
+      {
+        "kagafyName": "Davy Pröpper",
+        "rating": 78,
+        "position": "CM",
+        "club": "Brighton & Hove Albion",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "eaResourceId": "193158",
+            "firstName": "Davy",
+            "lastName": "Pröpper",
+            "cardName": null,
+            "eaRating": 78,
+            "alreadyInFifaRosters": true
+          }
+        ]
+      }
+    ],
+    "fifaRosters75PlusMatchRate": 88.92,
+    "unmatchedFifaRostersByCampaign": {
+      "Icon / Legend": 66,
+      "Team of the Season Gold": 23,
+      "Team of the Year": 1,
+      "Rare Gold": 99,
+      "Team of the Tournaments": 5,
+      "Team of the Week Gold": 76,
+      "Squad Builder Reward": 3,
+      "Confederation MOTM": 5,
+      "Int'l Man of the Match": 5,
+      "Futties Winner": 2,
+      "Man of the Match": 4,
+      "Hero": 2,
+      "FUT Birthday": 1,
+      "Futties": 4,
+      "Ones to Watch": 3,
+      "Non Rare Gold": 145,
+      "Movember": 1,
+      "Ultimate Scream": 1,
+      "Green Team": 2
+    },
+    "unmatchedFifaRostersSamples": [
+      {
+        "sourceItemId": "190043",
+        "playerId": "190043",
+        "name": "Pelé",
+        "overall": 95,
+        "position": "CF",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "100863685",
+        "playerId": "200389",
+        "name": "Oblak",
+        "overall": 94,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84054028",
+        "playerId": "167948",
+        "name": "Lloris",
+        "overall": 94,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "285380336",
+        "playerId": "167664",
+        "name": "Higuaín",
+        "overall": 98,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "50499143",
+        "playerId": "167495",
+        "name": "Neuer",
+        "overall": 98,
+        "position": "GK",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "67276359",
+        "playerId": "167495",
+        "name": "Neuer",
+        "overall": 97,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "83887259",
+        "playerId": "1179",
+        "name": "Buffon",
+        "overall": 95,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184737943",
+        "playerId": "188567",
+        "name": "Aubameyang",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "67301944",
+        "playerId": "193080",
+        "name": "De Gea",
+        "overall": 95,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "168473",
+        "playerId": "168473",
+        "name": "Beckenbauer",
+        "overall": 93,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "166906",
+        "playerId": "166906",
+        "name": "Baresi",
+        "overall": 92,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1109",
+        "playerId": "1109",
+        "name": "Maldini",
+        "overall": 92,
+        "position": "LB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "167495",
+        "playerId": "167495",
+        "name": "Neuer",
+        "overall": 92,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "100855889",
+        "playerId": "192593",
+        "name": "Subašić",
+        "overall": 91,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "192181",
+        "playerId": "192181",
+        "name": "van Basten",
+        "overall": 91,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "191189",
+        "playerId": "191189",
+        "name": "Matthäus",
+        "overall": 91,
+        "position": "CDM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "151183511",
+        "playerId": "188567",
+        "name": "Aubameyang",
+        "overall": 90,
+        "position": "ST",
+        "campaignLabel": "Team of the Tournaments",
+        "sourceColor": "gotm"
+      },
+      {
+        "sourceItemId": "117671133",
+        "playerId": "230621",
+        "name": "Donnarumma",
+        "overall": 90,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84078528",
+        "playerId": "192448",
+        "name": "ter Stegen",
+        "overall": 90,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84002574",
+        "playerId": "116494",
+        "name": "Carrasso",
+        "overall": 90,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151158531",
+        "playerId": "163587",
+        "name": "Schmeichel",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "67110043",
+        "playerId": "1179",
+        "name": "Buffon",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Team of the Tournaments",
+        "sourceColor": "gotm"
+      },
+      {
+        "sourceItemId": "67309253",
+        "playerId": "200389",
+        "name": "Oblak",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "226764",
+        "playerId": "226764",
+        "name": "Best",
+        "overall": 90,
+        "position": "RW",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "214100",
+        "playerId": "214100",
+        "name": "Gullit",
+        "overall": 90,
+        "position": "CM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "191695",
+        "playerId": "191695",
+        "name": "Butragueño",
+        "overall": 90,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "190053",
+        "playerId": "190053",
+        "name": "Schmeichel",
+        "overall": 90,
+        "position": "GK",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "13038",
+        "playerId": "13038",
+        "name": "Puyol",
+        "overall": 90,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "10264",
+        "playerId": "10264",
+        "name": "van Nistelrooy",
+        "overall": 90,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "5589",
+        "playerId": "5589",
+        "name": "Luís Figo",
+        "overall": 90,
+        "position": "RW",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "4833",
+        "playerId": "4833",
+        "name": "Stoichkov",
+        "overall": 90,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "4000",
+        "playerId": "4000",
+        "name": "Bergkamp",
+        "overall": 90,
+        "position": "CF",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1088",
+        "playerId": "1088",
+        "name": "Nesta",
+        "overall": 90,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1075",
+        "playerId": "1075",
+        "name": "Del Piero",
+        "overall": 90,
+        "position": "CF",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "193080",
+        "playerId": "193080",
+        "name": "De Gea",
+        "overall": 90,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "100818250",
+        "playerId": "154954",
+        "name": "Belenov",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84096337",
+        "playerId": "210257",
+        "name": "Ederson",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "117629079",
+        "playerId": "188567",
+        "name": "Aubameyang",
+        "overall": 89,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50332827",
+        "playerId": "1179",
+        "name": "Buffon",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Squad Builder Reward",
+        "sourceColor": "sbc_base"
+      },
+      {
+        "sourceItemId": "50499596",
+        "playerId": "167948",
+        "name": "Lloris",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "222481",
+        "playerId": "222481",
+        "name": "Blanc",
+        "overall": 89,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "222000",
+        "playerId": "222000",
+        "name": "Laudrup",
+        "overall": 89,
+        "position": "CAM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "214267",
+        "playerId": "214267",
+        "name": "Lineker",
+        "overall": 89,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "190044",
+        "playerId": "190044",
+        "name": "Moore",
+        "overall": 89,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "166124",
+        "playerId": "166124",
+        "name": "Hagi",
+        "overall": 89,
+        "position": "CAM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "164000",
+        "playerId": "164000",
+        "name": "Weah",
+        "overall": 89,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "161840",
+        "playerId": "161840",
+        "name": "Fernando Hierro",
+        "overall": 89,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "51539",
+        "playerId": "51539",
+        "name": "van der Sar",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "6235",
+        "playerId": "6235",
+        "name": "Nedvěd",
+        "overall": 89,
+        "position": "LM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1183",
+        "playerId": "1183",
+        "name": "Cannavaro",
+        "overall": 89,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1116",
+        "playerId": "1116",
+        "name": "Desailly",
+        "overall": 89,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "246",
+        "playerId": "246",
+        "name": "Scholes",
+        "overall": 89,
+        "position": "CM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "241",
+        "playerId": "241",
+        "name": "Giggs",
+        "overall": 89,
+        "position": "LM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "51",
+        "playerId": "51",
+        "name": "Shearer",
+        "overall": 89,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "192119",
+        "playerId": "192119",
+        "name": "Courtois",
+        "overall": 89,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "84062999",
+        "playerId": "176919",
+        "name": "Guzmán",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "50337127",
+        "playerId": "5479",
+        "name": "Casillas",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "50525346",
+        "playerId": "193698",
+        "name": "Baumann",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84074647",
+        "playerId": "188567",
+        "name": "Aubameyang",
+        "overall": 88,
+        "position": "ST",
+        "campaignLabel": "Squad Builder Reward",
+        "sourceColor": "sbc_base"
+      },
+      {
+        "sourceItemId": "50494483",
+        "playerId": "162835",
+        "name": "Handanovič",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50520215",
+        "playerId": "188567",
+        "name": "Aubameyang",
+        "overall": 88,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "222257",
+        "playerId": "222257",
+        "name": "Laudrup",
+        "overall": 88,
+        "position": "CF",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "214649",
+        "playerId": "214649",
+        "name": "Šuker",
+        "overall": 88,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "214098",
+        "playerId": "214098",
+        "name": "Rijkaard",
+        "overall": 88,
+        "position": "CDM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "48940",
+        "playerId": "48940",
+        "name": "Čech",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "13128",
+        "playerId": "13128",
+        "name": "Shevchenko",
+        "overall": 88,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "7518",
+        "playerId": "7518",
+        "name": "Verón",
+        "overall": 88,
+        "position": "CM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "7289",
+        "playerId": "7289",
+        "name": "Ferdinand",
+        "overall": 88,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "5681",
+        "playerId": "5681",
+        "name": "Overmars",
+        "overall": 88,
+        "position": "LM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "134381315",
+        "playerId": "163587",
+        "name": "Schmeichel",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Team of the Tournaments",
+        "sourceColor": "gotm"
+      },
+      {
+        "sourceItemId": "84078643",
+        "playerId": "192563",
+        "name": "Leno",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50532037",
+        "playerId": "200389",
+        "name": "Oblak",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "50505505",
+        "playerId": "173857",
+        "name": "Andújar",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84072178",
+        "playerId": "186098",
+        "name": "Cota",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84079121",
+        "playerId": "193041",
+        "name": "Navas",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "100837839",
+        "playerId": "174543",
+        "name": "Bravo",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Int'l Man of the Match",
+        "sourceColor": "imotm"
+      },
+      {
+        "sourceItemId": "50546232",
+        "playerId": "214584",
+        "name": "Armani",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "5680",
+        "playerId": "5680",
+        "name": "Kluivert",
+        "overall": 88,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "5673",
+        "playerId": "5673",
+        "name": "Litmanen",
+        "overall": 88,
+        "position": "CAM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "5419",
+        "playerId": "5419",
+        "name": "Owen",
+        "overall": 88,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1605",
+        "playerId": "1605",
+        "name": "Pirès",
+        "overall": 88,
+        "position": "LM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1419",
+        "playerId": "1419",
+        "name": "Vieira",
+        "overall": 88,
+        "position": "CM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1041",
+        "playerId": "1041",
+        "name": "Zanetti",
+        "overall": 88,
+        "position": "RB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1040",
+        "playerId": "1040",
+        "name": "Roberto Carlos",
+        "overall": 88,
+        "position": "LB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1025",
+        "playerId": "1025",
+        "name": "Rui Costa",
+        "overall": 88,
+        "position": "CAM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "805",
+        "playerId": "805",
+        "name": "Lehmann",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "240",
+        "playerId": "240",
+        "name": "Keane",
+        "overall": 88,
+        "position": "CM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1",
+        "playerId": "1",
+        "name": "Seaman",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1179",
+        "playerId": "1179",
+        "name": "Buffon",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "167948",
+        "playerId": "167948",
+        "name": "Lloris",
+        "overall": 88,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "50532446",
+        "playerId": "200798",
+        "name": "Marafona",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "50520172",
+        "playerId": "188524",
+        "name": "Babacan",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "67288647",
+        "playerId": "179783",
+        "name": "Fährmann",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "117604099",
+        "playerId": "163587",
+        "name": "Schmeichel",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "100840979",
+        "playerId": "177683",
+        "name": "Sommer",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "50557295",
+        "playerId": "225647",
+        "name": "Campaña",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "100851863",
+        "playerId": "188567",
+        "name": "Aubameyang",
+        "overall": 87,
+        "position": "ST",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "50524211",
+        "playerId": "192563",
+        "name": "Leno",
+        "overall": 87,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "215732",
+        "playerId": "215732",
+        "name": "Bierhoff",
+        "overall": 87,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "214101",
+        "playerId": "214101",
+        "name": "Paulo Futre",
+        "overall": 87,
+        "position": "LW",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "166120",
+        "playerId": "166120",
+        "name": "Brehme",
+        "overall": 87,
+        "position": "LWB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "156353",
+        "playerId": "156353",
+        "name": "Hernández",
+        "overall": 87,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "117106",
+        "playerId": "117106",
+        "name": "Pauleta",
+        "overall": 87,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "50509371",
+        "playerId": "177723",
+        "name": "Fabricio",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "67301457",
+        "playerId": "192593",
+        "name": "Subašić",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "67272451",
+        "playerId": "163587",
+        "name": "Schmeichel",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50506191",
+        "playerId": "174543",
+        "name": "Bravo",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "188567",
+        "playerId": "188567",
+        "name": "Aubameyang",
+        "overall": 86,
+        "position": "ST",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "50482372",
+        "playerId": "150724",
+        "name": "Hart",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "84051660",
+        "playerId": "165580",
+        "name": "Diego Alves",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50510398",
+        "playerId": "178750",
+        "name": "Sergio Asenjo",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "195",
+        "playerId": "195",
+        "name": "Fowler",
+        "overall": 86,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "244",
+        "playerId": "244",
+        "name": "Neville",
+        "overall": 86,
+        "position": "RB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "388",
+        "playerId": "388",
+        "name": "Campbell",
+        "overall": 86,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "393",
+        "playerId": "393",
+        "name": "Sheringham",
+        "overall": 86,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1845",
+        "playerId": "1845",
+        "name": "Solskjær",
+        "overall": 86,
+        "position": "ST",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "5467",
+        "playerId": "5467",
+        "name": "Carragher",
+        "overall": 86,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "6975",
+        "playerId": "6975",
+        "name": "Ljungberg",
+        "overall": 86,
+        "position": "RM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "7743",
+        "playerId": "7743",
+        "name": "Donovan",
+        "overall": 86,
+        "position": "CF",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "46747",
+        "playerId": "46747",
+        "name": "Lalas",
+        "overall": 86,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "67311906",
+        "playerId": "203042",
+        "name": "Butland",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Futties Winner",
+        "sourceColor": "futties_winner"
+      },
+      {
+        "sourceItemId": "177845",
+        "playerId": "177845",
+        "name": "De Boer",
+        "overall": 86,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "192563",
+        "playerId": "192563",
+        "name": "Leno",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "215558",
+        "playerId": "215558",
+        "name": "Effenberg",
+        "overall": 86,
+        "position": "CAM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "222680",
+        "playerId": "222680",
+        "name": "Valderrama",
+        "overall": 86,
+        "position": "CAM",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "84077021",
+        "playerId": "190941",
+        "name": "Hrádecký",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Man of the Match",
+        "sourceColor": "motm"
+      },
+      {
+        "sourceItemId": "50511431",
+        "playerId": "179783",
+        "name": "Fährmann",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Tournaments",
+        "sourceColor": "gotm"
+      },
+      {
+        "sourceItemId": "50524689",
+        "playerId": "193041",
+        "name": "Navas",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Hero",
+        "sourceColor": "purple"
+      },
+      {
+        "sourceItemId": "50509331",
+        "playerId": "177683",
+        "name": "Sommer",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "84049569",
+        "playerId": "163489",
+        "name": "Consigli",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "67276492",
+        "playerId": "167628",
+        "name": "Ruffier",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50499276",
+        "playerId": "167628",
+        "name": "Ruffier",
+        "overall": 86,
+        "position": "GK",
+        "campaignLabel": "Squad Builder Reward",
+        "sourceColor": "sbc_base"
+      },
+      {
+        "sourceItemId": "151225610",
+        "playerId": "230666",
+        "name": "Gabriel Jesus",
+        "overall": 85,
+        "position": "ST",
+        "campaignLabel": "Futties Winner",
+        "sourceColor": "futties_winner"
+      },
+      {
+        "sourceItemId": "67277299",
+        "playerId": "168435",
+        "name": "Sirigu",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "FUT Birthday",
+        "sourceColor": "fut_birthday"
+      },
+      {
+        "sourceItemId": "100878612",
+        "playerId": "215316",
+        "name": "Rulli",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "84028982",
+        "playerId": "142902",
+        "name": "Pyatov",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50495137",
+        "playerId": "163489",
+        "name": "Consigli",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50520591",
+        "playerId": "188943",
+        "name": "Trapp",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "163705",
+        "playerId": "163705",
+        "name": "Mandanda",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "167628",
+        "playerId": "167628",
+        "name": "Ruffier",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "174543",
+        "playerId": "174543",
+        "name": "Bravo",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "50471616",
+        "playerId": "139968",
+        "name": "Enyeama",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "193041",
+        "playerId": "193041",
+        "name": "Navas",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "50524096",
+        "playerId": "192448",
+        "name": "ter Stegen",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "100767685",
+        "playerId": "104389",
+        "name": "Jarstein",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50531130",
+        "playerId": "199482",
+        "name": "Lopes",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "50497228",
+        "playerId": "165580",
+        "name": "Diego Alves",
+        "overall": 85,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50495353",
+        "playerId": "163705",
+        "name": "Mandanda",
+        "overall": 84,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "84064830",
+        "playerId": "178750",
+        "name": "Sergio Asenjo",
+        "overall": 84,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "117587464",
+        "playerId": "146952",
+        "name": "Iván Cuéllar",
+        "overall": 84,
+        "position": "GK",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      }
+    ],
+    "comparisonLimit": "The CSV has no exact FUT item IDs or card-family field. This is a multiset comparison by normalized surname + item OVR + position, useful for coverage review but not proof of exact item-version identity. Do not discard unmatched FifaRosters items based on this comparison."
+  },
+  "sourceCatalogueItems": 18780,
+  "sourceCatalogueDistinctItemIds": 18780,
+  "drawPoolItems": 4044,
+  "distinctPlayers": 2230,
+  "playersWithMultipleEligibleItems": 945,
+  "duplicatePlayerVersionsPreserved": true,
+  "normalBaseItems": 2512,
+  "specialOrRewardItems": 1532,
+  "byCampaign": {
+    "Team of the Year": 11,
+    "Team of the Week Gold": 758,
+    "Icon / Legend": 66,
+    "Team of the Season Gold": 278,
+    "Man of the Match": 43,
+    "Squad Builder Reward": 53,
+    "Team of the Tournaments": 43,
+    "Confederation MOTM": 42,
+    "Record Breaker": 3,
+    "Squad Builder Premium": 4,
+    "Hero": 13,
+    "Award Winner": 18,
+    "Rare Gold": 1036,
+    "Ones to Watch": 46,
+    "Int'l Man of the Match": 42,
+    "Movember": 16,
+    "FUT Birthday": 23,
+    "Ultimate Scream": 20,
+    "Futties Winner": 10,
+    "Futties": 30,
+    "Non Rare Gold": 1476,
+    "Green Team": 13
+  },
+  "bySourceColor": {
+    "toty": 11,
+    "totw_gold": 758,
+    "legend": 66,
+    "tots_gold": 278,
+    "motm": 43,
+    "sbc_base": 53,
+    "gotm": 43,
+    "confederation_champions_motm": 42,
+    "record_breaker": 3,
+    "sbc_premium": 4,
+    "purple": 13,
+    "award_winner": 18,
+    "rare_gold": 1036,
+    "ones_to_watch": 46,
+    "imotm": 42,
+    "movember": 16,
+    "fut_birthday": 23,
+    "halloween": 20,
+    "futties_winner": 10,
+    "pink": 30,
+    "gold": 1476,
+    "st_patricks": 13
+  },
+  "below75Excluded": true,
+  "all75PlusIncluded": true
+}
