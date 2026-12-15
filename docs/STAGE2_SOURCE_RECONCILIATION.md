@@ -60,6 +60,7 @@ The draw-pool builder is in `scripts/build-fifa17-draw-pool.mjs`. It requires a 
 
 ## 6. Tooling added on main
 
+- `data/fifa17/candidates/fifa17-fut-75plus-candidates.csv`: 4,001 rating-qualified candidate rows, retaining source row numbers and original fields; not a production draw pool.
 - `scripts/import-fifa17-fut-candidates.mjs`: imports the Kagafy CSV while preserving source row numbers and clearly marking the rows as candidates without item IDs.
 - `scripts/build-fifa17-draw-pool.mjs`: builds the 75+ pool only from reconciled exact-item catalogue records.
 - `tests/import-fifa17-fut-candidates.test.mjs`: tests tier boundaries, duplicate preservation, missing item IDs, and CSV quoting.
