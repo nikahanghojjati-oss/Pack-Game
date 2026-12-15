@@ -209,8 +209,8 @@ async function main() {
   let conceptCount = 0;
 
   const first = await getPage(BASE+"/futplayerslist.php?pageNum=1&v=17");
-  const totalMatch = first.body.match(/Showing\s+[\d,]+\s*-\s*[\d,]+\s+of\s+([\d,]+)\s+players/i);
-  reportedTotal = totalMatch ? Number(totalMatch[1].replace(/,/g,"")) : null;
+  const totalMatch = stripTags(first.body).match(/([\d,]+)\s*-\s*([\d,]+)\s+of\s+([\d,]+)\s+players/i);
+  reportedTotal = totalMatch ? Number(totalMatch[3].replace(/,/g,"")) : null;
   if (!reportedTotal) throw new Error("Could not read the reported total from page 1.");
   const pageCount = Math.ceil(reportedTotal/25);
   const limit = MAX_PAGES > 0 ? Math.min(MAX_PAGES,pageCount) : pageCount;
@@ -220,7 +220,7 @@ async function main() {
     const fetched = page===1 ? first : await getPage(url);
     const pageHash = sha256(fetched.body);
     const records = parsePlayerBlocks(fetched.body);
-    const pageTotalMatch = fetched.body.match(/Showing\s+([\d,]+)\s*-\s*([\d,]+)\s+of\s+([\d,]+)\s+players/i);
+    const pageTotalMatch = stripTags(fetched.body).match(/([\d,]+)\s*-\s*([\d,]+)\s+of\s+([\d,]+)\s+players/i);
     const pageStart = pageTotalMatch ? Number(pageTotalMatch[1].replace(/,/g,"")) : null;
     const pageEnd = pageTotalMatch ? Number(pageTotalMatch[2].replace(/,/g,"")) : null;
     const pageInfo = {
