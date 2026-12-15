@@ -46,7 +46,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 94,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 94 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "84054028",
@@ -72,7 +75,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 98,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 98 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "50499143",
@@ -98,7 +104,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 97,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 97 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "83887259",
@@ -111,7 +120,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "184737943",
@@ -124,7 +136,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 95,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 95 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "67301944",
@@ -202,7 +217,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 91,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 91 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "192181",
@@ -254,7 +272,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 90,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 90 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "84078528",
@@ -267,7 +288,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 90,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 90 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "84002574",
@@ -280,7 +304,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "151158531",
@@ -293,7 +320,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 89,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 89 OVR and Team of the Week Gold."
     },
     {
       "sourceItemId": "67110043",
@@ -488,7 +518,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "84096337",
@@ -501,7 +534,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 89,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 89 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "117629079",
@@ -748,7 +784,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "50337127",
@@ -761,7 +800,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 88,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 88 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "50525346",
@@ -969,7 +1011,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "84072178",
@@ -982,7 +1027,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 87,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 87 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "84079121",
@@ -995,7 +1043,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 87,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 87 OVR and Team of the Week Gold."
     },
     {
       "sourceItemId": "100837839",
@@ -1008,7 +1059,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "50546232",
@@ -1021,7 +1075,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 87,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 87 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "5680",
@@ -1203,7 +1260,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "50520172",
@@ -1216,7 +1276,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "67288647",
@@ -1229,7 +1292,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 87,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 87 OVR and Team of the Week Gold."
     },
     {
       "sourceItemId": "117604099",
@@ -1372,7 +1438,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 86,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 86 OVR and Team of the Season Gold."
     },
     {
       "sourceItemId": "67301457",
@@ -1437,7 +1506,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 86,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 86 OVR and Team of the Week Gold."
     },
     {
       "sourceItemId": "84051660",
@@ -1593,7 +1665,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 86,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 86 OVR and Futties Winner."
     },
     {
       "sourceItemId": "177845",
@@ -1684,7 +1759,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "50509331",
@@ -1749,7 +1827,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_absent_from_pinned_standard_roster",
       "disposition": "retain_roster_coverage_exception",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 85,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 85 OVR and Futties Winner."
     },
     {
       "sourceItemId": "67277299",
@@ -1970,7 +2051,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "50347902",
@@ -1996,7 +2080,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "50489769",
@@ -2061,7 +2148,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 84,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 84 OVR and Team of the Week Gold."
     },
     {
       "sourceItemId": "24630",
@@ -2178,7 +2268,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "50495235",
@@ -2386,7 +2479,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 83,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 83 OVR and Team of the Week Gold."
     },
     {
       "sourceItemId": "50504371",
@@ -2399,7 +2495,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 83,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 83 OVR and Futties."
     },
     {
       "sourceItemId": "84075023",
@@ -2412,7 +2511,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 83,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 83 OVR and Futties."
     },
     {
       "sourceItemId": "50356278",
@@ -2516,7 +2618,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 83,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 83 OVR and Int'l Man of the Match."
     },
     {
       "sourceItemId": "50436037",
@@ -2815,7 +2920,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "50562269",
@@ -2841,7 +2949,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "203042",
@@ -2919,7 +3030,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 82,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 82 OVR and Futties."
     },
     {
       "sourceItemId": "67324929",
@@ -2971,7 +3085,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 82,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 82 OVR and Int'l Man of the Match."
     },
     {
       "sourceItemId": "50500083",
@@ -3023,7 +3140,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 81,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 81 OVR and Team of the Week Gold."
     },
     {
       "sourceItemId": "50521556",
@@ -3231,7 +3351,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "84072233",
@@ -3296,7 +3419,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "189117",
@@ -3452,7 +3578,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 81,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 81 OVR and Int'l Man of the Match."
     },
     {
       "sourceItemId": "50436956",
@@ -3491,7 +3620,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_absent_from_pinned_standard_roster",
       "disposition": "retain_roster_coverage_exception",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "not_accessible_in_live_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "Exact detail URL and extracted source record retained, but live page could not be opened in this pass."
     },
     {
       "sourceItemId": "67309959",
@@ -3504,7 +3636,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 81,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 81 OVR and Team of the Week Gold."
     },
     {
       "sourceItemId": "67307869",
@@ -3660,7 +3795,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_present_in_pinned_standard_roster",
       "disposition": "retain_pending_independent_item_confirmation",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 80,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 80 OVR and Int'l Man of the Match."
     },
     {
       "sourceItemId": "50524261",
@@ -4050,7 +4188,10 @@
       "eaExactItemIdStatus": "not_found_in_EA_index",
       "pinnedRosterStatus": "player_absent_from_pinned_standard_roster",
       "disposition": "retain_roster_coverage_exception",
-      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool."
+      "rationale": "The Kagafy CSV has no exact FUT item ID or campaign field; this mismatch is not evidence that this FUT item is invalid. Do not remove it from the candidate draw pool.",
+      "liveDetailPageReviewStatus": "opened_item_OVR_and_campaign_confirmed",
+      "liveVerifiedItemOVR": 78,
+      "liveVerificationNote": "Live exact FIFA 17 item detail page title confirmed 78 OVR and Futties."
     },
     {
       "sourceItemId": "135451",
@@ -15048,6 +15189,9 @@
       }
     ],
     "explainedRosterCoverageExceptions": 66,
-    "explanation": "All 66 Icon/Legend rows unmatched by Kagafy have exact item-ID matches in the EA index but their player IDs are absent from the pinned standard roster. This is expected standard-roster-versus-FUT-legend coverage, not a missing FUT item."
+    "explanation": "All 66 Icon/Legend rows unmatched by Kagafy have exact item-ID matches in the EA index but their player IDs are absent from the pinned standard roster. This is expected standard-roster-versus-FUT-legend coverage, not a missing FUT item.",
+    "liveDetailPagesOpenedAndConfirmed": 30,
+    "liveDetailPagesNotAccessible": 17,
+    "liveConfirmedValuesMatchCandidatePool": true
   }
 }
