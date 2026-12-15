@@ -378,5 +378,11 @@
       "name": "FifaRosters FIFA 17 special card archive",
       "url": "https://www.fifarosters.com/special-cards?v=17"
     }
+  ],
+  "designReviewNotes": [
+    "TOTY is distinguished by a symmetrical centered starburst, sharp radial geometry, midnight navy/royal-blue base, and gold metallic framing.",
+    "TOTS is distinguished by flowing seasonal ribbons, leaf-like forms, stipple texture, and brighter ocean-blue/teal palette.",
+    "Do not reuse the same geometry or composition between TOTY and TOTS even when both use blue.",
+    "Continue checking all remaining campaign templates for distinct silhouettes, borders, textures and pattern language."
   ]
 }
