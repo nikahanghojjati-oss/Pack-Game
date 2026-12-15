@@ -260,3 +260,19 @@ The 76-row Legends archive was opened. One first-page detail item was captured: 
 
 ### Latest combined discovery inventory
 Across 16 discovery JSON files there are 55 unique FifaRosters `futid` values, with no duplicates: 43 full detail captures, 7 archive-row-only records, and 5 title/item-ID-only records. Fifty records have six integer 0–99 face stats; 54 player IDs resolve to pinned roster 170002; 49 records have both complete six-stat data and a resolved roster link. The Legend sample is the single unlinked record. Campaign sample counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, FUT Birthday 5, Legend 1. Pack Game rating tiers using Bronze 45–64 / Silver 65–74 / Gold 75+: 6 Bronze, 8 Silver, 41 Gold. These are sample counts, not archive totals. Production catalogue remains 22 records, unchanged.
+
+
+## FUT Birthday expanded to ten captures and inventory recheck (2026-12-15)
+
+Five more FUT Birthday detail records were captured from the same 23-row archive and appended to `data/fifa17/fifarosters-fut-birthday-page1-discovery.json`:
+- Daniel Sturridge — 86 ST (`50503481`)
+- Ashley Cole — 86 LB (`50365727`)
+- Antonio Candreva — 85 RW (`50504869`)
+- Luis Muriel — 84 ST (`84085190`)
+- Emmanuel Emenike — 84 ST (`50531483`)
+
+All five player IDs resolve against pinned roster 170002 and each item has six face stats. Sturridge, Cole, Candreva and Muriel have FifaRosters profile ages one year higher than pinned roster; Emenike's age matches. Continue using pinned roster metadata for clue fields. FUT Birthday extraction now covers 10 of 23 rows; 13 remain.
+
+A fresh structural recheck across 16 discovery files reports **60 unique source `futid` values** and no duplicates: 48 full detail captures, 7 archive-row-only captures, and 5 title/item-ID-only captures. Fifty-five have six integer 0–99 face stats; 59 player IDs resolve against roster 170002; 54 have both complete six-stat data and a roster link. The single unlinked item is Marco van Basten's Legend card (`192181`). Correct Pack Game tiers are **6 Bronze, 8 Silver, 46 Gold** (Bronze 45–64, Silver 65–74, Gold 75+). Campaign sample counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, Legend 1, FUT Birthday 10. These are discovery sample counts only. Production catalogue remains 22.
+
+Added repeatable validator `scripts/audit-fifarosters-discovery.mjs`; it checks source-ID uniqueness, rating/tier consistency, six-stat payloads, roster links, and produces a status/campaign summary. It has not yet been executed under Node.
