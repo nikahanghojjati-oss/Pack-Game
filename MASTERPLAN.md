@@ -638,3 +638,10 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The validator now requires the candidate ID set to equal that computed source set exactly (no missing/extra FUT versions) and checks every candidate's player ID, OVR, position, campaign label, detail URL, and position-specific stats against its exact archived source record.
 - The CI workflow now reruns if the source archive changes. This closes a prior weakness where the candidate audit's own `all75PlusIncluded` boolean was trusted without independently recalculating the source set.
 - A fresh CI run is pending; the earlier pool CI pass did not include this stronger exact-source equality check.
+
+
+### 2026-12-15 — Stage 2 continuation: exact-source pool equality CI passed
+- The strengthened exact-source pool validator passed in [run 49663333535](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49663333535).
+- It independently recalculated the eligible set from all 18,780 archived FUT item details and proved the candidate contains **exactly the 4,044 source item IDs rated 75+**—zero missing and zero extra IDs.
+- It also compared every candidate's player ID, OVR, position, campaign, detail URL and stats against its exact archived source record. All passed. The 945 multi-version players remain represented without player-level deduplication.
+- This is a stronger completeness result than the prior audit-boolean check. The candidate remains provisional because visual acceptance and the final 123 Kagafy rows without exact item-level pairings are still open.
