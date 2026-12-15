@@ -56,7 +56,7 @@ Every distinct released FIFA 17 FUT item with its own overall rating **75 or hig
 - items below 75 remain in the catalogue but not in the draw;
 - concepts and unreleased placeholders are not released FUT items.
 
-The draw-pool builder is in `scripts/build-fifa17-draw-pool.mjs`. It requires a reconciled `sourceItemId` for every eligible item and fails on duplicate source item IDs instead of silently merging them. It is deliberately not run against the 22-record starter tranche because that tranche is incomplete and does not yet carry a verified source item ID on every item.
+The draw-pool builder is in `scripts/build-fifa17-draw-pool.mjs`. It requires an exact `sourceItemId` and source provenance for every released catalogue item, and fails on duplicate source item IDs instead of silently merging them. It is deliberately not run against the 22-record starter tranche because that tranche is incomplete and does not yet carry a verified source item ID on every item.
 
 ## 6. Tooling added on main
 
