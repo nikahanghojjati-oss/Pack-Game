@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "status": "expanded FIFA 17 item taxonomy with separately represented campaign families; not a claim of complete item coverage",
+  "cardTypes": [
+    {
+      "type": "Award Winner",
+      "subtypes": [
+        "Award Winner"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Preserve this exact source label; do not infer POTM/POTY from card colour."
+    },
+    {
+      "type": "Concept",
+      "subtypes": [
+        "Concept"
+      ],
+      "special": false,
+      "includeInPlayerPool": false,
+      "notes": "Not a released FUT item; exclude from catalogue and draw pool."
+    },
+    {
+      "type": "Confederation MOTM",
+      "subtypes": [
+        "CMOTM",
+        "Confederation MOTM"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Distinct from domestic MOTM and International MOTM."
+    },
+    {
+      "type": "FUT Birthday",
+      "subtypes": [
+        "FUT Birthday"
+      ],
+      "special": true,
+      "includeInPlayerPool": true
+    },
+    {
+      "type": "FUT Champions Reward",
+      "subtypes": [
+        "FUT Champions Bronze",
+        "FUT Champions Silver",
+        "FUT Champions Gold",
+        "FUT Champions Reward"
+      ],
+      "special": true,
+      "includeInPlayerPool": true
+    },
+    {
+      "type": "FUTTIES Nominee",
+      "subtypes": [
+        "FUTTIES",
+        "FUTTIES Nominee"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "FifaRosters generic FUTTIES label is treated as nominee; keep winner items separate."
+    },
+    {
+      "type": "FUTTIES Winner",
+      "subtypes": [
+        "FUTTIES Winner"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Distinct winner version; never overwrite or deduplicate against nominee."
+    },
+    {
+      "type": "Halloween",
+      "subtypes": [
+        "Halloween",
+        "Ultimate Scream"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Use exact FIFA 17-era label from item-level evidence."
+    },
+    {
+      "type": "Hero",
+      "subtypes": [
+        "Hero"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Do not merge with Award Winner, POTM or POTY."
+    },
+    {
+      "type": "International MOTM",
+      "subtypes": [
+        "iMOTM",
+        "International MOTM",
+        "Int'l Man of the Match"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Keep distinct from domestic/generic MOTM and Confederation MOTM."
+    },
+    {
+      "type": "Legend",
+      "subtypes": [
+        "Legend"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "FIFA 17 Legends were platform-specific; preserve platform availability metadata."
+    },
+    {
+      "type": "Man of the Match",
+      "subtypes": [
+        "MOTM"
+      ],
+      "special": true,
+      "includeInPlayerPool": true
+    },
+    {
+      "type": "Movember",
+      "subtypes": [
+        "Movember"
+      ],
+      "special": true,
+      "includeInPlayerPool": true
+    },
+    {
+      "type": "Ones to Watch",
+      "subtypes": [
+        "OTW"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Capture the FIFA 17 item version as released; do not use later dynamic ratings."
+    },
+    {
+      "type": "POTM",
+      "subtypes": [
+        "POTM",
+        "Player of the Month"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Separate campaign/item family; requires exact item-level evidence."
+    },
+    {
+      "type": "POTY",
+      "subtypes": [
+        "POTY",
+        "Player of the Year",
+        "Player of the Season"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Separate from Hero and POTM; preserve the exact historical source label."
+    },
+    {
+      "type": "Pro Player",
+      "subtypes": [
+        "Pro Player"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Do not exclude this family by default. Every released FIFA 17 item in this family is eligible when its exact item overall is 75 or higher, under Nik's locked all-items rule."
+    },
+    {
+      "type": "Record Breaker",
+      "subtypes": [
+        "RB"
+      ],
+      "special": true,
+      "includeInPlayerPool": true
+    },
+    {
+      "type": "Regular",
+      "subtypes": [
+        "Rare",
+        "Non-Rare",
+        "Bronze",
+        "Silver",
+        "Gold"
+      ],
+      "special": false,
+      "includeInPlayerPool": true,
+      "notes": "Base items. Rare/non-rare and tier are separate properties where possible."
+    },
+    {
+      "type": "SBC Reward",
+      "subtypes": [
+        "SBC Reward",
+        "Squad Builder Reward",
+        "Squad Builder Premium",
+        "Premium SBC Reward",
+        "Premium SBC"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Keep each released player item separate; do not confuse non-player pack/kit rewards with player cards."
+    },
+    {
+      "type": "St. Patrick's Day",
+      "subtypes": [
+        "St. Patrick's Day",
+        "Green Team"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "WeFUT FIFA 17 filter exposes the source label Green Team; map it here as a St. Patrick's Day visual/category alias unless item-level evidence establishes a separate family."
+    },
+    {
+      "type": "Team of the Group Stage",
+      "subtypes": [
+        "TOGS",
+        "PTGS",
+        "Team of the Group Stage"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Separate from Team of the Tournaments; do not merge without exact item-level evidence."
+    },
+    {
+      "type": "Team of the Season",
+      "subtypes": [
+        "TOTS"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Keep league, regional, and Ultimate squads distinguishable in campaign metadata."
+    },
+    {
+      "type": "Team of the Tournaments",
+      "subtypes": [
+        "TOTT",
+        "Team of the Tournaments"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Separate from Team of the Group Stage."
+    },
+    {
+      "type": "Team of the Week",
+      "subtypes": [
+        "IF",
+        "SIF",
+        "TIF",
+        "FIF",
+        "TOTW"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Every separately released in-form item is a distinct record."
+    },
+    {
+      "type": "Team of the Year",
+      "subtypes": [
+        "TOTY"
+      ],
+      "special": true,
+      "includeInPlayerPool": true
+    },
+    {
+      "type": "The Journey Reward",
+      "subtypes": [
+        "The Journey Reward"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Alex Hunter reward; club can depend on Journey choice."
+    },
+    {
+      "type": "Transfer",
+      "subtypes": [
+        "January/Summer Transfer"
+      ],
+      "special": false,
+      "includeInPlayerPool": true,
+      "notes": "A club update is not automatically a distinct item; verify the actual card."
+    },
+    {
+      "type": "Upgrade",
+      "subtypes": [
+        "Winter Upgrade"
+      ],
+      "special": false,
+      "includeInPlayerPool": true,
+      "notes": "Only retain a distinct item when FIFA 17 FUT actually issued one."
+    }
+  ],
+  "verificationStatuses": [
+    "unverified",
+    "source-transcribed",
+    "cross-checked",
+    "verified"
+  ],
+  "exactItemIdentity": [
+    "fifaVersion",
+    "sourceItemId",
+    "playerId",
+    "cardType",
+    "cardLabel",
+    "overall",
+    "position",
+    "campaign",
+    "itemVariant"
+  ],
+  "requiredFaceStats": [
+    "pace",
+    "shooting",
+    "passing",
+    "dribbling",
+    "defending",
+    "physical"
+  ],
+  "sourceLabelAliases": {
+    "IF": "General in-form descriptor; map to exact item family such as TOTW, not a separate campaign by default.",
+    "TOGS/PTGS": "Group Stage / Team of the Group Stage aliases; reconcile by exact source item ID.",
+    "Storymode": "Alias for The Journey Reward where FIFA 17 item evidence matches.",
+    "Squad Builder Premium": "Premium SBC / Squad Builder Premium reward label; do not duplicate an identical item.",
+    "CMOTM": "Confederation Man of the Match; retain distinct from MOTM/iMOTM when source label differs.",
+    "Green Team": "WeFUT FIFA 17 color filter label; provisionally mapped to St. Patrick's Day. Preserve exact source label on item record.",
+    "Int'l Man of the Match": "International MOTM",
+    "FUTTIES": "FUTTIES Nominee",
+    "FUTTIES Winner": "FUTTIES Winner",
+    "Team of the Group Stage": "Team of the Group Stage (TOGS), separate from TOTT",
+    "Team of the Tournaments": "Team of the Tournaments (TOTT), separate from TOGS",
+    "Award Winner": "Award Winner; do not infer POTM/POTY",
+    "POTM": "POTM, separate from Hero/POTY",
+    "POTY": "POTY, separate from Hero/POTM"
+  },
+  "requiredGoalkeeperStats": [
+    "diving",
+    "handling",
+    "kicking",
+    "reflexes",
+    "speed",
+    "positioning"
+  ]
+}
