@@ -1,0 +1,34 @@
+name: Reconcile FIFA 17 FUT against independent sources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/reconcile-fifa17-fut-cross-sources.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Reconcile FUT player IDs and item IDs
+        run: node scripts/reconcile-fifa17-fut-cross-sources.mjs
+      - name: Commit cross-source audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fifa17/fifa17-fut-cross-source-reconciliation.json
+          git commit -m "Add FIFA 17 FUT cross-source reconciliation" || echo "No cross-source audit changes"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
