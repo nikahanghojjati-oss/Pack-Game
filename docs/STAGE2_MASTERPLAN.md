@@ -412,3 +412,12 @@ When continuing this project in a new chat:
 - Correct tier sample: 6 Bronze, 8 Silver, 41 Gold using Bronze 45–64, Silver 65–74, Gold 75+.
 - Campaign sample: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, FUT Birthday 5, Legend 1. Sample only.
 - Production catalogue remains 22 records. No new discovery-only records promoted. Stage 2 remains open.
+
+
+### 2026-12-15 — FUT Birthday expanded to ten detail captures
+- Added five more FUT Birthday records: Daniel Sturridge 86 ST (`50503481`), Ashley Cole 86 LB (`50365727`), Antonio Candreva 85 RW (`50504869`), Luis Muriel 84 ST (`84085190`), and Emmanuel Emenike 84 ST (`50531483`). All five resolve to pinned roster 170002 and have six face stats. Four profile ages differ from pinned roster by one year; Emenike matches.
+- FUT Birthday sample is now 10 of 23 rows.
+- Latest 16-file inventory: 60 unique `futid`, no duplicates; 48 full detail captures, 7 archive-row-only, 5 title/ID-only; 55 complete six-stat records; 59 roster-linked; 54 with both stats and roster link. Van Basten Legend is the one unlinked item.
+- Correct rating tiers: 6 Bronze, 8 Silver, 46 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
+- Added `scripts/audit-fifarosters-discovery.mjs`; it has not yet run under Node.
+- Production catalogue remains 22. No discovery promotion.
