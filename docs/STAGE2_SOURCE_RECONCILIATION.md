@@ -3,7 +3,7 @@
 **Updated:** 2026-12-15  
 **Repository:** `nikahanghojjati-oss/Pack-Game`  
 **Branch:** `main`  
-**Status:** Candidate-source validation only. Stage 2 is not complete and no production draw pool has been generated.
+**Status (verified 2026-12-15):** Full source extraction and exact-item catalogue reconciliation are complete. The 4,044-item OVR 75+ Gold draw candidate is built and passes automated source-equality validation, but remains provisional pending visual QA and owner acceptance. The historical early sections below are retained as an audit trail; later status sections supersede their pre-crawl assumptions.
 
 ## 1. Sources and what they contain
 
@@ -70,7 +70,7 @@ The draw-pool builder is in `scripts/build-fifa17-draw-pool.mjs`. It requires an
 - `tests/fifa17-draw-pool.test.mjs`: tests inclusion of base and special items, same-player multiple versions, the 75 threshold, concept exclusion, and duplicate-ID failure.
 - `.github/workflows/probe-fifarosters-source.yml` and `scripts/probe-fifarosters-source.mjs`: source probe to capture page 1, page 2, page 17, the estimated last page, and one known item detail page when GitHub Actions is available.
 
-A GitHub Actions runner successfully fetched the FifaRosters archive pages and a known item detail page. The source probe returned HTTP 200 for pages 1, 2, 17 and 753; each of the first three contained 25 items, and page 753 contained the final 5 items. The detail page exposed the exact campaign label and item-level stats. The 18,805-row total and 753-page pagination are therefore directly verified. The first full crawl is running; the complete 18,805-row extraction and its quality gates are not yet confirmed.
+A GitHub Actions runner successfully fetched the FifaRosters archive pages and a known item detail page. The source probe returned HTTP 200 for pages 1, 2, 17 and 753; each of the first three contained 25 items, and page 753 contained the final 5 items. The detail page exposed the exact campaign label and item-level stats. The 18,805-row total and 753-page pagination are therefore directly verified. The full 18,805-row extraction and its quality gates are complete; see the updated extraction status below.
 
 ## 7. Next exact actions
 
@@ -108,12 +108,12 @@ The initial status and next-action list above were written before the exhaustive
 
 ### Remaining reconciliation work
 
-1. Explain the 405 Kagafy rows that have no direct FifaRosters composite match, including the 336 rows with one EA candidate, 44 with multiple EA candidates, and 25 with no EA candidate. Candidate matches must not be promoted to exact identity without item-ID evidence.
-2. Preserve the 25 repeated source-list appearances as duplicate-list evidence while retaining one draw entry per distinct FUT item ID.
-3. Finish the source-label-to-template coverage matrix and inspect every alias/subtype against exact item labels and visual references.
-4. Resolve the game's tier boundary explicitly before Stage 3: prior written tier note and later user correction differ on the treatment of rating 64. Do not silently assign 64 to silver or bronze until the canonical tier rule is reconciled with the user's latest instruction.
-5. Complete visual-size QA of all campaign templates and obtain owner approval. CI currently validates SVG structure/inventory, not visual authenticity.
-6. Run final production-pool acceptance only after the above gates are closed.
+1. Preserve the final Kagafy disposition: 303 useful pairings and 102 unresolved rows, each with a reason bucket. Do not promote ambiguous player-level matches into new FUT item IDs. The 102 unresolved rows remain explicit secondary-source gaps.
+2. The 25 repeated source-list appearances are reconciled to unique exact detail records; retain one catalogue/draw entry per distinct FUT item ID and keep the duplicate appearance audit.
+3. All 22 Gold-pool source labels now have mappings to the 27-template manifest. Visual review of each family and provisional alias remains open.
+4. Tier boundary is resolved and owner-confirmed: Bronze 45–64, Silver 65–74, Gold 75+. Rating 64 is Bronze. The full-catalogue validator checks the resulting counts (5,806 / 8,930 / 4,044).
+5. Complete actual-card-size visual QA of all 27 templates, compare against historical FIFA 17 references, and obtain owner approval. CI validates SVG structure/inventory and mapping coverage, not visual authenticity.
+6. Run final production-pool acceptance only after visual QA and owner approval. The current 4,044-item file is a validated candidate, not yet a production-approved pool.
 
 
 ## 9. Kagafy unmatched-row deep triage (2026-12-15)
