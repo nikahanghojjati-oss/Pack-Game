@@ -9,8 +9,8 @@ const clues = {clubName:"Real Madrid",leagueName:"LaLiga",nationName:"Portugal"}
 const fixture = {
   fifaVersion: 17,
   items: [
-    {sourceItemId:"1001",playerId:"p1",playerName:"Example Player",fifaVersion:17,overall:82,cardType:"Regular",cardLabel:"Rare Gold",dataSources:source,rosterLinkStatus:"linked",faceStats,...clues},
-    {sourceItemId:"1002",playerId:"p1",playerName:"Example Player",fifaVersion:17,overall:91,cardType:"Team of the Week",cardLabel:"TOTW Gold",dataSources:source,rosterLinkStatus:"linked",faceStats,...clues},
+    {sourceItemId:"1001",playerId:"p1",playerName:"Example Player",fullName:"Example Player Full",age:28,position:"ST",fifaVersion:17,overall:82,cardType:"Regular",cardLabel:"Rare Gold",dataSources:source,rosterLinkStatus:"linked",faceStats,...clues},
+    {sourceItemId:"1002",playerId:"p1",playerName:"Example Player",fullName:"Example Player Full",age:28,position:"ST",fifaVersion:17,overall:91,cardType:"Team of the Week",cardLabel:"TOTW Gold",dataSources:source,rosterLinkStatus:"linked",faceStats,...clues},
     {sourceItemId:"1003",playerId:"p2",playerName:"Another Player",fifaVersion:17,overall:74,cardType:"Regular",cardLabel:"Rare Silver",dataSources:source,rosterLinkStatus:"linked",faceStats},
     {sourceItemId:"1004",playerId:"p3",playerName:"Concept Player",fifaVersion:17,overall:99,cardType:"Concept",cardLabel:"Concept Card"}
   ]
