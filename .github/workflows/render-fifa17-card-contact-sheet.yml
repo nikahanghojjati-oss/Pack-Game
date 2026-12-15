@@ -1,0 +1,33 @@
+name: Render FIFA 17 card template contact sheet
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "visual-assets/fifa17-card-templates/**"
+      - "scripts/render-fifa17-card-contact-sheet.py"
+      - ".github/workflows/render-fifa17-card-contact-sheet.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SVG and image renderers
+        run: python -m pip install --disable-pip-version-check cairosvg pillow
+      - name: Render all card templates and contact sheet
+        run: python scripts/render-fifa17-card-contact-sheet.py
+      - name: Upload rendered previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: fifa17-card-template-previews
+          path: artifacts/fifa17-card-previews/
+          if-no-files-found: error
+          retention-days: 30
