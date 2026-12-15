@@ -72,8 +72,10 @@ toty = (ROOT / by_key["toty"]["file"]).read_text(encoding="utf-8")
 tots = (ROOT / by_key["tots"]["file"]).read_text(encoding="utf-8")
 if toty == tots:
     fail("TOTY and TOTS templates are identical")
-if "crystal" not in toty.lower() or "ribbon" not in tots.lower():
-    fail("TOTY/TOTS distinction markers are missing")
+if 'id="tex"' not in toty or "M65 190L300 70L535 190" not in toty:
+    fail("TOTY angular crystal geometry markers are missing")
+if "seasonal ribbons" not in tots.lower() or "C95 70 175 88 276 158" not in tots:
+    fail("TOTS flowing ribbon geometry markers are missing")
 
 print(f"PASS: {len(assets)} manifest templates are valid player-free 600x840 SVGs.")
 print("PASS: manifest and SVG inventory match; no linked/raster artwork or duplicate SVG IDs.")
