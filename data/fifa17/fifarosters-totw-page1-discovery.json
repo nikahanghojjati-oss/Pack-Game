@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 Team of the Week archive and linked player-item detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Verified item-level discovery batch. Kept separate from the production catalogue until independent source reconciliation and full required-field checks are completed.",
+  "archivePage": "https://www.fifarosters.com/totw?v=17",
+  "archiveScope": "All FIFA 17 TOTW weeks (1–42); archive page reports 1,140 rows, 25 displayed per page. This batch captures four detail-linked examples from the first visible result page, not all 1,140 rows.",
+  "items": [
+    {
+      "futid": "218261831",
+      "playerId": "158023",
+      "playerName": "Lionel Messi",
+      "overall": 97,
+      "position": "ST",
+      "cardLabel": "Team of the Week Gold",
+      "cardType": "TOTW",
+      "faceStats": {
+        "pace": 93,
+        "shooting": 97,
+        "passing": 95,
+        "dribbling": 99,
+        "defending": 40,
+        "physical": 77
+      },
+      "sourcePlayerInfo": {
+        "age": 30,
+        "nation": "Argentina",
+        "league": "Spain Primera Division",
+        "club": "FC Barcelona"
+      },
+      "pinnedRoster": {
+        "playerId": 158023,
+        "name": "L. Messi",
+        "age": 29,
+        "positions": "RW",
+        "clubId": 210,
+        "nationId": 5
+      },
+      "reconciliationNotes": [
+        "FifaRosters detail-page age is 30; pinned FIFA 17 roster age is 29. Use pinned roster age for game clues pending adjudication.",
+        "FifaRosters nation, league, and club align with the pinned roster's player identity."
+      ],
+      "sourceUrl": "https://www.fifarosters.com/players?futid=218261831&player=158023&v=17",
+      "captureStatus": "detail-page-fields-captured"
+    },
+    {
+      "futid": "251849111",
+      "playerId": "190871",
+      "playerName": "Neymar",
+      "overall": 97,
+      "position": "LW",
+      "cardLabel": "Team of the Week Gold",
+      "cardType": "TOTW",
+      "faceStats": {
+        "pace": 96,
+        "shooting": 94,
+        "passing": 93,
+        "dribbling": 98,
+        "defending": 41,
+        "physical": 78
+      },
+      "sourcePlayerInfo": {
+        "age": 25,
+        "nation": "Brazil",
+        "league": "Spain Primera Division",
+        "club": "Paris Saint-Germain"
+      },
+      "pinnedRoster": {
+        "playerId": 190871,
+        "name": "Neymar",
+        "age": 24,
+        "positions": "LW",
+        "clubId": 210,
+        "nationId": 19
+      },
+      "reconciliationNotes": [
+        "FifaRosters detail-page age is 25; pinned FIFA 17 roster age is 24. Use pinned roster age for game clues pending adjudication.",
+        "FifaRosters detail page says Paris Saint-Germain while pinned FIFA 17 roster links this player to clubId 210 (FC Barcelona); do not use the FifaRosters club field as authoritative.",
+        "The FifaRosters detail page's PSG / Spain Primera Division combination is internally inconsistent; club and league clues must come from the pinned FIFA 17 roster or a separately verified card-era source."
+      ],
+      "sourceUrl": "https://www.fifarosters.com/players?futid=251849111&player=190871&v=17",
+      "captureStatus": "detail-page-fields-captured"
+    },
+    {
+      "futid": "151185815",
+      "playerId": "190871",
+      "playerName": "Neymar",
+      "overall": 97,
+      "position": "LW",
+      "cardLabel": "Team of the Week Gold",
+      "cardType": "TOTW",
+      "faceStats": {
+        "pace": 96,
+        "shooting": 93,
+        "passing": 92,
+        "dribbling": 99,
+        "defending": 42,
+        "physical": 77
+      },
+      "sourcePlayerInfo": {
+        "age": 25,
+        "nation": "Brazil",
+        "league": "Spain Primera Division",
+        "club": "FC Barcelona"
+      },
+      "pinnedRoster": {
+        "playerId": 190871,
+        "name": "Neymar",
+        "age": 24,
+        "positions": "LW",
+        "clubId": 210,
+        "nationId": 19
+      },
+      "reconciliationNotes": [
+        "A distinct 97 LW TOTW item from the other Neymar 97 LW record: separate futid and different six face stats.",
+        "FifaRosters detail-page age is 25; pinned FIFA 17 roster age is 24. Use pinned roster age for game clues pending adjudication."
+      ],
+      "sourceUrl": "https://www.fifarosters.com/players?futid=151185815&player=190871&v=17",
+      "captureStatus": "detail-page-fields-captured"
+    },
+    {
+      "futid": "251846785",
+      "playerId": "188545",
+      "playerName": "Robert Lewandowski",
+      "overall": 96,
+      "position": "ST",
+      "cardLabel": "Team of the Week Gold",
+      "cardType": "TOTW",
+      "faceStats": {
+        "pace": 87,
+        "shooting": 96,
+        "passing": 90,
+        "dribbling": 94,
+        "defending": 53,
+        "physical": 93
+      },
+      "sourcePlayerInfo": {
+        "age": 29,
+        "nation": "Poland",
+        "league": "Germany 1. Bundesliga",
+        "club": "Bayern München"
+      },
+      "pinnedRoster": {
+        "playerId": 188545,
+        "name": "R. Lewandowski",
+        "age": 27,
+        "positions": "ST",
+        "clubId": 212,
+        "nationId": 120
+      },
+      "reconciliationNotes": [
+        "FifaRosters detail-page age is 29; pinned FIFA 17 roster age is 27. Use pinned roster age for game clues pending adjudication.",
+        "FifaRosters nation, league, and club align with the pinned roster's player identity."
+      ],
+      "sourceUrl": "https://www.fifarosters.com/players?futid=251846785&player=188545&v=17",
+      "captureStatus": "detail-page-fields-captured"
+    }
+  ],
+  "limitations": [
+    "This is a four-item sample from the first visible TOTW archive page, not an extraction of the 1,140-row archive.",
+    "FifaRosters futid is a source-specific identifier; its relationship to EA resource/item IDs has not been proven.",
+    "All four records are TOTW items; no other campaign is sampled in this file.",
+    "The detail-page card summary supplies overall, position, and six face stats. Player bio fields can conflict with the pinned FIFA 17 roster; age, club, league, and nation must be reconciled against the pinned roster before game use.",
+    "These records remain discovery-only and have not been merged into fut-cards.initial.json."
+  ]
+}
