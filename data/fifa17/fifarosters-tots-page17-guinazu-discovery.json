@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTS archive page 17 and linked player detail page",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Final TOTS archive-page item detail capture; discovery-only.",
+  "archivePage": "https://www.fifarosters.com/tots.php?v=17&pageNum=17",
+  "archiveScope": "Page 17 shows the final archive row (401 of 401). One linked detail page was accessible and exposes card label, rating, position, six face stats, and player profile.",
+  "items": [
+    {
+      "futid": "50493116",
+      "playerId": 161468,
+      "playerName": "Pablo Guiñazú",
+      "overall": 64,
+      "position": "CDM",
+      "cardLabel": "Team of the Season Bronze",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 59,
+        "shooting": 65,
+        "passing": 72,
+        "dribbling": 70,
+        "defending": 78,
+        "physical": 80
+      },
+      "pinnedRoster": {
+        "playerId": 161468,
+        "name": "P. Guiñazú",
+        "age": 37,
+        "positions": "CDM",
+        "clubId": 147,
+        "nationId": 5
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50493116&player=161468&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FifaRosters labels the item Team of the Season Bronze; Pack Game rating tier is Silver because the overall is 64.",
+        "FifaRosters profile age 38 differs from pinned roster age 37; use pinned roster age for game clues.",
+        "The detail page exposes two FIFA 17 versions at 64 CDM; this captured item is identified by futid 50493116. Do not merge or infer the other version without its own source evidence."
+      ]
+    }
+  ],
+  "limitations": [
+    "Only the final archive row was captured from page 17.",
+    "Independent WeFUT/FUTBIN cross-check is pending.",
+    "Record remains discovery-only."
+  ]
+}
