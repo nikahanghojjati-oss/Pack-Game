@@ -107,7 +107,7 @@ Existing Stage 2 artifacts:
 - `docs/STAGE2_ARCHIVE_SCOPE.md`
 - `docs/STAGE1_STAGE2_AUDIT.md`
 
-Taxonomy already covers regular cards, TOTW, TOTY, TOTS, MOTM/iMOTM, Hero/Award Winner, Record Breaker, OTW, Halloween/Ultimate Scream, Movember, St. Patrick's Day, FUT Birthday, FUTTIES, TOTT/Group Stage, Legend, FUT Champions Reward, SBC Reward/Premium SBC, Journey Reward, Pro Player (excluded by default), and Concept (not a released item).
+Taxonomy covers regular/base cards, TOTW, TOTY, TOTS, MOTM, International MOTM and Confederation MOTM as distinct types; Hero, Award Winner, POTM and POTY as distinct types; FUTTIES Nominee and Winner separately; TOGS and TOTT separately; plus Record Breaker, OTW, Halloween/Ultimate Scream, Movember, St. Patrick's Day, FUT Birthday, Legend, FUT Champions rewards, SBC/Premium SBC rewards, Journey/Story Mode rewards and Pro Player. Every released item in any family is eligible when its exact item OVR is 75+; only concepts and unreleased placeholders are excluded.
 
 ## 6. Archive/source research — current findings
 
