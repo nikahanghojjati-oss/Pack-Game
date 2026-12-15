@@ -10,6 +10,8 @@ DATA = ROOT / "data" / "fifa17"
 POOL_FILE = DATA / "fifa17-75plus-draw-pool-candidate.json"
 AUDIT_FILE = DATA / "fifa17-75plus-draw-pool-candidate-audit.json"
 SOURCE_FILE = DATA / "fifa17-fut-items-reconciled.json"
+CAMPAIGN_MAP_FILE = DATA / "fifa17-campaign-template-map.json"
+TEMPLATE_MANIFEST_FILE = ROOT / "visual-assets" / "fifa17-card-templates" / "manifest.json"
 
 def fail(message):
     print(f"ERROR: {message}")
@@ -18,6 +20,11 @@ def fail(message):
 pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
 audit = json.loads(AUDIT_FILE.read_text(encoding="utf-8"))
 source = json.loads(SOURCE_FILE.read_text(encoding="utf-8"))
+campaign_map = json.loads(CAMPAIGN_MAP_FILE.read_text(encoding="utf-8"))["mappings"]
+template_manifest = json.loads(TEMPLATE_MANIFEST_FILE.read_text(encoding="utf-8"))
+template_keys = {asset["key"] for asset in template_manifest["assets"]}
+if set(campaign_map.values()) - template_keys:
+    fail("campaign map references template keys missing from the SVG manifest: %s" % sorted(set(campaign_map.values()) - template_keys))
 if not isinstance(source, list) or len(source) != 18780:
     fail("complete source detail archive must contain exactly 18,780 item versions")
 source_by_id = {str(x.get("sourceItemId")): x for x in source}
@@ -44,6 +51,7 @@ if "" in players:
     fail("one or more records have no playerId")
 
 campaigns = Counter()
+unknown_campaigns = set()
 for index, item in enumerate(pool):
     prefix = f"item[{index}] ({item.get('sourceItemId')})"
     if item.get("fifaVersion") != 17:
@@ -66,6 +74,8 @@ for index, item in enumerate(pool):
     if missing:
         fail(f"{prefix}: missing item stats {missing}")
     campaigns[item["cardFamily"]] += 1
+    if item["cardFamily"] not in campaign_map:
+        unknown_campaigns.add(item["cardFamily"])
     source_item = source_by_id[str(item["sourceItemId"])]
     comparisons = {
         "playerId": str(item["playerId"]) == str(source_item.get("playerId")),
@@ -80,6 +90,11 @@ for index, item in enumerate(pool):
     if mismatches:
         fail("%s: differs from exact source archive fields %s" % (prefix, mismatches))
 
+if unknown_campaigns:
+    fail("candidate contains unmapped campaign labels: %s" % sorted(unknown_campaigns))
+source_campaigns = {str(x.get("campaignLabel")) for x in pool}
+if source_campaigns != set(campaign_map):
+    fail("campaign map labels do not exactly match candidate source labels; missing=%s; extra=%s" % (sorted(source_campaigns - set(campaign_map)), sorted(set(campaign_map) - source_campaigns)))
 expected = audit.get("drawPoolItems")
 if expected != len(pool):
     fail(f"audit drawPoolItems={expected} but pool has {len(pool)}")
@@ -99,4 +114,5 @@ print(f"PASS: candidate IDs exactly equal all {len(expected_source_ids)} source-
 print("PASS: each candidate record matches the exact source archive player, OVR, position, campaign, URL and stats.")
 print(f"PASS: {len(players)} players; {sum(1 for n in players.values() if n > 1)} retain multiple eligible versions.")
 print(f"PASS: all item records have campaign, player, position, detail URL and six position-appropriate stats.")
+print(f"PASS: all {len(campaign_map)} exact source campaign labels map to existing manifest templates.")
 print(f"PASS: campaign totals match audit; pool remains provisional (not production-approved).")
