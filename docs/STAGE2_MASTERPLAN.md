@@ -1,3 +1,5 @@
+> **Project-wide policy update (2026-12-15):** The canonical plan is now `/MASTERPLAN.md` on `main`. Nik has explicitly requested that new Pack Game implementation work be integrated on `main`. This supersedes the older "do not modify main" instruction later in this Stage 2 handoff. Keep this Stage 2 branch and its research history intact; do not discard it. Stage 2 remains a parallel workstream and is not accepted until its documented acceptance gates pass. The separate Career Mode Showdown repository remains read-only.
+
 # Pack Game — Stage 2 Masterplan & Continuation Checkpoint
 
 **Last updated:** 2026-12-15  
