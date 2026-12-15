@@ -81,7 +81,6 @@ const pool = eligible.map(x => ({
   height: x.height,
   weight: x.weight,
   detailTitle: x.detailTitle,
-  detailTitle: x.detailTitle,
   detailUrl: x.detailUrl
 }));
 const poolIds = new Set(pool.map(x=>x.sourceItemId));
