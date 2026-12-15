@@ -1,30 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
-<title id="title">Pack Game original Team of the Year player-free card face</title>
-<desc id="desc">A restrained midnight-navy and champagne-gold design built from sharp radial rays, faceted crystal planes, and a central medallion. It is visually distinct from the flowing seasonal TOTS design. No player or card data is baked in.</desc>
+<title id="title">Pack Game Team of the Year — FIFA 17-inspired clean card face</title>
+<desc id="desc">A classic FIFA-style blue-and-gold special-card silhouette with restrained angular crystal facets and diagonal engraved texture. Player-free original artwork; no player data or EA marks.</desc>
 <defs>
- <linearGradient id="navy" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#07132e"/><stop offset=".5" stop-color="#142b55"/><stop offset="1" stop-color="#030918"/></linearGradient>
- <linearGradient id="champagne" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2c7"/><stop offset=".45" stop-color="#b58a45"/><stop offset="1" stop-color="#f3d99b"/></linearGradient>
- <radialGradient id="core"><stop stop-color="#31527b" stop-opacity=".65"/><stop offset="1" stop-color="#07132e" stop-opacity="0"/></radialGradient>
- <clipPath id="cut"><path d="M72 18H528L580 102V738L528 822H72L20 738V102Z"/></clipPath>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061b4b"/><stop offset=".48" stop-color="#1451a0"/><stop offset="1" stop-color="#071b45"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1c5"/><stop offset=".5" stop-color="#b98c43"/><stop offset="1" stop-color="#f8df9a"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d4"/><stop offset=".5" stop-color="#b38b4c"/><stop offset="1" stop-color="#f7e6b6"/></linearGradient>
+ <clipPath id="card"><path d="M82 18H518Q536 18 546 38L578 102V700Q578 728 558 747L300 822L42 747Q22 728 22 700V102L54 38Q64 18 82 18Z"/></clipPath>
 </defs>
-<g clip-path="url(#cut)">
- <rect width="600" height="840" fill="url(#navy)"/>
- <circle cx="300" cy="420" r="330" fill="url(#core)"/>
- <g fill="#91a9c9" opacity=".12">
-  <path d="M300 0L360 300L600 130L400 370L600 420L400 470L600 710L360 540L300 840L240 540L0 710L200 470L0 420L200 370L0 130L240 300Z"/>
+<g clip-path="url(#card)">
+ <rect width="600" height="840" fill="url(#bg)"/>
+ 
+ <path d="M-30 175L300 40L630 175V290L300 160L-30 290Z" fill="#8db6ec" opacity=".13"/>
+ <path d="M-30 500L300 355L630 500V610L300 475L-30 610Z" fill="#d7e8ff" opacity=".1"/>
+ <g stroke="#c9dcf5" stroke-opacity=".28" fill="none">
+  <path d="M60 115L300 235L540 115M60 725L300 605L540 725" stroke-width="2"/>
+  <path d="M85 85L515 755M515 85L85 755M300 20V805" stroke-width="1.5"/>
+  <path d="M95 165L300 285L505 165V675L300 795L95 675Z" stroke-width="2"/>
  </g>
- <g stroke="url(#champagne)" fill="none" stroke-linejoin="miter">
-  <path d="M300 -30L352 300L590 115L405 370L650 420L405 470L590 725L352 540L300 870L248 540L10 725L195 470L-50 420L195 370L10 115L248 300Z" stroke-width="5" opacity=".78"/>
-  <path d="M300 90L338 300L485 190L385 350L535 420L385 490L485 650L338 540L300 750L262 540L115 650L215 490L65 420L215 350L115 190L262 300Z" stroke-width="2" opacity=".6"/>
+ <g fill="none" stroke="url(#metal)" stroke-opacity=".68">
+  <path d="M65 250L300 120L535 250M65 590L300 720L535 590" stroke-width="7"/>
+  <path d="M100 300L300 190L500 300V540L300 650L100 540Z" stroke-width="3"/>
  </g>
- <g fill="none" stroke="#d9e5f5" stroke-opacity=".3">
-  <path d="M300 0V840M0 420H600M72 72L528 768M528 72L72 768" stroke-width="1.5"/>
-  <path d="M115 130L300 75L485 130V710L300 765L115 710Z" stroke-width="2"/>
+ <g stroke="#d9e9ff" stroke-opacity=".2" stroke-width="1">
+  <path d="M85 125L515 715"/><path d="M109 125L491 715"/><path d="M133 125L467 715"/><path d="M157 125L443 715"/><path d="M181 125L419 715"/><path d="M205 125L395 715"/><path d="M229 125L371 715"/><path d="M253 125L347 715"/><path d="M277 125L323 715"/><path d="M301 125L299 715"/><path d="M325 125L275 715"/><path d="M349 125L251 715"/><path d="M373 125L227 715"/><path d="M397 125L203 715"/><path d="M421 125L179 715"/><path d="M445 125L155 715"/><path d="M469 125L131 715"/><path d="M493 125L107 715"/>
  </g>
- <circle cx="300" cy="420" r="165" fill="none" stroke="url(#champagne)" stroke-width="8" opacity=".75"/>
- <circle cx="300" cy="420" r="145" fill="none" stroke="#dbe6f4" stroke-width="1.5" opacity=".55"/>
- <path d="M300 238L340 380L482 420L340 460L300 602L260 460L118 420L260 380Z" fill="none" stroke="url(#champagne)" stroke-width="3" opacity=".65"/>
- <path d="M70 95L300 32L530 95V745L300 808L70 745Z" fill="none" stroke="url(#champagne)" stroke-width="7"/>
- <path d="M88 112L300 55L512 112V728L300 785L88 728Z" fill="none" stroke="#d9e5f5" stroke-width="1.5" opacity=".6"/>
+
+ <path d="M82 28H518Q528 28 536 45L566 108V696Q566 720 548 736L300 808L52 736Q34 720 34 696V108L64 45Q72 28 82 28Z" fill="none" stroke="url(#edge)" stroke-width="8"/>
+ <path d="M88 43H512Q520 43 526 56L550 112V690Q550 710 535 722L300 790L65 722Q50 710 50 690V112L74 56Q80 43 88 43Z" fill="none" stroke="#f7e9c8" stroke-opacity=".58" stroke-width="2"/>
 </g>
 </svg>
