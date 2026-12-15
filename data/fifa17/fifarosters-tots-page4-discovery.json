@@ -35,7 +35,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item summary and stats captured from linked detail page. FifaRosters profile age 25 differs from pinned roster age 24."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "134441355",
@@ -65,7 +66,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item summary and stats captured from linked detail page. FifaRosters profile age 28 differs from pinned roster age 27."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "167981491",
@@ -95,7 +97,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item position RM is retained separately from pinned roster base positions RW. FifaRosters profile age 25 differs from pinned roster age 24."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "151203614",
@@ -125,7 +128,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact item position CM is retained separately from pinned roster base positions CAM/RW. FifaRosters profile age 24 differs from pinned roster age 23."
-      ]
+      ],
+      "packGameTier": "Gold"
     }
   ],
   "limitations": [
