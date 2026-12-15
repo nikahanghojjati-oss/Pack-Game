@@ -93,3 +93,13 @@ Use multiple independent sources and preserve source-level provenance:
 6. Connect the resulting independent card catalogue to the shared local/online game engine.
 
 All implementation and commits belong in Pack-Game only. Career Mode Showdown 2 is read-only and out of scope.
+
+## Expanded campaign and artwork work (2026-12-15)
+
+The expanded campaign taxonomy and evidence status are maintained in [FIFA17_CAMPAIGN_COVERAGE_MATRIX.md](FIFA17_CAMPAIGN_COVERAGE_MATRIX.md). It separates confirmed FIFA 17 card families from promotional windows that do not automatically imply a unique player card.
+
+The artwork inventory and acquisition plan are maintained in [card-artwork-manifest.json](../data/fifa17/card-artwork-manifest.json). Five existing repository files named card_bronze/silver/gold/black/blue are present, but their visual role and origin have not yet been verified as original FIFA 17 player-card faces. Do not call them original EA card templates until visually inspected and provenance is established.
+
+The FIFA 17 card creator selector lists six normal designs (Rare/Non-Rare Bronze, Silver, Gold) and a broad set of special styles including TOTW/TOTS tiers, TOTY, MOTM, Hero, Record Breaker, iMOTM, CMOTM, FUTTIES/Winner, Pro Player, FUT Champions tiers, Squad Builder Reward/Premium, The Journey, OTW, Movember, Ultimate Scream, TOTT, Award Winner, and FUT Birthday. This is a design-reference index, not proof that every style is a unique visual template or that a clean source file is redistributable.
+
+Current rating rule remains Pack Game Bronze 45–64, Silver 65–74, Gold 75–99 (64 is Bronze). Do not confuse game tier with FIFA card colour labels.
