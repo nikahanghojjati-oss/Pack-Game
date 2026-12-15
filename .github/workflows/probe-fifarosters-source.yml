@@ -1,0 +1,31 @@
+name: Probe FIFA 17 FUT archive source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/probe-fifarosters-source.mjs"
+      - ".github/workflows/probe-fifarosters-source.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Probe FifaRosters pages and detail route
+        run: node scripts/probe-fifarosters-source.mjs
+      - name: Upload source HTML and probe report
+        uses: actions/upload-artifact@v4
+        with:
+          name: fifarosters-source-probe
+          path: probe-output/
+          if-no-files-found: error
+          retention-days: 7
