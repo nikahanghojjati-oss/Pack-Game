@@ -2,7 +2,7 @@ name: Render FIFA 17 card template contact sheet
 
 on:
   push:
-    branches: [main]
+    branches: [main, stage2/text-layout-refinement]
     paths:
       - "visual-assets/fifa17-card-templates/**"
       - "scripts/render-fifa17-card-contact-sheet.py"
