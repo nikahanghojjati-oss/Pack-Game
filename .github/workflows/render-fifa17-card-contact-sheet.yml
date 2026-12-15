@@ -9,6 +9,7 @@ on:
       - "scripts/render-fifa17-populated-card-previews.py"
       - "scripts/build-fifa17-identity-assets.py"
       - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
+      - "data/fifa17/fifa17-fut-items-reconciled.json"
       - ".github/workflows/render-fifa17-card-contact-sheet.yml"
   workflow_dispatch:
 
