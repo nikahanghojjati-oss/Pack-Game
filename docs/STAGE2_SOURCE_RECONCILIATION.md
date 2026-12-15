@@ -92,3 +92,25 @@ A GitHub Actions runner successfully fetched the FifaRosters archive pages and a
 - The Kagafy candidate CSV contains 4,001 75+ rows, leaving 43 more FifaRosters items to reconcile against the second source. Do not discard these without item-level evidence.
 - The first parser pass exposed two truncated card labels for a player whose name begins with Unicode dotted capital I. The label parser now uses a capture regex rather than applying a lowercased-string index to the original Unicode string. The same pass now distinguishes `Int'l Man of the Match` as International MOTM and maps the generic `Futties` label to FUTTIES Nominee; FUTTIES Winner remains separate.
 - Item-specific club, league and nation lookup enrichment is in progress. Reconciliation and the final 75+ pool remain gated on exact item IDs, roster linkage, card-family classification, complete exact-version stats, and item-level clue names.
+
+
+## 8. Updated extraction and reconciliation status (2026-12-15)
+
+The initial status and next-action list above were written before the exhaustive detail crawl finished. They are superseded by the verified results below.
+
+- FifaRosters list crawl: **753/753 pages**, 18,805 rows, 18,780 distinct FUT item IDs, zero failed pages.
+- Exact item-detail crawl: **18,780/18,780 distinct item pages succeeded**, zero failed detail pages, and zero missing campaign labels.
+- Unique 75+ candidate set: **4,044 distinct FUT item IDs**, 2,230 players; 945 players have multiple eligible item versions. All 4,044 are retained as separate exact item records.
+- Kagafy cross-check: 18,326 rows; 4,001 rows rating-qualified at 75+. Its missing item IDs and unmatched composite rows are source-coverage/matching gaps, not automatic reasons to drop exact FifaRosters items.
+- EA historical index: 20,345 entries; 17,999 exact item-ID matches across the broader FifaRosters set (95.84%). The EA index r field differs from item-level OVR for 13 records; item-detail OVR is authoritative for the draw threshold.
+- For the 448 FifaRosters items unmatched by Kagafy's normalized surname+OVR+position comparison, 401 have exact EA item-ID matches. The remaining 47 were reviewed against the exact records from the successful item-detail archive. Thirty were additionally confirmed in interactive live-page review; 17 browser opens were inaccessible but their archived item detail records exist. These 47 are therefore no longer missing from FifaRosters evidence; they remain unmatched by the two independent comparison sources.
+- All 66 Icon/Legend items absent from the pinned standard roster have exact item-ID matches in the EA index; this is a roster-scope exception, not a FUT item omission.
+
+### Remaining reconciliation work
+
+1. Explain the 405 Kagafy rows that have no direct FifaRosters composite match, including the 336 rows with one EA candidate, 44 with multiple EA candidates, and 25 with no EA candidate. Candidate matches must not be promoted to exact identity without item-ID evidence.
+2. Preserve the 25 repeated source-list appearances as duplicate-list evidence while retaining one draw entry per distinct FUT item ID.
+3. Finish the source-label-to-template coverage matrix and inspect every alias/subtype against exact item labels and visual references.
+4. Resolve the game's tier boundary explicitly before Stage 3: prior written tier note and later user correction differ on the treatment of rating 64. Do not silently assign 64 to silver or bronze until the canonical tier rule is reconciled with the user's latest instruction.
+5. Complete visual-size QA of all campaign templates and obtain owner approval. CI currently validates SVG structure/inventory, not visual authenticity.
+6. Run final production-pool acceptance only after the above gates are closed.
