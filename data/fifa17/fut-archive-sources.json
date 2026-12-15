@@ -23,7 +23,8 @@
       "rows": 401,
       "pagination": "25 rows per page",
       "sourceType": "historical campaign archive",
-      "status": "discovery-count-observed"
+      "status": "archive-count-and-detail-sample-observed",
+      "notes": "FIFA 17 TOTS archive reports 401 rows, 25 displayed per page. One first-page detail item (Messi 99 RW, futid 151152967) was captured in data/fifa17/fifarosters-tots-page1-discovery.json. Source-reported count is not reconciled to unique futid values; full archive extraction pending."
     },
     {
       "key": "legends",
@@ -32,7 +33,8 @@
       "rows": 76,
       "pagination": "25 rows per page",
       "sourceType": "historical item archive",
-      "status": "discovery-count-observed"
+      "status": "archive-count-observed",
+      "notes": "FIFA 17 Legends page reports 76 rows, 25 displayed per page; no linked detail items have yet been captured into this research batch. Count is source-reported and not reconciled to unique futid values."
     },
     {
       "key": "fut-birthday",
