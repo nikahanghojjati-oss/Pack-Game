@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 function parseCsv(text) {
   const rows = [];
@@ -108,6 +110,6 @@ async function main() {
     exactCompositeDuplicateRowCount: result.exactCompositeDuplicateRowCount
   },null,2));
 }
-if (import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch(e=>{console.error(e.message);process.exit(1);});
 }
