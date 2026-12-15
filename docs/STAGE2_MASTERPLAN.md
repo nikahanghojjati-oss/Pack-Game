@@ -343,3 +343,11 @@ When continuing this project in a new chat:
 - Opened `https://www.fifarosters.com/tots.php?pageNum=3&v=17` (rows 51–75 of 401). Two linked detail pages succeeded: Iago Aspas 92 ST (`151187573`) and David Luiz 92 CB (`117620456`). Four attempted links returned reader access errors. Saved two new records in `data/fifa17/fifarosters-tots-page3-discovery.json`.
 - Combined validation across nine discovery files: 32 records, 32 unique `futid`, all six face stats integer 0–99, all player IDs resolve in pinned roster 170002. 28 detail captures + 4 archive-row-only. Tiers: 23 Gold, 9 Silver, no Bronze. Campaigns: TOTY 10, TOTW 8, TOTS 9, iMOTM 5.
 - TOTS pages 1–3 are now directly inspectable via pageNum; only selected linked details have been captured, and several page 3 links were inaccessible. Full archive extraction remains open. Production catalogue remains 22 and unchanged.
+
+
+### 2026-12-15 — TOTS page 4–5 extraction and 41-item validation
+- Page 4 (rows 76–100): added Acuña 90 LM (`100887630`), Al Soma 90 ST (`134441355`), Salah 90 RM (`167981491`), Ziyech 90 CM (`151203614`).
+- Page 5 (rows 101–125): added Quaresma 90 RM (`83906855`), Eto'o 90 ST (`151004620`), Mbappé 89 ST (`168003907`), Talisca 89 CAM (`84098603`), Werner 89 ST (`134429916`). Saved in page4/page5 discovery JSONs. Some selected links were inaccessible.
+- Opened TOTS listing pages 4–9 (rows 76–225); visible ratings remain Gold (87–91). This is not a full archive rating-distribution analysis.
+- Combined validation across 11 discovery files: 41 records / 41 unique futid; all six stats integer 0–99; all roster IDs resolve. 37 detail captures + 4 archive-row-only; 32 Gold, 9 Silver, no Bronze. Campaigns: TOTY 10, TOTW 8, TOTS 18, iMOTM 5.
+- Production catalogue remains 22; no discovery-only promotion. Full TOTS archive and independent verification remain open.
