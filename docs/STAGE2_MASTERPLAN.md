@@ -365,3 +365,13 @@ When continuing this project in a new chat:
 - Discovery inventory now stands at 44 unique source `futid` values by adding these three captures to the previously validated 41. This incremental count has not yet been revalidated across all 12 discovery files; do not report it as a new full structural audit. Estimated evidence split is 40 detail captures + 4 archive-row-only, campaigns TOTY 10, TOTW 8, TOTS 21, iMOTM 5.
 - Production catalogue remains 22 records; no discovery-only records promoted. No Node audit/test run in this continuation.
 - Next exact action: re-fetch all 12 discovery JSON files plus pinned roster 170002 and run a combined structural check; then continue TOTS pages 7 and 9–17, capture lower-rated Silver/Bronze items, and continue TOTW/campaign extraction.
+
+
+### 2026-12-15 — combined discovery inventory recheck after TOTS page 6
+- Re-fetched all 11 discovery JSON files on `stage2/fut-card-catalogue` and the pinned roster snapshot 170002; parsed the JSON and checked source-ID uniqueness, six-stat shape/range, and roster-ID linkage.
+- Inventory: 44 records / 44 unique FifaRosters `futid` values. Evidence status: 35 full detail-page captures with six face stats; 4 archive-row-only records with six face stats; 5 title/item-ID-only captures without full six-stat payload.
+- Validation: 39 records have six integer 0–99 face stats; 37 player IDs resolve in pinned roster 170002; 37 records have both six valid stats and a resolved roster link. Seven records still lack a resolved player ID. Two of the 35 full detail captures are among those seven unlinked records. This corrects the too-broad prior shorthand that described all 44 as fully structurally validated.
+- Campaign inventory across all 44 source IDs: TOTY 3, TOTS 22, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. The Regular item is not a special card. These counts describe current sample files only.
+- Tier inventory across 44 items: 35 Gold, 9 Silver, 0 Bronze. The four Silver archive-row-only TOTW17 items remain lower-confidence than detail captures. No Bronze special-card item has been validated.
+- Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery-only record promoted. Node audit and CI tests were not run.
+- Next action: resolve the seven missing player IDs or explicitly quarantine those rows; then continue TOTS pages 7 and 9–17 and obtain item-level independent cross-checks. Keep the masterplan current.
