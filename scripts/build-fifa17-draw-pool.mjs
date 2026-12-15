@@ -8,6 +8,20 @@ export function buildDrawPool(catalogue) {
     throw new Error("Expected a FIFA 17 catalogue with an items array.");
   }
 
+  if (catalogue.extractionCompleteness) {
+    const failedChecks = Object.entries(catalogue.extractionCompleteness).filter(([, passed]) => passed !== true);
+    if (failedChecks.length) throw new Error("Source extraction completeness checks failed: " + failedChecks.map(([name]) => name).join(", "));
+  }
+  if (Number.isInteger(catalogue.sourceListingRows) && Number.isInteger(catalogue.uniqueItemRecords)) {
+    const accountedRows = catalogue.uniqueItemRecords + (catalogue.duplicateListingRowCount ?? 0);
+    if (catalogue.sourceListingRows !== accountedRows) throw new Error("Source listing rows do not reconcile to unique FUT items plus exact duplicate listings.");
+  }
+  if (Number.isInteger(catalogue.productionCatalogueItems) && Number.isInteger(catalogue.uniqueItemRecords)) {
+    const accountedItems = catalogue.productionCatalogueItems + (catalogue.excludedConcepts ?? 0) + (catalogue.unresolvedRecords ?? 0);
+    if (accountedItems !== catalogue.uniqueItemRecords) throw new Error("Unique source items do not reconcile to production, excluded and unresolved records.");
+  }
+  if ((catalogue.unresolvedRecords ?? 0) > 0) throw new Error("Unresolved exact source records remain; do not build the draw pool yet.");
+
   const seenSourceIds = new Map();
   const eligible = [];
   const excludedConcepts = [];
