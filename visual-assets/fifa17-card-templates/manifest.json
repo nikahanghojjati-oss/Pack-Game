@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "game": "FIFA 17 FUT",
+  "project": "Pack Game",
+  "updatedDate": "2026-12-15",
+  "policy": "All SVGs in this directory are original Pack Game artwork, not EA assets or exact reproductions. They use broad color families and generic geometric motifs only. No player, portrait, rating, name, position, nation, club, badge or face stats are baked in. SVG dimensions are 600x840; backgrounds are opaque. Confirm legal review before commercial distribution.",
+  "ratingRule": "Include each exact FIFA 17 FUT item with its own overall >= 75. Do not deduplicate by player identity. Families with lower-rated items are represented only by qualifying versions.",
+  "assets": [
+    {
+      "key": "common-gold",
+      "label": "Common Gold",
+      "file": "visual-assets/fifa17-card-templates/common-gold.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "rare-gold",
+      "label": "Rare Gold",
+      "file": "visual-assets/fifa17-card-templates/rare-gold.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "totw",
+      "label": "Team of the Week",
+      "file": "visual-assets/fifa17-card-templates/totw.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "toty",
+      "label": "Team of the Year",
+      "file": "visual-assets/fifa17-card-templates/toty.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "tots",
+      "label": "Team of the Season",
+      "file": "visual-assets/fifa17-card-templates/tots.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "hero",
+      "label": "Hero / POTM / POTY",
+      "file": "visual-assets/fifa17-card-templates/hero.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "motm",
+      "label": "Man of the Match",
+      "file": "visual-assets/fifa17-card-templates/motm.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "futties",
+      "label": "FUTTIES",
+      "file": "visual-assets/fifa17-card-templates/futties.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "record-breaker",
+      "label": "Record Breaker",
+      "file": "visual-assets/fifa17-card-templates/record-breaker.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "pro-player",
+      "label": "Pro Player",
+      "file": "visual-assets/fifa17-card-templates/pro-player.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "otw",
+      "label": "Ones to Watch",
+      "file": "visual-assets/fifa17-card-templates/otw.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "halloween",
+      "label": "Halloween / Ultimate Scream",
+      "file": "visual-assets/fifa17-card-templates/halloween.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "movember",
+      "label": "Movember",
+      "file": "visual-assets/fifa17-card-templates/movember.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "st-patricks",
+      "label": "St. Patrick's Day / Green Team",
+      "file": "visual-assets/fifa17-card-templates/st-patricks.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "fut-birthday",
+      "label": "FUT Birthday",
+      "file": "visual-assets/fifa17-card-templates/fut-birthday.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "togs",
+      "label": "Team of the Group Stage",
+      "file": "visual-assets/fifa17-card-templates/togs.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "legend",
+      "label": "Legend",
+      "file": "visual-assets/fifa17-card-templates/legend.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "storymode",
+      "label": "Storymode / Journey Reward",
+      "file": "visual-assets/fifa17-card-templates/storymode.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "fut-champions",
+      "label": "FUT Champions Reward",
+      "file": "visual-assets/fifa17-card-templates/fut-champions.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    },
+    {
+      "key": "sbc-reward",
+      "label": "Squad Building Challenge Reward",
+      "file": "visual-assets/fifa17-card-templates/sbc-reward.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added"
+    }
+  ],
+  "catalogueFamilies": [
+    "TOTW / In Form",
+    "TOTY",
+    "TOTS",
+    "POTM (Hero visual family)",
+    "POTY (Hero visual family)",
+    "MOTM",
+    "International MOTM / iMOTM",
+    "Heroes",
+    "FUTTIES Nominee",
+    "FUTTIES Winner",
+    "Record Breaker",
+    "Pro Player",
+    "Ones to Watch",
+    "Halloween / Ultimate Scream",
+    "Movember",
+    "St Patrick's Day / Green Team",
+    "FUT Birthday",
+    "Team of the Group Stage (TOGS)",
+    "Legends",
+    "Storymode / Journey reward",
+    "FUT Champions reward",
+    "Squad Building Challenge reward"
+  ],
+  "aliasNotes": [
+    "POTM and POTY are grouped under Heroes in the historical FIFA 17 guide; use hero.svg unless item-level evidence establishes a separate frame.",
+    "MOTM and iMOTM are related orange variants; one generic original MOTM face is provided pending exact visual comparison.",
+    "Halloween and Ultimate Scream are the same seasonal family label.",
+    "St Patrick's Day and Green Team are the same campaign family.",
+    "TOGS means Team of the Group Stage; don't confuse it with TOTT/Team of the Tournaments, which needs item-level evidence and may be a naming variant or separate competition grouping.",
+    "FUT Champions Bronze/Silver/Gold are tiered reward versions; use fut-champions.svg for qualifying Gold/75+ items.",
+    "SBC reward subtypes may share blue/purple treatment; use sbc-reward.svg pending verified subfamily frames.",
+    "Concept cards are excluded because they are squad-planning placeholders, not released player items."
+  ],
+  "sources": [
+    {
+      "name": "FIFAUTeam FIFA 17 player card category guide",
+      "url": "https://fifauteam.com/fifa-17-players-cards-guide-colours/"
+    },
+    {
+      "name": "FIFAUTeam FIFA 17 reward cards guide",
+      "url": "https://fifauteam.com/fifa-17-reward-cards-guide/"
+    },
+    {
+      "name": "Fuji FIFA 17 full card design / PSD giveaway overview",
+      "url": "https://www.youtube.com/watch?v=tnmkJE1tgEs"
+    },
+    {
+      "name": "FifaRosters FIFA 17 special card archive",
+      "url": "https://www.fifarosters.com/special-cards?v=17"
+    }
+  ]
+}
