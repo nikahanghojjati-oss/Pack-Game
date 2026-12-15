@@ -1255,8 +1255,8 @@
           "confidence": "high"
         }
       ],
-      "verificationStatus": "The stats and 98 ST item match across sources, but the version label differs: WeFUT calls it MOTM while FUTBIN's table calls it CMOTM. Kept as source-transcribed pending exact label resolution.",
-      "verificationNotes": "FUTBIN version listing and exact WeFUT FIFA 17 item page agree on the item identity, overall, position, and six face stats."
+      "verificationStatus": "source-transcribed",
+      "verificationNotes": "The stats and 98 ST item match across sources, but the version label differs: WeFUT calls it MOTM while FUTBIN's table calls it CMOTM. Kept as source-transcribed pending exact label resolution."
     }
   ]
 }
