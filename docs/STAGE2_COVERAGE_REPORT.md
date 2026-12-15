@@ -108,3 +108,10 @@ FifaRosters FIFA 17 TOTS page reports 401 rows (25 per page); one detail-linked 
 FifaRosters FIFA 17 Legends page reports 76 rows (25 per page); the first visible page includes the well-known Legends list, but no detail item IDs were captured yet.
 
 These are campaign archive row counts, not unique special-item counts. They are not added together or to the 18,805 mixed FUT list. Both require complete item-ID extraction and overlap reconciliation.
+## TOTY and second TOTS detail batch (2026-12-15)
+
+TOTY archive `https://www.fifarosters.com/toty?v=17` displays 11 item links. Two outfield details captured: Suárez 98 ST (`84062660`) and Messi 98 RW (`67266887`). Neuer 98 GK was inspected but excluded from the outfield six-stat batch because the card uses goalkeeper attributes.
+
+TOTS pagination verified: 401 total rows, 25 per page, six pages. Page 2 shows rows 26–50. Four new detail items captured: Neymar 98 LW (`184740247`), Lewandowski 98 ST (`218292353`), Robben 95 RM (`167781174`), and Kane 94 ST (`251860366`). Combined with earlier Messi 99 RW sample, five TOTS details are now captured.
+
+All six new records in `fifarosters-toty-tots-discovery-batch2.json` have unique source `futid`, required six face stats, and player IDs resolving against the pinned FIFA 17 roster. They remain discovery-only. Current sampled discovery count for TOTW/TOTS/TOTY is 11 (4/5/2); it is not exhaustive coverage. Production catalogue remains unchanged.
