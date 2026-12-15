@@ -460,3 +460,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Downloadable audit artifact from the completed first crawl: `fifa17-fut-full-list-extraction`, run 49637420890 (retention through 2027-01-14).
 - Updated the GitHub Actions workflow to commit the list-level catalogue and then fetch/reconcile every distinct item detail page. The second end-to-end run is active: https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49638342521.
 - Do not mark Stage 2 complete yet: campaign labels, nation/league/club detail, 25 duplicate-list entries, cross-source identity checks, and the final 75+ draw audit remain open.
+
+### 2026-12-15 — Stage 2: full list data committed on main
+- Committed the extracted unique-item catalogue and list audit directly to Pack Game `main`: commit `de2577449c45e92176f63295064c01d801313bd5`.
+- Production data files:
+  - `data/fifa17/fifa17-fut-items-list-extracted.json` — 18,780 distinct source item IDs, preserving each exact version.
+  - `data/fifa17/fifa17-fut-items-list-audit.json` — 18,805 source rows, 753 successful pages, 25 repeated item IDs, full stat-coverage and 75+ source-color counts.
+- 75+ list-level candidate analysis: 4,044 distinct item versions across 2,230 distinct player IDs; 945 players have multiple qualifying versions. This supports the no-deduplication-by-playerId rule.
+- The detail-enrichment run is now active: https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49639728106. It downloads the already verified list artifact, then requests all 18,780 unique item detail pages to reconcile campaign labels and item metadata.
+- Added a gated draw-pool builder script and workflow. It will refuse to create the final 75+ pool if any detail page failed or any campaign label is unresolved.
