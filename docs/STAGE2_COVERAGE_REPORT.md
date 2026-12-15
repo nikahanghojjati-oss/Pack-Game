@@ -209,3 +209,25 @@ A fresh 13-file inventory after adding these records and resolving the seven Cri
 Campaign sample counts: TOTY 3, TOTS 26, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Tier counts using Pack Game's own rating bands: 35 Gold, 13 Silver, 0 Bronze. The source label “TOTS Bronze” on Laimer's 64-rated card does not change the game's rating-tier rule. These remain sample counts, not archive totals. Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery records promoted.
 
 The earlier 44-item inventory section above is superseded by this 48-item recheck. The earlier 41-row validated subset is also superseded. The 5 title/ID-only items still lack full stats, and 7 archive-only items still need item-detail or independent corroboration.
+
+
+## TOTS final page confirmation and latest inventory (2026-12-15)
+
+The alternate observed URL `https://www.fifarosters.com/tots.php?v=17&pageNum=17` successfully opened the final page. It reports **401 of 401** and shows one final row: Pablo Guiñazú, 64 CDM. His detail page was captured as `data/fifa17/fifarosters-tots-page17-guinazu-discovery.json`, item ID `50493116`, player ID `161468`, with six face stats. The source calls it Team of the Season Bronze; Pack Game's own rating band classifies 64 as Silver. Page 7 remains inaccessible, but the 401-row archive's 17-page pagination is now confirmed.
+
+Latest combined inventory across 14 discovery files:
+
+| Measure | Count |
+|---|---:|
+| Unique source `futid` values | 49 |
+| Full detail-page captures | 37 |
+| Archive-row-only captures | 7 |
+| Detail title/item-ID-only captures without full stats | 5 |
+| Records with six integer 0–99 face stats | 44 |
+| Records linked to pinned roster 170002 | 49 |
+| Records with both six valid stats and a resolved roster link | 44 |
+| Duplicate source item IDs | 0 |
+
+Campaign sample counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Rating-band sample: 35 Gold, 14 Silver, 0 Bronze (45–63). Source campaign card-color labels are not the same thing as Pack Game rating tiers: both Laimer and Guiñazú are called TOTS Bronze by FifaRosters but rate 64 and therefore belong to Pack Game's Silver tier. These are sample counts, not archive totals. The production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery records promoted.
+
+This 49-item inventory supersedes the prior 48-item count.
