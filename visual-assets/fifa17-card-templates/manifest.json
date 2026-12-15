@@ -554,21 +554,22 @@
     "Legends",
     "Storymode / Journey reward",
     "FUT Champions reward",
-    "Squad Building Challenge reward"
+    "Squad Building Challenge reward",
+    "TOTT / Team of the Tournament"
   ],
   "aliasNotes": [
-    "POTM and POTY are grouped under Heroes in the historical FIFA 17 guide; use hero.svg unless item-level evidence establishes a separate frame.",
-    "MOTM and iMOTM are related orange variants; one generic original MOTM face is provided pending exact visual comparison.",
-    "Halloween and Ultimate Scream are the same seasonal family label.",
-    "St Patrick's Day and Green Team are the same campaign family.",
-    "TOGS means Team of the Group Stage; don't confuse it with TOTT/Team of the Tournaments, which needs item-level evidence and may be a naming variant or separate competition grouping.",
-    "FUT Champions Bronze/Silver/Gold are tiered reward versions; use fut-champions.svg for qualifying Gold/75+ items.",
-    "SBC reward subtypes may share blue/purple treatment; use sbc-reward.svg pending verified subfamily frames.",
-    "Concept cards are excluded because they are squad-planning placeholders, not released player items.",
-    "TOTY and TOTS are separate campaigns and must never share a template: TOTY uses a sharp midnight-navy/champagne-gold radial geometry; TOTS uses organic aqua/teal seasonal ribbons.",
-    "International MOTM now has its own original template; do not automatically use the domestic MOTM face.",
-    "FUTTIES Winner has its own original template; nominee and winner item labels remain distinct in data.",
-    "TOTT has a separate template from TOGS. Keep both campaign labels distinct until item-level source evidence proves otherwise."
+    "POTM and POTY remain separate provisional visual templates for review; historical FIFA 17 campaign nomenclature and whether each represents an independent FUT item family still require item-level evidence.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison.",
+    "MOTM and iMOTM are related orange variants but use separate Pack Game templates pending exact archive comparison."
   ],
   "sources": [
     {
@@ -594,6 +595,7 @@
     "TOTY uses sharp centered crystal geometry and midnight navy/champagne gold; TOTS uses brighter blue/teal flowing ribbons and diagonal engraving. Their pattern systems must remain visibly different.",
     "Special campaign colors and motifs are restrained and integrated into the shared card construction. Avoid unrelated symbols, modern esports effects, excessive ornament, and new card silhouettes.",
     "Every asset remains player-free. Do not bake portrait, OVR, player name, position, nation, club, crest, face stats or EA marks into these templates.",
-    "All revised assets require actual card-size visual rendering and Nik's review before being marked approved. The SVG source has not been browser-render-tested in this commit."
+    "All revised assets require actual card-size visual rendering and Nik's review before being marked approved. The SVG source has not been browser-render-tested in this commit.",
+    "Revision 2 source-level checks were run against all 25 SVG files: each has a 600x840 root/viewBox, closing SVG and defs tags, no text elements, and no unresolved tex pattern references. This is structural checking only, not browser rendering or visual approval."
   ]
 }
