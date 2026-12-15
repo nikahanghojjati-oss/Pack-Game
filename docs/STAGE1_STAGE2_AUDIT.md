@@ -20,7 +20,7 @@ The canonical normalizer and Node test suite are committed. The full dataset was
 - `docs/STAGE2_FUT_CARD_RESEARCH.md` records source findings, category distinctions, and remaining work.
 - `scripts/audit-fut-card-catalogue.mjs` validates card/player links, exact item IDs, card taxonomy, six face stats, provenance, and evidence status.
 
-The WeFUT cross-checks cover Cristiano Ronaldo TOTY and TOTS, Lionel Messi TOTS, and Francesco Totti Premium SBC Reward. The archive remains non-exhaustive. No complete count of all FIFA 17 cards or campaigns has been established, and artwork rights remain unresolved.
+The WeFUT cross-checks cover Cristiano Ronaldo TOTY and TOTS, Lionel Messi TOTS, and Francesco Totti Premium SBC Reward. The archive remains non-exhaustive. Discovery counts now exist for several FifaRosters campaign pages: TOTW 1,140 rows (weeks 1–42), TOTS 401, Legends 76, FUT Birthday 23, Team of the Tournaments 45, and FUTTIES 30. These are not unique-card counts and may overlap; they are not proof of completeness. Bulk item extraction remains blocked because the connected repository tool cannot retrieve arbitrary paginated WeFUT/FifaRosters HTML or a complete export. Artwork rights remain unresolved.
 
 ### Stage 2 integrity rules
 
@@ -41,3 +41,8 @@ The WeFUT cross-checks cover Cristiano Ronaldo TOTY and TOTS, Lionel Messi TOTS,
 6. Do not begin shared game-engine integration until the game rules/data contracts are documented.
 
 Stage 1 acceptance does not imply Stage 2 completion. Do not start the game engine using the 18-record starter tranche as though it were the full special-card pool.
+
+
+### Current Stage 2 exit decision
+
+Stage 2 is **not accepted / not complete**. The 22-card starter tranche and campaign discovery inventory are useful foundations, but the full item-level archive has not been extracted. The project must not use the starter tranche as the complete game pool. Stage 2 exit requires a complete source export or captured archive pages, reconciliation of campaign overlap, player-ID matching, exact card version provenance, six-stat validation, and an independently reviewable coverage report.
