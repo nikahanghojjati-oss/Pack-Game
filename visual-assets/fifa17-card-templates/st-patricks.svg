@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
+<title id="title">Pack Game original St. Patrick's Day / Green Team player-free card face</title>
+<desc id="desc">Original decorative card background for St. Patrick's Day / Green Team. No player portrait, rating, text fields, club, nation, badge or statistics are included.</desc>
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c3b2a"/><stop offset=".52" stop-color="#268653"/><stop offset="1" stop-color="#0c3b2a"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ee2a9" stop-opacity=".9"/><stop offset=".5" stop-color="#9ee2a9" stop-opacity=".12"/><stop offset="1" stop-color="#9ee2a9" stop-opacity=".65"/></linearGradient>
+ <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18L18 0" stroke="#9ee2a9" stroke-opacity=".12" stroke-width="1"/></pattern>
+ <clipPath id="clip"><path d="M70 18H530L580 100V740L530 822H70L20 740V100Z"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+ <rect width="600" height="840" fill="url(#base)"/>
+ <rect width="600" height="840" fill="url(#grain)"/>
+ <path d="M-40 180L300 -30L640 180L640 300L300 90L-40 300Z" fill="url(#metal)" opacity=".45"/>
+ <path d="M-50 610L300 400L650 610L650 700L300 490L-50 700Z" fill="url(#metal)" opacity=".24"/>
+ <path d="M70 0L300 170L530 0M70 840L300 670L530 840" fill="none" stroke="#9ee2a9" stroke-opacity=".6" stroke-width="3"/>
+ <path d="M42 112L300 255L558 112M42 728L300 585L558 728" fill="none" stroke="#9ee2a9" stroke-opacity=".35" stroke-width="2"/>
+ <circle cx="300" cy="420" r="205" fill="none" stroke="#9ee2a9" stroke-opacity=".12" stroke-width="2"/>
+ <circle cx="300" cy="420" r="176" fill="none" stroke="#9ee2a9" stroke-opacity=".1" stroke-width="1"/>
+ <path d="M95 280L505 560M505 280L95 560" stroke="#9ee2a9" stroke-opacity=".08" stroke-width="2"/>
+ <rect x="45" y="45" width="510" height="750" rx="12" fill="none" stroke="#9ee2a9" stroke-width="5" stroke-opacity=".75"/>
+ <rect x="57" y="57" width="486" height="726" rx="8" fill="none" stroke="#9ee2a9" stroke-width="1.5" stroke-opacity=".5"/>
+</g>
+</svg>
