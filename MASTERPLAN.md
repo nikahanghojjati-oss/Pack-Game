@@ -339,3 +339,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Correct rating sample: 6 Bronze, 8 Silver, 46 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
 - Added `scripts/audit-fifarosters-discovery.mjs` for repeatable inventory validation. Node execution is still pending.
 - Production catalogue remains 22. Stage 2 is not accepted or complete.
+
+
+### 2026-12-15 — Stage 2 TOTT detail capture
+- Captured five TOTT page-1 outfield records (Ibrahimović 95 ST, Neymar 94 LW, Messi 94 RW, Lewandowski 92 ST, Dybala 91 ST). All link to pinned roster 170002 and have six face stats; source profile ages are one year higher than pinned roster ages.
+- TOTT archive reports 45 rows across two pages; 40 remain unextracted. Goalkeeper attribute sets are outside the current outfield schema.
+- Current inventory: 65 unique source item IDs across 17 discovery files; 53 full detail captures, 7 archive-row-only, 5 title/ID-only; 60 six-stat records, 64 roster-linked, 59 with both; no duplicates.
+- Rating tiers: 6 Bronze, 8 Silver, 51 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
+- Production catalogue remains 22; Stage 2 remains open.
