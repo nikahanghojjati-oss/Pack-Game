@@ -1,0 +1,181 @@
+# PACK GAME — MASTERPLAN
+**Project:** Pack Game (private two-player FIFA 17 special-player guessing game)  
+**Repository:** `nikahanghojjati-oss/Pack-Game`  
+**Default/integration branch:** `main`  
+**Last updated:** 2026-12-15  
+**Status:** Foundation exists; Stage 2 card archive is in progress; first playable local version not yet built.
+
+This is the authoritative project plan and durable handoff for future ChatGPT sessions. Read it before making changes. Update the progress log and next action after every meaningful work session.
+
+## 1. Repository and change-control rules
+- All Pack Game source, data, tests, assets, documentation, and releases belong in this repository.
+- Never modify `nikahanghojjati-oss/fifa17-career-showdown2`. It is a separate source project. It may be inspected as a source for reusable assets/code, but Pack Game copies must be committed only here.
+- Nik has requested that implementation work be placed on Pack Game's `main` branch. Therefore, once implementation begins, build and integrate the first playable version on `main`, with small, reviewable commits and tests. Do not put untested or destructive changes into main.
+- Keep the Stage 2 research branch and its history intact; do not discard or overwrite it. Bring its accepted data/artifacts into main only after review and validation.
+- Keep this file on `main` as the canonical masterplan. Also update branch-specific handoff documents when working on those branches.
+- Never claim a feature, test, asset copy, catalogue, or release is complete unless it has actually been implemented and checked.
+
+## 2. Game vision and locked requirements
+Build a polished two-player game for Nik and Daniel in which players open special-player packs and identify the hidden FIFA 17 footballer from progressively revealed clues.
+
+### Players and modes
+- First release: local two-player mode on one screen/device.
+- Later release: online two-player mode using Firebase, adapted cleanly for this smaller game.
+- No account/login requirement for the local first release.
+- Design the game engine so online multiplayer can be added without rewriting the round/scoring rules.
+
+### Player data and tiers
+- Use the full FIFA 17 roster (Stage 1 snapshot: 17,597 players), not a top-potential shortlist.
+- Bronze: overall rating 45–63.
+- Silver: overall rating 64–74.
+- Gold: overall rating 75+.
+- Special FUT items are distinct card records. One player can have multiple separate special cards; never collapse different versions into one generic record.
+
+### Progressive guessing round
+Ten clue stages, with the score decreasing from 10 to 1:
+1. Position + first face stat
+2. Nationality
+3. Second face stat
+4. Third face stat
+5. League
+6. Fourth face stat
+7. Fifth face stat
+8. Sixth face stat
+9. Age
+10. Club
+
+The round engine must reveal clues in order, accept guesses, prevent duplicate scoring, handle correct/incorrect answers, track each player's score, and reveal the answer at the end. Final implementation must preserve the exact agreed clue order unless Nik changes it.
+
+## 3. Stage 1 — FIFA 17 roster foundation (accepted)
+Pinned data:
+- `data/fifa17/players-170002.0aeb6a8d.json`
+- `data/fifa17/players-170002.manifest.json`
+- Roster ID: `170002`
+- 17,597 players; 10 aligned columns; unique IDs and core fields validated.
+- Tier counts: Bronze 6,046; Silver 9,464; Gold 2,087.
+
+Stage 1 is accepted for engine integration against the pinned snapshot. Documented nonblocking limitations: upstream CSV SHA-256 was not independently recomputed, and the authored Node tests were not executed under Node/CI at the time of acceptance. Run the tests when the runtime/CI is available.
+
+## 4. Stage 2 — special FUT card catalogue (not yet accepted)
+Working branch: `stage2/fut-card-catalogue`. This branch contains the research, taxonomy, starter catalogue, coverage report, and audit work. Its work must be reviewed and validated before it is integrated into main.
+
+Current known baseline from the Stage 2 handoff:
+- 22 distinct card records across 12 players.
+- 7 records marked `cross-checked`; 15 marked `source-transcribed`.
+- This is a starter tranche, not an exhaustive FIFA 17 card archive.
+- A Ronaldo 98 ST source discrepancy (MOTM vs CMOTM) remains explicitly unresolved.
+- Do not treat category row counts as unique card totals or proof of completeness.
+
+Stage 2 target: a traceable item-level catalogue with exact card version/campaign, rating, position, six face stats (PAC/SHO/PAS/DRI/DEF/PHY), club, league, nation, player roster link, original item ID where available, source URLs, evidence status, and artwork provenance/rights.
+
+Important source leads:
+- WeFUT FIFA 17 database: https://wefut.com/player-database/17
+- FUTBIN FIFA 17 database: https://www.futbin.com/17/players
+- FifaRosters historical campaign archives (TOTW/TOTS/Legends/FUT Birthday/TOTT/FUTTIES). Published row counts overlap and must not be summed as unique card counts.
+- A historical FIFA17.csv player-data lead is useful for stats only; it is not a proven version-complete item archive.
+- Do not fabricate missing cards from snippets or base-roster rows.
+
+Stage 2 acceptance requires systematic campaign inventory and extraction, duplicate reconciliation, coverage analysis across Bronze/Silver/Gold, field-level discrepancy handling, provenance for every record, successful automated audit/tests, and explicit treatment of artwork rights. If complete extraction remains blocked, continue building importer/reconciliation tooling while reporting catalogue completeness honestly.
+
+## 5. Implementation plan — build a playable version in parallel with Stage 2
+
+### Phase A — repository bootstrap and integration baseline
+- [ ] Bring the accepted Stage 1 roster and its loader into `main` after reviewing the exact branch diff.
+- [ ] Establish a simple static web app structure that runs locally and can later be deployed as GitHub Pages.
+- [ ] Add a repeatable development/test command and a concise README with run instructions.
+- [ ] Add a data contract for card items and a small explicitly labelled test fixture. Never mix test fixtures with production catalogue data.
+
+### Phase B — local game engine
+- [ ] Implement deterministic tier selection (Bronze/Silver/Gold) and random eligible card selection.
+- [ ] Implement the ten-stage clue progression and 10-to-1 scoring.
+- [ ] Implement two local player turns, answer entry, validation, score attribution, skip/timeout handling if agreed, and end-of-round reveal.
+- [ ] Ensure the same card is not accidentally selected twice in a match unless replay rules explicitly allow it.
+- [ ] Unit-test selection, clue sequencing, score calculation, edge cases, and state transitions.
+- [ ] Keep the engine independent from DOM/UI and Firebase.
+
+### Phase C — first playable local UI (MVP)
+- [ ] Create title/start screen, player names (default Nik and Daniel), tier selection, pack-opening interaction, clue panel, guess input, score display, and final reveal/results screen.
+- [ ] Build responsive desktop/tablet/mobile layouts.
+- [ ] Include clear turn ownership and feedback; do not reveal hidden player/card details before the answer.
+- [ ] Provide a developer/test mode with deterministic seeded cards for repeatable tests.
+- [ ] Use a small, clearly labelled verified/demo card set initially. A limited test fixture is acceptable for the prototype; it must never be represented as the complete FUT archive.
+- [ ] Do not block the first local prototype on the exhaustive Stage 2 archive. Continue archive research in parallel, then swap in the validated full catalogue.
+- [ ] First internal test target: two people can start a match, open a pack, reveal clues in sequence, make guesses, score points, complete multiple rounds, and see a match result without crashes or incorrect scoring.
+
+### Phase D — visual assets and pack-opening presentation
+- [ ] Audit relevant assets in Career Mode Showdown before copying. Candidate source areas identified on 2026-12-15 include `visual-assets/v10_1/chamber-men/`, its `assets/` and `players/` folders, `visual-assets/v10_1/club/`, `js/chamberMenStadium3d.js`, and Prime Pack project/test materials.
+- [ ] Reuse only assets that materially improve Pack Game (e.g. stadium/environment background, pack reveal animation elements, card-frame treatments, sound/visual effects). Do not copy the entire Career Mode app or its Firebase/business logic.
+- [ ] Inspect source dependencies, licences/attribution, asset dimensions, performance, and whether assets include player likenesses, club crests, or third-party marks.
+- [ ] Copy selected files into Pack Game's own asset folders and record source repository, original path, original commit SHA, local path, and rights/permission status in an asset manifest.
+- [ ] Adapt the visual style for the pack game rather than importing unrelated Career Mode UI.
+- [ ] Prefer original or newly authored card frames where redistribution rights for FIFA/FUT artwork are unclear. Never imply EA endorsement.
+- [ ] Optimise images/models for web delivery; provide a lightweight fallback for mobile and reduced-motion settings.
+
+### Phase E — polish and first release candidate
+- [ ] Add sound toggle, animation skip/reduced-motion support, accessible focus/keyboard controls, and robust error states.
+- [ ] Validate on current Chrome, Firefox, Safari, and mobile browsers where available.
+- [ ] Run automated tests and a manual two-person match checklist.
+- [ ] Verify GitHub Pages deployment or other chosen static hosting.
+- [ ] Publish a clearly labelled local-playable alpha only when the Phase C acceptance checklist passes.
+
+### Phase F — online multiplayer (after local MVP is stable)
+- [ ] Design room creation/joining and player identity for exactly two players.
+- [ ] Use Firebase only after deciding the minimum required services and security rules.
+- [ ] Keep server-authoritative or transaction-safe scoring/round state so clients cannot award themselves points or reveal hidden answers.
+- [ ] Test reconnects, duplicate submissions, stale state, race conditions, and abuse cases.
+- [ ] Keep billing disabled/free-tier constraints explicit; do not enable paid services without Nik's approval.
+
+## 6. Asset reuse — source repository inspection notes
+Career Mode Showdown is a read-only source for this project. The repository was inspected on 2026-12-15; its `main` tree contains:
+- `visual-assets/v10_1/chamber-men/assets/` including stadium bowl, pitch/grass, crowd, seating, net, ball, and environment textures/models.
+- `visual-assets/v10_1/chamber-men/players/` including desktop/phone animation GLBs and player body models.
+- `visual-assets/v10_1/club/` including club-screen plate/background and hand-overlay assets.
+- `js/chamberMenStadium3d.js` plus associated scene modules.
+- Prime Pack handoff/design materials and Prime Pack contract tests.
+
+These are candidate sources only. No asset has yet been copied into Pack Game by this checkpoint. Before copying, inspect exact asset dependencies and usage rights. For the first MVP, prioritise a small pack-opening/card-reveal animation and a lightweight stadium/background treatment; avoid importing large 3D player/stadium systems unless the UI actually needs them.
+
+## 7. First playable version — definition of done
+The first testable version is a **local two-player alpha**, not the final complete online game. It is testable when:
+- [ ] It launches from a clean checkout using documented commands.
+- [ ] A match can be started with Nik and Daniel (or editable player names).
+- [ ] Bronze/Silver/Gold selection works against the pinned FIFA 17 roster/card fixture.
+- [ ] A pack-opening animation or polished reveal interaction works and can be skipped.
+- [ ] The ten clues reveal in the correct order, one stage at a time.
+- [ ] Correct guesses award the currently available 10-to-1 points exactly once.
+- [ ] Incorrect guesses/turn changes behave consistently.
+- [ ] The hidden answer is not leaked before the round ends.
+- [ ] Match score and winner are calculated correctly over multiple rounds.
+- [ ] Automated tests pass for core engine and UI-critical transitions.
+- [ ] At least one complete manual two-player match is recorded in the test notes.
+- [ ] Any demo/test cards are clearly labelled and are not misrepresented as complete production data.
+
+**Planning estimate:** after the basic app scaffold and data loader are integrated, a first testable local alpha is a short, focused implementation milestone (roughly 2–4 substantial build/test sessions). This is an estimate, not a promise or a claim that work has already been completed. The complete catalogue and online multiplayer will take longer and remain separate acceptance gates.
+
+## 8. Current repository state (verified 2026-12-15)
+- Pack Game default branch: `main`.
+- Pack Game branches observed: `main`, `foundation/fifa17-source-import`, `stage2/fut-card-catalogue`.
+- `main` was a minimal repository at inspection time (README only); the Stage 1/2 implementation work is on the other branches and has not been merged into main.
+- Stage 2 branch latest head observed through GitHub branch listing: `743d3a2c2a4e841bb84c3f5e9d9362632c4ee650`. Prior handoff notes refer to an earlier checkpoint SHA; always re-check the live branch head before continuing.
+- Career Mode Showdown repository was inspected read-only. No changes were made to it.
+- No first playable UI, game engine, or asset copy has been completed yet.
+
+## 9. Next work order (start here next session)
+1. Re-check Pack Game branches and compare `foundation/fifa17-source-import` and `stage2/fut-card-catalogue` against `main`.
+2. Bring the accepted Stage 1 roster loader/data into main with a focused, auditable commit. Do not copy unaccepted Stage 2 catalogue data as if complete.
+3. Set up the static app shell and local run instructions.
+4. Build/test the framework-independent round engine and clue/scoring state machine.
+5. Use the 7 cross-checked Stage 2 starter cards (or a separate fixture) for a clearly labelled demo pack while archive extraction continues.
+6. Inspect the Prime Pack and stadium/pack animation source assets in detail, select the minimum reusable subset, and copy it into Pack Game with provenance.
+7. Build the local two-player UI and meet the first-playable definition of done.
+8. Update this masterplan with commit SHAs, exact tests, and the next action.
+
+## 10. Session progress log
+### 2026-12-15 — masterplan and implementation direction
+- Confirmed repository identity and default branch: `nikahanghojjati-oss/Pack-Game`, default `main`.
+- Confirmed current branch inventory: `main`, `foundation/fifa17-source-import`, `stage2/fut-card-catalogue`.
+- Confirmed main is still minimal; Stage 1 and Stage 2 work has not yet been integrated into main.
+- Inspected Career Mode Showdown's tree read-only and identified candidate reusable stadium, environment, player animation, club overlay, and Prime Pack resources. No files were copied.
+- Updated project policy: implementation should now be integrated on Pack Game `main` in small tested commits, as requested by Nik. The Career Mode Showdown repository remains strictly read-only.
+- Stage 2 remains in progress; no new bulk item archive was obtained in this checkpoint.
+- **Next action:** integrate/review Stage 1 foundation into main, then scaffold the local game and engine; continue Stage 2 archive extraction in parallel.
