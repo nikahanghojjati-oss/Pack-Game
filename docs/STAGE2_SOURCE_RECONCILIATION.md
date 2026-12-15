@@ -62,12 +62,15 @@ The draw-pool builder is in `scripts/build-fifa17-draw-pool.mjs`. It requires an
 
 - `data/fifa17/candidates/fifa17-fut-75plus-candidates.csv`: 4,001 rating-qualified candidate rows, retaining source row numbers and original fields; not a production draw pool.
 - `scripts/import-fifa17-fut-candidates.mjs`: imports the Kagafy CSV while preserving source row numbers and clearly marking the rows as candidates without item IDs.
-- `scripts/build-fifa17-draw-pool.mjs`: builds the 75+ pool only from reconciled exact-item catalogue records.
+- `scripts/extract-fifa17-fifarosters-archive.mjs`: sequentially fetches all 753 list pages, preserves compressed raw HTML and page hashes, extracts exact `futid` records, and checks row totals, unique IDs and a detail-page cross-check.
+- `scripts/enrich-fifa17-fifarosters-lookups.mjs`: resolves FifaRosters-specific club, league and nation IDs to names through representative exact-item detail pages.
+- `scripts/reconcile-fifa17-fut-sources.mjs`: joins FifaRosters item IDs to the pinned 17,597-player roster and compares candidate stats/name data.
+- `scripts/build-fifa17-draw-pool.mjs`: builds the 75+ pool only from reconciled exact-item catalogue records with unique IDs, source provenance, pinned-roster links, classified families, complete stats, and item-level clue names.
 - `tests/import-fifa17-fut-candidates.test.mjs`: tests tier boundaries, duplicate preservation, missing item IDs, and CSV quoting.
 - `tests/fifa17-draw-pool.test.mjs`: tests inclusion of base and special items, same-player multiple versions, the 75 threshold, concept exclusion, and duplicate-ID failure.
 - `.github/workflows/probe-fifarosters-source.yml` and `scripts/probe-fifarosters-source.mjs`: source probe to capture page 1, page 2, page 17, the estimated last page, and one known item detail page when GitHub Actions is available.
 
-The current execution environment could not reach FifaRosters directly, the connected browser context was unavailable, and the new workflow has not yet returned a run for its commits. Therefore the probe output and tests are **not yet confirmed as executed**.
+A GitHub Actions runner successfully fetched the FifaRosters archive pages and a known item detail page. The source probe returned HTTP 200 for pages 1, 2, 17 and 753; each of the first three contained 25 items, and page 753 contained the final 5 items. The detail page exposed the exact campaign label and item-level stats. The 18,805-row total and 753-page pagination are therefore directly verified. The first full crawl is running; the complete 18,805-row extraction and its quality gates are not yet confirmed.
 
 ## 7. Next exact actions
 
