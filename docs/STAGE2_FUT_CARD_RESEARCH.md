@@ -97,3 +97,11 @@ Key source pages:
 ### Extraction implications and next test
 
 This establishes a practical manual extraction workflow: open a list page, follow each player's item link, capture the unique `futid`, exact label/rating/position, six face stats, player identity, and other versions. However, 18,805 list rows at 25 rows per page imply roughly 753 pages if the row count and page size are stable. Manual browser navigation alone is not a scalable full export. Next investigate the page's underlying data/API or a reproducible HTTP export, then build a parser with checkpointed pagination and duplicate detection. Until then, keep the item chain as a small, evidence-backed sample only.
+
+## FifaRosters FUT Search route investigation (2026-12-15)
+
+A separate FifaRosters route was found in public search indexing: https://fifarosters.com/fut-search.php?v=17. The indexed page identifies itself as **FUT Player Search FIFA 17** and exposes filters for player name, nation, league, club, position, rating, and card color, plus an advanced-filter control. This is distinct from the previously inspected `/futplayerslist?v=17` route.
+
+The same FUT Search interface's indexed result pages for other FIFA/FC versions visibly render paginated player rows with overall, position, and six face stats (PAC/SHO/PAS/DRI/DEF/PHY). However, the search tool did not return a usable FIFA 17 result-page body or its pagination/query parameters in this session. Therefore this is a **promising extraction lead**, not yet a verified FIFA 17 bulk export and not a basis for adding card records. The route may offer a more direct filtered discovery workflow, but we still need to establish how FIFA 17 result pages are requested, whether each row links to an exact `futid`, and how campaign labels are represented.
+
+Next test: obtain the FIFA 17 route in a browser/HTTP session, inspect its page source and pagination requests, and compare a small result slice against the known Ronaldo version chain and the 22-record starter catalogue. Keep all captured rows as raw discovery data until exact item identity and required fields are validated.
