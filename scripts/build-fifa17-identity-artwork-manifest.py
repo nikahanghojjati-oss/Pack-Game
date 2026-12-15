@@ -22,7 +22,7 @@ def main() -> None:
     clubs = []
     for cid, names in sorted(club_versions.items(), key=lambda x: int(x[0])):
         name = names.most_common(1)[0][0]
-        if cid == "112885" and not name:
+        if cid == "112885" and name == "FIFA 17 club 112885":
             name = "Atlanta United"
         clubs.append({
             "id": cid, "name": name, "playerVersions": sum(names.values()),
