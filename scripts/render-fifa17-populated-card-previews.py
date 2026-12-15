@@ -171,8 +171,8 @@ def main() -> int:
             club_file = ICON_DIR / "icon-legend.png"
         else:
             club_file = CLUB_DIR / f"{club_id}.png"
-        flag_ok = paste_badge(overlay, nation_file, (258, 581), (46, 34))
-        club_ok = paste_badge(overlay, club_file, (340, 581), (42, 42), light_backing=True)
+        flag_ok = paste_badge(overlay, nation_file, (255, 581), (52, 38))
+        club_ok = paste_badge(overlay, club_file, (345, 581), (50, 50), light_backing=True)
         if not flag_ok:
             missing.append(f"flag | {item.get('nation')} | {nation_file.relative_to(ROOT)}")
         if not club_ok:
