@@ -553,3 +553,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The validator checks every candidate item for FIFA 17 version, OVR ≥75, unique exact item ID, player identity, campaign family, position, detail URL, and the six correct outfield or goalkeeper attributes. It also cross-checks campaign totals, distinct-player and multi-version counts against the audit.
 - It explicitly requires the candidate to remain marked provisional and not production-approved until manual review gates are completed.
 - Initial CI result is pending; no pass is claimed yet.
+
+
+### 2026-12-15 — Stage 2 continuation: CI validation results
+- **75+ candidate pool validator passed** in [run 49661874464](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49661874464): 4,044 unique FIFA 17 FUT item versions, all OVR ≥75; 2,230 players; 945 players retain multiple eligible versions; every record has campaign/player/position/detail URL and the six position-appropriate stats; campaign totals match the audit. The workflow also confirms the pool remains provisional and not production-approved.
+- **Artwork validator passed** in [run 49661925648](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49661925648): 25 manifest templates parse as valid player-free 600×840 SVGs; manifest and SVG inventory match; no external/raster artwork or duplicate SVG IDs; TOTY and TOTS remain separate files with separate geometry markers.
+- The first artwork-validator attempt failed because the test looked for the word “crystal” inside the TOTY SVG rather than checking its actual geometry. The check was corrected to inspect the TOTY angular path/pattern and TOTS ribbon path; the follow-up run passed. This was a validator defect, not an SVG XML failure.
+- Corrected the artwork review document's inventory count from 24 to 25.
+- These automated passes validate file/data structure, not historical accuracy or visual quality. All artwork still needs visual review at actual display size and Nik approval; campaign taxonomy mapping and unresolved source discrepancies remain open.
