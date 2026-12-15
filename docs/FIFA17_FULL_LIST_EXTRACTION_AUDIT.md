@@ -27,7 +27,7 @@
 
 The 25 repeated IDs are duplicate appearances in the list, not 25 additional FUT versions. The extractor retains one record per exact source item ID and never deduplicates by player ID. The detail-page reconciliation must verify these repeated appearances and retain the duplicate audit trail.
 
-## Source color/family counts
+Among the 4,044 75+ items, the list contains **2,230 distinct player IDs**; **945 players have multiple qualifying item versions**. This confirms why the draw must preserve each item ID and must not deduplicate by player ID.\n\n## Source color/family counts
 
 Counts below are unique source item IDs from the list. Source colors are preserved verbatim; they are not yet a fully reconciled campaign taxonomy.
 
