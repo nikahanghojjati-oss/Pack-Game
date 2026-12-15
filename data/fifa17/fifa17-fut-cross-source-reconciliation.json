@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:59:28.927Z",
+  "generatedAt": "2026-12-15T22:04:51.178Z",
   "reconciliationStatus": "completed",
   "fifaRostersItems": 18780,
   "fifaRostersDistinctPlayers": 14640,
@@ -8575,6 +8575,1394 @@
       "name": "Akinade"
     }
   ],
+  "kagafyAudit": {
+    "status": "available",
+    "repository": "kafagy/fifa-FUT-Data",
+    "csvRows": 0,
+    "csv75PlusRows": 0,
+    "fifaRosters75PlusItems": 4044,
+    "multisetMatchesByNormalizedSurnameRatingPosition": 0,
+    "fifaRosters75PlusUnmatched": 4044,
+    "kagafy75PlusUnmatched": 0,
+    "fifaRosters75PlusMatchRate": 0,
+    "unmatchedFifaRostersByCampaign": {
+      "Team of the Year": 11,
+      "Team of the Week Gold": 758,
+      "Icon / Legend": 66,
+      "Team of the Season Gold": 278,
+      "Man of the Match": 43,
+      "Squad Builder Reward": 53,
+      "Team of the Tournaments": 43,
+      "Confederation MOTM": 42,
+      "Record Breaker": 3,
+      "Squad Builder Premium": 4,
+      "Hero": 13,
+      "Award Winner": 18,
+      "Rare Gold": 1036,
+      "Ones to Watch": 46,
+      "Int'l Man of the Match": 42,
+      "Movember": 16,
+      "FUT Birthday": 23,
+      "Ultimate Scream": 20,
+      "Futties Winner": 10,
+      "Futties": 30,
+      "Non Rare Gold": 1476,
+      "Green Team": 13
+    },
+    "unmatchedFifaRostersSamples": [
+      {
+        "sourceItemId": "50484377",
+        "playerId": "152729",
+        "name": "Piqué",
+        "overall": 95,
+        "position": "CB",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "50514169",
+        "playerId": "182521",
+        "name": "Kroos",
+        "overall": 95,
+        "position": "CM",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "50331689",
+        "playerId": "41",
+        "name": "Iniesta",
+        "overall": 95,
+        "position": "CM",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "50352449",
+        "playerId": "20801",
+        "name": "Cristiano Ronaldo",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "190043",
+        "playerId": "190043",
+        "name": "Pelé",
+        "overall": 95,
+        "position": "CF",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "201524811",
+        "playerId": "198219",
+        "name": "Insigne",
+        "overall": 94,
+        "position": "LW",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184750775",
+        "playerId": "201399",
+        "name": "Icardi",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184721253",
+        "playerId": "171877",
+        "name": "Hamšik",
+        "overall": 94,
+        "position": "CM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167950678",
+        "playerId": "178518",
+        "name": "Nainggolan",
+        "overall": 94,
+        "position": "CAM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "100863685",
+        "playerId": "200389",
+        "name": "Oblak",
+        "overall": 94,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "100845817",
+        "playerId": "182521",
+        "name": "Kroos",
+        "overall": 94,
+        "position": "CM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184748932",
+        "playerId": "199556",
+        "name": "Verratti",
+        "overall": 94,
+        "position": "CM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151173547",
+        "playerId": "178603",
+        "name": "Hummels",
+        "overall": 94,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84008019",
+        "playerId": "121939",
+        "name": "Lahm",
+        "overall": 94,
+        "position": "RB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "251860366",
+        "playerId": "202126",
+        "name": "Kane",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "218296313",
+        "playerId": "192505",
+        "name": "Lukaku",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184729220",
+        "playerId": "179844",
+        "name": "Diego Costa",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84054028",
+        "playerId": "167948",
+        "name": "Lloris",
+        "overall": 94,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184732653",
+        "playerId": "183277",
+        "name": "Hazard",
+        "overall": 94,
+        "position": "LW",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "235048688",
+        "playerId": "167664",
+        "name": "Higuaín",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Man of the Match",
+        "sourceColor": "motm"
+      },
+      {
+        "sourceItemId": "134406273",
+        "playerId": "188545",
+        "name": "Lewandowski",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "134258964",
+        "playerId": "41236",
+        "name": "Ibrahimović",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Man of the Match",
+        "sourceColor": "motm"
+      },
+      {
+        "sourceItemId": "100839876",
+        "playerId": "176580",
+        "name": "Suárez",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Squad Builder Reward",
+        "sourceColor": "sbc_base"
+      },
+      {
+        "sourceItemId": "117617092",
+        "playerId": "176580",
+        "name": "Suárez",
+        "overall": 94,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "84076951",
+        "playerId": "190871",
+        "name": "Neymar",
+        "overall": 94,
+        "position": "LW",
+        "campaignLabel": "Team of the Tournaments",
+        "sourceColor": "gotm"
+      },
+      {
+        "sourceItemId": "201347393",
+        "playerId": "20801",
+        "name": "Cristiano Ronaldo",
+        "overall": 99,
+        "position": "LW",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151152967",
+        "playerId": "158023",
+        "name": "Messi",
+        "overall": 99,
+        "position": "RW",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "117461313",
+        "playerId": "20801",
+        "name": "Cristiano Ronaldo",
+        "overall": 99,
+        "position": "LW",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "84053744",
+        "playerId": "167664",
+        "name": "Higuaín",
+        "overall": 98,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "285380336",
+        "playerId": "167664",
+        "name": "Higuaín",
+        "overall": 98,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184740247",
+        "playerId": "190871",
+        "name": "Neymar",
+        "overall": 98,
+        "position": "LW",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "218292353",
+        "playerId": "188545",
+        "name": "Lewandowski",
+        "overall": 98,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "218287085",
+        "playerId": "183277",
+        "name": "Hazard",
+        "overall": 98,
+        "position": "LW",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184570177",
+        "playerId": "20801",
+        "name": "Cristiano Ronaldo",
+        "overall": 98,
+        "position": "ST",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "167792961",
+        "playerId": "20801",
+        "name": "Cristiano Ronaldo",
+        "overall": 98,
+        "position": "LW",
+        "campaignLabel": "Record Breaker",
+        "sourceColor": "record_breaker"
+      },
+      {
+        "sourceItemId": "50499143",
+        "playerId": "167495",
+        "name": "Neuer",
+        "overall": 98,
+        "position": "GK",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "84062660",
+        "playerId": "176580",
+        "name": "Suárez",
+        "overall": 98,
+        "position": "ST",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "67266887",
+        "playerId": "158023",
+        "name": "Messi",
+        "overall": 98,
+        "position": "RW",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "218261831",
+        "playerId": "158023",
+        "name": "Messi",
+        "overall": 97,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "251849111",
+        "playerId": "190871",
+        "name": "Neymar",
+        "overall": 97,
+        "position": "LW",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "151171524",
+        "playerId": "176580",
+        "name": "Suárez",
+        "overall": 97,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "67276359",
+        "playerId": "167495",
+        "name": "Neuer",
+        "overall": 97,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167813396",
+        "playerId": "41236",
+        "name": "Ibrahimović",
+        "overall": 97,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151185815",
+        "playerId": "190871",
+        "name": "Neymar",
+        "overall": 97,
+        "position": "LW",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "134238529",
+        "playerId": "20801",
+        "name": "Cristiano Ronaldo",
+        "overall": 97,
+        "position": "LW",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "251846785",
+        "playerId": "188545",
+        "name": "Lewandowski",
+        "overall": 96,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "67110102",
+        "playerId": "1238",
+        "name": "Totti",
+        "overall": 96,
+        "position": "CF",
+        "campaignLabel": "Squad Builder Premium",
+        "sourceColor": "sbc_premium"
+      },
+      {
+        "sourceItemId": "100802252",
+        "playerId": "138956",
+        "name": "Chiellini",
+        "overall": 96,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "251856021",
+        "playerId": "197781",
+        "name": "Isco",
+        "overall": 96,
+        "position": "CM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134400221",
+        "playerId": "182493",
+        "name": "Godín",
+        "overall": 96,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "117598535",
+        "playerId": "158023",
+        "name": "Messi",
+        "overall": 96,
+        "position": "CAM",
+        "campaignLabel": "Hero",
+        "sourceColor": "purple"
+      },
+      {
+        "sourceItemId": "117631383",
+        "playerId": "190871",
+        "name": "Neymar",
+        "overall": 96,
+        "position": "LW",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "84041942",
+        "playerId": "155862",
+        "name": "Sergio Ramos",
+        "overall": 96,
+        "position": "CB",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "67285867",
+        "playerId": "177003",
+        "name": "Modrić",
+        "overall": 96,
+        "position": "CM",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "83906881",
+        "playerId": "20801",
+        "name": "Cristiano Ronaldo",
+        "overall": 96,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "235092134",
+        "playerId": "211110",
+        "name": "Dybala",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "218279751",
+        "playerId": "175943",
+        "name": "Mertens",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "83887259",
+        "playerId": "1179",
+        "name": "Buffon",
+        "overall": 95,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151150806",
+        "playerId": "155862",
+        "name": "Sergio Ramos",
+        "overall": 95,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "117635277",
+        "playerId": "194765",
+        "name": "Griezmann",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "251838053",
+        "playerId": "179813",
+        "name": "Cavani",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184742677",
+        "playerId": "193301",
+        "name": "Lacazette",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84050320",
+        "playerId": "164240",
+        "name": "Thiago Silva",
+        "overall": 95,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184738885",
+        "playerId": "189509",
+        "name": "Thiago",
+        "overall": 95,
+        "position": "CM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184737943",
+        "playerId": "188567",
+        "name": "Aubameyang",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167781174",
+        "playerId": "9014",
+        "name": "Robben",
+        "overall": 95,
+        "position": "RM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "218283621",
+        "playerId": "179813",
+        "name": "Cavani",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Award Winner",
+        "sourceColor": "award_winner"
+      },
+      {
+        "sourceItemId": "151179885",
+        "playerId": "184941",
+        "name": "Sánchez",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134410713",
+        "playerId": "192985",
+        "name": "De Bruyne",
+        "overall": 95,
+        "position": "CM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "67301944",
+        "playerId": "193080",
+        "name": "De Gea",
+        "overall": 95,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "251825904",
+        "playerId": "167664",
+        "name": "Higuaín",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "151036180",
+        "playerId": "41236",
+        "name": "Ibrahimović",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Tournaments",
+        "sourceColor": "gotm"
+      },
+      {
+        "sourceItemId": "184737921",
+        "playerId": "188545",
+        "name": "Lewandowski",
+        "overall": 95,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "84044103",
+        "playerId": "158023",
+        "name": "Messi",
+        "overall": 95,
+        "position": "RW",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "100854167",
+        "playerId": "190871",
+        "name": "Neymar",
+        "overall": 95,
+        "position": "LW",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "50489671",
+        "playerId": "158023",
+        "name": "Messi",
+        "overall": 94,
+        "position": "RW",
+        "campaignLabel": "Team of the Tournaments",
+        "sourceColor": "gotm"
+      },
+      {
+        "sourceItemId": "20801",
+        "playerId": "20801",
+        "name": "Cristiano Ronaldo",
+        "overall": 94,
+        "position": "LW",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "218296793",
+        "playerId": "192985",
+        "name": "De Bruyne",
+        "overall": 93,
+        "position": "CM",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "134370807",
+        "playerId": "153079",
+        "name": "Agüero",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "201522456",
+        "playerId": "195864",
+        "name": "Pogba",
+        "overall": 93,
+        "position": "CDM",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "201518979",
+        "playerId": "192387",
+        "name": "Immobile",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184750400",
+        "playerId": "201024",
+        "name": "Koulibaly",
+        "overall": 93,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167953090",
+        "playerId": "180930",
+        "name": "Džeko",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167980578",
+        "playerId": "208418",
+        "name": "Carrasco",
+        "overall": 93,
+        "position": "LM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167972305",
+        "playerId": "200145",
+        "name": "Casemiro",
+        "overall": 93,
+        "position": "CDM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134381897",
+        "playerId": "164169",
+        "name": "Filipe Luís",
+        "overall": 93,
+        "position": "LB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "201531562",
+        "playerId": "204970",
+        "name": "Thauvin",
+        "overall": 93,
+        "position": "RW",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184726145",
+        "playerId": "176769",
+        "name": "Jonas",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "184739836",
+        "playerId": "190460",
+        "name": "Eriksen",
+        "overall": 93,
+        "position": "CAM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "117481748",
+        "playerId": "41236",
+        "name": "Ibrahimović",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "184717040",
+        "playerId": "167664",
+        "name": "Higuaín",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "151178221",
+        "playerId": "183277",
+        "name": "Hazard",
+        "overall": 93,
+        "position": "LW",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "100851841",
+        "playerId": "188545",
+        "name": "Lewandowski",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "84062756",
+        "playerId": "176676",
+        "name": "Marcelo",
+        "overall": 93,
+        "position": "LB",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "84032610",
+        "playerId": "146530",
+        "name": "Dani Alves",
+        "overall": 93,
+        "position": "RB",
+        "campaignLabel": "Team of the Year",
+        "sourceColor": "toty"
+      },
+      {
+        "sourceItemId": "50508228",
+        "playerId": "176580",
+        "name": "Suárez",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50522519",
+        "playerId": "190871",
+        "name": "Neymar",
+        "overall": 93,
+        "position": "LM",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "50499312",
+        "playerId": "167664",
+        "name": "Higuaín",
+        "overall": 93,
+        "position": "ST",
+        "campaignLabel": "Ones to Watch",
+        "sourceColor": "ones_to_watch"
+      },
+      {
+        "sourceItemId": "168473",
+        "playerId": "168473",
+        "name": "Beckenbauer",
+        "overall": 93,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "158023",
+        "playerId": "158023",
+        "name": "Messi",
+        "overall": 93,
+        "position": "RW",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "167915236",
+        "playerId": "143076",
+        "name": "Gómez",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "100854339",
+        "playerId": "191043",
+        "name": "Alex Sandro",
+        "overall": 92,
+        "position": "LB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151187573",
+        "playerId": "192629",
+        "name": "Iago Aspas",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "100839972",
+        "playerId": "176676",
+        "name": "Marcelo",
+        "overall": 92,
+        "position": "LB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84038809",
+        "playerId": "152729",
+        "name": "Piqué",
+        "overall": 92,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "201515660",
+        "playerId": "189068",
+        "name": "Dost",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167990827",
+        "playerId": "218667",
+        "name": "Bernardo Silva",
+        "overall": 92,
+        "position": "RM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151162341",
+        "playerId": "167397",
+        "name": "Falcao",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "201547563",
+        "playerId": "220971",
+        "name": "Keïta",
+        "overall": 92,
+        "position": "CM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134413592",
+        "playerId": "195864",
+        "name": "Pogba",
+        "overall": 92,
+        "position": "CM",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "100816375",
+        "playerId": "153079",
+        "name": "Agüero",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "167988074",
+        "playerId": "215914",
+        "name": "Kanté",
+        "overall": 92,
+        "position": "CM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "117620456",
+        "playerId": "179944",
+        "name": "David Luiz",
+        "overall": 92,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151187929",
+        "playerId": "192985",
+        "name": "De Bruyne",
+        "overall": 92,
+        "position": "CM",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "134433642",
+        "playerId": "215914",
+        "name": "Kanté",
+        "overall": 92,
+        "position": "CM",
+        "campaignLabel": "Award Winner",
+        "sourceColor": "award_winner"
+      },
+      {
+        "sourceItemId": "167960705",
+        "playerId": "188545",
+        "name": "Lewandowski",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Squad Builder Reward",
+        "sourceColor": "sbc_base"
+      },
+      {
+        "sourceItemId": "134373590",
+        "playerId": "155862",
+        "name": "Sergio Ramos",
+        "overall": 92,
+        "position": "CB",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "100704532",
+        "playerId": "41236",
+        "name": "Ibrahimović",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Award Winner",
+        "sourceColor": "award_winner"
+      },
+      {
+        "sourceItemId": "134385392",
+        "playerId": "167664",
+        "name": "Higuaín",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "100846573",
+        "playerId": "183277",
+        "name": "Hazard",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "84074625",
+        "playerId": "188545",
+        "name": "Lewandowski",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Team of the Tournaments",
+        "sourceColor": "gotm"
+      },
+      {
+        "sourceItemId": "50527512",
+        "playerId": "195864",
+        "name": "Pogba",
+        "overall": 92,
+        "position": "CM",
+        "campaignLabel": "Ones to Watch",
+        "sourceColor": "ones_to_watch"
+      },
+      {
+        "sourceItemId": "166906",
+        "playerId": "166906",
+        "name": "Baresi",
+        "overall": 92,
+        "position": "CB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "1109",
+        "playerId": "1109",
+        "name": "Maldini",
+        "overall": 92,
+        "position": "LB",
+        "campaignLabel": "Icon / Legend",
+        "sourceColor": "legend"
+      },
+      {
+        "sourceItemId": "167495",
+        "playerId": "167495",
+        "name": "Neuer",
+        "overall": 92,
+        "position": "GK",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "176580",
+        "playerId": "176580",
+        "name": "Suárez",
+        "overall": 92,
+        "position": "ST",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "190871",
+        "playerId": "190871",
+        "name": "Neymar",
+        "overall": 92,
+        "position": "LW",
+        "campaignLabel": "Rare Gold",
+        "sourceColor": "rare_gold"
+      },
+      {
+        "sourceItemId": "117622384",
+        "playerId": "181872",
+        "name": "Vidal",
+        "overall": 91,
+        "position": "CM",
+        "campaignLabel": "Int'l Man of the Match",
+        "sourceColor": "imotm"
+      },
+      {
+        "sourceItemId": "134402670",
+        "playerId": "184942",
+        "name": "Giuliano",
+        "overall": 91,
+        "position": "CAM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "100872104",
+        "playerId": "208808",
+        "name": "Promes",
+        "overall": 91,
+        "position": "RM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134405664",
+        "playerId": "187936",
+        "name": "N'Zonzi",
+        "overall": 91,
+        "position": "CDM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151208509",
+        "playerId": "213565",
+        "name": "Lemar",
+        "overall": 91,
+        "position": "LM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134376875",
+        "playerId": "159147",
+        "name": "Perrin",
+        "overall": 91,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134370972",
+        "playerId": "153244",
+        "name": "Gignac",
+        "overall": 91,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "117631059",
+        "playerId": "190547",
+        "name": "Glik",
+        "overall": 91,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "100855889",
+        "playerId": "192593",
+        "name": "Subašić",
+        "overall": 91,
+        "position": "GK",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167954372",
+        "playerId": "182212",
+        "name": "Modeste",
+        "overall": 91,
+        "position": "ST",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151226387",
+        "playerId": "231443",
+        "name": "Dembélé",
+        "overall": 91,
+        "position": "RM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134404800",
+        "playerId": "187072",
+        "name": "Stindl",
+        "overall": 91,
+        "position": "CF",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "134391499",
+        "playerId": "173771",
+        "name": "Piszczek",
+        "overall": 91,
+        "position": "RB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167983277",
+        "playerId": "211117",
+        "name": "Alli",
+        "overall": 91,
+        "position": "CAM",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "167980882",
+        "playerId": "208722",
+        "name": "Mané",
+        "overall": 91,
+        "position": "RW",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "100847728",
+        "playerId": "184432",
+        "name": "Azpilicueta",
+        "overall": 91,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "84070167",
+        "playerId": "184087",
+        "name": "Alderweireld",
+        "overall": 91,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "151003958",
+        "playerId": "9014",
+        "name": "Robben",
+        "overall": 91,
+        "position": "RM",
+        "campaignLabel": "Team of the Week Gold",
+        "sourceColor": "totw_gold"
+      },
+      {
+        "sourceItemId": "235078805",
+        "playerId": "197781",
+        "name": "Isco",
+        "overall": 91,
+        "position": "CAM",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "50504519",
+        "playerId": "172871",
+        "name": "Vertonghen",
+        "overall": 91,
+        "position": "CB",
+        "campaignLabel": "Team of the Season Gold",
+        "sourceColor": "tots_gold"
+      },
+      {
+        "sourceItemId": "117636376",
+        "playerId": "195864",
+        "name": "Pogba",
+        "overall": 91,
+        "position": "CM",
+        "campaignLabel": "Confederation MOTM",
+        "sourceColor": "confederation_champions_motm"
+      },
+      {
+        "sourceItemId": "134428845",
+        "playerId": "211117",
+        "name": "Alli",
+        "overall": 91,
+        "position": "CAM",
+        "campaignLabel": "Award Winner",
+        "sourceColor": "award_winner"
+      },
+      {
+        "sourceItemId": "117624410",
+        "playerId": "183898",
+        "name": "Di María",
+        "overall": 91,
+        "position": "RW",
+        "campaignLabel": "Man of the Match",
+        "sourceColor": "motm"
+      }
+    ],
+    "comparisonLimit": "The CSV has no exact FUT item IDs or card-family field. This is a multiset comparison by normalized surname + item OVR + position, useful for coverage review but not proof of exact item-version identity. Do not discard unmatched FifaRosters items based on this comparison."
+  },
   "eaRatingFieldDifferences": 13,
   "eaRatingFieldDifferencesBySourceColor": {
     "tots_gold": 1,
