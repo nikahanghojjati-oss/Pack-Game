@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTS archive page 12 listing rows; detail links inaccessible",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Three Silver-tier TOTS archive-row captures from rows 276–300; discovery-only and lower confidence than linked detail captures.",
+  "archivePage": "https://www.fifarosters.com/tots.php?pageNum=12&v=17",
+  "archiveScope": "Page 12 reports rows 276–300 of the 401-row archive. Three 74-rated outfield rows captured from the listing; all three detail links returned access errors.",
+  "items": [
+    {
+      "futid": "50567147",
+      "playerId": 235499,
+      "playerName": "Djamel Benlamri",
+      "overall": 74,
+      "position": "CB",
+      "cardLabel": "Team of the Season",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 62,
+        "shooting": 35,
+        "passing": 60,
+        "dribbling": 60,
+        "defending": 80,
+        "physical": 86
+      },
+      "pinnedRoster": {
+        "playerId": 235499,
+        "name": "D. Benlamri",
+        "age": 26,
+        "positions": "CB,RB,CDM",
+        "clubId": 36,
+        "nationId": 2
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50567147&player=235499&v=17",
+      "captureStatus": "archive-row-captured-detail-unavailable",
+      "notes": [
+        "Card summary and six face stats are transcribed from TOTS archive listing row. Linked detail page was inaccessible. Silver tier (64–74)."
+      ]
+    },
+    {
+      "futid": "67341520",
+      "playerId": 232656,
+      "playerName": "Theo Hernández",
+      "overall": 74,
+      "position": "LB",
+      "cardLabel": "Team of the Season",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 90,
+        "shooting": 42,
+        "passing": 70,
+        "dribbling": 85,
+        "defending": 78,
+        "physical": 84
+      },
+      "pinnedRoster": {
+        "playerId": 232656,
+        "name": "T. Hernández",
+        "age": 18,
+        "positions": "LB",
+        "clubId": 180,
+        "nationId": 53
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=67341520&player=232656&v=17",
+      "captureStatus": "archive-row-captured-detail-unavailable",
+      "notes": [
+        "Card summary and six face stats are transcribed from TOTS archive listing row. Linked detail page was inaccessible. Silver tier (64–74)."
+      ]
+    },
+    {
+      "futid": "50563892",
+      "playerId": 232244,
+      "playerName": "Santiago Ascacíbar",
+      "overall": 74,
+      "position": "CDM",
+      "cardLabel": "Team of the Season",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 75,
+        "shooting": 53,
+        "passing": 74,
+        "dribbling": 72,
+        "defending": 82,
+        "physical": 76
+      },
+      "pinnedRoster": {
+        "playerId": 232244,
+        "name": "S. Ascacibar",
+        "age": 19,
+        "positions": "CDM",
+        "clubId": 201,
+        "nationId": 5
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50563892&player=232244&v=17",
+      "captureStatus": "archive-row-captured-detail-unavailable",
+      "notes": [
+        "Card summary and six face stats are transcribed from TOTS archive listing row. Linked detail page was inaccessible. Silver tier (64–74)."
+      ]
+    }
+  ],
+  "limitations": [
+    "These are archive-row-only captures; item detail pages were not accessible.",
+    "Stats and card summaries have not been independently cross-checked against WeFUT/FUTBIN.",
+    "All records remain discovery-only and must not be promoted to the production catalogue until item-level evidence is improved."
+  ]
+}
