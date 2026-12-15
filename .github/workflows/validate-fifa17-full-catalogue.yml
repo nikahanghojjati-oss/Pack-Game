@@ -1,0 +1,22 @@
+name: Validate complete FIFA 17 FUT catalogue
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/fifa17/fifa17-fut-items-reconciled.json"
+      - "data/fifa17/fifa17-fut-detail-audit.json"
+      - "scripts/validate-fifa17-full-catalogue.py"
+      - ".github/workflows/validate-fifa17-full-catalogue.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate complete item archive, campaign coverage and rating tiers
+        run: python scripts/validate-fifa17-full-catalogue.py
