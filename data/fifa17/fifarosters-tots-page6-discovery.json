@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTS archive page 6 and linked detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Three additional detail-page captures from TOTS rows 126–150; discovery-only.",
+  "archivePage": "https://www.fifarosters.com/tots.php?pageNum=6&v=17",
+  "archiveScope": "Page 6 reports rows 126–150 of the 401-row archive. Three detail pages were accessible and captured; no archive-wide extraction is implied.",
+  "items": [
+    {
+      "futid": "84108072",
+      "playerId": 221992,
+      "playerName": "Hirving Lozano",
+      "overall": 88,
+      "position": "LW",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 99,
+        "shooting": 87,
+        "passing": 83,
+        "dribbling": 89,
+        "defending": 45,
+        "physical": 80
+      },
+      "pinnedRoster": {
+        "playerId": 221992,
+        "name": "H. Lozano",
+        "age": 20,
+        "positions": "LW,RW",
+        "clubId": 420,
+        "nationId": 98
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84108072&player=221992&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact card summary and six face stats captured from the linked detail page. FifaRosters profile age 21 differs from pinned roster age 20."
+      ]
+    },
+    {
+      "futid": "84102473",
+      "playerId": 216393,
+      "playerName": "Youri Tielemans",
+      "overall": 88,
+      "position": "CM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 66,
+        "shooting": 87,
+        "passing": 91,
+        "dribbling": 89,
+        "defending": 82,
+        "physical": 80
+      },
+      "pinnedRoster": {
+        "playerId": 216393,
+        "name": "Y. Tielemans",
+        "age": 19,
+        "positions": "CM,CAM",
+        "clubId": 452,
+        "nationId": 13
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84102473&player=216393&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact card summary and six face stats captured from the linked detail page. FifaRosters profile age 20 differs from pinned roster age 19."
+      ]
+    },
+    {
+      "futid": "67292984",
+      "playerId": 184120,
+      "playerName": "Bruno Soriano Llido",
+      "overall": 89,
+      "position": "CM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 56,
+        "shooting": 80,
+        "passing": 90,
+        "dribbling": 83,
+        "defending": 86,
+        "physical": 87
+      },
+      "pinnedRoster": {
+        "playerId": 184120,
+        "name": "Bruno",
+        "age": 32,
+        "positions": "CM",
+        "clubId": 600,
+        "nationId": 139
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=67292984&player=184120&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact card summary and six face stats captured from the linked detail page. FifaRosters profile age 33 differs from pinned roster age 32."
+      ]
+    }
+  ],
+  "limitations": [
+    "This is a selected three-item sample from page 6, not full page extraction.",
+    "FifaRosters profile ages differ by one year from pinned roster ages for all three; pinned roster metadata is retained for clue generation.",
+    "All records remain discovery-only pending independent second-source comparison and archive-wide reconciliation."
+  ]
+}
