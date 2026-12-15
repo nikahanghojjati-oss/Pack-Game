@@ -14,8 +14,8 @@ The 2016 FIFAUTeam FIFA 17 guide explicitly lists the core In Form families and 
 | Family | Known design grouping | 75+ inclusion rule | Pack Game template |
 |---|---|---|---|
 | Team of the Week / In Form (TOTW) | Black | Each item OVR >= 75 | `totw.svg` |
-| Team of the Year (TOTY) | Blue | Each item OVR >= 75 | `toty.svg` |
-| Team of the Season (TOTS) | Blue | Each item OVR >= 75 | `tots.svg` |
+| Team of the Year (TOTY) | Midnight navy/royal blue with a symmetrical starburst and jewel-like gold geometry | Each item OVR >= 75 | `toty.svg` |
+| Team of the Season (TOTS) | Brighter ocean blue/teal with flowing seasonal ribbons, leaf-like forms and stipple texture | Each item OVR >= 75 | `tots.svg` |
 | Player of the Month (POTM) | Purple; guide groups within Heroes | Each item OVR >= 75 | `hero.svg` pending proof of separate frame |
 | Player of the Year (POTY) | Purple; guide groups within Heroes | Each item OVR >= 75 | `hero.svg` pending proof of separate frame |
 | Man of the Match (MOTM) | Orange | Each item OVR >= 75 | `motm.svg` |
@@ -70,7 +70,7 @@ Added 20 original editable SVG faces:
 - FUT Champions reward
 - SBC reward
 
-All are player-free original Pack Game artwork: no player portrait, OVR, name, position, nationality, club, badge or face stats are baked in. They use broad palette associations and generic geometric motifs, not EA artwork, copied logos, or exact traced card faces. Each SVG is 600×840 with an opaque background. They are editable and suitable as first-pass pack-opening backgrounds; design review and integration into the card renderer are still required.
+TOTY and TOTS were deliberately redesigned as distinct compositions: TOTY uses a centered, symmetrical starburst and sharp architectural geometry; TOTS uses flowing ribbon curves, seasonal leaf-like shapes and a brighter teal texture. Their blue palettes may remain related, but their silhouettes and pattern language must not be interchangeable.\n\nAll are player-free original Pack Game artwork: no player portrait, OVR, name, position, nationality, club, badge or face stats are baked in. They use broad palette associations and generic geometric motifs, not EA artwork, copied logos, or exact traced card faces. Each SVG is 600×840 with an opaque background. They are editable and suitable as first-pass pack-opening backgrounds; design review and integration into the card renderer are still required.
 
 Machine-readable metadata and source notes: `visual-assets/fifa17-card-templates/manifest.json`.
 
