@@ -74,7 +74,7 @@ def main() -> int:
         if width != str(CARD_W) or height != str(CARD_H) or viewbox != f"0 0 {CARD_W} {CARD_H}":
             errors.append(f"{key}: SVG root must be {CARD_W}x{CARD_H} with matching viewBox")
             continue
-        if re.search(rb"<text(?:\\s|>)", raw):
+        if re.search(rb"<text(?:\s|>)", raw):
             errors.append(f"{key}: player/template text is baked into SVG")
             continue
 
