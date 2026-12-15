@@ -533,3 +533,14 @@ When continuing this project in a new chat:
 - Required production templates remain Common Gold and Rare Gold plus every confirmed released FIFA 17 special/reward frame, clean and player-free. No normal Bronze/Silver assets are needed.
 - Next: investigate Fuji's original PSD giveaway links and permissions; test FifaRosters blank exports privately; if no redistributable originals are available, create original Pack Game SVG/CSS designs and add the actual binary/renderable assets with hashes and provenance.
 - All changes remain on `stage2/fut-card-catalogue`; `main` and the original Career Mode Showdown repository are untouched.
+
+
+### 2026-12-15 — FIFA 17 75+ special-card family register and original artwork added
+- Added `docs/FIFA17_SPECIAL_CARD_CATALOGUE_75_PLUS.md`, separating the complete historical special/reward family register from the still-outstanding item-level list of exact player versions rated 75+.
+- The register includes TOTW/IF, TOTY, TOTS, POTM, POTY, MOTM, iMOTM, Heroes, FUTTIES nominee/winner, Record Breaker, Pro Player, OTW, Halloween/Ultimate Scream, Movember, St Patrick's/Green Team, FUT Birthday, TOGS, Legends, Storymode/Journey, FUT Champions rewards and SBC rewards.
+- Taxonomy notes: historical FIFAUTeam guide groups POTM/POTY within Heroes; MOTM/iMOTM need visual comparison; TOGS and TOTT labels must not be merged without item-level evidence; Concept cards are excluded; FUT Champions/SBC reward items remain eligible under Nik's all-items rule even though they are not pack-found.
+- Added 20 original player-free editable SVG card faces in `visual-assets/fifa17-card-templates/`: Common Gold, Rare Gold and 18 special/reward visual groupings, plus `manifest.json`.
+- These are original Pack Game designs using broad color associations and generic geometry, not EA files or exact reproductions. All are 600×840 opaque SVGs with no baked-in portrait, OVR, name, position, nationality, club, badge or stats. They are first-pass backgrounds; visual review, animation integration and legal review remain.
+- Source evidence: FIFAUTeam's 2016 FIFA 17 player-card guide and reward-card guide, FifaRosters FIFA17 special-card archive, and Fuji's historical 2016 PSD giveaway video description. The advertised giveaway is not treated as permission or a presently available asset source.
+- Still outstanding: extract every actual FIFA17 special item/version with OVR >=75, preserve separate entries for a player's multiple cards, and continue searching for clean redistributable original blank art family by family. Original Pack Game SVGs remain the safe fallback where source art is not cleared.
+- All commits are on `stage2/fut-card-catalogue`. Do not merge or change `main` without explicit instruction; original Career Mode Showdown repository remains untouched.
