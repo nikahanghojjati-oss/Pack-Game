@@ -645,3 +645,10 @@ The first testable version is a **local two-player alpha**, not the final comple
 - It independently recalculated the eligible set from all 18,780 archived FUT item details and proved the candidate contains **exactly the 4,044 source item IDs rated 75+**—zero missing and zero extra IDs.
 - It also compared every candidate's player ID, OVR, position, campaign, detail URL and stats against its exact archived source record. All passed. The 945 multi-version players remain represented without player-level deduplication.
 - This is a stronger completeness result than the prior audit-boolean check. The candidate remains provisional because visual acceptance and the final 123 Kagafy rows without exact item-level pairings are still open.
+
+
+### 2026-12-15 — Stage 2 continuation: full 18,780-item catalogue quality gate
+- Independently checked the complete reconciled item archive: **18,780 rows, 18,780 unique item IDs, zero missing/invalid detail records, zero missing campaign labels, and six valid position-specific stats on every item**. The archive covers 30 source campaign labels and OVR 45–99.
+- Confirmed Pack Game's locked rating boundaries: **Bronze 45–64, Silver 65–74, Gold 75+** (Nik's correction: 64 is Bronze). Full FUT item-version counts are Bronze **5,806**, Silver **8,930**, Gold **4,044**. These are item-version counts and must not be confused with pinned standard-roster player counts.
+- Added `scripts/validate-fifa17-full-catalogue.py` and `.github/workflows/validate-fifa17-full-catalogue.yml` to continuously check the entire archive, unique IDs, all extraction statuses, all campaign counts, OVR range, and all six stats.
+- CI result is pending; the counts above were independently computed from the current committed archive in this review pass.
