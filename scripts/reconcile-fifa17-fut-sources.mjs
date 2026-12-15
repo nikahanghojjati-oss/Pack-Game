@@ -50,7 +50,7 @@ function parseCandidates(csvText){
     }
   }));
 }
-function buildRosterMap(roster){
+function buildRosterMap(roster,extensions=[]){
   const cols=roster?.cols;
   if(!cols?.id||!cols?.n||!cols?.f)throw new Error("Pinned roster is missing required aligned columns.");
   const map=new Map();
@@ -76,8 +76,8 @@ function buildRosterMap(roster){
   return map;
 }
 
-export function reconcileSources(fifaRows, roster, candidates, lookups=null, extractionSummary=null){
-  const rosterMap=buildRosterMap(roster);
+export function reconcileSources(fifaRows, roster, candidates, lookups=null, extractionSummary=null, extensions=[]){
+  const rosterMap=buildRosterMap(roster,extensions);
   const candidateIndex=new Map();
   for(const candidate of candidates){
     const key=statsKey(candidate);
@@ -240,9 +240,9 @@ export function reconcileSources(fifaRows, roster, candidates, lookups=null, ext
 }
 
 async function main(){
-  const [itemsPath,csvPath,rosterPath,outPath,reportPath,lookupPath,summaryPath]=process.argv.slice(2);
+  const [itemsPath,csvPath,rosterPath,outPath,reportPath,lookupPath,summaryPath,extensionPath]=process.argv.slice(2);
   if(!itemsPath||!csvPath||!rosterPath||!outPath||!reportPath){
-    console.error("Usage: node scripts/reconcile-fifa17-fut-sources.mjs <fifarosters-items.jsonl> <kafagy.csv> <pinned-roster.json> <catalogue.json> <report.json> [lookups.json] [extraction-summary.json]");
+    console.error("Usage: node scripts/reconcile-fifa17-fut-sources.mjs <fifarosters-items.jsonl> <kafagy.csv> <pinned-roster.json> <catalogue.json> <report.json> [lookups.json] [extraction-summary.json] [roster-extensions.json]");
     process.exit(2);
   }
   const rows=(await fs.readFile(itemsPath,"utf8")).split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x));
@@ -250,7 +250,8 @@ async function main(){
   const roster=JSON.parse(await fs.readFile(rosterPath,"utf8"));
   const lookups=lookupPath?JSON.parse(await fs.readFile(lookupPath,"utf8")):null;
   const extractionSummary=summaryPath?JSON.parse(await fs.readFile(summaryPath,"utf8")):null;
-  const result=reconcileSources(rows,roster,candidates,lookups,extractionSummary);
+  const extensions=extensionPath?(JSON.parse(await fs.readFile(extensionPath,"utf8")).players??[]):[];
+  const result=reconcileSources(rows,roster,candidates,lookups,extractionSummary,extensions);
   await fs.writeFile(outPath,JSON.stringify(result.catalogue,null,2)+"\n");
   await fs.writeFile(reportPath,JSON.stringify({
     ...result.catalogue,
