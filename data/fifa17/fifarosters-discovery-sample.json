@@ -54,7 +54,20 @@
         "physical": 92
       },
       "captureStatus": "detail-page-fields-captured",
-      "sourceUrl": "https://www.fifarosters.com/players?futid=201347393&player=20801&v=17"
+      "sourceUrl": "https://www.fifarosters.com/players?futid=201347393&player=20801&v=17",
+      "playerId": 20801,
+      "playerName": "Cristiano Ronaldo",
+      "pinnedRoster": {
+        "playerId": 20801,
+        "name": "Cristiano Ronaldo",
+        "age": 31,
+        "positions": "LW,LM,ST",
+        "clubId": 460,
+        "nationId": 121
+      },
+      "reconciliationNotes": [
+        "The source detail URL links this item to FIFA 17 player ID 20801. Pinned roster 170002 resolves that ID as Cristiano Ronaldo; use pinned roster age/club/nation for clue fields."
+      ]
     },
     {
       "futid": "167792961",
@@ -71,7 +84,20 @@
         "physical": 88
       },
       "captureStatus": "detail-page-fields-captured",
-      "sourceUrl": "https://www.fifarosters.com/players?futid=167792961&player=20801&v=17"
+      "sourceUrl": "https://www.fifarosters.com/players?futid=167792961&player=20801&v=17",
+      "playerId": 20801,
+      "playerName": "Cristiano Ronaldo",
+      "pinnedRoster": {
+        "playerId": 20801,
+        "name": "Cristiano Ronaldo",
+        "age": 31,
+        "positions": "LW,LM,ST",
+        "clubId": 460,
+        "nationId": 121
+      },
+      "reconciliationNotes": [
+        "The source detail URL links this item to FIFA 17 player ID 20801. Pinned roster 170002 resolves that ID as Cristiano Ronaldo; use pinned roster age/club/nation for clue fields."
+      ]
     },
     {
       "futid": "184570177",
@@ -80,7 +106,20 @@
       "cardLabel": "Confederation MOTM",
       "cardType": "CMOTM",
       "captureStatus": "detail-title-and-id-captured",
-      "sourceUrl": "https://www.fifarosters.com/players?futid=184570177&player=20801&v=17"
+      "sourceUrl": "https://www.fifarosters.com/players?futid=184570177&player=20801&v=17",
+      "playerId": 20801,
+      "playerName": "Cristiano Ronaldo",
+      "pinnedRoster": {
+        "playerId": 20801,
+        "name": "Cristiano Ronaldo",
+        "age": 31,
+        "positions": "LW,LM,ST",
+        "clubId": 460,
+        "nationId": 121
+      },
+      "reconciliationNotes": [
+        "The source detail URL links this item to FIFA 17 player ID 20801. Pinned roster 170002 resolves that ID as Cristiano Ronaldo; use pinned roster age/club/nation for clue fields."
+      ]
     },
     {
       "futid": "134238529",
@@ -89,7 +128,20 @@
       "cardLabel": "Team of the Week Gold",
       "cardType": "TOTW",
       "captureStatus": "detail-title-and-id-captured",
-      "sourceUrl": "https://www.fifarosters.com/players?futid=134238529&player=20801&v=17"
+      "sourceUrl": "https://www.fifarosters.com/players?futid=134238529&player=20801&v=17",
+      "playerId": 20801,
+      "playerName": "Cristiano Ronaldo",
+      "pinnedRoster": {
+        "playerId": 20801,
+        "name": "Cristiano Ronaldo",
+        "age": 31,
+        "positions": "LW,LM,ST",
+        "clubId": 460,
+        "nationId": 121
+      },
+      "reconciliationNotes": [
+        "The source detail URL links this item to FIFA 17 player ID 20801. Pinned roster 170002 resolves that ID as Cristiano Ronaldo; use pinned roster age/club/nation for clue fields."
+      ]
     },
     {
       "futid": "83906881",
@@ -98,7 +150,20 @@
       "cardLabel": "Team of the Week Gold",
       "cardType": "TOTW",
       "captureStatus": "detail-title-and-id-captured",
-      "sourceUrl": "https://www.fifarosters.com/players?futid=83906881&player=20801&v=17"
+      "sourceUrl": "https://www.fifarosters.com/players?futid=83906881&player=20801&v=17",
+      "playerId": 20801,
+      "playerName": "Cristiano Ronaldo",
+      "pinnedRoster": {
+        "playerId": 20801,
+        "name": "Cristiano Ronaldo",
+        "age": 31,
+        "positions": "LW,LM,ST",
+        "clubId": 460,
+        "nationId": 121
+      },
+      "reconciliationNotes": [
+        "The source detail URL links this item to FIFA 17 player ID 20801. Pinned roster 170002 resolves that ID as Cristiano Ronaldo; use pinned roster age/club/nation for clue fields."
+      ]
     },
     {
       "futid": "50352449",
@@ -107,7 +172,20 @@
       "cardLabel": "Team of the Week Gold",
       "cardType": "TOTW",
       "captureStatus": "detail-title-and-id-captured",
-      "sourceUrl": "https://www.fifarosters.com/players?futid=50352449&player=20801&v=17"
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50352449&player=20801&v=17",
+      "playerId": 20801,
+      "playerName": "Cristiano Ronaldo",
+      "pinnedRoster": {
+        "playerId": 20801,
+        "name": "Cristiano Ronaldo",
+        "age": 31,
+        "positions": "LW,LM,ST",
+        "clubId": 460,
+        "nationId": 121
+      },
+      "reconciliationNotes": [
+        "The source detail URL links this item to FIFA 17 player ID 20801. Pinned roster 170002 resolves that ID as Cristiano Ronaldo; use pinned roster age/club/nation for clue fields."
+      ]
     },
     {
       "futid": "20801",
@@ -116,7 +194,20 @@
       "cardLabel": "Rare Gold",
       "cardType": "Regular",
       "captureStatus": "detail-title-and-id-captured",
-      "sourceUrl": "https://www.fifarosters.com/players?futid=20801&player=20801&v=17"
+      "sourceUrl": "https://www.fifarosters.com/players?futid=20801&player=20801&v=17",
+      "playerId": 20801,
+      "playerName": "Cristiano Ronaldo",
+      "pinnedRoster": {
+        "playerId": 20801,
+        "name": "Cristiano Ronaldo",
+        "age": 31,
+        "positions": "LW,LM,ST",
+        "clubId": 460,
+        "nationId": 121
+      },
+      "reconciliationNotes": [
+        "The source detail URL links this item to FIFA 17 player ID 20801. Pinned roster 170002 resolves that ID as Cristiano Ronaldo; use pinned roster age/club/nation for clue fields."
+      ]
     }
   ],
   "limitations": [
