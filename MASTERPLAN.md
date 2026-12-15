@@ -664,3 +664,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Full catalogue validation passed in [run 49663495459](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49663495459): 18,780 unique FIFA 17 FUT item versions, all detail extractions successful; all 30 campaign label counts match the exhaustive detail audit; every item has player/OVR/position/campaign/detail URL and six valid position-specific stats.
 - CI independently confirms the user-locked Pack Game tier counts: Bronze 5,806 (45–64), Silver 8,930 (65–74), Gold 4,044 (75+). In particular, 64 is Bronze.
 - The strengthened exact-source 75+ pool equality check also passed in [run 49663352880](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49663352880), including exact source IDs and field-by-field item metadata/stat comparison.
+
+
+### 2026-12-15 — Stage 2 continuation: second-pass Kagafy row resolution
+- A second pass reduced the 405 Kagafy-unmatched rows further by using exact FUT item IDs embedded in the unique/multiple EA candidate lists, plus full metadata for rows with no EA candidate.
+- **18 rows across the multiple-candidate bucket** now resolve to an exact FifaRosters FUT item ID with matching OVR+position; they represent **16 distinct item IDs** because two Kagafy rows are repeated records.
+- **3 rows with no EA candidate** (Tiquinho Soares 87, Gabriel Jesus 85, Michy Batshuayi 84) have unique full-name/OVR/position/club/league matches to exact FifaRosters detail records. These are marked strong metadata pairings, not exact EA-ID matches.
+- The discrepancy JSON now includes per-row matched item evidence, campaign, club, league, and exact detail URL where resolved. Repeated Kagafy rows do not create new FUT item versions.
+- Remaining unresolved Kagafy rows are now **102/405**, classified into explicit reason buckets. These unresolved rows remain secondary-source gaps and do not invalidate the FifaRosters item archive.
