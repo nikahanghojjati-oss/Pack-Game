@@ -315,3 +315,9 @@ The general list reports 18,805 rows, 25 per page. Approximately 753 pages is ar
 The card schema now separates source `futid` (`sourceItemId`) from roster `playerId` and has separate goalkeeper attribute support. A discovery index builder was added; it merges same-source-ID sightings, preserves provenance, computes Pack Game tier, and reports metadata conflicts. No discovery records were promoted to production.
 
 The source selector and row count were independently observed at https://fifarosters.com/fut-search.php?v=17 and https://www.fifarosters.com/futplayerslist?v=17. Remaining work is still substantial: page/filter extraction, source-ID reconciliation, item-detail capture, independent validation, and original/recreated artwork acquisition.
+
+## Artwork reference and local asset audit (2026-12-15)
+
+Identified the six FIFA 17 base designs from FIFPlay's historical image reproducing EA's official reveal, plus visual references for TOTW, OTW Winter, Movember, FUT Birthday and TOTS. See `docs/FIFA17_ARTWORK_REFERENCE_AUDIT.md` and `data/fifa17/card-artwork-manifest.json`.
+
+Visually inspected all five local JPG card frames. Bronze/Silver/Gold are generic metallic frames; Black/Blue are generic special frames. None exactly matches the FIFA 17 base reference. Provenance and reuse rights are unknown. They are not authenticated original EA assets. The visual-reference research is done, but clean reusable templates are not acquired or built.
