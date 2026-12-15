@@ -20881,9 +20881,31 @@
         }
       },
       "reviewFinding": "Candidate pool record preserves item OVR 85 and links to the exact FIFA 17 FUT item detail page. EA index r=83 is treated as a different/secondary field, not substituted for the item's OVR.",
-      "liveDetailPageReviewStatus": "page_not_accessible_in_web_review",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed."
+      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "sourceItemId": "50523875",
+        "playerId": "192227",
+        "playerName": "Mustafi",
+        "overall": 85,
+        "position": "CB",
+        "campaignLabel": "Ones to Watch",
+        "detailTitle": "Shkodran Mustafi 85 CB | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=192227&futid=50523875&v=17",
+        "faceStats": {
+          "PAC": 72,
+          "SHO": 63,
+          "PAS": 70,
+          "DRI": 65,
+          "DEF": 87,
+          "PHY": 83
+        },
+        "goalkeeperStats": null,
+        "detailStatus": "ok",
+        "limitation": "This exact page was not newly opened in the browser retry; its OVR is verified from the exhaustive archived item detail extraction."
+      }
     },
     {
       "sourceItemId": "50532801",
@@ -20983,9 +21005,31 @@
         }
       },
       "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR.",
-      "liveDetailPageReviewStatus": "page_not_accessible_in_web_review",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed."
+      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "sourceItemId": "67290684",
+        "playerId": "181820",
+        "playerName": "Jovetić",
+        "overall": 84,
+        "position": "ST",
+        "campaignLabel": "Ones to Watch",
+        "detailTitle": "Stevan Jovetić 84 ST | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=181820&futid=67290684&v=17",
+        "faceStats": {
+          "PAC": 80,
+          "SHO": 85,
+          "PAS": 82,
+          "DRI": 87,
+          "DEF": 37,
+          "PHY": 73
+        },
+        "goalkeeperStats": null,
+        "detailStatus": "ok",
+        "limitation": "This exact page was not newly opened in the browser retry; its OVR is verified from the exhaustive archived item detail extraction."
+      }
     },
     {
       "sourceItemId": "67307547",
@@ -21119,9 +21163,31 @@
         }
       },
       "reviewFinding": "Candidate pool record preserves item OVR 76 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR.",
-      "liveDetailPageReviewStatus": "page_not_accessible_in_web_review",
+      "liveDetailPageReviewStatus": "browser_unavailable_archive_detail_verified",
       "liveVerifiedItemOVR": null,
-      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed."
+      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed.",
+      "archiveDetailVerification": {
+        "status": "successfully_extracted_in_18780_page_detail_run",
+        "sourceItemId": "84108437",
+        "playerId": "222357",
+        "playerName": "Embolo",
+        "overall": 76,
+        "position": "RM",
+        "campaignLabel": "Rare Gold",
+        "detailTitle": "Breel Embolo 76 RM | Rare Gold | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=222357&futid=84108437&v=17",
+        "faceStats": {
+          "PAC": 86,
+          "SHO": 72,
+          "PAS": 67,
+          "DRI": 79,
+          "DEF": 33,
+          "PHY": 79
+        },
+        "goalkeeperStats": null,
+        "detailStatus": "ok",
+        "limitation": "This exact page was not newly opened in the browser retry; its OVR is verified from the exhaustive archived item detail extraction."
+      }
     }
   ],
   "acceptanceGate": "This inventory does not approve the production draw pool. Exact item-page review and campaign/artwork validation remain open.",
@@ -21133,7 +21199,9 @@
     "liveDetailPagesOpenedAndOVRConfirmed": 10,
     "liveDetailPagesNotAccessible": 3,
     "verifiedItemOVRMatchesCandidatePool": true,
-    "interpretation": "The live-verified FifaRosters page OVRs match the candidate pool for all 10 pages opened. The EA index r field is therefore not a safe substitute for exact item OVR. Three pages remain unverified live."
+    "interpretation": "The live-verified FifaRosters page OVRs match the candidate pool for all 10 pages opened. The EA index r field is therefore not a safe substitute for exact item OVR. Three pages remain unverified live.",
+    "archiveDetailVerifiedWithoutLivePage": 3,
+    "all13ExactItemOVRsVerifiedFromDetailArchive": true
   },
   "fifaRostersUnmatchedByCampaign": [
     {
