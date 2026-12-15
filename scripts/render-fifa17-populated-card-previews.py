@@ -8,9 +8,12 @@ from __future__ import annotations
 import json
 import re
 import sys
+import io
+import urllib.request
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+import pycountry
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "fifa17"
@@ -66,6 +69,51 @@ def luminance(rgb):
 def centered(draw, xy, value, f, fill, stroke_fill=(5, 13, 25, 210), stroke_width=1):
     draw.text(xy, value, anchor="mm", font=f, fill=fill,
               stroke_width=stroke_width, stroke_fill=stroke_fill)
+
+
+def nation_alpha2(nation: str) -> str:
+    aliases = {
+        "Bosnia Herzegovina": "BA", "Bosnia and Herzegovina": "BA",
+        "Cape Verde": "CV", "Cape Verde Islands": "CV", "China PR": "CN",
+        "Chinese Taipei": "TW", "Congo": "CG", "Congo DR": "CD",
+        "Curacao": "CW", "Curaçao": "CW", "Czech Republic": "CZ",
+        "DR Congo": "CD", "England": "GB-ENG", "Ivory Coast": "CI",
+        "Côte d'Ivoire": "CI", "Korea DPR": "KP", "Korea Republic": "KR",
+        "Kosovo": "XK", "North Macedonia": "MK", "Northern Ireland": "GB-NIR",
+        "Holland": "NL", "Palestine": "PS", "Republic of Ireland": "IE",
+        "Russia": "RU", "Scotland": "GB-SCT", "São Tomé & Príncipe": "ST",
+        "Taiwan": "TW", "Turkey": "TR", "United States": "US", "Wales": "GB-WLS",
+    }
+    if nation in aliases:
+        return aliases[nation].lower()
+    try:
+        return pycountry.countries.lookup(nation).alpha_2.lower()
+    except LookupError as exc:
+        raise RuntimeError(f"No flag-country mapping for FIFA 17 nation: {nation}") from exc
+
+
+def fetch_icon(url: str, label: str) -> Image.Image:
+    request = urllib.request.Request(url, headers={"User-Agent": "PackGame-FIFA17-Preview/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = response.read()
+        image = Image.open(io.BytesIO(payload)).convert("RGBA")
+        if image.width < 2 or image.height < 2:
+            raise ValueError("image is empty")
+        return image
+    except Exception as exc:
+        raise RuntimeError(f"Could not load authentic {label} asset from {url}: {exc}") from exc
+
+
+def draw_contained_icon(draw, image: Image.Image, bounds, outline=(255, 255, 255, 220)):
+    x1, y1, x2, y2 = bounds
+    max_w, max_h = x2 - x1, y2 - y1
+    image.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+    x = x1 + (max_w - image.width) // 2
+    y = y1 + (max_h - image.height) // 2
+    draw.rounded_rectangle((x - 1, y - 1, x + image.width + 1, y + image.height + 1),
+                           radius=2, fill=(8, 13, 24, 105), outline=outline, width=1)
+    return x, y
 
 
 def main() -> int:
@@ -148,11 +196,16 @@ def main() -> int:
             draw.text((left + 66, y - 6), str(value), font=value_font,
                       fill=(255, 250, 232, 255), stroke_width=1, stroke_fill=(0, 0, 0, 160))
 
-        # Nation/club use a single restrained footer line, fitted before drawing.
-        metadata = "  •  ".join(part for part in [item.get("nation"), item.get("club")] if part)
-        meta_font = fit_font(draw, metadata, 15, 430, FONT_REGULAR, 11)
-        centered(draw, (300, 779), metadata, meta_font,
-                 (255, 252, 242, 245), (5, 12, 24, 230), 2)
+        # FIFA 17 identity rail: national flag below position, club crest below flag.
+        flag_code = nation_alpha2(item["nation"])
+        flag = fetch_icon(f"https://cdn.sofifa.net/flags/{flag_code}.png",
+                          f"{item['nation']} national flag")
+        crest = fetch_icon(f"https://cdn.sofifa.net/teams/{item['sourceClubId']}/60.png",
+                           f"{item['club'] or 'FUT Legends'} club crest")
+        flag_xy = draw_contained_icon(draw, flag, (94, 218, 130, 242))
+        card.alpha_composite(flag, flag_xy)
+        crest_xy = draw_contained_icon(draw, crest, (96, 248, 128, 280))
+        card.alpha_composite(crest, crest_xy)
 
         filename = f"sample-{key}-{safe_name(item['playerName'])}.png"
         out_path = OUT / filename
@@ -189,7 +242,7 @@ def main() -> int:
     sheet.save(target, optimize=True)
     print(f"Rendered {len(rendered)} populated campaign samples from {len(pool)} Gold candidates.")
     print(f"Contact sheet: {target.relative_to(ROOT)}")
-    print("Typography QA: adaptive high-contrast rating/name ink, condensed uppercase names, separated stat labels/values, dark stat panel, fitted footer.")
+    print("Typography/identity QA: adaptive contrast, condensed names, separated stat labels/values, dark stat panel, authentic national flags and club crests in the FIFA 17 left rail.")
     print("Samples use a generic silhouette, not player portraits. They are visual QA fixtures, not game assets.")
     return 0
 
