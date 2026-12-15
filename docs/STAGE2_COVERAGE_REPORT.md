@@ -231,3 +231,13 @@ Latest combined inventory across 14 discovery files:
 Campaign sample counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Rating-band sample: 35 Gold, 14 Silver, 0 Bronze (45–63). Source campaign card-color labels are not the same thing as Pack Game rating tiers: both Laimer and Guiñazú are called TOTS Bronze by FifaRosters but rate 64 and therefore belong to Pack Game's Silver tier. These are sample counts, not archive totals. The production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery records promoted.
 
 This 49-item inventory supersedes the prior 48-item count.
+
+
+## Owner-confirmed rating-tier correction (2026-12-15)
+
+Nik clarified that **64 is Bronze**. The canonical Pack Game tiers are now:
+- Bronze: 45–64 inclusive
+- Silver: 65–74 inclusive
+- Gold: 75–99 inclusive
+
+The pinned 17,597-player roster was recounted directly: Bronze 7,040; Silver 8,470; Gold 2,087. In the current 49-item discovery sample, the corrected derived tier counts are **6 Bronze, 8 Silver, 35 Gold**. Six sample records are rated 64 and are now Bronze; do not carry forward the previous 35 Gold / 14 Silver / 0 Bronze tally. The original source `cardLabel` remains unchanged: source card colour and Pack Game rating tier are separate concepts. All 49 discovery items now carry a derived `packGameTier` field based solely on `overall`.
