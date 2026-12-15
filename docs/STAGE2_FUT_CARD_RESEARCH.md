@@ -157,3 +157,17 @@ Re-fetched the two TOTY discovery batches, the earlier TOTW sample, and pinned r
 The previously captured Ronaldo 99 LW TOTY item (`futid=117461313`) was already present in `data/fifa17/fifarosters-discovery-sample.json` with all six face stats, but that early sample did not yet include its roster player ID. The item is now explicitly linked to pinned roster player `20801` (Cristiano Ronaldo), including pinned roster age 31, positions LW/LM/ST, club ID 460, and nation ID 121. The FifaRosters TOTY archive's 11 visible entries therefore include **10 outfield items with detail-level six-stat summaries** (Ronaldo, Suárez, Messi, Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, Dani Alves) plus goalkeeper Neuer. This is stronger coverage of the visible listing, but it does not prove that the archive is complete or that every campaign item has been collected.
 
 Corrected current discovery samples: 4 TOTW + 5 TOTS + 10 TOTY = 19 detail-level outfield items. This is a sampled count across the inspected archive listings, not a complete special-card total. The earlier structural check covered only the three newest files (17 rows); the Ronaldo record has now been roster-linked, but a full 19-record combined validation is the next audit action.
+## Additional campaign inventory and Silver-tier discovery (2026-12-15)
+
+Verified further FifaRosters FIFA 17 campaign pages:
+- **International Man of the Match (iMOTM):** 58 source-reported rows across three pages. Page 3 shows final rows 51–58; five outfield details captured (73 Zambo Anguissa, 72 Jordan Morris, 71 Darren Mattocks, 71 Marcel de Jong, 70 Marcos Ureña) in `data/fifa17/fifarosters-imotm-page3-discovery.json`. Page 2 includes additional 74-rated players. These five are all Silver tier under Pack Game's 64–74 band.
+- **FUT Birthday:** 23 players on one page, with visible ratings 81–90 (Gold only in the displayed list).
+- **Team of the Tournaments (TOTT):** 45 rows, two pages, with Group Stage and Knockout Stage filters. Page 1 visible ratings run from 86 to 95.
+- **FUTTIES:** 30 rows, two pages. Page 2 rows 26–30 show ratings 75–81; no Silver items in the displayed sample.
+- **Movember:** campaign page confirmed, and one detail item found (André Hahn 80 ST, `futid=50543510`); no archive count or full list was captured.
+
+### Tier coverage correction
+
+The earlier 19-item sample was entirely Gold. The new five-record iMOTM sample adds five Silver examples (ratings 70–73). There is still no validated Bronze outfield special item in the captured samples. The iMOTM page's 73 Zambo Anguissa detail also lists a separate 58 CM version in its other-version chain; that lower version is not automatically an iMOTM item and must not be mislabeled as special.
+
+All five iMOTM samples have exact detail URLs and card summaries, but their FifaRosters bio ages conflict with pinned FIFA 17 roster ages. Pinned roster ages are stored and used for game clues. These records remain discovery-only.
