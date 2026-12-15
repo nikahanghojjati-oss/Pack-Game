@@ -297,3 +297,8 @@ When continuing this project in a new chat:
 - Nine of 11 visible TOTY archive items now have outfield details across two batches. Neuer is a GK card with a different stat schema; Ronaldo detail was inaccessible. Archive completeness is not proven.
 - Structural validation over 17 sampled TOTW/TOTS/TOTY records: 17 unique `futid` values, each with six integer 0–99 face stats and player ID resolving against pinned roster 170002. Structural check only, not independent value verification.
 - Updated archive source register, research report, coverage report, and Stage 2 handoff. Production catalogue remains at 22 records and is unchanged.
+### 2026-12-15 — Ronaldo TOTY item linked to pinned roster
+- Revisited the original Ronaldo 99 LW TOTY discovery record (`futid=117461313`) in `fifarosters-discovery-sample.json`. It already had all six face stats but lacked explicit playerId/pinned roster fields.
+- Added player ID 20801 and pinned roster clue metadata (age 31, positions LW/LM/ST, club ID 460, nation ID 121).
+- Corrected TOTY detail coverage: 10 of the 11 visible TOTY archive items have outfield six-stat detail summaries; Neuer is the GK item requiring a different stats schema.
+- Current sampled outfield detail count: 19 (4 TOTW + 5 TOTS + 10 TOTY). This is not exhaustive coverage. Run a combined structural validation across all 19 next; prior validation covered 17 rows in three newer files only.
