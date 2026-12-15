@@ -189,7 +189,7 @@ def main() -> int:
         draw.rounded_rectangle(panel, radius=13, fill=(5, 16, 31, 174),
                                outline=(255, 245, 218, 125), width=2)
         draw.line((300, 606, 300, 742), fill=(255, 245, 218, 80), width=1)
-        draw.line((91, 674, 509, 674), fill=(255, 245, 218, 58), width=1)
+        # No horizontal rule: keep all three stat rows unobstructed.
 
         stats = item.get("goalkeeperStats") or item.get("faceStats") or {}
         order = ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] if item.get("goalkeeperStats") else ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]
