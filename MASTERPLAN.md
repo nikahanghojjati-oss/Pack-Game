@@ -701,3 +701,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Extended scripts/validate-fifa17-draw-pool.py to fail if a candidate campaign label is unmapped, if the mapping references a template absent from the SVG manifest, or if the mapping labels do not exactly match the candidate pool's source labels.
 - The source item campaign labels remain unchanged; the map is a rendering alias layer only. This prevents a new campaign from silently falling through to a generic card design.
 - The updated workflow should now be triggered by the validator commit; its result must be checked before claiming the new gate passes.
+
+
+### 2026-12-15 — Stage 2 continuation: explicit item-level dispositions
+- The discrepancy-review CI surfaced that the 47 dual-source-gap records had exact archive evidence but lacked the explicit retain disposition required by the acceptance validator. This was a metadata/acceptance-gate gap, not a mismatch in item OVR or campaign data.
+- Added disposition=retain_confirmed_by_exact_item_detail_archive to all 47 records and normalized the evidence split to the validator's explicit statuses: 30 live-confirmed + 17 browser-unavailable/archive-detail-verified.
+- The validator is expected to rerun on this commit. I will check the result before treating the discrepancy gate as passed.
