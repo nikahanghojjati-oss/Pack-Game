@@ -76,7 +76,7 @@ function buildRosterMap(roster){
   return map;
 }
 
-export function reconcileSources(fifaRows, roster, candidates){
+export function reconcileSources(fifaRows, roster, candidates, lookups=null){
   const rosterMap=buildRosterMap(roster);
   const candidateIndex=new Map();
   for(const candidate of candidates){
@@ -135,7 +135,13 @@ export function reconcileSources(fifaRows, roster, candidates){
     if(item.position==="GK")counts.goalkeepers++;
     byCardType[item.cardType??"Unclassified"]=(byCardType[item.cardType??"Unclassified"]??0)+1;
     byCardLabel[item.cardLabel??"Unlabelled"]=(byCardLabel[item.cardLabel??"Unlabelled"]??0)+1;
+    const clubLookup=lookups?.clubById?.[String(item.clubId??"")]??null;
+    const leagueLookup=lookups?.leagueById?.[String(item.leagueId??"")]??null;
+    const nationLookup=lookups?.nationById?.[String(item.nationId??"")]??null;
     const dataSources=[...(item.dataSources??[])];
+    for(const lookup of [clubLookup,leagueLookup,nationLookup].filter(Boolean)){
+      dataSources.push({sourceName:"FifaRosters FIFA 17 item detail lookup",sourceUrl:lookup.sourceUrl,retrievedAt:lookups.generatedAt?.slice(0,10)??"2026-12-15",fieldsSupported:["clubName","leagueName","nationName"],confidence:"high"});
+    }
     if(candidateMatchStatus==="exact-stats-and-name"&&candidate){
       dataSources.push({
         sourceName:"kafagy/fifa-FUT-Data FIFA17.csv",
@@ -162,9 +168,10 @@ export function reconcileSources(fifaRows, roster, candidates){
       clubId:item.clubId??null,
       leagueId:item.leagueId??null,
       nationId:item.nationId??null,
-      clubName:null,
-      leagueName:null,
-      nationName:rosterRecord?.rosterNationName??null,
+      clubName:clubLookup?.name??null,
+      leagueName:leagueLookup?.name??null,
+      nationName:nationLookup?.name??rosterRecord?.rosterNationName??null,
+      itemLookupStatus:clubLookup?.name&&leagueLookup?.name&&(nationLookup?.name||rosterRecord?.rosterNationName)?"complete":"missing",
       age:rosterRecord?.age??null,
       rosterClubId:rosterRecord?.rosterClubId??null,
       rosterClubName:rosterRecord?.rosterClubName??null,
@@ -227,15 +234,16 @@ export function reconcileSources(fifaRows, roster, candidates){
 }
 
 async function main(){
-  const [itemsPath,csvPath,rosterPath,outPath,reportPath]=process.argv.slice(2);
+  const [itemsPath,csvPath,rosterPath,outPath,reportPath,lookupPath]=process.argv.slice(2);
   if(!itemsPath||!csvPath||!rosterPath||!outPath||!reportPath){
-    console.error("Usage: node scripts/reconcile-fifa17-fut-sources.mjs <fifarosters-items.jsonl> <kafagy.csv> <pinned-roster.json> <catalogue.json> <report.json>");
+    console.error("Usage: node scripts/reconcile-fifa17-fut-sources.mjs <fifarosters-items.jsonl> <kafagy.csv> <pinned-roster.json> <catalogue.json> <report.json> [lookups.json]");
     process.exit(2);
   }
   const rows=(await fs.readFile(itemsPath,"utf8")).split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x));
   const candidates=parseCandidates(await fs.readFile(csvPath,"utf8"));
   const roster=JSON.parse(await fs.readFile(rosterPath,"utf8"));
-  const result=reconcileSources(rows,roster,candidates);
+  const lookups=lookupPath?JSON.parse(await fs.readFile(lookupPath,"utf8")):null;
+  const result=reconcileSources(rows,roster,candidates,lookups);
   await fs.writeFile(outPath,JSON.stringify(result.catalogue,null,2)+"\n");
   await fs.writeFile(reportPath,JSON.stringify({
     ...result.catalogue,
