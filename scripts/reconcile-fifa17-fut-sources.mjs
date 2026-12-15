@@ -160,7 +160,7 @@ export function reconcileSources(fifaRows, roster, candidates, lookups=null, ext
     const nationLookup=lookups?.nationById?.[String(item.nationId??"")]??null;
     const dataSources=[...(item.dataSources??[])];
     for(const lookup of [clubLookup,leagueLookup,nationLookup].filter(Boolean)){
-      dataSources.push({sourceName:"FifaRosters FIFA 17 item detail lookup",sourceUrl:lookup.sourceUrl,retrievedAt:lookups.generatedAt?.slice(0,10)??"2026-12-15",fieldsSupported:["clubName","leagueName","nationName"],confidence:"high"});
+      dataSources.push({sourceName:lookup.sourceName??"FifaRosters FIFA 17 item detail lookup",sourceUrl:lookup.sourceUrl,retrievedAt:lookups.generatedAt?.slice(0,10)??"2026-12-15",fieldsSupported:["clubName","leagueName","nationName"],confidence:"high"});
     }
     if(candidateMatchStatus==="exact-stats-and-name"&&candidate){
       dataSources.push({
@@ -170,6 +170,12 @@ export function reconcileSources(fifaRows, roster, candidates, lookups=null, ext
         fieldsSupported:["playerName","clubName","leagueName","position","overall","pace","shooting","passing","dribbling","defending","physical"],
         confidence:"medium"
       });
+    }
+    const rosterFullName=typeof rosterRecord?.fullName==="string"&&rosterRecord.fullName.trim()?rosterRecord.fullName.trim():null;
+    const resolvedFullName=rosterFullName??item.playerName??null;
+    const fullNameSource=rosterFullName?(rosterRecord?.source==="FifaRosters FUT roster extension"?"fut-roster-extension":"pinned-roster"):"card-display-fallback";
+    if(rosterRecord?.sourceUrl){
+      dataSources.push({sourceName:rosterRecord.sourceName??"FifaRosters FUT roster extension",sourceUrl:rosterRecord.sourceUrl,retrievedAt:rosterRecord.retrievedAt??lookups?.generatedAt?.slice(0,10)??"2026-12-15",fieldsSupported:["fullName","age"],confidence:"high"});
     }
     const record={
       cardId:"fifa17-fifarosters-"+sourceItemId,
@@ -190,10 +196,10 @@ export function reconcileSources(fifaRows, roster, candidates, lookups=null, ext
       clubId:item.clubId??null,
       leagueId:item.leagueId??null,
       nationId:item.nationId??null,
-      clubName:clubLookup?.name??null,
-      leagueName:leagueLookup?.name??null,
+      clubName:clubLookup?.name??rosterRecord?.rosterClubName??null,
+      leagueName:leagueLookup?.name??rosterRecord?.rosterLeagueName??null,
       nationName:nationLookup?.name??rosterRecord?.rosterNationName??null,
-      itemLookupStatus:clubLookup?.name&&leagueLookup?.name&&(nationLookup?.name||rosterRecord?.rosterNationName)?"complete":"missing",
+      itemLookupStatus:(clubLookup?.name||rosterRecord?.rosterClubName)&&(leagueLookup?.name||rosterRecord?.rosterLeagueName)&&(nationLookup?.name||rosterRecord?.rosterNationName)?"complete":"missing",
       age:rosterRecord?.age??null,
       rosterClubId:rosterRecord?.rosterClubId??null,
       rosterClubName:rosterRecord?.rosterClubName??null,
@@ -208,6 +214,8 @@ export function reconcileSources(fifaRows, roster, candidates, lookups=null, ext
       itemKind:item.itemKind??"unclassified",
       releaseStatus:"source-listed",
       rosterLinkStatus,
+      rosterLinkType:rosterRecord?.source==="FifaRosters FUT roster extension"?"fut-extension":rosterRecord?"base-roster":null,
+      rosterLinkSource:rosterRecord?.sourceUrl??null,
       candidateMatchStatus,
       candidateSourceRow:candidate?.sourceRow??null,
       dataSources,
