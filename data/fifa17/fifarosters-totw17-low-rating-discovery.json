@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTW17 archive listing rows",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Archive-row discovery tranche for low-rated outfield TOTW items. Detail pages were not retrievable; do not promote until detail-level verification.",
+  "archivePage": "https://www.fifarosters.com/totw.php?totw=17&v=17",
+  "archiveScope": "TOTW17 listing reports 23 players. Four 64-rated outfield rows captured from the archive listing with linked futid/player IDs and six face stats.",
+  "items": [
+    {
+      "futid": "67320954",
+      "playerId": 212090,
+      "playerName": "R. Santos",
+      "overall": 64,
+      "position": "CB",
+      "cardLabel": "Team of the Week",
+      "cardType": "TOTW",
+      "faceStats": {
+        "pace": 73,
+        "shooting": 40,
+        "passing": 37,
+        "dribbling": 45,
+        "defending": 70,
+        "physical": 78
+      },
+      "pinnedRoster": {
+        "playerId": 212090,
+        "name": "R. Santos",
+        "age": 21,
+        "positions": "CB,RB",
+        "clubId": 431,
+        "nationId": 121
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=67320954&player=212090&v=17",
+      "captureStatus": "archive-row-captured-detail-unavailable",
+      "notes": [
+        "Silver tier under Pack Game bands (64–74). Linked detail page was inaccessible in this session; stats and card summary are from the archive row only."
+      ]
+    },
+    {
+      "futid": "50536563",
+      "playerId": 204915,
+      "playerName": "K. Guthrie",
+      "overall": 64,
+      "position": "ST",
+      "cardLabel": "Team of the Week",
+      "cardType": "TOTW",
+      "faceStats": {
+        "pace": 70,
+        "shooting": 70,
+        "passing": 56,
+        "dribbling": 61,
+        "defending": 27,
+        "physical": 50
+      },
+      "pinnedRoster": {
+        "playerId": 204915,
+        "name": "K. Guthrie",
+        "age": 23,
+        "positions": "ST,RM",
+        "clubId": 157,
+        "nationId": 45
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50536563&player=204915&v=17",
+      "captureStatus": "archive-row-captured-detail-unavailable",
+      "notes": [
+        "Silver tier under Pack Game bands (64–74). Linked detail page was inaccessible in this session; stats and card summary are from the archive row only."
+      ]
+    },
+    {
+      "futid": "50534935",
+      "playerId": 203287,
+      "playerName": "E. Harrison",
+      "overall": 64,
+      "position": "ST",
+      "cardLabel": "Team of the Week",
+      "cardType": "TOTW",
+      "faceStats": {
+        "pace": 84,
+        "shooting": 71,
+        "passing": 62,
+        "dribbling": 70,
+        "defending": 42,
+        "physical": 68
+      },
+      "pinnedRoster": {
+        "playerId": 203287,
+        "name": "E. Harrison",
+        "age": 22,
+        "positions": "ST",
+        "clubId": 96,
+        "nationId": 159
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50534935&player=203287&v=17",
+      "captureStatus": "archive-row-captured-detail-unavailable",
+      "notes": [
+        "Silver tier under Pack Game bands (64–74). Linked detail page was inaccessible in this session; stats and card summary are from the archive row only."
+      ]
+    },
+    {
+      "futid": "50518805",
+      "playerId": 187157,
+      "playerName": "M. Godden",
+      "overall": 64,
+      "position": "ST",
+      "cardLabel": "Team of the Week",
+      "cardType": "TOTW",
+      "faceStats": {
+        "pace": 72,
+        "shooting": 72,
+        "passing": 45,
+        "dribbling": 67,
+        "defending": 32,
+        "physical": 65
+      },
+      "pinnedRoster": {
+        "playerId": 187157,
+        "name": "M. Godden",
+        "age": 24,
+        "positions": "ST",
+        "clubId": 550,
+        "nationId": 45
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50518805&player=187157&v=17",
+      "captureStatus": "archive-row-captured-detail-unavailable",
+      "notes": [
+        "Silver tier under Pack Game bands (64–74). Linked detail page was inaccessible in this session; stats and card summary are from the archive row only."
+      ]
+    }
+  ],
+  "limitations": [
+    "The four rows are visible in TOTW17 archive listing and linked to exact detail URLs, but detail pages could not be opened. This is not detail-page-verified data.",
+    "All four are rated 64, the bottom edge of Pack Game Silver. No Bronze item is captured here.",
+    "The source listing identifies the campaign as TOTW17; exact card subtype/color is not asserted.",
+    "Keep separate from the production catalogue until detail pages or a second provider independently verify the rows."
+  ]
+}
