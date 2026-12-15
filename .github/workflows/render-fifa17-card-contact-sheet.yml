@@ -4,7 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "visual-assets/fifa17-card-templates/**"\n      - "visual-assets/fifa17-identity/**"\n      - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"\n      - "scripts/build-fifa17-identity-artwork-manifest.py"
+      - "visual-assets/fifa17-card-templates/**"
+      - "visual-assets/fifa17-identity/**"
+      - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
+      - "data/fifa17/players-170002.0aeb6a8d.json"
+      - "scripts/build-fifa17-identity-artwork-manifest.py"
       - "scripts/render-fifa17-card-contact-sheet.py"
       - "scripts/render-fifa17-populated-card-previews.py"
       - ".github/workflows/render-fifa17-card-contact-sheet.yml"
@@ -23,6 +27,8 @@ jobs:
           python-version: "3.12"
       - name: Install SVG and image renderers
         run: python -m pip install --disable-pip-version-check cairosvg pillow
+      - name: Build full-roster identity artwork inventory
+        run: python scripts/build-fifa17-identity-artwork-manifest.py
       - name: Render all card templates and contact sheet
         run: python scripts/render-fifa17-card-contact-sheet.py
       - name: Render populated sample cards for every Gold-pool campaign
