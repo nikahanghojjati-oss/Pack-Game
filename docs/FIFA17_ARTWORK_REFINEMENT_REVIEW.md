@@ -34,7 +34,7 @@ These sources are historical visual references, not permission to copy or redist
 
 ## Current Pack Game template inventory
 
-The current `visual-assets/fifa17-card-templates/` manifest contains 24 player-free SVG templates:
+The current `visual-assets/fifa17-card-templates/` manifest contains 25 player-free SVG templates:
 
 - Base: Common Gold, Rare Gold.
 - Special/reward: TOTW, TOTY, TOTS, Hero, MOTM, FUTTIES, Record Breaker, Pro Player, OTW, Halloween/Ultimate Scream, Movember, St Patrick's/Green Team, FUT Birthday, TOGS, Legend, Storymode/Journey, FUT Champions, SBC Reward, International MOTM, TOTT, FUTTIES Winner, POTM and POTY.
