@@ -1,0 +1,127 @@
+#!/usr/bin/env node
+import fs from "node:fs/promises";
+
+export function buildDrawPool(catalogue) {
+  if (catalogue?.fifaVersion !== 17 || !Array.isArray(catalogue.items)) {
+    throw new Error("Expected a FIFA 17 catalogue with an items array.");
+  }
+
+  const seenSourceIds = new Map();
+  const eligible = [];
+  const excludedConcepts = [];
+  const belowThreshold = [];
+  const invalid = [];
+
+  for (const [index, item] of catalogue.items.entries()) {
+    const where = `items[${index}]`;
+    if (item?.fifaVersion !== 17) {
+      invalid.push(`${where}: fifaVersion must be 17`);
+      continue;
+    }
+    if (!Number.isInteger(item.overall) || item.overall < 1 || item.overall > 99) {
+      invalid.push(`${where}: missing or invalid exact-item overall rating`);
+      continue;
+    }
+    if (!item.playerId || !item.playerName || !item.cardType) {
+      invalid.push(`${where}: playerId, playerName and cardType are required`);
+      continue;
+    }
+
+    const sourceItemId = String(item.sourceItemId ?? "").trim();
+    if (sourceItemId) {
+      if (seenSourceIds.has(sourceItemId)) {
+        invalid.push(`${where}: duplicate sourceItemId ${sourceItemId}; reconcile duplicates before building the pool (first at ${seenSourceIds.get(sourceItemId)})`);
+        continue;
+      }
+      seenSourceIds.set(sourceItemId, where);
+    }
+
+    const label = `${item.cardType} ${item.cardLabel ?? ""}`.toLowerCase();
+    const isConcept = label.includes("concept") || item.releaseStatus === "concept" || item.released === false;
+    if (isConcept) {
+      excludedConcepts.push(item);
+      continue;
+    }
+    if (item.overall < 75) {
+      belowThreshold.push(item);
+      continue;
+    }
+    if (!sourceItemId) {
+      invalid.push(`${where}: eligible 75+ item is missing its exact sourceItemId`);
+      continue;
+    }
+
+    eligible.push({
+      drawId: `fifa17-${sourceItemId}`,
+      sourceItemId,
+      playerId: String(item.playerId),
+      playerName: item.playerName,
+      fifaVersion: 17,
+      overall: item.overall,
+      packGameTier: "Gold",
+      cardType: item.cardType,
+      cardLabel: item.cardLabel ?? null,
+      position: item.position ?? null,
+      faceStats: item.faceStats ?? null,
+      goalkeeperStats: item.goalkeeperStats ?? null,
+      clubId: item.clubId ?? null,
+      leagueId: item.leagueId ?? null,
+      nationId: item.nationId ?? null,
+      campaign: item.campaign ?? null,
+      campaignDetail: item.campaignDetail ?? null,
+      itemVariant: item.itemVariant ?? null,
+      dataSources: item.dataSources ?? [],
+      verificationStatus: item.verificationStatus ?? "unverified"
+    });
+  }
+
+  if (invalid.length) {
+    throw new Error("Draw-pool validation failed:\n- " + invalid.join("\n- "));
+  }
+
+  eligible.sort((a, b) =>
+    a.playerName.localeCompare(b.playerName) ||
+    a.overall - b.overall ||
+    a.sourceItemId.localeCompare(b.sourceItemId)
+  );
+
+  return {
+    schemaVersion: 1,
+    fifaVersion: 17,
+    status: "generated-from-reconciled-catalogue",
+    eligibilityRule: "Every distinct released FIFA 17 FUT item with its own overall rating >= 75; include normal/base and special items; do not deduplicate by playerId.",
+    threshold: { minOverallInclusive: 75, packGameTier: "Gold" },
+    sourceCatalogueRecordCount: catalogue.items.length,
+    eligibleDrawEntryCount: eligible.length,
+    distinctFootballerCount: new Set(eligible.map(x => x.playerId)).size,
+    multipleVersionFootballers: [...new Set(eligible.map(x => x.playerId))]
+      .filter(id => eligible.filter(x => x.playerId === id).length > 1).length,
+    excludedBelow75Count: belowThreshold.length,
+    excludedConceptCount: excludedConcepts.length,
+    entries: eligible
+  };
+}
+
+async function main() {
+  const [inputPath, outputPath] = process.argv.slice(2);
+  if (!inputPath || !outputPath) {
+    console.error("Usage: node scripts/build-fifa17-draw-pool.mjs <reconciled-catalogue.json> <draw-pool.json>");
+    process.exit(2);
+  }
+  const catalogue = JSON.parse(await fs.readFile(inputPath, "utf8"));
+  const pool = buildDrawPool(catalogue);
+  await fs.writeFile(outputPath, JSON.stringify(pool, null, 2) + "\n");
+  console.log(JSON.stringify({
+    outputPath,
+    sourceCatalogueRecordCount: pool.sourceCatalogueRecordCount,
+    eligibleDrawEntryCount: pool.eligibleDrawEntryCount,
+    distinctFootballerCount: pool.distinctFootballerCount,
+    multipleVersionFootballers: pool.multipleVersionFootballers,
+    excludedBelow75Count: pool.excludedBelow75Count,
+    excludedConceptCount: pool.excludedConceptCount
+  }, null, 2));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch(error => { console.error(error.message); process.exit(1); });
+}
