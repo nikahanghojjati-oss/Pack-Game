@@ -256,3 +256,8 @@ The 401-row archive implies 17 pages at 25 rows/page, but page 17 could not be o
 The alternate URL `https://www.fifarosters.com/tots.php?v=17&pageNum=17` opened the final page and explicitly showed 401 of 401, with one final item: Pablo Guiñazú 64 CDM. Captured his detail record (`futid=50493116`, player ID 161468, six face stats) in `data/fifa17/fifarosters-tots-page17-guinazu-discovery.json`. FifaRosters labels the item Team of the Season Bronze; Pack Game's rating band classifies 64 as Silver. Page 7 remains inaccessible, but the final page and 401-row total are confirmed.
 
 Latest combined inventory across 14 discovery files: 49 unique source `futid` values; 37 full detail captures, 7 archive-row-only captures, 5 title/item-ID-only captures; 44 records with six integer 0–99 face stats; all 49 player IDs resolve against pinned roster 170002; 44 records have both full stats and resolved roster link; no duplicate IDs. Campaign sample: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Pack Game rating tiers: 35 Gold, 14 Silver, no Bronze. FifaRosters' Bronze card-color label at 64 must not be confused with Pack Game's rating-based Bronze threshold (45–63). Production catalogue remains 22 records and unchanged.
+
+
+## Owner-confirmed rating tier boundary (2026-12-15)
+
+Pack Game's canonical rating bands are Bronze 45–64, Silver 65–74, Gold 75–99. Nik explicitly clarified that 64 is Bronze. This overrides earlier research notes that assigned 64 to Silver. The discovery JSON records now include `packGameTier`, derived from `overall`, while preserving the exact source `cardLabel` separately. Source campaign colour labels must not override Pack Game's own tier rule.
