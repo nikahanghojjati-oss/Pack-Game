@@ -171,3 +171,14 @@ Verified further FifaRosters FIFA 17 campaign pages:
 The earlier 19-item sample was entirely Gold. The new five-record iMOTM sample adds five Silver examples (ratings 70–73). There is still no validated Bronze outfield special item in the captured samples. The iMOTM page's 73 Zambo Anguissa detail also lists a separate 58 CM version in its other-version chain; that lower version is not automatically an iMOTM item and must not be mislabeled as special.
 
 All five iMOTM samples have exact detail URLs and card summaries, but their FifaRosters bio ages conflict with pinned FIFA 17 roster ages. Pinned roster ages are stored and used for game clues. These records remain discovery-only.
+## TOTW17 low-rating archive rows (2026-12-15)
+
+The week-specific FIFA 17 TOTW17 page reports 23 players. Its final four outfield rows are all rated 64: R. Santos CB (`futid=67320954`, 73/40/37/45/70/78), K. Guthrie ST (`50536563`, 70/70/56/61/27/50), E. Harrison ST (`50534935`, 84/71/62/70/42/68), and M. Godden ST (`50518805`, 72/72/45/67/32/65). The exact linked detail URLs and pinned roster player IDs are saved in `data/fifa17/fifarosters-totw17-low-rating-discovery.json`.
+
+These four items are **archive-row-only**: the linked detail pages were inaccessible in this session. Do not treat them as detail-page-verified or promote them into production yet. Their 64 ratings sit at the bottom of Pack Game's Silver tier.
+
+A filtered TOTS result set for `leagueid=4` also exposes multiple 64-rated items (Onyekuru, Dimata, Lerager) and 74-rated items. This proves the unfiltered top-rating first page is not representative of all TOTS rating tiers; filtered results need unique-item reconciliation against the 401-row archive before counting.
+
+### Updated sampled tier distribution
+
+Across the current discovery batches there are 28 candidate outfield rows: 19 Gold (75+) and 9 Silver (64–74). Five Silver rows are detail-page captured iMOTM items; four Silver rows are TOTW17 archive-row-only. No Bronze (45–63) special outfield item has been validated.
