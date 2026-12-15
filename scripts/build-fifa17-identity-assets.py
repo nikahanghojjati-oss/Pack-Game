@@ -14,7 +14,7 @@ from PIL import Image
 import pycountry
 
 ROOT = Path(__file__).resolve().parents[1]
-POOL = ROOT / "data" / "fifa17" / "fifa17-75plus-draw-pool-candidate.json"
+POOL = ROOT / "data" / "fifa17" / "fifa17-fut-items-reconciled.json"
 OUT = ROOT / "artifacts" / "fifa17-identity-assets"
 FLAGS = OUT / "flags"
 CLUBS = OUT / "clubs"
@@ -36,6 +36,7 @@ NATION_ALIASES = {
 TEAM_NAME_OVERRIDES = {
     "112658": "FIFA 17 Legends",
     "112885": "Atlanta United FC",
+    "111138": "Minnesota United FC",
 }
 
 
@@ -154,8 +155,9 @@ def main() -> int:
     results.sort(key=lambda row: (row["kind"], row["key"]))
     manifest = {
         "schemaVersion": 1,
-        "source": "FIFA 17 75+ draw-pool candidate data",
-        "poolItems": len(pool),
+        "source": "complete FIFA 17 reconciled FUT item catalogue",
+        "catalogueItems": len(pool),
+        "uniquePlayers": len({str(item.get("playerId")) for item in pool}),
         "uniqueNations": len(nations),
         "uniqueTeams": len(teams),
         "verifiedFlags": sum(row["kind"] == "flag" for row in results),
@@ -166,7 +168,7 @@ def main() -> int:
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                                        encoding="utf-8")
-    print(json.dumps({k: manifest[k] for k in ("poolItems", "uniqueNations", "uniqueTeams",
+    print(json.dumps({k: manifest[k] for k in ("catalogueItems", "uniquePlayers", "uniqueNations", "uniqueTeams",
                                                "verifiedFlags", "verifiedClubCrests")}, indent=2))
     if errors:
         print("\n".join(errors), file=sys.stderr)
