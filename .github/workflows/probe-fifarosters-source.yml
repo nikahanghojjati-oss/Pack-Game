@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "scripts/probe-fifarosters-source.mjs"
+      - "scripts/import-fifa17-fut-candidates.mjs"
+      - "scripts/build-fifa17-draw-pool.mjs"
+      - "tests/**"
+      - "data/fifa17/source-archives/**"
       - ".github/workflows/probe-fifarosters-source.yml"
   workflow_dispatch:
 
@@ -22,6 +26,8 @@ jobs:
           node-version: "20"
       - name: Test exact-item draw eligibility
         run: node --test tests/fifa17-draw-pool.test.mjs tests/import-fifa17-fut-candidates.test.mjs
+      - name: Import and count historical 75+ candidates
+        run: node scripts/import-fifa17-fut-candidates.mjs data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv /tmp/fifa17-candidates.json
       - name: Probe FifaRosters pages and detail route
         run: node scripts/probe-fifarosters-source.mjs
       - name: Upload source HTML and probe report
