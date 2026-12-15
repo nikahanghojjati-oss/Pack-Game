@@ -125,3 +125,21 @@ The FifaRosters FIFA 17 Team of the Season page is directly readable at https://
 The FIFA 17 Legends archive is also directly indexed at https://www.fifarosters.com/legends?v=17 and reports 76 rows (25 displayed per page). The visible sample includes Pelé, Beckenbauer, Baresi, Maldini, van Basten, Matthäus, Best, and other Legends. This is a source-reported row count; no detail item IDs have yet been captured from this archive.
 
 Neither the 401 TOTS rows nor 76 Legends rows should be added to the special-card total without deduplication and item-level validation. Both archive counts may overlap with the 18,805 mixed FUT-list rows and with other campaign archives.
+## TOTY archive and expanded TOTS detail capture (2026-12-15)
+
+The FIFA 17 TOTY archive at https://www.fifarosters.com/toty?v=17 displays 11 item links: Cristiano Ronaldo, Manuel Neuer, Luis Suárez, Lionel Messi, Sergio Ramos, Luka Modrić, Gerard Piqué, Toni Kroos, Andrés Iniesta, Marcelo, and Dani Alves. Two outfield detail pages were successfully followed: Suárez 98 ST (`futid=84062660`, PAC/SHO/PAS/DRI/DEF/PHY 93/99/92/97/60/93) and Messi 98 RW (`futid=67266887`, 97/99/97/99/45/80). Neuer 98 GK was inspected but not added to the six-outfield-stat discovery batch because goalkeeper cards use DIV/HAN/KIC/REF/SPD/POS rather than PAC/SHO/PAS/DRI/DEF/PHY.
+
+The TOTS archive pagination was verified: page 1 shows rows 1–25 of 401 and links through page 6; page 2 shows rows 26–50 of 401. Four additional detail pages were captured: Neymar 98 LW (`futid=184740247`, 97/98/97/99/48/83), Lewandowski 98 ST (`218292353`, 89/99/93/98/57/97), Robben 95 RM (`167781174`, 94/96/95/98/51/83), and Kane 94 ST (`251860366`, 85/98/94/95/62/96). The exact item URLs and pinned roster identity fields are in `data/fifa17/fifarosters-toty-tots-discovery-batch2.json`.
+
+Together with the earlier Messi 99 RW TOTS record, five TOTS detail items are now sampled. Together with the earlier four TOTW detail items, and these two TOTY outfield items, the discovery files now contain 11 TOTW/TOTS/TOTY items (4 TOTW + 5 TOTS + 2 TOTY). This is a sampled discovery count only; it is not an archive-completion figure and none of these records have been promoted to the production catalogue.
+
+### Validation performed
+
+The new batch contains six distinct FifaRosters `futid` values. Each has an explicit player ID that resolves in the pinned 17,597-player roster, a card-specific rating and position, six integer face stats in the 0–99 range, a campaign label, and a source detail URL. The new batch was checked for duplicate `futid` values and missing required fields before saving. This is a structural and roster-link check, not independent source verification or final catalogue acceptance.
+
+### Next extraction sequence
+
+1. Capture all 11 visible TOTY item detail pages (remaining nine include the goalkeeper record, which needs a separate GK stat model if ever used).
+2. Capture all six TOTS pages, preserving raw row and detail-link evidence; use the visible page 2 request pattern as a lead, not an assumption for other campaigns.
+3. Capture the Legends archive detail pages and item IDs.
+4. Then process the 42 TOTW weeks, with unique `futid` reconciliation across all campaign archives and the 18,805-row mixed FUT list.
