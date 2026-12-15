@@ -544,3 +544,14 @@ When continuing this project in a new chat:
 - Source evidence: FIFAUTeam's 2016 FIFA 17 player-card guide and reward-card guide, FifaRosters FIFA17 special-card archive, and Fuji's historical 2016 PSD giveaway video description. The advertised giveaway is not treated as permission or a presently available asset source.
 - Still outstanding: extract every actual FIFA17 special item/version with OVR >=75, preserve separate entries for a player's multiple cards, and continue searching for clean redistributable original blank art family by family. Original Pack Game SVGs remain the safe fallback where source art is not cleared.
 - All commits are on `stage2/fut-card-catalogue`. Do not merge or change `main` without explicit instruction; original Career Mode Showdown repository remains untouched.
+
+
+### 2026-12-15 — TOTY/TOTS artwork differentiation pass
+
+- Nik reviewed the first original player-free card template set positively and specified that Team of the Year (TOTY) and Team of the Season (TOTS) must not look identical merely because both use blue-family colours.
+- Reworked `visual-assets/fifa17-card-templates/toty.svg`: midnight navy/royal-blue base, symmetrical centered starburst, sharp radial/architectural geometry, gold metallic framing.
+- Reworked `visual-assets/fifa17-card-templates/tots.svg`: brighter ocean-blue/teal base, flowing seasonal ribbon curves, leaf-like forms and stipple texture. The silhouette and pattern language are intentionally different from TOTY.
+- Both remain original Pack Game-authored, player-free 600×840 SVG artwork; no EA artwork or traced card face was copied. No player data is baked into either template.
+- Updated the special-card catalogue and artwork manifest with the visual distinction and a standing rule: every campaign must have a recognizable design identity; shared colour families do not justify reusing identical geometry.
+- Next: review/refine the remaining special SVGs one by one for distinct visual identities (especially MOTM vs iMOTM, Hero, FUTTIES, Record Breaker, OTW, Halloween, Movember, St Patrick's, FUT Birthday, TOGS/TOTT, Legend, Journey, FUT Champions and SBC); then generate a contact sheet and run SVG structural checks. The exact item-level 75+ archive extraction remains a separate open Stage 2 gate.
+- All changes remain on `stage2/fut-card-catalogue`; Pack-Game `main` and the separate Career Mode Showdown repository were not changed.
