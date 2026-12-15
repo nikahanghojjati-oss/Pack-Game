@@ -722,3 +722,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Expanded docs/STAGE2_SOURCE_RECONCILIATION.md with all 405 Kagafy unmatched-row outcomes: 303 useful pairings (282 exact resource+OVR+position, 18 exact FUT item-ID resolutions, 3 unique full-metadata pairings) and 102 still unresolved rows across six explicit conflict/ambiguity buckets.
 - Clarified that a useful Kagafy pairing does not create an additional draw entry. It only relates a secondary-source row to an existing exact FifaRosters item; no new item is imported from a Kagafy row alone.
 - The 102 unresolved rows remain preserved with per-row rationale. They do not justify changing the canonical exact-item pool absent stronger item identity evidence.
+
+
+### 2026-12-15 — Stage 2 continuation: full-catalogue duplicate-list gate
+- Strengthened scripts/validate-fifa17-full-catalogue.py to cross-check the list-level archive against the detail-level catalogue: 753 successful pages, 18,805 parsed rows, 18,780 unique FUT item IDs, and exactly 25 repeated appearances (each twice).
+- The validator now verifies every repeated list ID resolves to one unique exact item-detail record. This preserves the original list duplicate audit while preventing duplicate draw entries for the same FUT item ID.
+- This adds a direct CI check for the 25 list repeats; the next full-catalogue workflow result is pending.
