@@ -32,6 +32,8 @@ jobs:
           run-id: 49637052023
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: fifarosters-validated-input
+      - name: Prepare final output directory
+        run: mkdir -p fifarosters-final-output
       - name: Reconcile all 18,780 unique items with the supplemental player roster
         run: node scripts/reconcile-fifa17-fut-sources.mjs fifarosters-validated-input/fifarosters-fifa17-items.jsonl data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv data/fifa17/players-170002.0aeb6a8d.json fifarosters-final-output/fifa17-fut-catalogue-candidate.json fifarosters-final-output/fifa17-reconciliation-report.json fifarosters-validated-input/fifa17-source-lookups-final.json fifarosters-validated-input/extraction-summary.json fifarosters-validated-input/fifa17-fut-roster-extensions-patched.json
       - name: Build exact 75+ draw pool with all ten clues
