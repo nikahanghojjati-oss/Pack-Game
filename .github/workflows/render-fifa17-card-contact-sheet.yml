@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "visual-assets/fifa17-card-templates/**"
+      - "visual-assets/fifa17-card-templates/**"\n      - "visual-assets/fifa17-identity/**"\n      - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"\n      - "scripts/build-fifa17-identity-artwork-manifest.py"
       - "scripts/render-fifa17-card-contact-sheet.py"
       - "scripts/render-fifa17-populated-card-previews.py"
       - ".github/workflows/render-fifa17-card-contact-sheet.yml"
