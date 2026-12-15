@@ -21667,7 +21667,7 @@
     "archiveDetailConfirmedRemaining": 17,
     "remainingDualSourceGapItemsWithExactItemDetailEvidence": 47,
     "unresolvedDualSourceGapItems": 0,
-    "note": "All 47 records missing from the EA exact-ID index and Kagafy normalized comparison have now been reviewed against the exact item records in the successful exhaustive FifaRosters detail archive. 30 were also confirmed in live browser review; the remaining 17 could not be opened interactively but are confirmed by archived detail extraction. These are FifaRosters source confirmations, not independent EA/Kagafy confirmations."
+    "note": "All 47 dual-source-gap records have exact item detail evidence from the successful exhaustive FifaRosters detail extraction. 30 were additionally checked in a later live browser review; 17 were not interactively accessible but remain supported by archived detail extraction. This is source-level confirmation, not independent EA/Kagafy corroboration."
   },
   "kagafyRowTriage": {
     "method": "For each Kagafy-unmatched row, use its EA candidate count. When exactly one candidate exists, join candidate EA resource ID to FifaRosters playerId and separately sourceItemId, then compare exact item OVR and position.",
