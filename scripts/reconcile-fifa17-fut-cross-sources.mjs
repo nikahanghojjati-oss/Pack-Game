@@ -49,7 +49,7 @@ const audit={
  eligible75PlusPlayerIdsMissingFromPinnedRoster:eligibleMissing.length,
  eligibleMissingPlayerIds:eligibleMissing,
  eaIndexStatus:ea?"available":"unavailable",
- eaIndexFetchError,
+ eaIndexFetchError:eaFetchError,
  eaIndexPlayers:ea?.Players?.length||0,
  eaIndexLegends:ea?.LegendsPlayers?.length||0,
  eaIndexTotalItems:eaItems.length,
