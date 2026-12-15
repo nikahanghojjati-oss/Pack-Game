@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "data/fifa17/fifa17-75plus-draw-pool-candidate.json",
+  "generatedAt": "2026-12-15",
+  "status": "provisional-artwork-taxonomy-mapped-not-visually-approved",
+  "eligibleItemCount": 4044,
+  "distinctCampaignLabels": 22,
+  "policy": "Exact FifaRosters campaignLabel strings are preserved. A template mapping is a rendering assignment, not a claim that every visual design has been verified as an exact EA original. No item versions are merged.",
+  "campaignMappings": [
+    {
+      "campaign": "Team of the Year",
+      "templateKey": "toty",
+      "itemCount": 11,
+      "mappingStatus": "mapped",
+      "templateLabel": "Team of the Year",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Team of the Week Gold",
+      "templateKey": "totw",
+      "itemCount": 758,
+      "mappingStatus": "mapped",
+      "templateLabel": "Team of the Week",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Icon / Legend",
+      "templateKey": "legend",
+      "itemCount": 66,
+      "mappingStatus": "mapped",
+      "templateLabel": "Legend",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Team of the Season Gold",
+      "templateKey": "tots",
+      "itemCount": 278,
+      "mappingStatus": "mapped",
+      "templateLabel": "Team of the Season",
+      "visualApproval": "refined-version-3-awaiting-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Man of the Match",
+      "templateKey": "motm",
+      "itemCount": 43,
+      "mappingStatus": "mapped",
+      "templateLabel": "Man of the Match",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Squad Builder Reward",
+      "templateKey": "sbc-reward",
+      "itemCount": 53,
+      "mappingStatus": "mapped",
+      "templateLabel": "Squad Building Challenge Reward",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Team of the Tournaments",
+      "templateKey": "tott",
+      "itemCount": 43,
+      "mappingStatus": "mapped",
+      "templateLabel": "Team of the Tournament",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Confederation MOTM",
+      "templateKey": "confederation-motm",
+      "itemCount": 42,
+      "mappingStatus": "mapped",
+      "templateLabel": "Confederation MOTM",
+      "visualApproval": "provisional-reference-needed-and-Nik-approval"
+    },
+    {
+      "campaign": "Record Breaker",
+      "templateKey": "record-breaker",
+      "itemCount": 3,
+      "mappingStatus": "mapped",
+      "templateLabel": "Record Breaker",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Squad Builder Premium",
+      "templateKey": "sbc-premium",
+      "itemCount": 4,
+      "mappingStatus": "mapped",
+      "templateLabel": "Squad Builder Premium",
+      "visualApproval": "provisional-reference-needed-and-Nik-approval"
+    },
+    {
+      "campaign": "Hero",
+      "templateKey": "hero",
+      "itemCount": 13,
+      "mappingStatus": "mapped",
+      "templateLabel": "Hero",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Award Winner",
+      "templateKey": "poty",
+      "itemCount": 18,
+      "mappingStatus": "mapped",
+      "templateLabel": "Award Winner / Player of the Year",
+      "visualApproval": "mapped-to-award-winner-awaiting-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Rare Gold",
+      "templateKey": "rare-gold",
+      "itemCount": 1036,
+      "mappingStatus": "mapped",
+      "templateLabel": "Rare Gold",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Ones to Watch",
+      "templateKey": "otw",
+      "itemCount": 46,
+      "mappingStatus": "mapped",
+      "templateLabel": "Ones to Watch",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Int'l Man of the Match",
+      "templateKey": "international-motm",
+      "itemCount": 42,
+      "mappingStatus": "mapped",
+      "templateLabel": "International Man of the Match",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Movember",
+      "templateKey": "movember",
+      "itemCount": 16,
+      "mappingStatus": "mapped",
+      "templateLabel": "Movember",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "FUT Birthday",
+      "templateKey": "fut-birthday",
+      "itemCount": 23,
+      "mappingStatus": "mapped",
+      "templateLabel": "FUT Birthday",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Ultimate Scream",
+      "templateKey": "halloween",
+      "itemCount": 20,
+      "mappingStatus": "mapped",
+      "templateLabel": "Halloween / Ultimate Scream",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Futties Winner",
+      "templateKey": "futties-winner",
+      "itemCount": 10,
+      "mappingStatus": "mapped",
+      "templateLabel": "FUTTIES Winner",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Futties",
+      "templateKey": "futties",
+      "itemCount": 30,
+      "mappingStatus": "mapped",
+      "templateLabel": "FUTTIES",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Non Rare Gold",
+      "templateKey": "common-gold",
+      "itemCount": 1476,
+      "mappingStatus": "mapped",
+      "templateLabel": "Common Gold",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "campaign": "Green Team",
+      "templateKey": "st-patricks",
+      "itemCount": 13,
+      "mappingStatus": "mapped",
+      "templateLabel": "St. Patrick's Day / Green Team",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    }
+  ],
+  "unusedTemplates": [
+    {
+      "templateKey": "pro-player",
+      "label": "Pro Player",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "templateKey": "togs",
+      "label": "Team of the Group Stage",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "templateKey": "storymode",
+      "label": "Storymode / Journey Reward",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "templateKey": "fut-champions",
+      "label": "FUT Champions Reward",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "templateKey": "potm",
+      "label": "Player of the Month",
+      "visualApproval": "needs-card-size-render-and-Nik-approval"
+    }
+  ],
+  "taxonomyNotes": [
+    "Team of the Tournaments is mapped to Team of the Tournament (TOTT), not Team of the Group Stage (TOGS). The source detail titles use 'Team of the Tournaments'; the TOTT template is the corresponding tournament-wide family. TOGS remains an unused separate template pending evidence of eligible item rows.",
+    "Icon / Legend is mapped to Legend. The source label is retained verbatim in data.",
+    "Award Winner maps to the Award Winner / Player of the Year template; do not invent separate POTY source rows.",
+    "Non Rare Gold maps to Common Gold; source label remains Non Rare Gold.",
+    "Green Team maps to the St. Patrick's / Green Team template.",
+    "Man of the Match and Int'l Man of the Match and Confederation MOTM remain separate.",
+    "Squad Builder Reward and Squad Builder Premium remain separate.",
+    "Futties nominee and Futties Winner remain separate."
+  ]
+}
