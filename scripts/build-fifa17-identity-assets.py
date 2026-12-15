@@ -70,11 +70,41 @@ def download(urls: list[str], label: str) -> tuple[Image.Image, str]:
     raise RuntimeError(f"Missing {label}: " + " | ".join(errors))
 
 
+def make_legends_badge() -> Image.Image:
+    """Create an original Legends team mark where FIFA 17 has no domestic club crest."""
+    image = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    from PIL import ImageDraw, ImageFont
+    draw = ImageDraw.Draw(image)
+    gold = (198, 160, 82, 255)
+    dark = (24, 31, 43, 255)
+    draw.ellipse((18, 18, 238, 238), fill=(255, 255, 255, 255), outline=gold, width=8)
+    draw.ellipse((31, 31, 225, 225), outline=dark, width=4)
+    shield = [(72, 70), (184, 70), (176, 158), (128, 207), (80, 158)]
+    draw.polygon(shield, fill=dark, outline=gold)
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    font = ImageFont.truetype(font_path, 20)
+    draw.text((128, 119), "LEGENDS", anchor="mm", font=font, fill=(255, 255, 255, 255))
+    small = ImageFont.truetype(font_path, 13)
+    draw.text((128, 145), "FIFA 17", anchor="mm", font=small, fill=gold)
+    # Simple laurel-like strokes frame the central shield.
+    for side in (-1, 1):
+        for i in range(5):
+            y = 78 + i * 20
+            x = 54 if side < 0 else 202
+            dx = 11 * side
+            draw.ellipse((x - 7, y - 5, x + 7, y + 5), outline=gold, width=3)
+            draw.line((x, y, x + dx, y - 8), fill=gold, width=2)
+    return image
+
+
 def save_asset(task):
     kind, key, label, urls = task
     folder = FLAGS if kind == "flag" else CLUBS
     path = folder / f"{key}.png"
-    image, source = download(urls, label)
+    if kind == "club" and key == "112658":
+        image, source = make_legends_badge(), "original custom Legends-team mark (no domestic club crest in FIFA 17 FUT)"
+    else:
+        image, source = download(urls, label)
     image.save(path, format="PNG", optimize=True)
     return {"kind": kind, "key": key, "label": label, "path": str(path.relative_to(ROOT)),
             "source": source, "width": image.width, "height": image.height}
@@ -130,6 +160,7 @@ def main() -> int:
         "uniqueTeams": len(teams),
         "verifiedFlags": sum(row["kind"] == "flag" for row in results),
         "verifiedClubCrests": sum(row["kind"] == "club" for row in results),
+        "customLegendsTeamMark": any(row["kind"] == "club" and row["key"] == "112658" for row in results),
         "missingAssets": errors,
         "assets": results,
     }
