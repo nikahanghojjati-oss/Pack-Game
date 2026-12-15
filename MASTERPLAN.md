@@ -780,3 +780,10 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Re-ran the full-size blank and populated-card preview workflow after the manifest status update. Latest run [49666396041](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396041) completed successfully and uploaded the 27 blank renders, 22 populated campaign samples, and both contact sheets.
 - Reconfirmed artwork structural validation [49666396056](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396056) and campaign mapping validation [49666395962](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666395962) passed on the updated manifest.
 - No data changes were made. The canonical catalogue remains 18,780 items and the 75+ Gold candidate remains 4,044 item versions.
+
+
+### 2026-12-15 — Stage 2 acceptance report published
+- Published `docs/STAGE2_ACCEPTANCE_REPORT.md` as the consolidated evidence record for the 18,780-item catalogue, 4,044-item Gold candidate, tier counts, source reconciliation, campaign mapping, render artifacts, CI links and remaining acceptance gates.
+- The report distinguishes completed data work from pending owner visual acceptance. It explicitly preserves the 102 unresolved Kagafy secondary-source rows and does not promote them into invented FUT item versions.
+- **Current decision:** Stage 2 data work is complete; Stage 2 is not yet owner-accepted. The only remaining closure gate is historical family review and Nik's approval or requested artwork changes. Production pool approval remains false.
+- Next action: have Nik review the two generated preview sheets; record decisions and make only requested, evidence-backed refinements. Do not start Stage 3 until the acceptance gate is closed.
