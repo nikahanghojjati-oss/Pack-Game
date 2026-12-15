@@ -43,8 +43,8 @@
       "rows": 23,
       "pagination": "single page",
       "sourceType": "historical campaign archive",
-      "status": "23-row-archive-observed; five-full-detail-records-captured",
-      "notes": "FIFA 17 FUT Birthday archive shows 23 players; visible ratings range 81–90, so the displayed sample is Gold tier only under Pack Game bands. No detail IDs yet captured. Five linked detail pages captured in fifarosters-fut-birthday-page1-discovery.json: Samuel Eto'o 90 ST (100672972), David Villa 89 ST (67222286), Fernando Torres 88 ST (83935449), David Luiz 87 CB (84066024), and Nani 87 LM (50470716). Each resolves to pinned roster 170002 and has six face stats. Detail profile ages are each one year higher than pinned roster ages; use pinned roster values for clue fields. The archive's 85 Sirigu GK uses goalkeeper attributes and is outside the current six-outfield-stat data schema."
+      "status": "23-row-archive-observed; ten-full-detail-records-captured",
+      "notes": "FIFA 17 FUT Birthday archive shows 23 players; visible ratings range 81–90, so the displayed sample is Gold tier only under Pack Game bands. No detail IDs yet captured. Ten linked detail pages captured in fifarosters-fut-birthday-page1-discovery.json: Samuel Eto'o 90 ST (100672972), David Villa 89 ST (67222286), Fernando Torres 88 ST (83935449), David Luiz 87 CB (84066024), and Nani 87 LM (50470716). Each resolves to pinned roster 170002 and has six face stats. Detail profile ages are each one year higher than pinned roster ages; use pinned roster values for clue fields. Additional detail captures: Daniel Sturridge 86 ST (`50503481`), Ashley Cole 86 LB (`50365727`), Antonio Candreva 85 RW (`50504869`), Luis Muriel 84 ST (`84085190`), and Emmanuel Emenike 84 ST (`50531483`). All five resolve to pinned roster 170002 and have six face stats. The archive's 85 Sirigu GK uses goalkeeper attributes and is outside the current six-outfield-stat data schema."
     },
     {
       "key": "tott",
