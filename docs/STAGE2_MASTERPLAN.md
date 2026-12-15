@@ -351,3 +351,9 @@ When continuing this project in a new chat:
 - Opened TOTS listing pages 4–9 (rows 76–225); visible ratings remain Gold (87–91). This is not a full archive rating-distribution analysis.
 - Combined validation across 11 discovery files: 41 records / 41 unique futid; all six stats integer 0–99; all roster IDs resolve. 37 detail captures + 4 archive-row-only; 32 Gold, 9 Silver, no Bronze. Campaigns: TOTY 10, TOTW 8, TOTS 18, iMOTM 5.
 - Production catalogue remains 22; no discovery-only promotion. Full TOTS archive and independent verification remain open.
+
+
+### 2026-12-15 — pagination metadata correction and audit execution note
+- Corrected the TOTS source-register pagination metadata: 401 reported rows at 25/page imply 17 pages if page size is stable; pages 1–9 have been directly opened in this session. The prior 'six pages' note was stale and has been removed. Exact last page still needs confirmation.
+- Structural validation was performed in-memory after fetching the 11 discovery files and pinned roster via GitHub. Node 22 is present in the local container, but a direct clone of the GitHub repository failed because the container could not resolve github.com. Therefore `scripts/audit-fut-card-catalogue.mjs` and repository tests were not executed. Do not claim Node/CI test success.
+- Current combined discovery result remains 41 rows / 41 unique futid; 37 detail-page and 4 archive-row-only; 32 Gold, 9 Silver, no Bronze. Production catalogue unchanged at 22.
