@@ -87,3 +87,15 @@ Machine-readable metadata and source notes: `visual-assets/fifa17-card-templates
 2. For each family, continue looking for clean original blank art with explicit reuse permission. Only replace an original Pack Game SVG when a lawful clean source is verified.
 3. Visually review the 20 SVGs at card size and refine their silhouette, safe areas and animation layering.
 4. Build/validate the dynamic renderer so portraits and all player fields are injected at runtime.
+
+
+## Design separation update — 2026-12-15
+
+Nik clarified that Team of the Year (TOTY) and Team of the Season (TOTS) are different FIFA 17 campaigns and must not look alike merely because both historically use blue-toned palettes. Their Pack Game templates are now deliberately distinct: **TOTY** uses a midnight-navy/champagne-gold sharp radial starburst and faceted medallion; **TOTS** uses aqua/teal organic seasonal ribbons and botanical fan motifs. They do not share SVG artwork.
+
+Additional original player-free templates added:
+- `international-motm.svg` — copper-orange globe/orbit treatment, separate from domestic MOTM.
+- `tott.svg` — indigo/cyan stadium-light and tournament-pennant treatment, separate from TOGS.
+- `futties-winner.svg` — rose-magenta/gold laurel award treatment, separate from FUTTIES nominee.
+
+These are original Pack Game designs, not original EA files. The campaign labels remain separate in the catalogue; exact item-level evidence is still required before normalizing any aliases. The artwork remains 600×840 SVG, with no player or card data baked in.
