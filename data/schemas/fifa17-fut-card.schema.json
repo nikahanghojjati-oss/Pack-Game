@@ -519,6 +519,20 @@
         "string",
         "null"
       ]
+    },
+    "rosterLinkType": {
+      "enum": [
+        "base-roster",
+        "fut-extension",
+        null
+      ]
+    },
+    "rosterLinkSource": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
     }
   }
 }
