@@ -1,5 +1,5 @@
-// Stage 2 production pool build runs only after successful detail and cross-source audits.\n// Stage 2 final build: cross-source reconciliation is a required precondition.
 #!/usr/bin/env node
+// Stage 2 candidate build: production approval remains gated on full discrepancy review.
 import fs from "node:fs/promises";
 
 const INPUT = "data/fifa17/fifa17-fut-items-reconciled.json";
@@ -89,6 +89,9 @@ const all75PlusIncluded = rows.filter(x=>x.overall>=75).every(x=>poolIds.has(Str
 const below75Excluded = rows.filter(x=>x.overall<75).every(x=>!poolIds.has(String(x.sourceItemId)));
 const audit = {
   generatedAt:new Date().toISOString(),
+  status:"provisional",
+  productionApproved:false,
+  pendingManualReview:"517 eligible FifaRosters item IDs are absent from the EA item index; 448 eligible FifaRosters entries do not match the Kagafy CSV by surname+OVR+position. These are source-coverage differences, not grounds for exclusion.",
   rule:"fifaVersion === 17 && overall >= 75",
   crossSourceAuditStatus:"passed",
   pinnedRosterMissingEligiblePlayerIds:cross.eligible75PlusPlayerIdsMissingFromPinnedRoster,
@@ -100,6 +103,7 @@ const audit = {
   eaItemIdMatchRate:cross.eaItemIdMatchRate,
   eaItemIdsNotFound:cross.exactSourceItemIdNotFoundInEA,
   eaRatingFieldDifferencesInformational:cross.eaRatingFieldDifferences,
+  kagafyComparison:cross.kagafyAudit,
   sourceCatalogueItems:rows.length,
   sourceCatalogueDistinctItemIds:ids.size,
   drawPoolItems:pool.length,
@@ -116,6 +120,6 @@ const audit = {
 if (pool.length !== eligible.length) throw new Error("Internal pool count mismatch.");
 if (!audit.all75PlusIncluded || !audit.below75Excluded) throw new Error("Draw pool inclusion audit failed.");
 
-await fs.writeFile(OUT + "/fifa17-75plus-draw-pool.json", JSON.stringify(pool,null,2)+"\n");
-await fs.writeFile(OUT + "/fifa17-75plus-draw-pool-audit.json", JSON.stringify(audit,null,2)+"\n");
+await fs.writeFile(OUT + "/fifa17-75plus-draw-pool-candidate.json", JSON.stringify(pool,null,2)+"\n");
+await fs.writeFile(OUT + "/fifa17-75plus-draw-pool-candidate-audit.json", JSON.stringify(audit,null,2)+"\n");
 console.log("75+ DRAW POOL AUDIT " + JSON.stringify(audit));
