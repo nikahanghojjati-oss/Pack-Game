@@ -1,27 +1,42 @@
 # FIFA 17 club crests and nationality flags
 
 ## Card placement
-- Remove the textual `nation • club` line.
-- Place the nationality flag and club crest together in the lower identity strip, beneath the six-stat area, following the FIFA 17 card information hierarchy.
-- Render the nationality flag as a clean rectangular flag.
-- Render the club crest on a pale neutral tile so black/dark crests remain legible on dark card treatments.
-- Keep both marks inside the shared card silhouette and preserve their aspect ratios.
+- The old text-only nation/club line is removed.
+- The nationality flag and club crest sit together in a dedicated lower identity row, between the player-name band and the six-stat tray.
+- The flag is rendered as a rectangular flag; the club crest is kept proportional on a pale tile so dark crests remain visible.
+- Both marks are clipped to the shared FIFA 17 card silhouette.
+- FUT Icon entries have no real-world club assignment in this pool, so they use a dedicated Icon emblem instead of a fabricated club crest.
 
-## Full coverage target
-The source FIFA 17 roster contains 17,597 players, 632 club entries and 162 nationality entries. The identity manifest builder enumerates all clubs and nationalities from that full roster, not only the 75+ draw pool. The pool count is recorded separately so assets can be prioritized by actual draw-pool usage.
+## Coverage target
+The 75+ draw pool contains 4,044 player versions, 296 real club IDs and 91 nationality labels. All identity assets are keyed by FIFA 17 club ID or normalized nationality name, so multiple special versions of the same player reuse the same identity artwork.
+
+The full source roster contains 17,597 players, 632 club entries and 162 nationality entries. The active pack's identity collection is based on clubs and nationalities actually present in the 75+ draw pool.
 
 ## Asset paths
-- Club crests: `visual-assets/fifa17-identity/clubs/{slug}.png`
-- Nationality flags: `visual-assets/fifa17-identity/nations/{slug}.png`
+- Club crests: `visual-assets/fifa17-identity/clubs/{fifa17-club-id}.png`
+- Nationality flags: `visual-assets/fifa17-identity/nations/{nationality-slug}.png`
+- FUT Icon mark: `visual-assets/fifa17-identity/icons/icon-legend.png`
 
-The renderer reads the real local PNG assets and never substitutes club/nation text or invented marks. Missing files are listed in `artifacts/fifa17-card-previews/missing-identity-assets.txt` after a populated-card render.
+## Sources and attribution
+- Club crests are sourced from the public `JoseArroyave/football-logos` SVG collection, with explicit FIFA 17 ID-to-file aliases for naming differences. The collection's MIT license covers its repository code; club marks remain trademarks of their respective owners. The collection's README and per-source attribution should be retained.
+- A small number of historic/defunct clubs not represented in that collection use a documented Wikipedia/Wikimedia page-image fallback. The acquisition report records the source for each file.
+- Nationality flags are downloaded from FlagCDN/Flagpedia. FIFA-specific nation labels (England, Scotland, Wales and Northern Ireland) use their subdivision flag codes.
+- These are identification assets for the Pack Game. No club or federation endorsement is implied. Review rights-holder requirements before any commercial distribution.
 
-## Current implementation status
+## Automated acquisition and verification
+Run:
+1. `python scripts/build-fifa17-identity-artwork-manifest.py`
+2. Clone `https://github.com/JoseArroyave/football-logos` to `/tmp/football-logos`.
+3. `python scripts/acquire-fifa17-identity-artwork.py`
+4. `python scripts/render-fifa17-card-contact-sheet.py`
+5. `python scripts/render-fifa17-populated-card-previews.py`
+
+The acquisition script validates the actual image format, writes an acquisition report, and fails the workflow if any club crest or nationality flag is missing. The populated-card renderer also writes `artifacts/fifa17-card-previews/missing-identity-assets.txt`; this must be empty for visual approval.
+
+## Completion checklist
 - [x] Replace text metadata with a dedicated flag/crest identity row.
-- [x] Add full-roster inventory generation for 632 clubs and 162 nationalities.
-- [x] Add workflow generation of the inventory before card rendering.
-- [ ] Acquire and verify all 632 club crests.
-- [ ] Acquire and verify all 162 nationality flags.
-- [ ] Render and inspect the complete 75+ draw-pool sample set; require zero missing identity assets.
-
-Only verified source artwork should be added. Preserve source attribution and licensing notes alongside the downloaded assets; do not assume that availability on a public CDN grants redistribution rights.
+- [x] Increase flag and crest display size.
+- [x] Add full-pool identity inventory and acquisition workflow.
+- [ ] Acquire and verify all 296 club crests.
+- [ ] Acquire and verify all 91 nationality flags.
+- [ ] Render and inspect populated samples; require zero missing identity assets.
