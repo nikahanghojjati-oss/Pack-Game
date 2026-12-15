@@ -26,11 +26,12 @@ NATION_ALIASES = {
     "Chinese Taipei": "TW", "Congo": "CG", "Congo DR": "CD",
     "Curacao": "CW", "Curaçao": "CW", "Czech Republic": "CZ",
     "DR Congo": "CD", "England": "GB-ENG", "Ivory Coast": "CI",
-    "Côte d'Ivoire": "CI", "Korea DPR": "KP", "Korea Republic": "KR",
+    "Côte d'Ivoire": "CI", "FYR Macedonia": "MK", "Korea DPR": "KP", "Korea Republic": "KR",
     "Kosovo": "XK", "New Caledonia": "NC", "North Macedonia": "MK",
     "Northern Ireland": "GB-NIR", "Holland": "NL", "Palestine": "PS",
     "Republic of Ireland": "IE", "Russia": "RU", "Scotland": "GB-SCT",
-    "São Tomé & Príncipe": "ST", "Taiwan": "TW", "Turkey": "TR",
+    "São Tomé & Príncipe": "ST", "St. Kitts and Nevis": "KN", "St. Lucia": "LC",
+    "St. Vincent and the Grenadines": "VC", "Taiwan": "TW", "Turkey": "TR",
     "United States": "US", "Wales": "GB-WLS",
 }
 TEAM_NAME_OVERRIDES = {
