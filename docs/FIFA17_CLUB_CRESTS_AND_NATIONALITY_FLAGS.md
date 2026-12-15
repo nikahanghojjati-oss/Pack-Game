@@ -18,9 +18,9 @@ The full source roster contains 17,597 players, 632 club entries and 162 nationa
 - FUT Icon mark: `visual-assets/fifa17-identity/icons/icon-legend.png`
 
 ## Sources and attribution
-- Club crests are sourced from the public `JoseArroyave/football-logos` SVG collection, with explicit FIFA 17 ID-to-file aliases for naming differences. The collection's MIT license covers its repository code; club marks remain trademarks of their respective owners. The collection's README and per-source attribution should be retained.
-- A small number of historic/defunct clubs not represented in that collection use a documented Wikipedia/Wikimedia page-image fallback. The acquisition report records the source for each file.
-- Nationality flags are downloaded from FlagCDN/Flagpedia. FIFA-specific nation labels (England, Scotland, Wales and Northern Ireland) use their subdivision flag codes.
+- Club crests are sourced from the public `JoseArroyave/football-logos` SVG collection, with explicit FIFA 17 ID-to-file aliases for naming differences. Its README describes the collection as free to use for personal and commercial projects; club marks remain trademarks of their respective owners, and no club endorsement is implied. Preserve the repository/source attribution.
+- Historic/defunct clubs not represented in that collection use a documented SportsLogos.net fallback. The acquisition report records the source for each file; retain the source credit.
+- Nationality flags are downloaded from FlagCDN/Flagpedia, whose flag images are public domain and free for commercial and non-commercial use. FIFA-specific nation labels (England, Scotland, Wales and Northern Ireland) use their subdivision flag codes.
 - These are identification assets for the Pack Game. No club or federation endorsement is implied. Review rights-holder requirements before any commercial distribution.
 
 ## Automated acquisition and verification
