@@ -211,3 +211,14 @@ Saved in `data/fifa17/fifarosters-tots-page3-discovery.json`. Four other attempt
 ### Updated combined discovery validation
 
 Re-fetched nine discovery JSON files and pinned roster 170002. The sample now contains **32 records with 32 unique source `futid` values**. All 32 have the six required stat keys, integer values 0–99, and player IDs resolving in the pinned roster. 28 are detail-page captures and 4 are archive-row-only TOTW17 records. Tier split: 23 Gold, 9 Silver, 0 Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 9, iMOTM 5. This is structural validation only; source cross-checking and complete archive reconciliation remain open.
+## TOTS page 4 and page 5 extraction (2026-12-15)
+
+Continued using the observed `pageNum` route. Page 4 (rows 76–100) yielded four new detail captures saved in `fifarosters-tots-page4-discovery.json`: Marcos Acuña 90 LM (`100887630`), Omar Al Soma 90 ST (`134441355`), Mohamed Salah 90 RM (`167981491`), and Hakim Ziyech 90 CM (`151203614`). Two other selected links were inaccessible.
+
+Page 5 (rows 101–125) yielded five new detail captures saved in `fifarosters-tots-page5-discovery.json`: Ricardo Quaresma 90 RM (`83906855`), Samuel Eto'o 90 ST (`151004620`), Kylian Mbappé 89 ST (`168003907`), Anderson Talisca 89 CAM (`84098603`), and Timo Werner 89 ST (`134429916`). Nélson Semedo's selected detail link was inaccessible.
+
+Listings for pages 4–9 (rows 76–225) were opened; the visible ratings across these pages range from 87 to 91, still Gold under Pack Game's tier bands. This observation does not establish the full 401-row rating distribution.
+
+### Updated combined discovery validation
+
+Re-fetched 11 discovery JSON files and pinned roster 170002. The combined sample now contains **41 records with 41 unique source `futid` values**. All records have the six required stat keys, integer values 0–99, and player IDs resolving in the pinned roster. 37 are detail-page captures and 4 are archive-row-only TOTW17 records. Tier split: 32 Gold, 9 Silver, 0 Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 18, iMOTM 5. This is structural validation only; no independent source cross-check or archive completeness claim. Production catalogue remains 22 and unchanged.
