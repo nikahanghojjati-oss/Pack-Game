@@ -204,8 +204,8 @@
         "Pro Player"
       ],
       "special": true,
-      "includeInPlayerPool": false,
-      "notes": "Track separately; not part of the ordinary guessing pool unless explicitly enabled."
+      "includeInPlayerPool": true,
+      "notes": "Do not exclude this family by default. Every released FIFA 17 item in this family is eligible when its exact item overall is 75 or higher, under Nik's locked all-items rule."
     },
     {
       "type": "Concept",
@@ -214,7 +214,7 @@
       ],
       "special": false,
       "includeInPlayerPool": false,
-      "notes": "Not a released FUT item; exclude from the card catalogue."
+      "notes": "Not a released FUT item; exclude from catalogue and draw pool."
     },
     {
       "type": "Confederation MOTM",
