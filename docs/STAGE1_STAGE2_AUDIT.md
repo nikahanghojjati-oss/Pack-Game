@@ -6,7 +6,7 @@
 
 **Status: ACCEPTED for game-engine integration.** See [Stage 1 player database audit](STAGE1_PLAYER_DATABASE_AUDIT.md).
 
-The pinned roster snapshot contains 17,597 players, 10 aligned columns, 17,597 unique IDs, and valid name, rating, position, age, club, nationality, and league references. Pack Game tiers: Bronze 6,046; Silver 9,464; Gold 2,087.
+The pinned roster snapshot contains 17,597 players, 10 aligned columns, 17,597 unique IDs, and valid name, rating, position, age, club, nationality, and league references. Pack Game tiers: Bronze 7,040; Silver 8,470; Gold 2,087.
 
 The canonical normalizer and Node test suite are committed. The full dataset was traversed against the normalization invariants, but the committed Node tests still need execution under Node/CI and the upstream CSV SHA-256 still needs independent recomputation. These limitations are documented and do not block integration against the pinned snapshot.
 
@@ -46,3 +46,8 @@ Stage 1 acceptance does not imply Stage 2 completion. Do not start the game engi
 ### Current Stage 2 exit decision
 
 Stage 2 is **not accepted / not complete**. The 22-card starter tranche and campaign discovery inventory are useful foundations, but the full item-level archive has not been extracted. The project must not use the starter tranche as the complete game pool. Stage 2 exit requires a complete source export or captured archive pages, reconciliation of campaign overlap, player-ID matching, exact card version provenance, six-stat validation, and an independently reviewable coverage report.
+
+
+### Pack Game tier correction (2026-12-15)
+
+The owner-confirmed rating bands are Bronze 45–64, Silver 65–74, Gold 75–99. Recalculated against pinned roster 170002: 7,040 Bronze, 8,470 Silver, 2,087 Gold. The earlier 45–63 / 64–74 boundary is superseded. Source card colour labels remain a separate field and must not override the Pack Game rating tier.
