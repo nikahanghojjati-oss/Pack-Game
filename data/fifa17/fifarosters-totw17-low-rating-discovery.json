@@ -35,7 +35,8 @@
       "captureStatus": "archive-row-captured-detail-unavailable",
       "notes": [
         "Silver tier under Pack Game bands (64–74). Linked detail page was inaccessible in this session; stats and card summary are from the archive row only."
-      ]
+      ],
+      "packGameTier": "Bronze"
     },
     {
       "futid": "50536563",
@@ -65,7 +66,8 @@
       "captureStatus": "archive-row-captured-detail-unavailable",
       "notes": [
         "Silver tier under Pack Game bands (64–74). Linked detail page was inaccessible in this session; stats and card summary are from the archive row only."
-      ]
+      ],
+      "packGameTier": "Bronze"
     },
     {
       "futid": "50534935",
@@ -95,7 +97,8 @@
       "captureStatus": "archive-row-captured-detail-unavailable",
       "notes": [
         "Silver tier under Pack Game bands (64–74). Linked detail page was inaccessible in this session; stats and card summary are from the archive row only."
-      ]
+      ],
+      "packGameTier": "Bronze"
     },
     {
       "futid": "50518805",
@@ -125,7 +128,8 @@
       "captureStatus": "archive-row-captured-detail-unavailable",
       "notes": [
         "Silver tier under Pack Game bands (64–74). Linked detail page was inaccessible in this session; stats and card summary are from the archive row only."
-      ]
+      ],
+      "packGameTier": "Bronze"
     }
   ],
   "limitations": [
