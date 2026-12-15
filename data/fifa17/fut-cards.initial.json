@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "description": "Initial source-backed card tranche; not an exhaustive FIFA 17 FUT catalogue.",
+  "sourceRecords": 18,
+  "items": [
+    {
+      "cardId": "fifa17-20801-toty",
+      "playerId": "20801",
+      "playerName": "Cristiano Ronaldo",
+      "fifaVersion": 17,
+      "cardType": "TOTY",
+      "overall": 99,
+      "position": "LW",
+      "faceStats": {
+        "pace": 98,
+        "shooting": 99,
+        "passing": 92,
+        "dribbling": 98,
+        "defending": 50,
+        "physical": 94
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-20801-tots",
+      "playerId": "20801",
+      "playerName": "Cristiano Ronaldo",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 99,
+      "position": "LW",
+      "faceStats": {
+        "pace": 98,
+        "shooting": 99,
+        "passing": 91,
+        "dribbling": 99,
+        "defending": 48,
+        "physical": 92
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-158023-tots",
+      "playerId": "158023",
+      "playerName": "Lionel Messi",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 99,
+      "position": "RW",
+      "faceStats": {
+        "pace": 97,
+        "shooting": 99,
+        "passing": 98,
+        "dribbling": 99,
+        "defending": 45,
+        "physical": 82
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-183277-tots",
+      "playerId": "183277",
+      "playerName": "Eden Hazard",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 98,
+      "position": "LW",
+      "faceStats": {
+        "pace": 98,
+        "shooting": 96,
+        "passing": 96,
+        "dribbling": 99,
+        "defending": 50,
+        "physical": 84
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-188545-tots",
+      "playerId": "188545",
+      "playerName": "Robert Lewandowski",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 98,
+      "position": "ST",
+      "faceStats": {
+        "pace": 89,
+        "shooting": 99,
+        "passing": 93,
+        "dribbling": 98,
+        "defending": 57,
+        "physical": 97
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-190871-tots",
+      "playerId": "190871",
+      "playerName": "Neymar",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 98,
+      "position": "LW",
+      "faceStats": {
+        "pace": 97,
+        "shooting": 98,
+        "passing": 97,
+        "dribbling": 99,
+        "defending": 48,
+        "physical": 83
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-167664-tots",
+      "playerId": "167664",
+      "playerName": "Gonzalo Higuaín",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 98,
+      "position": "ST",
+      "faceStats": {
+        "pace": 89,
+        "shooting": 99,
+        "passing": 91,
+        "dribbling": 98,
+        "defending": 50,
+        "physical": 96
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-20801-tif",
+      "playerId": "20801",
+      "playerName": "Cristiano Ronaldo",
+      "fifaVersion": 17,
+      "cardType": "TIF",
+      "overall": 97,
+      "position": "LW",
+      "faceStats": {
+        "pace": 95,
+        "shooting": 96,
+        "passing": 87,
+        "dribbling": 95,
+        "defending": 40,
+        "physical": 86
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-190871-tif",
+      "playerId": "190871",
+      "playerName": "Neymar",
+      "fifaVersion": 17,
+      "cardType": "TIF",
+      "overall": 97,
+      "position": "LW",
+      "faceStats": {
+        "pace": 96,
+        "shooting": 93,
+        "passing": 92,
+        "dribbling": 99,
+        "defending": 42,
+        "physical": 77
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-41236-tots",
+      "playerId": "41236",
+      "playerName": "Zlatan Ibrahimović",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 97,
+      "position": "ST",
+      "faceStats": {
+        "pace": 82,
+        "shooting": 99,
+        "passing": 96,
+        "dribbling": 97,
+        "defending": 52,
+        "physical": 98
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-167495-tots",
+      "playerId": "167495",
+      "playerName": "Manuel Neuer",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 97,
+      "position": "GK",
+      "faceStats": {
+        "pace": 94,
+        "shooting": 95,
+        "passing": 98,
+        "dribbling": 94,
+        "defending": 67,
+        "physical": 97
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-176580-tots",
+      "playerId": "176580",
+      "playerName": "Luis Suárez",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 97,
+      "position": "ST",
+      "faceStats": {
+        "pace": 87,
+        "shooting": 98,
+        "passing": 91,
+        "dribbling": 95,
+        "defending": 55,
+        "physical": 91
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-190871-fif",
+      "playerId": "190871",
+      "playerName": "Neymar",
+      "fifaVersion": 17,
+      "cardType": "FIF",
+      "overall": 97,
+      "position": "LW",
+      "faceStats": {
+        "pace": 96,
+        "shooting": 94,
+        "passing": 93,
+        "dribbling": 98,
+        "defending": 41,
+        "physical": 78
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-158023-sif",
+      "playerId": "158023",
+      "playerName": "Lionel Messi",
+      "fifaVersion": 17,
+      "cardType": "SIF",
+      "overall": 97,
+      "position": "ST",
+      "faceStats": {
+        "pace": 93,
+        "shooting": 97,
+        "passing": 95,
+        "dribbling": 99,
+        "defending": 40,
+        "physical": 77
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-197781-tots",
+      "playerId": "197781",
+      "playerName": "Isco",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 96,
+      "position": "CM",
+      "faceStats": {
+        "pace": 84,
+        "shooting": 97,
+        "passing": 98,
+        "dribbling": 98,
+        "defending": 65,
+        "physical": 90
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-138956-tots",
+      "playerId": "138956",
+      "playerName": "Giorgio Chiellini",
+      "fifaVersion": 17,
+      "cardType": "TOTS",
+      "overall": 96,
+      "position": "CB",
+      "faceStats": {
+        "pace": 82,
+        "shooting": 62,
+        "passing": 70,
+        "dribbling": 75,
+        "defending": 99,
+        "physical": 98
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-1238-premium-sbc",
+      "playerId": "1238",
+      "playerName": "Francesco Totti",
+      "fifaVersion": 17,
+      "cardType": "Premium SBC",
+      "overall": 96,
+      "position": "CF",
+      "faceStats": {
+        "pace": 89,
+        "shooting": 97,
+        "passing": 99,
+        "dribbling": 97,
+        "defending": 35,
+        "physical": 88
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    },
+    {
+      "cardId": "fifa17-188545-fif",
+      "playerId": "188545",
+      "playerName": "Robert Lewandowski",
+      "fifaVersion": 17,
+      "cardType": "FIF",
+      "overall": 96,
+      "position": "ST",
+      "faceStats": {
+        "pace": 87,
+        "shooting": 96,
+        "passing": 90,
+        "dribbling": 94,
+        "defending": 53,
+        "physical": 93
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-04",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "verified",
+      "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately."
+    }
+  ]
+}
