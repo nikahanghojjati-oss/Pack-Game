@@ -88,8 +88,9 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({length:CONCURRENCY},worker));
+const detailById=new Map(details.filter(Boolean).map(x=>[x.sourceItemId,x]));
 const merged=list.map(item=>{
-  const d=details.find(x=>x?.sourceItemId===item.sourceItemId);
+  const d=detailById.get(item.sourceItemId);
   return {...item,...(d||{detailStatus:"missing"})};
 });
 const byColor={},byCampaign={};
