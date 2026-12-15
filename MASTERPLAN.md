@@ -709,3 +709,10 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The validator is expected to rerun on this commit. I will check the result before treating the discrepancy gate as passed.
 
 - The first run of the expanded pool validator found a validator-field mismatch: candidate records store the exact source label in cardFamily, not campaignLabel. Corrected the comparison to use cardFamily; no candidate data was changed. Follow-up CI run is pending.
+
+
+### 2026-12-15 — Stage 2 continuation: canonical campaign map and CI results
+- Confirmed the existing canonical data/fifa17/fifa17-75plus-campaign-template-map.json already contains all 22 exact source campaign labels, counts and visual-approval statuses. Updated the pool validator to use this richer canonical mapping rather than maintaining a second simplified map; removed the redundant file.
+- Cross-source disposition validator passed in [run 49664336331](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49664336331): all 47 dual-source-gap items have explicit retain dispositions and exact item-detail archive support; all 13 EA rating-field discrepancies match exact archived item OVR; all 405 Kagafy unmatched rows reconcile to 303 useful pairings and 102 explicitly unresolved secondary-source rows; no dual-source-gap item was removed from the 4,044-item candidate pool.
+- The pool validator's first expanded run exposed a field-name issue (candidate records store source labels in cardFamily). That was corrected. It was then redirected to the repository's canonical detailed campaign map to avoid duplicate sources of truth. Latest CI result must be checked after this commit.
+- Correction to an earlier note: the 64-rating tier boundary is already resolved and owner-confirmed in this masterplan: Bronze 45–64, Silver 65–74, Gold 75+. The current 75+ draw candidate is Gold only by design; 64 remains Bronze.
