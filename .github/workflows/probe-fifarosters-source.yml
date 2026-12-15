@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Test exact-item draw eligibility
+        run: node --test tests/fifa17-draw-pool.test.mjs
       - name: Probe FifaRosters pages and detail route
         run: node scripts/probe-fifarosters-source.mjs
       - name: Upload source HTML and probe report
