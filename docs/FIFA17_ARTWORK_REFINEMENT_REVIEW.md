@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-15  
 **Branch:** `main`  
-**Status:** Historical reference research recorded; TOTS SVG refined; full visual QA and owner approval remain open.
+**Status (2026-12-15):** All 27 blank templates and 22 populated campaign samples have rendered successfully at 600×840. Contact-sheet and selected full-size previews have been inspected. Historical visual acceptance and Nik's approval remain open.
 
 ## Key design decision: TOTY and TOTS are separate families
 
@@ -85,3 +85,31 @@ References:
 - Historical FIFA 17 SBC reward colour lead: https://www.79percentclock.com/2015/03/game-fifa-15-ultimate-card-guide.html (older guide; corroboration for the blue-purple reward concept is secondary and must not be treated as a clean template reference).
 
 The added Confederation MOTM and Squad Builder Premium faces are explicitly provisional original interpretations. Their existence as FIFA 17 item types is supported; their exact historical visual treatment is not yet confirmed. Do not present them as exact replicas until a reliable single-card reference is reviewed.
+
+
+## Full-size template and populated-card preview pass — 2026-12-15
+
+A reproducible preview pipeline is now committed:
+
+- `scripts/render-fifa17-card-contact-sheet.py` renders all 27 player-free SVG templates at their full 600×840 dimensions, checks their root dimensions/XML and creates a labelled contact sheet.
+- `scripts/render-fifa17-populated-card-previews.py` selects one highest-rated representative item version for each of the 22 exact campaign labels in the Gold pool, then overlays OVR, position, a neutral generic silhouette, player name, six face stats (or six goalkeeper stats), nation and club. This is a QA fixture only; it does not modify the source catalogue or draw pool and does not use player likenesses or third-party logos.
+- Workflow: `.github/workflows/render-fifa17-card-contact-sheet.yml`.
+- Latest successful full preview run: https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666219282 (artifact `fifa17-card-template-previews`, 30-day retention).
+
+### Render review observations
+
+- All 27 templates render at the expected 600×840 size.
+- TOTY and TOTS read as different campaign families: TOTY is midnight/royal blue with angular, symmetrical crystal geometry; TOTS is brighter cyan/teal with broad flowing ribbons, a curved portrait aperture and a bowed gold nameplate.
+- FUTTIES nominee and FUTTIES Winner remain distinct; the Winner adds a stronger gold award/crown treatment.
+- Domestic MOTM, International MOTM and Confederation MOTM use separate pattern systems. Confederation MOTM remains a provisional original interpretation because a clean exact historical card-face reference is still missing.
+- SBC Reward and SBC Premium use separate patterns and trims.
+- Populated sample cards confirm the dynamic OVR/position, name band, stat grid and nation/club overlays are legible on the inspected samples. The renderer uses a generic silhouette placeholder; real player portraits and final in-game typography/layout are outside this preview pass.
+- The preview pass is not a claim that these are exact EA reproductions. All art remains original Pack Game interpretation.
+
+### Still required before Stage 2 artwork acceptance
+
+1. Nik's side-by-side review of the 27-template contact sheet and populated 22-campaign sample sheet.
+2. Any requested family-specific refinements, especially where the historical frame reference remains provisional.
+3. Final confirmation that the visual family mappings and alias notes are acceptable.
+
+Do not mark any template `approved` or Stage 2 fully accepted until owner review is recorded.
