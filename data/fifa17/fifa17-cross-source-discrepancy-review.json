@@ -14322,7 +14322,10 @@
           "PHY": 96
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 98 and links to the exact FIFA 17 FUT item detail page. EA index r=90 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 98 and links to the exact FIFA 17 FUT item detail page. EA index r=90 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 98,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 98 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "50527512",
@@ -14353,7 +14356,10 @@
           "PHY": 93
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 92 and links to the exact FIFA 17 FUT item detail page. EA index r=90 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 92 and links to the exact FIFA 17 FUT item detail page. EA index r=90 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 92,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 92 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "50510251",
@@ -14384,7 +14390,10 @@
           "PHY": 85
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 89 and links to the exact FIFA 17 FUT item detail page. EA index r=88 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 89 and links to the exact FIFA 17 FUT item detail page. EA index r=88 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 89,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 89 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "117621442",
@@ -14415,7 +14424,10 @@
           "PHY": 84
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 87 and links to the exact FIFA 17 FUT item detail page. EA index r=86 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 87 and links to the exact FIFA 17 FUT item detail page. EA index r=86 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 87,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 87 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "100865852",
@@ -14446,7 +14458,10 @@
           "PHY": 85
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 86 and links to the exact FIFA 17 FUT item detail page. EA index r=80 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 86 and links to the exact FIFA 17 FUT item detail page. EA index r=80 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 86,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 86 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "50523875",
@@ -14477,7 +14492,10 @@
           "PHY": 83
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 85 and links to the exact FIFA 17 FUT item detail page. EA index r=83 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 85 and links to the exact FIFA 17 FUT item detail page. EA index r=83 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "page_not_accessible_in_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed."
     },
     {
       "sourceItemId": "50532801",
@@ -14508,7 +14526,10 @@
           "PHY": 78
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=82 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=82 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 84,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 84 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "50537248",
@@ -14539,7 +14560,10 @@
           "PHY": 82
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=82 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=82 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 84,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 84 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "67290684",
@@ -14570,7 +14594,10 @@
           "PHY": 73
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "page_not_accessible_in_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed."
     },
     {
       "sourceItemId": "67307547",
@@ -14601,7 +14628,10 @@
           "PHY": 76
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 84,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 84 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "67339530",
@@ -14632,7 +14662,10 @@
           "PHY": 71
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 82 and links to the exact FIFA 17 FUT item detail page. EA index r=78 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 82 and links to the exact FIFA 17 FUT item detail page. EA index r=78 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 82,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 82 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "67295054",
@@ -14663,7 +14696,10 @@
           "PHY": 77
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 81 and links to the exact FIFA 17 FUT item detail page. EA index r=75 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 81 and links to the exact FIFA 17 FUT item detail page. EA index r=75 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "opened_and_OVR_confirmed",
+      "liveVerifiedItemOVR": 81,
+      "liveVerificationNote": "Live FifaRosters FIFA 17 item detail page was opened and displayed 81 OVR for this exact FUT item."
     },
     {
       "sourceItemId": "84108437",
@@ -14694,7 +14730,10 @@
           "PHY": 79
         }
       },
-      "reviewFinding": "Candidate pool record preserves item OVR 76 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR."
+      "reviewFinding": "Candidate pool record preserves item OVR 76 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR.",
+      "liveDetailPageReviewStatus": "page_not_accessible_in_web_review",
+      "liveVerifiedItemOVR": null,
+      "liveVerificationNote": "The exact item page URL is preserved in itemDetailEvidence, but the page could not be opened in this verification pass. The extracted source record remains available; do not mark live-confirmed."
     }
   ],
   "acceptanceGate": "This inventory does not approve the production draw pool. Exact item-page review and campaign/artwork validation remain open.",
@@ -14702,6 +14741,10 @@
     "total": 13,
     "exactItemRecordsFound": 13,
     "detailUrlsPresent": 13,
-    "rule": "Use itemOverall from the exact FUT item record for draw eligibility. EA index r is retained as a secondary comparison field; do not overwrite item OVR."
+    "rule": "Use itemOverall from the exact FUT item record for draw eligibility. EA index r is retained as a secondary comparison field; do not overwrite item OVR.",
+    "liveDetailPagesOpenedAndOVRConfirmed": 10,
+    "liveDetailPagesNotAccessible": 3,
+    "verifiedItemOVRMatchesCandidatePool": true,
+    "interpretation": "The live-verified FifaRosters page OVRs match the candidate pool for all 10 pages opened. The EA index r field is therefore not a safe substitute for exact item OVR. Three pages remain unverified live."
   }
 }
