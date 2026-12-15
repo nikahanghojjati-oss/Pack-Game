@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "fifaVersion": 17,
-  "status": "research taxonomy; categories are not a claim of complete item coverage",
+  "status": "expanded FIFA 17 research taxonomy; not a claim of complete item coverage",
   "cardTypes": [
     {
       "type": "Regular",
@@ -168,6 +168,9 @@
     {
       "type": "FUT Champions Reward",
       "subtypes": [
+        "FUT Champions Bronze",
+        "FUT Champions Silver",
+        "FUT Champions Gold",
         "FUT Champions Reward"
       ],
       "special": true,
@@ -210,6 +213,27 @@
       "special": false,
       "includeInPlayerPool": false,
       "notes": "Not a released FUT item; exclude from the card catalogue."
+    },
+    {
+      "type": "Confederation MOTM",
+      "subtypes": [
+        "CMOTM",
+        "Confederation MOTM"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Keep distinct from generic MOTM and iMOTM when the exact FIFA 17 source item label distinguishes it."
+    },
+    {
+      "type": "Squad Builder Reward",
+      "subtypes": [
+        "Squad Builder Reward",
+        "Squad Builder Premium",
+        "Premium SBC Reward"
+      ],
+      "special": true,
+      "includeInPlayerPool": true,
+      "notes": "Preserve the exact source label and unique player item; kits, packs and non-player rewards are not card items."
     }
   ],
   "verificationStatuses": [
@@ -235,5 +259,12 @@
     "dribbling",
     "defending",
     "physical"
-  ]
+  ],
+  "sourceLabelAliases": {
+    "IF": "General in-form descriptor; map to exact item family such as TOTW, not a separate campaign by default.",
+    "TOGS/PTGS": "Group Stage / Team of the Group Stage aliases; reconcile by exact source item ID.",
+    "Storymode": "Alias for The Journey Reward where FIFA 17 item evidence matches.",
+    "Squad Builder Premium": "Premium SBC / Squad Builder Premium reward label; do not duplicate an identical item.",
+    "CMOTM": "Confederation Man of the Match; retain distinct from MOTM/iMOTM when source label differs."
+  }
 }
