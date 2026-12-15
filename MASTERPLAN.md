@@ -561,3 +561,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The first artwork-validator attempt failed because the test looked for the word “crystal” inside the TOTY SVG rather than checking its actual geometry. The check was corrected to inspect the TOTY angular path/pattern and TOTS ribbon path; the follow-up run passed. This was a validator defect, not an SVG XML failure.
 - Corrected the artwork review document's inventory count from 24 to 25.
 - These automated passes validate file/data structure, not historical accuracy or visual quality. All artwork still needs visual review at actual display size and Nik approval; campaign taxonomy mapping and unresolved source discrepancies remain open.
+
+
+### 2026-12-15 — Stage 2 continuation: complete candidate-label artwork mapping
+- Reconciled the remaining three source labels in the 75+ pool: Award Winner (18 items), Confederation MOTM (42), and Squad Builder Premium (4).
+- Mapped Award Winner to the existing purple `poty.svg` template and updated its manifest label/notes based on FIFA 17 Award Winner archive and historical purple POTY references.
+- Added dedicated `confederation-motm.svg` and `sbc-premium.svg` templates so these exact source labels are not silently collapsed into domestic MOTM or standard SBC Reward.
+- Revised `sbc-reward.svg` from green to blue-purple based on historical FIFA 17 SBC reward references. This remains an original Pack Game interpretation, not copied EA artwork.
+- Updated the manifest and artwork review document. The manifest now contains 27 templates. Confederation MOTM and Squad Builder Premium family existence is confirmed by the FIFA 17 selector/item sources, but exact clean historical face references remain pending; both new treatments are marked provisional and not approved.
+- **Next action:** verify the latest artwork CI run, then review all 22 campaign labels against the 27 templates and source aliases. Continue exact detail-page review of mismatches before production approval.
