@@ -1,0 +1,50 @@
+# Stage 2 — initial catalogue coverage report
+
+**Date:** 2026-12-15  
+**Branch:** `stage2/fut-card-catalogue`  
+**Status:** Initial tranche only; not exhaustive.
+
+## Current record counts
+
+| Measure | Count |
+|---|---:|
+| Exact card item records | 18 |
+| Distinct footballers | 12 |
+| Cross-checked against WeFUT | 4 |
+| Source-transcribed; independent item check pending | 14 |
+| Verified to two-source standard | 0 |
+
+### Records by source label
+
+| Source label | Records |
+|---|---:|
+| TOTY | 1 |
+| TOTS | 11 |
+| TIF | 2 |
+| FIF | 2 |
+| SIF | 1 |
+| Premium SBC | 1 |
+
+These labels reflect only the existing 18-record starter tranche. They are not a statement about the relative size or completeness of FIFA 17 campaigns.
+
+## Independent item-page cross-checks
+
+| Footballer | Exact item | Rating / position | WeFUT item page |
+|---|---|---:|---|
+| Cristiano Ronaldo | Team of the Year | 99 / LW | https://wefut.com/player/17/16682/cristiano-ronaldo |
+| Cristiano Ronaldo | Team of the Season | 99 / LW | https://wefut.com/player/17/20645/cristiano-ronaldo |
+| Lionel Messi | Team of the Season | 99 / RW | https://wefut.com/player/17/20643/lionel-messi |
+| Francesco Totti | Premium SBC Reward | 96 / CF | https://wefut.com/player/17/20836/francesco-totti |
+
+For all four items, the WeFUT pages expose the exact item label, overall, displayed position, six face stats, club, and league. The WeFUT source URLs and supported fields are recorded in the corresponding JSON records.
+
+## Not yet measured
+
+- Total FIFA 17 FUT player-item count.
+- Count by campaign, TOTW week, or card subtype.
+- Coverage of lower-rated Bronze/Silver cards and non-elite players.
+- Full Legends/Heroes/Champions/SBC/Promo roster coverage.
+- Exact campaign release dates for all items.
+- Artwork asset completeness and reuse rights.
+
+Do not calculate or publish a completion percentage until the historical archive's total universe and category scope are independently established.
