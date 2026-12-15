@@ -62,6 +62,13 @@ const pool = eligible.map(x => ({
   club: x.club,
   faceStats: x.faceStats,
   goalkeeperStats: x.goalkeeperStats,
+  preferredFoot: x.preferredFoot,
+  workRates: x.workRates,
+  weakFoot: x.weakFoot,
+  skillMoves: x.skillMoves,
+  height: x.height,
+  weight: x.weight,
+  detailTitle: x.detailTitle,
   detailUrl: x.detailUrl
 }));
 const poolIds = new Set(pool.map(x=>x.sourceItemId));
