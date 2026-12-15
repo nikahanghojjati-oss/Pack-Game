@@ -86,7 +86,7 @@ function classifyLabel(label) {
   return "Unclassified";
 }
 function parsePlayerBlocks(html) {
-  const starts = [...html.matchAll(/<div\b(?=[^>]*\bclass=["']player["'])[^>]*>/gi)];
+  const starts = [...html.matchAll(/<div\b(?=[^>]*\bclass="[^"]*\bplayer\b[^"]*")[^>]*>/gi)];
   const records = [];
   for (let i=0;i<starts.length;i++) {
     const start = starts[i].index;
