@@ -600,3 +600,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - **17 pages were not accessible in this browser review.** Their URLs and extracted detail records remain preserved; they are not marked live-confirmed and are not removed.
 - Added per-item live review status and confirmed OVR to `data/fifa17/fifa17-cross-source-discrepancy-review.json`. All 30 live-confirmed OVRs match the candidate pool values.
 - This substantially reduces the unexplained dual-source-gap set, but 17 page checks and source-coverage explanations still remain before the 47 are fully dispositioned.
+
+
+### 2026-12-15 — Stage 2 continuation: disposition of final 17 dual-source-gap items
+- Retried the 17 exact FifaRosters item URLs; the browser reader still could not access those pages.
+- Used the already completed exhaustive exact-item detail archive (`fifa17-fut-items-reconciled.json`, 18,780/18,780 successful page extractions) to inspect each exact item ID. All 17 are present with `detailStatus=ok`; exact OVR, full name, position, campaign label and position-appropriate stats match the discrepancy record and 75+ candidate pool.
+- The 17 records are now marked `browser_unavailable_archive_detail_verified`, with their exact archived item metadata and stats copied into the review audit. Their disposition is retain; the EA/Kagafy absence is a secondary-source coverage limitation, not evidence of invalid items.
+- **Dual-source-gap review is now fully dispositioned: 47/47.** 30 have both live browser confirmation and exact archive evidence; 17 have exact archive evidence but not a new live browser visit. This is not 47 independent EA confirmations—the independent-source gap remains explicitly recorded.
+- No candidate items were removed or deduplicated. The 4,044 item versions remain intact.
