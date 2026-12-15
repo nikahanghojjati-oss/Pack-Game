@@ -94,7 +94,13 @@ def main() -> int:
         # Player name sits in the campaign-specific name band.
         name = item["playerName"]
         name_font = fit_font(draw, name, 30, 420, bold=True)
-        draw.text((300, 548), name, anchor="mm", font=name_font, fill=(17, 31, 54, 245), stroke_width=0)
+        band_rgb = card.convert("RGB").getpixel((300, 548))
+        band_luma = 0.2126 * band_rgb[0] + 0.7152 * band_rgb[1] + 0.0722 * band_rgb[2]
+        if band_luma >= 145:
+            name_fill, name_stroke = (17, 31, 54, 250), (255, 248, 226, 210)
+        else:
+            name_fill, name_stroke = (255, 250, 235, 250), (8, 18, 35, 220)
+        draw.text((300, 548), name, anchor="mm", font=name_font, fill=name_fill, stroke_width=2, stroke_fill=name_stroke)
 
         stats = item.get("goalkeeperStats") or item.get("faceStats") or {}
         order = ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] if item.get("goalkeeperStats") else ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]
@@ -102,13 +108,13 @@ def main() -> int:
         for col, names in enumerate(columns):
             x = 112 if col == 0 else 335
             for row, stat in enumerate(names):
-                y = 628 + row * 48
+                y = 620 + row * 44
                 value = stats.get(stat, "—")
                 draw.text((x, y), f"{stat}  {value}", font=font(23), fill=(247, 245, 236, 245), stroke_width=1, stroke_fill=(8, 18, 35, 180))
 
         metadata = " • ".join(part for part in [item.get("nation"), item.get("club")] if part)
         meta_font = fit_font(draw, metadata, 15, 460)
-        draw.text((300, 790), metadata, anchor="mm", font=meta_font, fill=(247, 245, 236, 235), stroke_width=1, stroke_fill=(8, 18, 35, 170))
+        draw.text((300, 766), metadata, anchor="mm", font=meta_font, fill=(247, 245, 236, 235), stroke_width=1, stroke_fill=(8, 18, 35, 170))
 
         filename = f"sample-{key}-{safe_name(item['playerName'])}.png"
         out_path = OUT / filename
