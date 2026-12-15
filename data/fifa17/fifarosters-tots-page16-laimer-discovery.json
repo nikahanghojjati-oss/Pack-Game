@@ -37,7 +37,8 @@
         "Detail page labels the item Team of the Season Bronze. Pack Game's own rating bands classify 64 as Silver (64–74); preserve source card label and game tier as separate fields.",
         "FifaRosters profile age 20 differs from pinned roster age 19; use pinned roster age for game clues.",
         "The same detail page lists another FUT 17 version at 63 CM with a separate item link; do not merge that version with this 64 CM item."
-      ]
+      ],
+      "packGameTier": "Bronze"
     }
   ],
   "limitations": [
