@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
+<title id="title">Pack Game Squad Builder Premium — original premium SBC reward card face</title>
+<desc id="desc">Original player-free premium Squad Building Challenge reward card. Separate from the standard SBC reward face; historical clean reference and exact source artwork remain pending.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#20134c"/><stop offset=".42" stop-color="#59429b"/><stop offset="1" stop-color="#101a48"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".25" stop-color="#b98a43"/><stop offset=".52" stop-color="#f5d68b"/><stop offset=".8" stop-color="#8c672e"/><stop offset="1" stop-color="#fff0bd"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8e6a34"/><stop offset=".5" stop-color="#f5d68b"/><stop offset="1" stop-color="#8e6a34"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".38" r=".7"><stop stop-color="#e6d8ff" stop-opacity=".22"/><stop offset=".7" stop-color="#7b69c0" stop-opacity=".08"/><stop offset="1" stop-color="#060b24" stop-opacity=".3"/></radialGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M18 0L36 18L18 36L0 18Z" fill="none" stroke="#f5d68b" stroke-opacity=".18" stroke-width="1.5"/></pattern>
+ <clipPath id="clip"><path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z"/></clipPath>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="#000" opacity=".4" filter="url(#shadow)" transform="translate(0 7)"/>
+<g clip-path="url(#clip)">
+ <rect width="600" height="840" fill="url(#bg)"/><rect width="600" height="840" fill="url(#glow)"/><rect width="600" height="840" fill="url(#grid)"/>
+ <path d="M300 65L510 250L300 435L90 250Z" fill="none" stroke="url(#rim)" stroke-opacity=".65" stroke-width="5"/>
+ <path d="M300 105L470 250L300 395L130 250Z" fill="none" stroke="#f5d68b" stroke-opacity=".4" stroke-width="2"/>
+ <path d="M76 125H524V508H76Z" fill="#10123c" fill-opacity=".12" stroke="#f5d68b" stroke-opacity=".26" stroke-width="2"/>
+ <path d="M76 520L300 546L524 520V575L300 600L76 575Z" fill="url(#plate)" opacity=".9"/>
+ <path d="M76 520L300 546L524 520M76 575L300 600L524 575" fill="none" stroke="#fff0bd" stroke-width="2"/>
+ <path d="M82 592H518V770L300 798L82 770Z" fill="#0b1235" fill-opacity=".48"/>
+ <path d="M92 610H508M92 690H508M300 610V770" stroke="#f5d68b" stroke-opacity=".32" stroke-width="1.5"/>
+ <path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="none" stroke="url(#rim)" stroke-width="12"/>
+ <path d="M62 108L91 51H509L538 108V681L300 794L62 681Z" fill="none" stroke="#fff0bd" stroke-opacity=".86" stroke-width="2"/>
+ <path d="M80 48L300 28L520 48M60 700L300 810L540 700" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+</g>
+</svg>
