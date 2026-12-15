@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://pack-game.invalid/schemas/fifa17-fut-card.schema.json",
   "title": "FIFA 17 FUT exact card item",
-  "description": "One record per exact released FUT item. This schema does not assert that any item is verified or complete.",
+  "description": "One record per exact released FIFA 17 FUT item. sourceItemId identifies the source card item, while playerId identifies the underlying roster player. Outfield and goalkeeper stat groups are separate.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -47,7 +47,8 @@
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "description": "Original item position; GK items use goalkeeperStats rather than outfield faceStats."
     },
     "faceStats": {
       "type": [
@@ -252,6 +253,92 @@
     "playerName": {
       "type": "string",
       "minLength": 1
+    },
+    "sourceItemId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Source archive's immutable item ID (for example FifaRosters futid); preserve separately from the player roster ID."
+    },
+    "campaignDetail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exact source campaign/week/team/award label; do not infer it."
+    },
+    "itemVariant": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Distinct release/version descriptor, such as TOTW week, TOTS squad, nominee/winner, or reward tier."
+    },
+    "goalkeeperStats": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "diving",
+        "handling",
+        "kicking",
+        "reflexes",
+        "speed",
+        "positioning"
+      ],
+      "properties": {
+        "diving": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 99
+        },
+        "handling": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 99
+        },
+        "kicking": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 99
+        },
+        "reflexes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 99
+        },
+        "speed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 99
+        },
+        "positioning": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 99
+        }
+      }
     }
   }
 }
