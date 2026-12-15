@@ -207,3 +207,21 @@ The first testable version is a **local two-player alpha**, not the final comple
 - This is a stronger potential source for item-level detail than `players.json`, because the old API was used to enumerate paginated FUT items and item objects. However, the live endpoint could not be retrieved in the current web session, and there is no verified evidence yet that the archived service still responds or that its FIFA 17 result set is complete.
 - Research references: https://github.com/trydis/FIFA-Ultimate-Team-Toolkit/issues/285 and https://gist.github.com/dan-gamble/43e5477651ac8e8b654c
 - Next action: test the endpoint from a browser or command-line environment with URL encoding and inspect a single response for `totalPages`, `items`, item IDs, resource IDs, rating, position, and six face stats. If accessible, build a rate-limited immutable page-by-page exporter and reconcile the resulting item IDs against the EA `players.json` index and WeFUT/FUTBIN.
+
+
+### 2026-12-15 — Stage 2 continuation: FifaRosters archive breakthrough
+- Opened the FIFA 17 FifaRosters FUT player list: https://www.fifarosters.com/futplayerslist?v=17. It reports 18,805 rows and displays 25 rows per page. This is a mixed list containing regular/base items and special versions; it is **not** a special-only count and does not establish completeness. At 25 rows/page the implied page count is approximately 753 if the count/page size remain stable.
+- Followed the Cristiano Ronaldo detail page's “Other FUT 17 Versions” links and captured eight separate FUT 17 items with distinct FifaRosters `futid` values:
+  - 117461313 — 99 LW, Team of the Year
+  - 201347393 — 99 LW, Team of the Season Gold
+  - 167792961 — 98 LW, Record Breaker
+  - 184570177 — 98 ST, Confederation MOTM
+  - 134238529 — 97 LW, Team of the Week Gold
+  - 83906881 — 96 ST, Team of the Week Gold
+  - 50352449 — 95 ST, Team of the Week Gold
+  - 20801 — 94 LW, Rare Gold
+- Exact item pages for TOTY, TOTS, and Record Breaker exposed all six face stats. Their values align with the matching starter tranche items. The remaining five links resolved to item ID/title/rating/position but their full detail-page stats were not retrievable in this session; no missing values were guessed.
+- Added `data/fifa17/fifarosters-discovery-sample.json` (discovery-only; not part of production catalogue), updated `docs/STAGE2_FUT_CARD_RESEARCH.md`, `docs/STAGE2_COVERAGE_REPORT.md`, and `data/fifa17/fut-archive-sources.json` on `stage2/fut-card-catalogue`.
+- Latest Stage 2 branch commit after these changes: `1d81dfae5eef5ba22e7ecca35e9caf2359632fc1`. Current 22-record production catalogue and its verification counts are unchanged. Stage 2 remains unaccepted.
+- New conclusion: FifaRosters is a strong item-level discovery source because its player pages expose distinct per-version IDs and exact campaign labels. A scalable extractor is still needed to traverse roughly 753 mixed-list pages and capture the complete card details. The source-specific `futid` must not be assumed to equal EA/WeFUT IDs.
+- **Next Stage 2 task:** inspect FifaRosters page source/network/API for the list and detail data endpoints; if a repeatable export route is found, implement a checkpointed, rate-limited extractor and reconciliation audit. If not, continue systematic campaign-by-campaign capture with evidence and document the remaining gap. Do not promote discovery-only rows into production until all required fields are captured and checked.
