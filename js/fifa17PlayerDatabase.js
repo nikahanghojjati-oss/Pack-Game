@@ -9,8 +9,8 @@
 
   function tierForOverall(overall){
     if(!Number.isInteger(overall))throw new TypeError("overall must be an integer");
-    if(overall>=45&&overall<=63)return "bronze";
-    if(overall>=64&&overall<=74)return "silver";
+    if(overall>=45&&overall<=64)return "bronze";
+    if(overall>=65&&overall<=74)return "silver";
     if(overall>=75&&overall<=99)return "gold";
     return null;
   }
