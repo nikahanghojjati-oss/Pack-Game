@@ -14301,8 +14301,28 @@
       "name": "Higuaín",
       "sourceColor": "tots_gold",
       "campaignLabel": "Team of the Season Gold",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Gonzalo Higuaín 98 ST | Team of the Season Gold | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=167664&futid=84053744&v=17",
+        "itemOverall": 98,
+        "itemPosition": "ST",
+        "cardFamily": "Team of the Season Gold",
+        "playerId": "167664",
+        "club": "Juventus",
+        "league": "Italy Serie A",
+        "faceStats": {
+          "PAC": 89,
+          "SHO": 99,
+          "PAS": 91,
+          "DRI": 98,
+          "DEF": 50,
+          "PHY": 96
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 98 and links to the exact FIFA 17 FUT item detail page. EA index r=90 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "50527512",
@@ -14312,8 +14332,28 @@
       "name": "Pogba",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Paul Pogba 92 CM | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=195864&futid=50527512&v=17",
+        "itemOverall": 92,
+        "itemPosition": "CM",
+        "cardFamily": "Ones to Watch",
+        "playerId": "195864",
+        "club": "Manchester United",
+        "league": "England Premier League",
+        "faceStats": {
+          "PAC": 81,
+          "SHO": 89,
+          "PAS": 93,
+          "DRI": 94,
+          "DEF": 82,
+          "PHY": 93
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 92 and links to the exact FIFA 17 FUT item detail page. EA index r=90 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "50510251",
@@ -14323,8 +14363,28 @@
       "name": "Hummels",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Mats Hummels 89 CB | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=178603&futid=50510251&v=17",
+        "itemOverall": 89,
+        "itemPosition": "CB",
+        "cardFamily": "Ones to Watch",
+        "playerId": "178603",
+        "club": "Bayern München",
+        "league": "Germany 1. Bundesliga",
+        "faceStats": {
+          "PAC": 66,
+          "SHO": 62,
+          "PAS": 82,
+          "DRI": 80,
+          "DEF": 92,
+          "PHY": 85
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 89 and links to the exact FIFA 17 FUT item detail page. EA index r=88 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "117621442",
@@ -14334,8 +14394,28 @@
       "name": "Džeko",
       "sourceColor": "confederation_champions_motm",
       "campaignLabel": "Confederation MOTM",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Edin Džeko 87 ST | Confederation MOTM | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=180930&futid=117621442&v=17",
+        "itemOverall": 87,
+        "itemPosition": "ST",
+        "cardFamily": "Confederation MOTM",
+        "playerId": "180930",
+        "club": "Roma",
+        "league": "Italy Serie A",
+        "faceStats": {
+          "PAC": 71,
+          "SHO": 90,
+          "PAS": 82,
+          "DRI": 83,
+          "DEF": 41,
+          "PHY": 84
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 87 and links to the exact FIFA 17 FUT item detail page. EA index r=86 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "100865852",
@@ -14345,8 +14425,28 @@
       "name": "Depay",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Memphis Depay 86 LM | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=202556&futid=100865852&v=17",
+        "itemOverall": 86,
+        "itemPosition": "LM",
+        "cardFamily": "Ones to Watch",
+        "playerId": "202556",
+        "club": "Olympique Lyonnais",
+        "league": "France Ligue 1",
+        "faceStats": {
+          "PAC": 95,
+          "SHO": 88,
+          "PAS": 83,
+          "DRI": 89,
+          "DEF": 38,
+          "PHY": 85
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 86 and links to the exact FIFA 17 FUT item detail page. EA index r=80 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "50523875",
@@ -14356,8 +14456,28 @@
       "name": "Mustafi",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Shkodran Mustafi 85 CB | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=192227&futid=50523875&v=17",
+        "itemOverall": 85,
+        "itemPosition": "CB",
+        "cardFamily": "Ones to Watch",
+        "playerId": "192227",
+        "club": "Arsenal",
+        "league": "England Premier League",
+        "faceStats": {
+          "PAC": 72,
+          "SHO": 63,
+          "PAS": 70,
+          "DRI": 65,
+          "DEF": 87,
+          "PHY": 83
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 85 and links to the exact FIFA 17 FUT item detail page. EA index r=83 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "50532801",
@@ -14367,8 +14487,28 @@
       "name": "Morata",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Morata 84 ST | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=201153&futid=50532801&v=17",
+        "itemOverall": 84,
+        "itemPosition": "ST",
+        "cardFamily": "Ones to Watch",
+        "playerId": "201153",
+        "club": "Real Madrid",
+        "league": "Spain Primera Division",
+        "faceStats": {
+          "PAC": 85,
+          "SHO": 87,
+          "PAS": 74,
+          "DRI": 83,
+          "DEF": 27,
+          "PHY": 78
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=82 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "50537248",
@@ -14378,8 +14518,28 @@
       "name": "Umtiti",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Samuel Umtiti 84 CB | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=205600&futid=50537248&v=17",
+        "itemOverall": 84,
+        "itemPosition": "CB",
+        "cardFamily": "Ones to Watch",
+        "playerId": "205600",
+        "club": "FC Barcelona",
+        "league": "Spain Primera Division",
+        "faceStats": {
+          "PAC": 77,
+          "SHO": 70,
+          "PAS": 76,
+          "DRI": 75,
+          "DEF": 85,
+          "PHY": 82
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=82 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "67290684",
@@ -14389,8 +14549,28 @@
       "name": "Jovetić",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Stevan Jovetić 84 ST | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=181820&futid=67290684&v=17",
+        "itemOverall": 84,
+        "itemPosition": "ST",
+        "cardFamily": "Ones to Watch",
+        "playerId": "181820",
+        "club": "Sevilla FC",
+        "league": "Italy Serie A",
+        "faceStats": {
+          "PAC": 80,
+          "SHO": 85,
+          "PAS": 82,
+          "DRI": 87,
+          "DEF": 37,
+          "PHY": 73
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "67307547",
@@ -14400,8 +14580,28 @@
       "name": "Gabbiadini",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Manolo Gabbiadini 84 ST | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=198683&futid=67307547&v=17",
+        "itemOverall": 84,
+        "itemPosition": "ST",
+        "cardFamily": "Ones to Watch",
+        "playerId": "198683",
+        "club": "Southampton",
+        "league": "Italy Serie A",
+        "faceStats": {
+          "PAC": 84,
+          "SHO": 86,
+          "PAS": 76,
+          "DRI": 83,
+          "DEF": 30,
+          "PHY": 76
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 84 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "67339530",
@@ -14411,8 +14611,28 @@
       "name": "Gabriel Jesus",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Gabriel Jesus 82 ST | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=230666&futid=67339530&v=17",
+        "itemOverall": 82,
+        "itemPosition": "ST",
+        "cardFamily": "Ones to Watch",
+        "playerId": "230666",
+        "club": "Manchester City",
+        "league": "Brazil Campeonato Brasileiro",
+        "faceStats": {
+          "PAC": 88,
+          "SHO": 81,
+          "PAS": 74,
+          "DRI": 87,
+          "DEF": 30,
+          "PHY": 71
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 82 and links to the exact FIFA 17 FUT item detail page. EA index r=78 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "67295054",
@@ -14422,8 +14642,28 @@
       "name": "van Aanholt",
       "sourceColor": "ones_to_watch",
       "campaignLabel": "Ones to Watch",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Patrick van Aanholt 81 LB | Ones to Watch | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=186190&futid=67295054&v=17",
+        "itemOverall": 81,
+        "itemPosition": "LB",
+        "cardFamily": "Ones to Watch",
+        "playerId": "186190",
+        "club": "Crystal Palace",
+        "league": "England Premier League",
+        "faceStats": {
+          "PAC": 90,
+          "SHO": 70,
+          "PAS": 75,
+          "DRI": 81,
+          "DEF": 75,
+          "PHY": 77
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 81 and links to the exact FIFA 17 FUT item detail page. EA index r=75 is treated as a different/secondary field, not substituted for the item's OVR."
     },
     {
       "sourceItemId": "84108437",
@@ -14433,9 +14673,35 @@
       "name": "Embolo",
       "sourceColor": "rare_gold",
       "campaignLabel": "Rare Gold",
-      "disposition": "retain_FifaRosters_item_OVR_pending_detail_page_review",
-      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked."
+      "disposition": "item_level_detail_record_captured_EA_secondary_rating_difference",
+      "rationale": "EA index r is a secondary field and can reflect a different/base resource rating. The per-version FifaRosters item OVR remains the draw eligibility value until the exact item detail is checked.",
+      "itemDetailEvidence": {
+        "source": "FifaRosters",
+        "detailTitle": "Breel Embolo 76 RM | Rare Gold | FIFA 17 | FifaRosters",
+        "detailUrl": "https://www.fifarosters.com/players?player=222357&futid=84108437&v=17",
+        "itemOverall": 76,
+        "itemPosition": "RM",
+        "cardFamily": "Rare Gold",
+        "playerId": "222357",
+        "club": "FC Schalke 04",
+        "league": "Germany 1. Bundesliga",
+        "faceStats": {
+          "PAC": 86,
+          "SHO": 72,
+          "PAS": 67,
+          "DRI": 79,
+          "DEF": 33,
+          "PHY": 79
+        }
+      },
+      "reviewFinding": "Candidate pool record preserves item OVR 76 and links to the exact FIFA 17 FUT item detail page. EA index r=81 is treated as a different/secondary field, not substituted for the item's OVR."
     }
   ],
-  "acceptanceGate": "This inventory does not approve the production draw pool. Exact item-page review and campaign/artwork validation remain open."
+  "acceptanceGate": "This inventory does not approve the production draw pool. Exact item-page review and campaign/artwork validation remain open.",
+  "ratingDifferenceReviewSummary": {
+    "total": 13,
+    "exactItemRecordsFound": 13,
+    "detailUrlsPresent": 13,
+    "rule": "Use itemOverall from the exact FUT item record for draw eligibility. EA index r is retained as a secondary comparison field; do not overwrite item OVR."
+  }
 }
