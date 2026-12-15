@@ -302,3 +302,10 @@ When continuing this project in a new chat:
 - Added player ID 20801 and pinned roster clue metadata (age 31, positions LW/LM/ST, club ID 460, nation ID 121).
 - Corrected TOTY detail coverage: 10 of the 11 visible TOTY archive items have outfield six-stat detail summaries; Neuer is the GK item requiring a different stats schema.
 - Current sampled outfield detail count: 19 (4 TOTW + 5 TOTS + 10 TOTY). This is not exhaustive coverage. Run a combined structural validation across all 19 next; prior validation covered 17 rows in three newer files only.
+
+
+### 2026-12-15 — Combined discovery validation
+- Re-fetched all five discovery JSON files plus pinned roster snapshot 170002 and ran a combined in-memory structural check over records carrying six face stats and explicit player IDs.
+- Result: 19 outfield discovery records, 19 distinct FifaRosters `futid` values, all six stat keys present, all stat values integer 0–99, and all player IDs resolve in the pinned roster. No duplicate source item IDs were found across these samples.
+- All 19 sampled cards rate 75+, so this sample currently exercises only the Gold tier. Bronze/Silver special-card coverage remains unproven and is a required follow-up. This validation did not run the repository's Node audit script and did not independently cross-check every stat against a second provider.
+- The 19 items are discovery-only. Production catalogue remains 22 records; no promotion performed.
