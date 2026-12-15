@@ -672,3 +672,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - **3 rows with no EA candidate** (Tiquinho Soares 87, Gabriel Jesus 85, Michy Batshuayi 84) have unique full-name/OVR/position/club/league matches to exact FifaRosters detail records. These are marked strong metadata pairings, not exact EA-ID matches.
 - The discrepancy JSON now includes per-row matched item evidence, campaign, club, league, and exact detail URL where resolved. Repeated Kagafy rows do not create new FUT item versions.
 - Remaining unresolved Kagafy rows are now **102/405**, classified into explicit reason buckets. These unresolved rows remain secondary-source gaps and do not invalidate the FifaRosters item archive.
+
+
+### 2026-12-15 — Stage 2 continuation: discrepancy audit integrity gate
+- Added `scripts/validate-fifa17-discrepancy-review.py` and CI workflow `.github/workflows/validate-fifa17-discrepancy-review.yml`.
+- The validator checks all 47 dual-source-gap FUT items against the successful exact detail archive and verifies retain dispositions (30 live-page confirmed + 17 archive-only); all 13 EA rating differences against exact item OVRs; and all 405 Kagafy unmatched rows against the refined 303-paired / 102-unresolved breakdown.
+- It also ensures every dual-source-gap record remains in the 4,044-item candidate pool. CI result is pending.
