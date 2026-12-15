@@ -465,3 +465,10 @@ When continuing this project in a new chat:
 - Added `scripts/build-fut-card-discovery-index.mjs` to consolidate discovery files by source item ID, retain source provenance, compute Bronze 45–64 / Silver 65–74 / Gold 75+ tiers, and flag conflicting metadata. Generated index remains discovery-only.
 - The production catalogue remains 22 records; discovery inventory remains 70 source IDs across 18 files at the last audited checkpoint. No production promotion was performed.
 - Next: obtain complete page/filter exports or item-detail links for each type; populate sourceItemId for all items; reconcile campaign archive IDs against the mixed list; extract goalkeeper items using goalkeeperStats; verify lower-rated special cards; inspect artwork assets and collect references.
+
+### 2026-12-15 — FIFA 17 card artwork reference audit
+
+- Identified a historical image of the six FIFA 17 base designs (Non-Rare/Rare Bronze, Silver and Gold) in FIFPlay's article reproducing EA's official reveal.
+- Added official/historical visual references for FIFA 17 TOTW, OTW Winter, Movember and FUT Birthday, plus a TOTS reference. URLs and reference-only rights status are in `data/fifa17/card-artwork-manifest.json`.
+- Visually opened the five existing local JPGs. `card_bronze.jpg`, `card_silver.jpg`, and `card_gold.jpg` are generic metallic frames; `card_black.jpg` and `card_blue.jpg` are generic special frames. None is an exact match for the FIFA 17 base/special reference set. Their source and reuse rights remain unknown.
+- Added `docs/FIFA17_ARTWORK_REFERENCE_AUDIT.md`. Research reference checkpoint is complete; actual clean original/reusable templates are not. Do not describe existing JPGs as original FIFA 17 artwork.
