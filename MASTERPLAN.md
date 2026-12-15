@@ -372,3 +372,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Items rated 45–74 remain part of the wider catalogue and rating-tier system but are not eligible for the draw. Gold begins at 75.
 - The catalogue/importer and future random draw engine must filter by fifaVersion = 17 and item overall >= 75, without filtering out normal cards or collapsing multiple versions by playerId.
 - This is a locked product rule, not a claim that the complete item catalogue or draw engine is already implemented.
+
+
+### 2026-12-15 — FIFA 17 card-template artwork baseline
+- Nik's direction: stay close to FIFA 17 FUT's established visual language without copying EA artwork, logos, exact textures, or proprietary assets. Preserve the familiar shield silhouette, metallic frame, gradients, and campaign-appropriate color families. Each campaign must remain visually distinctive without drifting into a new unrelated art direction.
+- Transferred the complete existing player-free SVG template set from `stage2/fut-card-catalogue` to `main` under `visual-assets/fifa17-card-templates/`: 25 templates (2 regular Gold + 23 working special-card categories) and `manifest.json`.
+- Separate files are preserved for Common Gold, Rare Gold, TOTW, TOTY, TOTS, Hero, POTM, POTY, MOTM, International MOTM, FUTTIES Nominee, FUTTIES Winner, Record Breaker, Pro Player, OTW, Halloween/Ultimate Scream, Movember, St Patrick's/Green Team, FUT Birthday, TOGS, TOTT, Legend, Journey/Storymode, FUT Champions Reward, and SBC Reward.
+- The assets are original Pack Game-authored, 600×840 player-free SVGs. They are not EA originals and do not establish any EA endorsement. The manifest records their provenance and rights status.
+- This is an asset-transfer baseline, not final visual acceptance. Next artwork pass: inspect every template at actual card size side-by-side; refine any that look unlike FIFA 17 or too decorative; specifically preserve the distinct TOTY/TOTS pattern languages and the separate campaign variants listed above. Nik has not approved the full set yet.
+- No original EA binary artwork was downloaded or redistributed. No tests or browser rendering checks are claimed in this checkpoint.
