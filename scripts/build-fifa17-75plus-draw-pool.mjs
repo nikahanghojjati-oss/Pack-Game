@@ -1,4 +1,4 @@
-// Stage 2 final build: cross-source reconciliation is a required precondition.
+// Stage 2 production pool build runs only after successful detail and cross-source audits.\n// Stage 2 final build: cross-source reconciliation is a required precondition.
 #!/usr/bin/env node
 import fs from "node:fs/promises";
 
@@ -92,6 +92,9 @@ const audit = {
   rule:"fifaVersion === 17 && overall >= 75",
   crossSourceAuditStatus:"passed",
   pinnedRosterMissingEligiblePlayerIds:cross.eligible75PlusPlayerIdsMissingFromPinnedRoster,
+  pinnedRosterMissingEligiblePlayerDetails:cross.eligibleMissingPlayerDetails,
+  eligible75PlusItemsMissingFromEA:cross.eligible75PlusItemsMissingFromEA,
+  eligible75PlusEAItemIdMatchRate:cross.eligible75PlusEAItemIdMatchRate,
   pinnedRosterMissingEligiblePlayerIdsRetained:true,
   eaIndexStatus:cross.eaIndexStatus,
   eaItemIdMatchRate:cross.eaItemIdMatchRate,
