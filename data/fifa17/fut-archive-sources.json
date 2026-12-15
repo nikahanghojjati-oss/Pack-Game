@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "retrievedDate": "2026-12-15",
+  "status": "discovery-only-not-imported",
+  "note": "Counts are archive row counts, not unique player counts or guaranteed distinct item totals. Campaign archives may overlap. Do not sum them or treat them as completeness proof.",
+  "archives": [
+    {
+      "key": "totw",
+      "name": "Team of the Week",
+      "url": "https://www.fifarosters.com/totw.php?v=17",
+      "rows": 1140,
+      "coverage": "TOTW 1–42",
+      "pagination": "25 rows per page",
+      "sourceType": "historical campaign archive",
+      "status": "discovery-count-observed"
+    },
+    {
+      "key": "tots",
+      "name": "Team of the Season",
+      "url": "https://www.fifarosters.com/tots.php?v=17",
+      "rows": 401,
+      "pagination": "25 rows per page",
+      "sourceType": "historical campaign archive",
+      "status": "discovery-count-observed"
+    },
+    {
+      "key": "legends",
+      "name": "Legends",
+      "url": "https://fifarosters.com/legends?v=17",
+      "rows": 76,
+      "pagination": "25 rows per page",
+      "sourceType": "historical item archive",
+      "status": "discovery-count-observed"
+    },
+    {
+      "key": "fut-birthday",
+      "name": "FUT Birthday",
+      "url": "https://www.fifarosters.com/fut-birthday?v=17",
+      "rows": 23,
+      "pagination": "single page",
+      "sourceType": "historical campaign archive",
+      "status": "discovery-count-observed"
+    },
+    {
+      "key": "tott",
+      "name": "Team of the Tournaments",
+      "url": "https://www.fifarosters.com/tott?v=17",
+      "rows": 45,
+      "pagination": "25 rows per page",
+      "sourceType": "historical campaign archive",
+      "status": "discovery-count-observed"
+    },
+    {
+      "key": "futties",
+      "name": "FUTTIES",
+      "url": "https://www.fifarosters.com/futties?v=17",
+      "rows": 30,
+      "pagination": "25 rows per page",
+      "sourceType": "historical campaign archive",
+      "status": "discovery-count-observed"
+    },
+    {
+      "key": "wefut-all-types",
+      "name": "WeFUT FIFA 17 card database",
+      "url": "https://wefut.com/player-database/17",
+      "rows": null,
+      "pagination": "filterable database",
+      "sourceType": "item database and type filters",
+      "status": "discovery-source"
+    }
+  ],
+  "categoryFilters": [
+    "Award Winner",
+    "FUT Birthday",
+    "FUT Champions Reward",
+    "FUTTIES",
+    "FUTTIES Winner",
+    "Hero",
+    "Legend",
+    "MOTM",
+    "Movember",
+    "Non-Rare",
+    "Ones to Watch",
+    "Premium SBC Reward",
+    "Rare",
+    "Record Breaker",
+    "SBC Reward",
+    "St. Patrick's Day",
+    "Team of the Season",
+    "Team of the Tournaments",
+    "Team of the Week",
+    "Team of the Year",
+    "The Journey Reward",
+    "Ultimate Scream",
+    "iMOTM"
+  ]
+}
