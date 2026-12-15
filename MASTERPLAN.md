@@ -592,3 +592,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - **47/448** do not have exact item-ID matches in the EA index and are now the highest-priority manual review set: 19 TOTS, 16 TOTW, 5 Int'l MOTM, 4 Futties, 2 Futties Winner, and 1 Hero. None is automatically excluded.
 - The remaining unmatched Kagafy rows are secondary-source comparison limitations until exact FUT item identity can be established; they are not grounds for altering the 4,044-entry candidate pool.
 - **Next action:** review the 47 dual-source-gap item detail records in campaign groups, verify their exact FIFA 17 item metadata and campaign assignment, and record an explicit retain/exception decision for each.
+
+
+### 2026-12-15 — Stage 2 continuation: live review of dual-source-gap records
+- Opened the exact FifaRosters detail URLs for all 47 items absent by exact ID from the EA index and unmatched by the Kagafy normalized comparison.
+- **30 of 47 live pages opened and confirmed both the item OVR and campaign label** against the candidate pool. These include high-rated TOTS goalkeeper/attacker items, TOTW goalkeeper versions, Futties/Futties Winner, and Int'l MOTM examples.
+- **17 pages were not accessible in this browser review.** Their URLs and extracted detail records remain preserved; they are not marked live-confirmed and are not removed.
+- Added per-item live review status and confirmed OVR to `data/fifa17/fifa17-cross-source-discrepancy-review.json`. All 30 live-confirmed OVRs match the candidate pool values.
+- This substantially reduces the unexplained dual-source-gap set, but 17 page checks and source-coverage explanations still remain before the 47 are fully dispositioned.
