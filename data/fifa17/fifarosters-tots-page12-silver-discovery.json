@@ -35,7 +35,8 @@
       "captureStatus": "archive-row-captured-detail-unavailable",
       "notes": [
         "Card summary and six face stats are transcribed from TOTS archive listing row. Linked detail page was inaccessible. Silver tier (64–74)."
-      ]
+      ],
+      "packGameTier": "Silver"
     },
     {
       "futid": "67341520",
@@ -65,7 +66,8 @@
       "captureStatus": "archive-row-captured-detail-unavailable",
       "notes": [
         "Card summary and six face stats are transcribed from TOTS archive listing row. Linked detail page was inaccessible. Silver tier (64–74)."
-      ]
+      ],
+      "packGameTier": "Silver"
     },
     {
       "futid": "50563892",
@@ -95,7 +97,8 @@
       "captureStatus": "archive-row-captured-detail-unavailable",
       "notes": [
         "Card summary and six face stats are transcribed from TOTS archive listing row. Linked detail page was inaccessible. Silver tier (64–74)."
-      ]
+      ],
+      "packGameTier": "Silver"
     }
   ],
   "limitations": [
