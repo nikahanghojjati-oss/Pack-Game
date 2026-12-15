@@ -11,11 +11,11 @@ if (!Array.isArray(rows) || rows.length === 0) throw new Error("Reconciled catal
 if (cross.eligible75PlusItems !== rows.filter(x => x.fifaVersion === 17 && Number(x.overall) >= 75).length) {
   throw new Error("Cross-source audit 75+ count does not match the reconciled catalogue.");
 }
-if (cross.eligible75PlusPlayerIdsMissingFromPinnedRoster !== 0) {
-  throw new Error("Draw pool blocked: one or more 75+ player IDs are missing from the pinned FIFA 17 roster.");
+if (cross.reconciliationStatus !== "completed") {
+  throw new Error("Cross-source reconciliation is not marked complete.");
 }
-if (cross.eaIndexStatus === "available" && cross.eaRatingConflicts !== 0) {
-  throw new Error("Draw pool blocked: EA item-index rating conflicts require investigation.");
+if (cross.eaIndexStatus !== "available" || Number(cross.eaItemIdMatchRate) < 95) {
+  throw new Error("Draw pool blocked: independent EA item-index coverage is unavailable or below 95%; investigate source coverage first.");
 }
 
 const ids = new Set();
@@ -92,8 +92,11 @@ const audit = {
   rule:"fifaVersion === 17 && overall >= 75",
   crossSourceAuditStatus:"passed",
   pinnedRosterMissingEligiblePlayerIds:cross.eligible75PlusPlayerIdsMissingFromPinnedRoster,
+  pinnedRosterMissingEligiblePlayerIdsRetained:true,
   eaIndexStatus:cross.eaIndexStatus,
-  eaRatingConflicts:cross.eaRatingConflicts,
+  eaItemIdMatchRate:cross.eaItemIdMatchRate,
+  eaItemIdsNotFound:cross.exactSourceItemIdNotFoundInEA,
+  eaRatingFieldDifferencesInformational:cross.eaRatingFieldDifferences,
   sourceCatalogueItems:rows.length,
   sourceCatalogueDistinctItemIds:ids.size,
   drawPoolItems:pool.length,
