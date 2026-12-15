@@ -125,3 +125,10 @@ Structural check across sampled TOTW/TOTS/TOTY discovery files: 17 rows, 17 uniq
 The Ronaldo 99 LW TOTY detail (`futid=117461313`) was already captured in the earlier `fifarosters-discovery-sample.json`; it is now linked to pinned roster player ID 20801 and includes roster clue metadata. Ten of the 11 visible TOTY archive items now have outfield six-stat detail summaries; Neuer is the remaining goalkeeper item with a different stat model.
 
 Sampled outfield detail totals are now 19: 4 TOTW + 5 TOTS + 10 TOTY. This is not exhaustive archive coverage or a complete special-item count.
+## iMOTM Silver-tier sample and wider campaign inventory (2026-12-15)
+
+FIFA 17 iMOTM archive reports 58 rows over three pages. Page 3 shows final rows 51–58. Five linked outfield details were captured at ratings 73, 72, 71, 71, and 70; saved in `fifarosters-imotm-page3-discovery.json`. All five are Silver tier (64–74). Page 2 also shows 74-rated outfield items.
+
+Other campaign inventory: FUT Birthday 23 rows (visible ratings 81–90); TOTT 45 rows across two pages (page 1 ratings 86–95); FUTTIES 30 rows across two pages (page 2 bottom ratings 75–81); Movember campaign confirmed but total unknown, with one André Hahn 80 ST detail found.
+
+Tier coverage now includes Gold and Silver. No validated Bronze outfield special record has been captured. The iMOTM detail page's other-version chain for Zambo Anguissa includes a 58 CM card, but it is not labelled as iMOTM and must not be assumed special.
