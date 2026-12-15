@@ -584,3 +584,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - **3 pages could not be opened in this pass** (Mustafi, Jovetić, Embolo). Their exact detail URLs and extracted item records remain in the audit, but these three are not marked live-confirmed.
 - Updated `data/fifa17/fifa17-cross-source-discrepancy-review.json` with page-level verification statuses and values.
 - The live checks confirm that EA index `r` must not overwrite the exact FUT item's OVR: it differs from the exact version on the 10 pages checked. Continue using the item-level OVR for the 75+ gate; resolve the remaining three pages separately.
+
+
+### 2026-12-15 — Stage 2 continuation: campaign-level mismatch triage
+- Added campaign-level counts and representative item IDs to the discrepancy review for all 448 FifaRosters items unmatched by Kagafy's normalized surname+OVR+position comparison.
+- **401/448** of those records have exact item-ID matches in the independent EA index. This includes all 66 Icon/Legend records; all 66 are also absent from the pinned standard roster, which is an expected scope difference because that roster is not a complete FUT/Legend catalogue.
+- **47/448** do not have exact item-ID matches in the EA index and are now the highest-priority manual review set: 19 TOTS, 16 TOTW, 5 Int'l MOTM, 4 Futties, 2 Futties Winner, and 1 Hero. None is automatically excluded.
+- The remaining unmatched Kagafy rows are secondary-source comparison limitations until exact FUT item identity can be established; they are not grounds for altering the 4,044-entry candidate pool.
+- **Next action:** review the 47 dual-source-gap item detail records in campaign groups, verify their exact FIFA 17 item metadata and campaign assignment, and record an explicit retain/exception decision for each.
