@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTS archive page 4 and linked detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Four additional detail-page captures from TOTS rows 76–100; discovery-only.",
+  "archivePage": "https://www.fifarosters.com/tots.php?pageNum=4&v=17",
+  "archiveScope": "Page 4 reports rows 76–100 of the 401-row archive. Six links were attempted; four detail pages were accessible and captured.",
+  "items": [
+    {
+      "futid": "100887630",
+      "playerId": 224334,
+      "playerName": "Marcos Acuña",
+      "overall": 90,
+      "position": "LM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 94,
+        "shooting": 88,
+        "passing": 93,
+        "dribbling": 94,
+        "defending": 70,
+        "physical": 90
+      },
+      "pinnedRoster": {
+        "playerId": 224334,
+        "name": "M. Acuña",
+        "age": 24,
+        "positions": "LM",
+        "clubId": 453,
+        "nationId": 5
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=100887630&player=224334&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item summary and stats captured from linked detail page. FifaRosters profile age 25 differs from pinned roster age 24."
+      ]
+    },
+    {
+      "futid": "134441355",
+      "playerId": 223627,
+      "playerName": "Omar Al Soma",
+      "overall": 90,
+      "position": "ST",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 86,
+        "shooting": 95,
+        "passing": 88,
+        "dribbling": 90,
+        "defending": 55,
+        "physical": 92
+      },
+      "pinnedRoster": {
+        "playerId": 223627,
+        "name": "O. Al Soma",
+        "age": 27,
+        "positions": "ST",
+        "clubId": 26,
+        "nationId": 144
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=134441355&player=223627&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item summary and stats captured from linked detail page. FifaRosters profile age 28 differs from pinned roster age 27."
+      ]
+    },
+    {
+      "futid": "167981491",
+      "playerId": 209331,
+      "playerName": "Mohamed Salah",
+      "overall": 90,
+      "position": "RM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 99,
+        "shooting": 91,
+        "passing": 90,
+        "dribbling": 96,
+        "defending": 60,
+        "physical": 85
+      },
+      "pinnedRoster": {
+        "playerId": 209331,
+        "name": "M. Salah",
+        "age": 24,
+        "positions": "RW",
+        "clubId": 473,
+        "nationId": 43
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=167981491&player=209331&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item position RM is retained separately from pinned roster base positions RW. FifaRosters profile age 25 differs from pinned roster age 24."
+      ]
+    },
+    {
+      "futid": "151203614",
+      "playerId": 208670,
+      "playerName": "Hakim Ziyech",
+      "overall": 90,
+      "position": "CM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 81,
+        "shooting": 91,
+        "passing": 96,
+        "dribbling": 92,
+        "defending": 60,
+        "physical": 85
+      },
+      "pinnedRoster": {
+        "playerId": 208670,
+        "name": "H. Ziyech",
+        "age": 23,
+        "positions": "CAM,RW",
+        "clubId": 24,
+        "nationId": 102
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=151203614&player=208670&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item position CM is retained separately from pinned roster base positions CAM/RW. FifaRosters profile age 24 differs from pinned roster age 23."
+      ]
+    }
+  ],
+  "limitations": [
+    "Four other selected page 4 detail links (Tolisso and Marquinhos, among others) returned reader access errors.",
+    "This is not the entire page or archive.",
+    "FifaRosters profile ages are one year higher than pinned roster ages for all four; pinned roster metadata is retained for clue generation.",
+    "All records remain discovery-only pending independent second-source comparison and archive-wide reconciliation."
+  ]
+}
