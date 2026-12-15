@@ -42,7 +42,8 @@
         "FifaRosters nation, league, and club align with the pinned roster's player identity."
       ],
       "sourceUrl": "https://www.fifarosters.com/players?futid=218261831&player=158023&v=17",
-      "captureStatus": "detail-page-fields-captured"
+      "captureStatus": "detail-page-fields-captured",
+      "packGameTier": "Gold"
     },
     {
       "futid": "251849111",
@@ -80,7 +81,8 @@
         "The FifaRosters detail page's PSG / Spain Primera Division combination is internally inconsistent; club and league clues must come from the pinned FIFA 17 roster or a separately verified card-era source."
       ],
       "sourceUrl": "https://www.fifarosters.com/players?futid=251849111&player=190871&v=17",
-      "captureStatus": "detail-page-fields-captured"
+      "captureStatus": "detail-page-fields-captured",
+      "packGameTier": "Gold"
     },
     {
       "futid": "151185815",
@@ -117,7 +119,8 @@
         "FifaRosters detail-page age is 25; pinned FIFA 17 roster age is 24. Use pinned roster age for game clues pending adjudication."
       ],
       "sourceUrl": "https://www.fifarosters.com/players?futid=151185815&player=190871&v=17",
-      "captureStatus": "detail-page-fields-captured"
+      "captureStatus": "detail-page-fields-captured",
+      "packGameTier": "Gold"
     },
     {
       "futid": "251846785",
@@ -154,7 +157,8 @@
         "FifaRosters nation, league, and club align with the pinned roster's player identity."
       ],
       "sourceUrl": "https://www.fifarosters.com/players?futid=251846785&player=188545&v=17",
-      "captureStatus": "detail-page-fields-captured"
+      "captureStatus": "detail-page-fields-captured",
+      "packGameTier": "Gold"
     }
   ],
   "limitations": [
