@@ -1,4 +1,5 @@
 name: Reconcile captured FIFA 17 FUT archive
+run-name: Reconcile source artifact and generate exact 75+ pool
 
 on:
   push:
