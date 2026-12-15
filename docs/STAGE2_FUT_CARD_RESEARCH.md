@@ -68,3 +68,32 @@ The FIFA 17 WeFUT database exposes card-type filters for the major special and r
 ### Bulk extraction limitation
 
 The current connected GitHub integration can read and write Pack Game repository content, but it cannot retrieve arbitrary FifaRosters/WeFUT HTML pages or their paginated data directly. The public search index exposes selected result snippets, not a complete export. Therefore it would be unsafe to fabricate the remaining hundreds/thousands of item records from search snippets or from the base FIFA 17 roster. Bulk extraction still requires an accessible archive export or a browser/HTTP extraction session. Until the source rows can be captured and reconciled, the catalogue cannot honestly be marked exhaustive or Stage 2 accepted.
+
+
+## FifaRosters item-chain experiment (2026-12-15)
+
+A FIFA 17 FUT list page was opened and its player-detail links followed. FifaRosters reports **18,805 rows** in the FIFA 17 FUT player list and displays 25 entries per page. This is a mixed FUT item list (including regular/base items), not a special-only count and not yet a deduplicated count. It gives a useful archive-wide discovery baseline, but it must not be used as the expected number of special cards.
+
+The Cristiano Ronaldo detail page exposes an “Other FUT 17 Versions” chain with eight distinct FIFA 17 items. Their individual FifaRosters item IDs (`futid` query parameter), card labels, ratings, and positions are:
+- 117461313 — 99 LW, Team of the Year
+- 201347393 — 99 LW, Team of the Season Gold
+- 167792961 — 98 LW, Record Breaker
+- 184570177 — 98 ST, Confederation MOTM
+- 134238529 — 97 LW, Team of the Week Gold
+- 83906881 — 96 ST, Team of the Week Gold
+- 50352449 — 95 ST, Team of the Week Gold
+- 20801 — 94 LW, Rare Gold
+
+The detail pages for TOTY, TOTS, and Record Breaker exposed the six face stats in the card summary. These match the corresponding starter-tranche values where the exact card/version aligns. The other linked pages resolved to their exact title and item ID, but their page bodies did not load fully in this session; their six stats have deliberately not been guessed.
+
+An item-identity discovery sample is saved separately at `data/fifa17/fifarosters-discovery-sample.json`. It is not merged into the production catalogue because five entries still need full field capture and all eight need the complete metadata/provenance treatment. The FifaRosters `futid` is a site identifier; do not assume it equals an EA item ID or WeFUT internal ID.
+
+Key source pages:
+- FIFA 17 FUT list: https://www.fifarosters.com/futplayerslist?v=17
+- Ronaldo TOTS detail: https://www.fifarosters.com/players?futid=201347393&player=20801&v=17
+- Ronaldo TOTY detail: https://www.fifarosters.com/players?futid=117461313&player=20801&v=17
+- Ronaldo Record Breaker detail: https://www.fifarosters.com/players?futid=167792961&player=20801&v=17
+
+### Extraction implications and next test
+
+This establishes a practical manual extraction workflow: open a list page, follow each player's item link, capture the unique `futid`, exact label/rating/position, six face stats, player identity, and other versions. However, 18,805 list rows at 25 rows per page imply roughly 753 pages if the row count and page size are stable. Manual browser navigation alone is not a scalable full export. Next investigate the page's underlying data/API or a reproducible HTTP export, then build a parser with checkpointed pagination and duplicate detection. Until then, keep the item chain as a small, evidence-backed sample only.
