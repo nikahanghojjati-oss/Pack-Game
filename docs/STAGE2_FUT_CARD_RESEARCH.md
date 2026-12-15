@@ -233,3 +233,10 @@ Added three page-6 linked detail captures to `data/fifa17/fifarosters-tots-page6
 - Bruno Soriano — 89 CM, futid `67292984`, player ID `184120`, six face stats captured.
 
 All three player IDs resolve against pinned roster 170002. FifaRosters profile ages (21, 20, 33) differ from pinned roster ages (20, 19, 32); use pinned roster ages for game clues. Exact card positions remain independent from the base roster positions. These are discovery-only records pending independent second-source comparison and archive-wide reconciliation. The production catalogue remains 22 records, with no discovery promotion.
+
+
+## Combined discovery inventory recheck (2026-12-15)
+
+A fresh pass over all 11 discovery JSON files and pinned roster 170002 found 44 unique source `futid` values. They are not all complete records: 35 have full detail-page card summaries and six face stats; 4 are archive-row-only with six stats; 5 have title/item ID but no complete six-stat payload. In total, 39 records have six integer 0–99 face stats, 37 player IDs resolve against the pinned roster, and 37 records have both valid stats and a resolved player link. Seven source rows still lack a resolved player ID. Two of the 35 full detail captures are among the unlinked records. The previously reported 41-row validation count is superseded as the current file inventory; retain the evidence distinctions above.
+
+Current sample campaign counts across 44 IDs: TOTY 3, TOTS 22, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. The Regular item is not a special-card candidate. Tier counts across the sample are 35 Gold, 9 Silver, 0 Bronze. These figures are not archive totals, and no percentage completion can be calculated. Production catalogue remains 22 records, unchanged.
