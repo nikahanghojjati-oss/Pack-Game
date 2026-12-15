@@ -608,3 +608,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The 17 records are now marked `browser_unavailable_archive_detail_verified`, with their exact archived item metadata and stats copied into the review audit. Their disposition is retain; the EA/Kagafy absence is a secondary-source coverage limitation, not evidence of invalid items.
 - **Dual-source-gap review is now fully dispositioned: 47/47.** 30 have both live browser confirmation and exact archive evidence; 17 have exact archive evidence but not a new live browser visit. This is not 47 independent EA confirmations—the independent-source gap remains explicitly recorded.
 - No candidate items were removed or deduplicated. The 4,044 item versions remain intact.
+
+
+### 2026-12-15 — Stage 2 continuation: exact campaign-to-template mapping
+- Added `data/fifa17/fifa17-75plus-campaign-template-map.json` with an explicit mapping for all **22 exact campaign labels** in the 4,044-item eligible pool.
+- Added `scripts/validate-fifa17-campaign-template-map.py` and CI workflow `.github/workflows/validate-fifa17-campaign-template-map.yml`.
+- The validator requires exact equality between pool campaign labels and map labels, verifies item counts against the pool, checks every mapped template exists, and protects key distinctions: domestic MOTM vs Int'l MOTM vs Confederation MOTM; standard vs Premium SBC; FUTTIES vs FUTTIES Winner.
+- Important taxonomy decision: exact source label `Team of the Tournaments` maps to the `tott` (Team of the Tournament) template. It does **not** map to `togs` (Team of the Group Stage); TOGS remains a separate supplemental template not used by the current 75+ pool.
+- The map preserves source labels and does not claim every design is historically exact or visually approved. The CI result must be checked after push.
