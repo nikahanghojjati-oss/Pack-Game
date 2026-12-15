@@ -483,3 +483,13 @@ When continuing this project in a new chat:
 - The 70-item discovery count remains the last audited source-discovery count; no new item rows were added or promoted during this session. The 18,805 mixed-list crawl remains outstanding.
 - Latest branch head at end of this session: `ec5e87c5a64e32d8f38f205f84ab53b424fbfd0a`.
 - `main` was not modified.
+
+
+## 2026-12-15 — Pack Game draw eligibility rule confirmed by Nik
+
+- The live draw pool must contain **every FIFA 17 FUT item rated 75 or higher**, including normal/base items and special/campaign items.
+- Eligibility is per exact item version using its own overall rating. If a footballer has a normal card and multiple special cards rated 75+, each qualifying item is independently selectable.
+- Items rated below 75 remain in the research catalogue but are excluded from the draw pool.
+- Keep Pack Game tiers Bronze 45–64, Silver 65–74, Gold 75+. Do not confuse FUT card rarity/campaign labels with Pack Game tiers.
+- Implementation requirement: build the draw pool from item records, filter by fifaVersion = 17 and overall >= 75, and do not deduplicate by playerId. A full draw pool must wait until the catalogue extraction/reconciliation is complete.
+- This is a rule update only; it does not change the current 22-record production starter count or imply archive completeness.
