@@ -309,3 +309,9 @@ When continuing this project in a new chat:
 - Result: 19 outfield discovery records, 19 distinct FifaRosters `futid` values, all six stat keys present, all stat values integer 0–99, and all player IDs resolve in the pinned roster. No duplicate source item IDs were found across these samples.
 - All 19 sampled cards rate 75+, so this sample currently exercises only the Gold tier. Bronze/Silver special-card coverage remains unproven and is a required follow-up. This validation did not run the repository's Node audit script and did not independently cross-check every stat against a second provider.
 - The 19 items are discovery-only. Production catalogue remains 22 records; no promotion performed.
+### 2026-12-15 — iMOTM Silver tranche and campaign inventory
+- Verified iMOTM archive reports 58 rows over three pages. Page 3 shows final rows 51–58. Captured five outfield detail items: Zambo Anguissa 73 CM (`67336100`), Jordan Morris 72 ST (`50557683`), Darren Mattocks 71 ST (`50538278`), Marcel de Jong 71 LW (`50496229`), Marcos Ureña 70 ST (`67311760`). Saved in `data/fifa17/fifarosters-imotm-page3-discovery.json`.
+- All five new iMOTM items are Silver tier (64–74). Their FifaRosters bio ages differ from pinned roster ages; pinned roster metadata is stored for clue use. De Jong's item position LW differs from his pinned roster position list LB/LM; preserve card position separately.
+- Additional archive inventory: FUT Birthday 23 rows; TOTT 45 rows across two pages; FUTTIES 30 rows across two pages; Movember campaign confirmed but no count. TOTT/FUT Birthday/FUTTIES have not had detail IDs captured in this tranche.
+- Tier coverage now Gold + Silver. No validated Bronze outfield special item yet. Do not mistake Zambo Anguissa's 58 CM alternate version for an iMOTM item.
+- Updated source register, research report, coverage report. Production catalogue remains 22 items; new records remain discovery-only.
