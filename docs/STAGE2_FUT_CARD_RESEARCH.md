@@ -118,3 +118,10 @@ Comparison with the pinned FIFA 17 roster confirms the linked player IDs for all
 ### Extraction boundary
 
 The 1,140 count is a source-reported archive row count, not a count of unique item IDs and not a total for all special-card campaigns. Only four linked detail pages have been captured in this batch. The page 2 link is visible, but its destination was inaccessible to the public page reader during this session. Next work is to establish reliable page-by-page capture for all 42 TOTW weeks, preserve raw rows, collect each unique futid, and then repeat for other campaign archives. Do not extrapolate completeness from the first page.
+## Additional campaign archive checks: TOTS and Legends (2026-12-15)
+
+The FifaRosters FIFA 17 Team of the Season page is directly readable at https://www.fifarosters.com/tots?v=17 and reports 401 rows (25 displayed per page). A first-page Messi 99 RW TOTS item was followed to its detail page and captured as `futid=151152967`, with six face stats 97/99/98/99/45/82. The sample is saved separately in `data/fifa17/fifarosters-tots-page1-discovery.json`. Its detail bio reports age 30 while the pinned FIFA 17 roster says 29; use the pinned roster age for game clues until the discrepancy is resolved.
+
+The FIFA 17 Legends archive is also directly indexed at https://www.fifarosters.com/legends?v=17 and reports 76 rows (25 displayed per page). The visible sample includes Pelé, Beckenbauer, Baresi, Maldini, van Basten, Matthäus, Best, and other Legends. This is a source-reported row count; no detail item IDs have yet been captured from this archive.
+
+Neither the 401 TOTS rows nor 76 Legends rows should be added to the special-card total without deduplication and item-level validation. Both archive counts may overlap with the 18,805 mixed FUT-list rows and with other campaign archives.
