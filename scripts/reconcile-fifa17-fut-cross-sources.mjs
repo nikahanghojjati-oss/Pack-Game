@@ -6,7 +6,7 @@ const OUT="data/fifa17";
 const ROSTER_URL="https://raw.githubusercontent.com/nikahanghojjati-oss/Pack-Game/foundation/fifa17-source-import/data/fifa17/players-170002.0aeb6a8d.json";
 const EA_URL="https://fifa17.content.easports.com/fifa/fltOnlineAssets/CC8267B6-0817-4842-BB6A-A20F88B05418/2017/fut/items/web/players.json";
 const KAGAFY_URL="https://raw.githubusercontent.com/kafagy/fifa-FUT-Data/master/FIFA17.csv";
-const items=JSON.parse(await fs.readFile(ITEMS_PATH,"utf8"));
+// Cross-source coverage is diagnostic: missing entries in a secondary source never delete FifaRosters FUT versions.\nconst items=JSON.parse(await fs.readFile(ITEMS_PATH,"utf8"));
 async function getText(url){const r=await fetch(url,{headers:{"user-agent":"PackGame-FIFA17-Reconciliation/1.0"},signal:AbortSignal.timeout(60000)});if(!r.ok)throw new Error(`HTTP ${r.status} for ${url}`);return r.text();}
 async function getJson(url){
   const r=await fetch(url,{headers:{"user-agent":"PackGame-FIFA17-Reconciliation/1.0","accept":"application/json"},signal:AbortSignal.timeout(60000)});
