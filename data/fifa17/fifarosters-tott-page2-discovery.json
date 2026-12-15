@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 Team of the Tournaments archive page 2 and linked detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Five full detail-page TOTT item captures from page 2; discovery-only.",
+  "archivePage": "https://www.fifarosters.com/tott.php?pageNum=2&v=17",
+  "archiveScope": "Page 2 reports rows 26–50 of the archive's 45 players and shows 20 visible items. Five outfield detail pages were accessible and captured. The source's displayed range is retained verbatim; do not infer extra rows beyond the archive's reported total.",
+  "items": [
+    {
+      "futid": "84085149",
+      "playerId": 199069,
+      "playerName": "Vincent Aboubakar",
+      "overall": 86,
+      "position": "ST",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 87,
+        "shooting": 85,
+        "passing": 82,
+        "dribbling": 86,
+        "defending": 36,
+        "physical": 88
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 199069,
+        "name": "V. Aboubakar",
+        "age": 24,
+        "positions": "ST",
+        "clubId": 75,
+        "nationId": 22
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84085149&player=199069&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 25,
+        "nation": "Cameroon",
+        "league": "Turkey Süper Lig",
+        "club": "Beşiktaş"
+      },
+      "notes": [
+        "Detail page confirms 86 ST Team of the Tournaments and six face stats.",
+        "FifaRosters profile age 25 differs from pinned roster age 24; use pinned roster metadata for clues."
+      ]
+    },
+    {
+      "futid": "100848238",
+      "playerId": 184942,
+      "playerName": "Giuliano Victor de Paula",
+      "overall": 86,
+      "position": "ST",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 85,
+        "shooting": 86,
+        "passing": 85,
+        "dribbling": 88,
+        "defending": 50,
+        "physical": 79
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 184942,
+        "name": "Giuliano",
+        "age": 26,
+        "positions": "CAM,RM",
+        "clubId": 627,
+        "nationId": 19
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=100848238&player=184942&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 27,
+        "nation": "Brazil",
+        "league": "Russia Premier League",
+        "club": "Zenit St. Petersburg"
+      },
+      "notes": [
+        "Detail page confirms 86 ST Team of the Tournaments and six face stats; item position ST is retained separately from base positions.",
+        "FifaRosters profile age 27 differs from pinned roster age 26; use pinned roster metadata for clues."
+      ]
+    },
+    {
+      "futid": "84067010",
+      "playerId": 180930,
+      "playerName": "Edin Džeko",
+      "overall": 86,
+      "position": "ST",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 70,
+        "shooting": 86,
+        "passing": 78,
+        "dribbling": 79,
+        "defending": 38,
+        "physical": 81
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 180930,
+        "name": "E. Džeko",
+        "age": 30,
+        "positions": "ST",
+        "clubId": 473,
+        "nationId": 18
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84067010&player=180930&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 31,
+        "nation": "Bosnia Herzegovina",
+        "league": "Italy Serie A",
+        "club": "Roma"
+      },
+      "notes": [
+        "Detail page confirms 86 ST Team of the Tournaments and six face stats.",
+        "FifaRosters profile age 31 differs from pinned roster age 30; use pinned roster metadata for clues."
+      ]
+    },
+    {
+      "futid": "50536133",
+      "playerId": 204485,
+      "playerName": "Riyad Mahrez",
+      "overall": 86,
+      "position": "RM",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 83,
+        "shooting": 83,
+        "passing": 84,
+        "dribbling": 90,
+        "defending": 34,
+        "physical": 62
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 204485,
+        "name": "R. Mahrez",
+        "age": 25,
+        "positions": "RM,CAM",
+        "clubId": 356,
+        "nationId": 2
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50536133&player=204485&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 26,
+        "nation": "Algeria",
+        "league": "England Premier League",
+        "club": "Leicester City"
+      },
+      "notes": [
+        "Detail page confirms 86 RM Team of the Tournaments and six face stats; item position RM is retained separately from base positions.",
+        "FifaRosters profile age 26 differs from pinned roster age 25; use pinned roster metadata for clues."
+      ]
+    },
+    {
+      "futid": "50533183",
+      "playerId": 201535,
+      "playerName": "Raphaël Varane",
+      "overall": 86,
+      "position": "CB",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 80,
+        "shooting": 55,
+        "passing": 64,
+        "dribbling": 67,
+        "defending": 89,
+        "physical": 83
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 201535,
+        "name": "R. Varane",
+        "age": 23,
+        "positions": "CB",
+        "clubId": 460,
+        "nationId": 53
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50533183&player=201535&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 24,
+        "nation": "France",
+        "league": "Spain Primera Division",
+        "club": "Real Madrid"
+      },
+      "notes": [
+        "Detail page confirms 86 CB Team of the Tournaments and six face stats.",
+        "FifaRosters profile age 24 differs from pinned roster age 23; use pinned roster metadata for clues."
+      ]
+    }
+  ],
+  "limitations": [
+    "Five of 45 reported archive rows captured on page 2; remaining rows were not extracted.",
+    "Page 2's displayed range says 26–50 of 45; this inconsistency is preserved and should be checked against archive pagination/source count.",
+    "All five records remain discovery-only pending independent second-source verification."
+  ]
+}
