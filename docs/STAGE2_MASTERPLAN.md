@@ -555,3 +555,12 @@ When continuing this project in a new chat:
 - Updated the special-card catalogue and artwork manifest with the visual distinction and a standing rule: every campaign must have a recognizable design identity; shared colour families do not justify reusing identical geometry.
 - Next: review/refine the remaining special SVGs one by one for distinct visual identities (especially MOTM vs iMOTM, Hero, FUTTIES, Record Breaker, OTW, Halloween, Movember, St Patrick's, FUT Birthday, TOGS/TOTT, Legend, Journey, FUT Champions and SBC); then generate a contact sheet and run SVG structural checks. The exact item-level 75+ archive extraction remains a separate open Stage 2 gate.
 - All changes remain on `stage2/fut-card-catalogue`; Pack-Game `main` and the separate Career Mode Showdown repository were not changed.
+
+
+## 2026-12-15 — Card artwork distinction and additional campaign templates
+
+Nik clarified that Team of the Year and Team of the Season are distinct FIFA 17 campaigns and must not share a look. Reworked the original Pack Game templates accordingly: TOTY is now a sharp midnight-navy/champagne-gold radial and faceted design; TOTS is aqua/teal with organic seasonal ribbons and botanical motifs. They are separate SVG files and separate manifest entries.
+
+Added three additional original player-free designs: International MOTM (copper globe/orbits), TOTT (indigo/cyan stadium-light geometry, distinct from TOGS), and FUTTIES Winner (rose-magenta/gold laurel, distinct from nominee). Updated the artwork manifest and special-card catalogue. No EA binary artwork was copied or claimed as redistributable; continue searching for clean source files with explicit reuse rights, and keep original Pack Game designs as the safe fallback. No player portraits or item fields are baked into any template.
+
+Remaining: visually inspect all templates at card size; identify any further FIFA 17 subfamilies that require separate faces; acquire item-level 75+ campaign data; integrate the templates into the pack/card renderer. All work remains on `stage2/fut-card-catalogue`; the Career Mode Showdown repository remains untouched.
