@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -13,6 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "fifa17"
 TEMPLATE_DIR = ROOT / "visual-assets" / "fifa17-card-templates"
 OUT = ROOT / "artifacts" / "fifa17-card-previews"
+IDENTITY_DIR = ROOT / "visual-assets" / "fifa17-identity"
+CLUB_DIR = IDENTITY_DIR / "clubs"
+NATION_DIR = IDENTITY_DIR / "nations"
+ICON_DIR = IDENTITY_DIR / "icons"
 POOL = DATA / "fifa17-75plus-draw-pool-candidate.json"
 CAMPAIGN_MAP = DATA / "fifa17-75plus-campaign-template-map.json"
 W, H = 600, 840
@@ -53,7 +58,33 @@ def fit_font(draw, value: str, start: int, max_width: int, bold: bool = False):
 
 
 def safe_name(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+
+
+def paste_badge(canvas: Image.Image, path: Path, center: tuple[int, int],
+                max_size: tuple[int, int], light_backing: bool = False) -> bool:
+    if not path.is_file():
+        return False
+    try:
+        with Image.open(path) as source:
+            badge = source.convert("RGBA")
+        badge.thumbnail(max_size, Image.Resampling.LANCZOS)
+        x = center[0] - badge.width // 2
+        y = center[1] - badge.height // 2
+        if light_backing:
+            pad = 5
+            tile = Image.new("RGBA", (badge.width + pad * 2, badge.height + pad * 2),
+                             (250, 250, 247, 245))
+            tile_draw = ImageDraw.Draw(tile)
+            tile_draw.rounded_rectangle((0, 0, tile.width - 1, tile.height - 1),
+                                        radius=6, fill=(250, 250, 247, 245),
+                                        outline=(24, 34, 48, 100), width=1)
+            canvas.alpha_composite(tile, (x - pad, y - pad))
+        canvas.alpha_composite(badge, (x, y))
+        return True
+    except (OSError, ValueError):
+        return False
 
 
 def make_card_mask() -> Image.Image:
@@ -79,6 +110,7 @@ def main() -> int:
             selected[campaign] = item
 
     rendered = []
+    missing = []
     card_mask = make_card_mask()
     for campaign in sorted(selected):
         item = selected[campaign]
@@ -130,21 +162,36 @@ def main() -> int:
         draw.text((300, 548), name, anchor="mm", font=name_font, fill=name_fill,
                   stroke_width=2, stroke_fill=name_stroke)
 
-        # Lifted, tapered stat tray. Its lower edge follows the card's V-like
-        # silhouette; six stats remain in a compact 2x3 grid with clear values.
-        tray = [(91, 592), (509, 592), (509, 704), (300, 781), (91, 704)]
+        # FIFA 17 identity row: national flag and real club crest, positioned
+        # between the player-name band and the stats. Icon legends use a
+        # dedicated Icon emblem because they have no real-world club.
+        nation_file = NATION_DIR / f"{safe_name(item.get('nation', ''))}.png"
+        club_id = str(item.get("sourceClubId") or "")
+        if club_id == "112658":
+            club_file = ICON_DIR / "icon-legend.png"
+        else:
+            club_file = CLUB_DIR / f"{club_id}.png"
+        flag_ok = paste_badge(overlay, nation_file, (258, 581), (46, 34))
+        club_ok = paste_badge(overlay, club_file, (340, 581), (42, 42), light_backing=True)
+        if not flag_ok:
+            missing.append(f"flag | {item.get('nation')} | {nation_file.relative_to(ROOT)}")
+        if not club_ok:
+            missing.append(f"club | {item.get('club') or 'FUT Icon'} | {club_id} | {club_file.relative_to(ROOT)}")
+
+        # Lifted tapered stat tray leaves the identity row clear and retains all six stats.
+        tray = [(91, 615), (509, 615), (509, 726), (300, 790), (91, 726)]
         draw.polygon(tray, fill=(4, 17, 34, 142),
                      outline=(255, 255, 255, 112), width=2)
-        draw.line((300, 606, 300, 700), fill=(255, 255, 255, 74), width=2)
-        draw.line((108, 647, 492, 647), fill=(255, 255, 255, 45), width=1)
-        draw.line((108, 688, 492, 688), fill=(255, 255, 255, 45), width=1)
+        draw.line((300, 628, 300, 719), fill=(255, 255, 255, 74), width=2)
+        draw.line((108, 670, 492, 670), fill=(255, 255, 255, 45), width=1)
+        draw.line((108, 711, 492, 711), fill=(255, 255, 255, 45), width=1)
 
         stats = item.get("goalkeeperStats") or item.get("faceStats") or {}
         order = ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] if item.get("goalkeeperStats") else ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]
         for col, names in enumerate((order[:3], order[3:])):
             x = 116 if col == 0 else 326
             for row, stat in enumerate(names):
-                y = 608 + row * 40
+                y = 631 + row * 40
                 value = stats.get(stat, "—")
                 draw.text((x, y), stat, font=font(17, bold=True),
                           fill=(224, 235, 248, 238), stroke_width=1,
@@ -152,12 +199,6 @@ def main() -> int:
                 draw.text((x + 67, y - 1), str(value), font=font(21, bold=True),
                           fill=(255, 255, 255, 250), stroke_width=1,
                           stroke_fill=(4, 12, 24, 190))
-
-        metadata = " • ".join(part for part in [item.get("nation"), item.get("club")] if part)
-        meta_font = fit_font(draw, metadata, 15, 430, bold=True)
-        draw.text((300, 735), metadata, anchor="mm", font=meta_font,
-                  fill=(247, 245, 236, 245), stroke_width=1,
-                  stroke_fill=(8, 18, 35, 190))
 
         overlay.putalpha(ImageChops.multiply(overlay.getchannel("A"), card_mask))
         card = Image.alpha_composite(card, overlay)
@@ -195,7 +236,12 @@ def main() -> int:
 
     target = OUT / "fifa17-populated-sample-contact-sheet.png"
     sheet.save(target, optimize=True)
+    missing_path = OUT / "missing-identity-assets.txt"
+    missing_path.write_text("\n".join(missing) + ("\n" if missing else ""), encoding="utf-8")
     print(f"Rendered {len(rendered)} populated campaign samples from {len(pool)} Gold candidates.")
+    print(f"Identity marks missing: {len(missing)}")
+    if missing:
+        print("\n".join(missing[:50]))
     print(f"Contact sheet: {target.relative_to(ROOT)}")
     print("Samples use a refined generic silhouette, not player portraits. They are visual QA fixtures, not game assets.")
     return 0
