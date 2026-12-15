@@ -74,3 +74,19 @@ Archive pages:
 - WeFUT: https://wefut.com/player-database/17
 
 The discovery counts are recorded in `data/fifa17/fut-archive-sources.json`. They do not establish full catalogue coverage: TOTW, TOTS, and other campaigns may overlap or omit reward-only cards, alternate item variants, platform-specific items, or special subtypes.
+
+
+## FifaRosters full-list and item-chain discovery (2026-12-15)
+
+FifaRosters currently reports **18,805 FIFA 17 FUT list rows**, with 25 rows displayed per page. This includes regular/base items and special versions; it is not a special-card-only total and does not prove the source contains every released FUT item. The implied page count is approximately 753 if the displayed row count and 25-row page size are stable.
+
+A player detail page for Cristiano Ronaldo exposes eight separate FUT 17 versions with distinct FifaRosters `futid` values (TOTY, TOTS, Record Breaker, Confederation MOTM, three TOTW versions, and Rare Gold). Three exact detail pages exposed all six face stats; five were resolved only to item ID/title/rating/position because their page bodies were not retrievable in this session.
+
+Evidence-backed sample saved separately: `data/fifa17/fifarosters-discovery-sample.json`. These discovery records are not included in the 22-record production starter catalogue and do not change its cross-check counts. The FifaRosters item ID is retained as a source-specific identifier and must not be equated with EA or WeFUT IDs without a validated mapping.
+
+Source list: https://www.fifarosters.com/futplayerslist?v=17  
+Example detail chain: https://www.fifarosters.com/players?futid=201347393&player=20801&v=17
+
+## Coverage impact
+
+This is a material improvement in archive discovery: the source exposes a broad paginated FUT item list and item-specific detail pages with version chains. It does **not** yet establish complete special-card coverage, exact totals by card type, or full extraction. Stage 2 remains unaccepted.
