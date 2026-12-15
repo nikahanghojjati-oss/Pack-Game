@@ -115,3 +115,8 @@ TOTY archive `https://www.fifarosters.com/toty?v=17` displays 11 item links. Two
 TOTS pagination verified: 401 total rows, 25 per page, six pages. Page 2 shows rows 26–50. Four new detail items captured: Neymar 98 LW (`184740247`), Lewandowski 98 ST (`218292353`), Robben 95 RM (`167781174`), and Kane 94 ST (`251860366`). Combined with earlier Messi 99 RW sample, five TOTS details are now captured.
 
 All six new records in `fifarosters-toty-tots-discovery-batch2.json` have unique source `futid`, required six face stats, and player IDs resolving against the pinned FIFA 17 roster. They remain discovery-only. Current sampled discovery count for TOTW/TOTS/TOTY is 11 (4/5/2); it is not exhaustive coverage. Production catalogue remains unchanged.
+## TOTY outfield detail coverage update (2026-12-15)
+
+Nine of the 11 visible TOTY listing items now have outfield detail records across the two TOTY discovery batches: Suárez, Messi, Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, and Dani Alves. Neuer is a goalkeeper (different six-stat schema); Cristiano Ronaldo detail was inaccessible. Exact `futid` values and stats are stored in the discovery JSON files.
+
+Structural check across sampled TOTW/TOTS/TOTY discovery files: 17 rows, 17 unique `futid` values, all with six integer stats 0–99 and pinned roster player IDs resolving. This is not independent verification or exhaustive archive coverage. Production catalogue remains unchanged.
