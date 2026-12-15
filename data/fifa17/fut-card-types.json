@@ -124,10 +124,12 @@
     {
       "type": "St. Patrick's Day",
       "subtypes": [
-        "St. Patrick's Day"
+        "St. Patrick's Day",
+        "Green Team"
       ],
       "special": true,
-      "includeInPlayerPool": true
+      "includeInPlayerPool": true,
+      "notes": "WeFUT FIFA 17 filter exposes the source label Green Team; map it here as a St. Patrick's Day visual/category alias unless item-level evidence establishes a separate family."
     },
     {
       "type": "FUT Birthday",
@@ -265,6 +267,7 @@
     "TOGS/PTGS": "Group Stage / Team of the Group Stage aliases; reconcile by exact source item ID.",
     "Storymode": "Alias for The Journey Reward where FIFA 17 item evidence matches.",
     "Squad Builder Premium": "Premium SBC / Squad Builder Premium reward label; do not duplicate an identical item.",
-    "CMOTM": "Confederation Man of the Match; retain distinct from MOTM/iMOTM when source label differs."
+    "CMOTM": "Confederation Man of the Match; retain distinct from MOTM/iMOTM when source label differs.",
+    "Green Team": "WeFUT FIFA 17 color filter label; provisionally mapped to St. Patrick's Day. Preserve exact source label on item record."
   }
 }
