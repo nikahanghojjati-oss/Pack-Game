@@ -249,3 +249,8 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Verified FifaRosters FIFA 17 TOTS archive reports 401 rows; captured one detail-linked Messi 99 RW TOTS sample (`futid=151152967`) with six face stats in `data/fifa17/fifarosters-tots-page1-discovery.json` on the Stage 2 branch.
 - Verified FIFA 17 Legends archive reports 76 rows; no detail IDs captured yet. These are source-reported campaign row counts, not unique-item totals and not additive with TOTW or the mixed FUT list.
 - TOTS sample age differs from pinned roster age (30 vs 29); pinned roster remains authoritative for clue fields pending reconciliation. Production catalogue unchanged; Stage 2 remains open.
+### 2026-12-15 — Stage 2: TOTY and expanded TOTS discovery
+- Verified FifaRosters FIFA 17 TOTY listing (11 visible item links) and captured two outfield detail records: Suárez 98 ST (`84062660`) and Messi 98 RW (`67266887`). Neuer GK was inspected but excluded from the outfield six-face-stat sample pending a separate goalkeeper schema.
+- Verified TOTS pagination: 401 source-reported rows, 25 per page, six pages; page 2 shows rows 26–50. Captured four additional detail records: Neymar 98 LW, Lewandowski 98 ST, Robben 95 RM, Kane 94 ST. New discovery file: `data/fifa17/fifarosters-toty-tots-discovery-batch2.json` on Stage 2 branch.
+- All six new records have unique FifaRosters `futid`, complete six face stats, and pinned roster player IDs. They remain discovery-only. Combined sampled TOTW/TOTS/TOTY count is 11 (4/5/2), not exhaustive archive coverage.
+- Production catalogue remains 22 records; Stage 2 not accepted. Research, coverage, source register, and Stage 2 handoff updated.
