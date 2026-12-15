@@ -546,3 +546,10 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Added `scripts/validate-card-artwork.py` and `.github/workflows/validate-card-artwork.yml`.
 - The automated check parses every manifest-listed SVG as XML, verifies 600×840 dimensions, unique SVG IDs, player-free metadata, empty baked-in dynamic fields, no embedded raster/external linked artwork, exact manifest-to-file inventory, and a non-identical TOTY/TOTS distinction marker.
 - The workflow is configured to run on relevant pushes to `main`. Its first CI result is pending verification; the existence of the script/workflow is not itself a passing test.
+
+
+### 2026-12-15 — Stage 2 continuation: 75+ item-pool validation
+- Added `scripts/validate-fifa17-draw-pool.py` and `.github/workflows/validate-fifa17-draw-pool.yml`.
+- The validator checks every candidate item for FIFA 17 version, OVR ≥75, unique exact item ID, player identity, campaign family, position, detail URL, and the six correct outfield or goalkeeper attributes. It also cross-checks campaign totals, distinct-player and multi-version counts against the audit.
+- It explicitly requires the candidate to remain marked provisional and not production-approved until manual review gates are completed.
+- Initial CI result is pending; no pass is claimed yet.
