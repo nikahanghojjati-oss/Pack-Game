@@ -1,0 +1,80 @@
+# FIFA 17 FUT source reconciliation — working report
+
+**Updated:** 2026-12-15  
+**Repository:** `nikahanghojjati-oss/Pack-Game`  
+**Branch:** `main`  
+**Status:** Candidate-source validation only. Stage 2 is not complete and no production draw pool has been generated.
+
+## 1. Sources and what they contain
+
+| Source | Observed size | Useful fields | Important gaps |
+|---|---:|---|---|
+| FifaRosters FIFA 17 FUT Players List | 18,805 reported rows; 25/page | Exact FUT item links use `futid`; detail pages can expose exact card label, rating, position and stats | Full page traversal and all detail captures not yet performed |
+| `kafagy/fifa-FUT-Data/FIFA17.csv` | 18,326 rows | Name, club, league, position, rating, six face stats | No FUT item ID, exact card/campaign label, or pinned roster ID |
+| `iammubix/Fifa-Dataset/FIFA17_official_data.csv` | 17,560 rows | SoFIFA-style player roster attributes and base-player IDs | Player roster dataset, not an exact FUT item-version archive; not suitable as the draw source |
+
+The Kagafy file is preserved at `data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv` with its upstream MIT licence. Its upstream blob SHA is `711272d86ab5d5e69de1f0185722e2a2a7642c90`. Its README describes a historical collection of Futhead/Futbin player data. The source load date in the CSV is 2018-09-19.
+
+## 2. Measured Kagafy candidate rows
+
+- Total rows: **18,326**
+- Rows with exact item overall >=75: **4,001**
+- Rows below 75: **14,325**
+- Unique composite rows across name, club, position, overall and six face stats: **18,325**
+- Repeated composite rows retained: **1**
+
+These counts were computed directly from the preserved CSV. The 4,001 high-rated rows are candidates by rating only, not an approved draw pool.
+
+## 3. Comparison against the 22-record starter catalogue
+
+A direct comparison on player name, exact overall, exact position and all six face stats found:
+- **21 of 22** starter records have an exact composite match in the Kagafy CSV.
+- The remaining starter record is Manuel Neuer 97 GK. The CSV did not produce a matching goalkeeper row for this exact item.
+- This is useful corroboration that the Kagafy data contains many of the same high-rated FIFA 17 item-stat rows, but it does not provide exact item IDs or card labels.
+
+No starter record was changed or upgraded solely on the basis of this comparison.
+
+## 4. Reconciliation decision
+
+The Kagafy CSV is a **candidate item/stat source**, not the canonical item identity source. FifaRosters reports 18,805 rows, which is 479 more than the Kagafy CSV. The difference has not been explained and may reflect source scope, duplicate handling, missing records, or archive differences.
+
+Required reconciliation before production:
+1. Capture the FifaRosters list pages and all exact item `futid` links.
+2. Capture each item detail page or another source that supplies exact campaign/version metadata.
+3. Match candidate rows on player name, rating, position, six stats, club and league where those fields are available.
+4. Keep ambiguous matches, conflicts, and unmatched records in explicit review queues.
+5. Never convert a Kagafy row number or composite key into a fake FUT item ID.
+6. Never deduplicate by player ID; keep separate exact FUT item versions.
+7. Only after item identity and released-item status are reconciled should a record be eligible for the production catalogue.
+
+## 5. Locked Pack Game draw rule
+
+Every distinct released FIFA 17 FUT item with its own overall rating **75 or higher** must be included:
+- normal/base and special/campaign items both qualify;
+- each distinct version is its own draw entry;
+- do not deduplicate by footballer/player ID;
+- items below 75 remain in the catalogue but not in the draw;
+- concepts and unreleased placeholders are not released FUT items.
+
+The draw-pool builder is in `scripts/build-fifa17-draw-pool.mjs`. It requires a reconciled `sourceItemId` for every eligible item and fails on duplicate source item IDs instead of silently merging them. It is deliberately not run against the 22-record starter tranche because that tranche is incomplete and does not yet carry a verified source item ID on every item.
+
+## 6. Tooling added on main
+
+- `scripts/import-fifa17-fut-candidates.mjs`: imports the Kagafy CSV while preserving source row numbers and clearly marking the rows as candidates without item IDs.
+- `scripts/build-fifa17-draw-pool.mjs`: builds the 75+ pool only from reconciled exact-item catalogue records.
+- `tests/import-fifa17-fut-candidates.test.mjs`: tests tier boundaries, duplicate preservation, missing item IDs, and CSV quoting.
+- `tests/fifa17-draw-pool.test.mjs`: tests inclusion of base and special items, same-player multiple versions, the 75 threshold, concept exclusion, and duplicate-ID failure.
+- `.github/workflows/probe-fifarosters-source.yml` and `scripts/probe-fifarosters-source.mjs`: source probe to capture page 1, page 2, page 17, the estimated last page, and one known item detail page when GitHub Actions is available.
+
+The current execution environment could not reach FifaRosters directly, the connected browser context was unavailable, and the new workflow has not yet returned a run for its commits. Therefore the probe output and tests are **not yet confirmed as executed**.
+
+## 7. Next exact actions
+
+1. Get the source probe workflow running and inspect the raw HTML from its artifact.
+2. Confirm the live page count and pagination pattern, item-link selectors, and detail-page field locations.
+3. Build a checkpointed, rate-limited crawler that saves immutable raw pages and item details, resumes safely, and logs HTTP failures.
+4. Crawl the complete FifaRosters item list, not merely the high-rated pages, so the wider catalogue remains complete.
+5. Reconcile all 18,805 reported rows with the 18,326 Kagafy candidates and campaign-specific archives.
+6. Produce the canonical exact-item catalogue with evidence statuses and a conflict report.
+7. Run the 75+ draw-pool builder against that reconciled catalogue and publish exact counts by base/special family and player/version multiplicity.
+8. Only then ask Nik to review the Stage 2 acceptance report.
