@@ -258,3 +258,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Captured seven more TOTY outfield items (Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, Dani Alves); nine of the 11 visible TOTY list items now have detail records across two discovery files. Neuer GK was excluded from the outfield six-stat set; Ronaldo detail was inaccessible.
 - Structural validation across sampled TOTW/TOTS/TOTY files found 17 records, 17 unique FifaRosters `futid` values, six valid face stats per item, and all linked player IDs resolving in pinned roster 170002. This is not independent value verification or archive completeness.
 - Production catalogue remains 22 items and was not changed. Stage 2 remains incomplete.
+### 2026-12-15 — Stage 2: Ronaldo TOTY item linked to roster
+- Updated the original Ronaldo 99 LW TOTY discovery sample (`futid=117461313`) with player ID 20801 and pinned roster clue metadata. Its six face stats were already captured.
+- TOTY now has detail-level outfield summaries for 10 of the 11 visible archive entries; Neuer is the goalkeeper exception.
+- Current sampled detail total is 19 outfield items: 4 TOTW, 5 TOTS, 10 TOTY. This is not an exhaustive special-card archive count. Combined validation across all 19 remains pending.
