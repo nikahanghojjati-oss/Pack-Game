@@ -94,3 +94,10 @@ This is a material improvement in archive discovery: the source exposes a broad 
 ## Additional FifaRosters search route (2026-12-15)
 
 A second FifaRosters discovery interface is now identified: https://fifarosters.com/fut-search.php?v=17. Its indexed page is explicitly labelled FIFA 17 FUT Player Search and exposes name, nation, league, club, position, rating, and card-color filters. The same interface on other versioned pages displays paginated rows with overall, position, and six face stats, making it a potentially useful route for systematic extraction. The FIFA 17 result rows, pagination parameters, and exact item links have not yet been captured, so this adds no production records and does not change any coverage count. Treat it as an unverified extraction lead.
+## FIFA 17 TOTW detail sample (2026-12-15)
+
+Direct archive page: https://www.fifarosters.com/totw?v=17. It identifies FIFA 17, lists TOTW weeks 1–42, and reports 1,140 archive rows (25 displayed per page). Four first-page item-detail links were captured and saved separately in `data/fifa17/fifarosters-totw-page1-discovery.json`: Messi 97 ST, Neymar 97 LW (two different item IDs and stat lines), and Lewandowski 96 ST. Each has a distinct FifaRosters `futid` and detail-page card summary with six face stats.
+
+This is a **4-item sample**, not 1,140 extracted records. The 1,140 figure is the archive's reported row count and has not been reconciled to unique item IDs. The page 2 link was visible but its destination was inaccessible in this session.
+
+Roster reconciliation found age differences between FifaRosters detail bios and the pinned FIFA 17 roster (Messi 30/29, Neymar 25/24, Lewandowski 29/27). One Neymar detail page also reports PSG while the pinned roster links him to Barcelona, paired with Spain Primera Division. Use the pinned FIFA 17 roster for player identity and clue fields unless a separately verified card-era source resolves the discrepancy. Keep the four samples out of the production catalogue for now.
