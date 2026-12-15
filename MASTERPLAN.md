@@ -352,3 +352,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 ### 2026-12-15 — Discovery validator scope correction
 - Fixed `scripts/audit-fifarosters-discovery.mjs` to include all discovery JSON naming patterns, including the original discovery sample and TOTS/TOTY batch2 file.
 - Current in-memory validation: 17 discovery files, 65 unique source IDs, 53 full detail captures, 7 archive-row-only, 5 title/ID-only, 60 complete six-stat records, 64 roster-linked, 59 with both, no duplicate IDs/tier mismatches. Node execution still pending.
+
+
+### 2026-12-15 — Stage 2 TOTT page 2 expansion
+- Added five more TOTT page-2 detail captures: Aboubakar, Giuliano, Džeko, Mahrez, and Varane. All five link to pinned roster 170002 and have six face stats; source profile ages are one year higher than pinned roster ages.
+- TOTT sample now covers 10 of 45 reported rows; 35 remain uncaptured. Page 2's displayed range “26–50 of 45 players” is internally inconsistent and is preserved in the source notes.
+- Current discovery inventory: 70 unique source item IDs across 18 files; 58 full detail, 7 archive-row-only, 5 title/ID-only; 65 six-stat records; 69 roster-linked; 64 with both; no duplicates or tier mismatches. Van Basten Legend is the only unlinked item.
+- Pack Game tier sample: 6 Bronze, 8 Silver, 56 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
+- Production catalogue remains 22; Stage 2 remains open.
