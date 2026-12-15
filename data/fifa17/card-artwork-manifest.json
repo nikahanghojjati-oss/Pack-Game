@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "fifaVersion": 17,
   "updatedDate": "2026-12-15",
-  "status": "inventory-and-acquisition-plan; original EA card-front templates not yet verified as locally present",
+  "status": "reference-gallery-identified; existing local JPGs visually inspected and are not authenticated FIFA 17 originals",
   "policy": "Keep original reference evidence separate from reusable files. Do not redistribute EA/FIFA card artwork unless reuse permission is confirmed. If no lawful reusable original is available, create a clearly original template inspired by broad visual attributes, not a traced or copied card face.",
   "normalCardDesigns": [
     {
@@ -163,32 +163,42 @@
     {
       "path": "visual-assets/v10_1/special-player/assets/card_bronze.jpg",
       "sha": "2581f2bc5539298432ecfd5585d0a73350edaa72",
-      "status": "present; visual role not yet confirmed as original FIFA 17 card-front template",
-      "rightsStatus": "unknown"
+      "status": "present; generic metallic tier frame; silhouette and layout do not match the FIFA 17 six-design reference; not an authenticated original",
+      "rightsStatus": "unknown",
+      "visualVerificationStatus": "visually-inspected-2026-12-15",
+      "matchesFifa17Original": "no"
     },
     {
       "path": "visual-assets/v10_1/special-player/assets/card_silver.jpg",
       "sha": "47a09ca1f2c52830d1bb5b8788f73708b90a51f4",
-      "status": "present; visual role not yet confirmed as original FIFA 17 card-front template",
-      "rightsStatus": "unknown"
+      "status": "present; generic metallic tier frame; silhouette and layout do not match the FIFA 17 six-design reference; not an authenticated original",
+      "rightsStatus": "unknown",
+      "visualVerificationStatus": "visually-inspected-2026-12-15",
+      "matchesFifa17Original": "no"
     },
     {
       "path": "visual-assets/v10_1/special-player/assets/card_gold.jpg",
       "sha": "04bd7b5da894ec506363be572f3456682c8bccd5",
-      "status": "present; visual role not yet confirmed as original FIFA 17 card-front template",
-      "rightsStatus": "unknown"
+      "status": "present; generic metallic tier frame; silhouette and layout do not match the FIFA 17 six-design reference; not an authenticated original",
+      "rightsStatus": "unknown",
+      "visualVerificationStatus": "visually-inspected-2026-12-15",
+      "matchesFifa17Original": "no"
     },
     {
       "path": "visual-assets/v10_1/special-player/assets/card_black.jpg",
       "sha": "a28a128e7662d4fb1015946018032fc0144d46e4",
-      "status": "present; visual role not yet confirmed as FIFA 17 special card design",
-      "rightsStatus": "unknown"
+      "status": "present; generic black/blue special frame; not an authenticated exact FIFA 17 campaign design",
+      "rightsStatus": "unknown",
+      "visualVerificationStatus": "visually-inspected-2026-12-15",
+      "matchesFifa17Original": "no"
     },
     {
       "path": "visual-assets/v10_1/special-player/assets/card_blue.jpg",
       "sha": "f08b5b9a7fadb1dfe8df456f16973f8aae4219aa",
-      "status": "present; visual role not yet confirmed as FIFA 17 special card design",
-      "rightsStatus": "unknown"
+      "status": "present; generic black/blue special frame; not an authenticated exact FIFA 17 campaign design",
+      "rightsStatus": "unknown",
+      "visualVerificationStatus": "visually-inspected-2026-12-15",
+      "matchesFifa17Original": "no"
     }
   ],
   "requiredMetadata": [
@@ -220,5 +230,68 @@
     "Inspect existing card_bronze/silver/gold/black/blue repository assets before reuse; current filenames alone do not prove they are player-card faces.",
     "Where clean source files cannot lawfully be bundled, build original editable SVG/CSS templates with distinct campaign silhouettes, palettes, border treatments and typography while avoiding copied EA logos, crests, or exact protected artwork.",
     "Build a renderer that overlays player portrait, overall, position, nation, club, league and six attributes on a reusable frame."
+  ],
+  "referenceGallery": [
+    {
+      "key": "fifa17-base-six",
+      "campaign": "Normal Bronze/Silver/Gold, Common and Rare",
+      "sourceName": "FIFPlay reproducing EA's FIFA 17 base card reveal",
+      "url": "https://www.fifplay.com/img/public/fifa-17-ultimate-team-cards-design.jpg",
+      "articleUrl": "https://www.fifplay.com/fut-17-cards-design/",
+      "verification": "visual reference confirms six base designs and FIFA 17 card silhouette",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-totw-week1",
+      "campaign": "Team of the Week",
+      "sourceName": "EA SPORTS official FIFA 17 TOTW 1",
+      "url": "https://media.contentapi.ea.com/content/www-easports/en_US/fifa/ultimate-team/news/2016/team-of-the-week-1/_jcr_content/par/image_1.img.jpg",
+      "articleUrl": "https://www.easports.com/fifa/ultimate-team/news/2016/team-of-the-week-1",
+      "verification": "official campaign image; shows black/gold in-form design and multiple tiers",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-ones-to-watch-winter",
+      "campaign": "Ones to Watch",
+      "sourceName": "EA SPORTS official OTW Winter Edition",
+      "url": "https://media.contentapi.ea.com/content/dam/ea/easports/fifa/ultimate-team/campaigns/2017/feb/ones-to-watch-winter/otww-gagliardini-md.png",
+      "articleUrl": "https://www.easports.com/uk/fifa/ultimate-team/fut-17-ones-to-watch-winter-edition",
+      "verification": "official FIFA 17 single-card reference",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-movember",
+      "campaign": "Movember",
+      "sourceName": "EA SPORTS official FIFA 17 Movember",
+      "url": "https://media.contentapi.ea.com/content/www-easports/pt_BR/fifa/ultimate-team/news/2016/fut-17-movember/_jcr_content/par/image_2.img.jpg",
+      "articleUrl": "https://www.easports.com/br/fifa/ultimate-team/news/2016/fut-17-movember",
+      "verification": "official campaign gallery",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-fut-birthday",
+      "campaign": "FUT Birthday",
+      "sourceName": "FIFA 17 FUT Birthday squad image",
+      "url": "https://cdn.resfu.com/media/img_news/imagen-del-equipo-del-fut-birthday-de-fifa-17--easportsfifa--twitter.png?lossy=1&size=1200x",
+      "articleUrl": "https://www.easports.com/fifa/ultimate-team/news/2017/fut-17-birthday",
+      "verification": "campaign image shows the FIFA 17 Birthday item treatment",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    },
+    {
+      "key": "fifa17-tots",
+      "campaign": "Team of the Season",
+      "sourceName": "FIFA 17 TOTS card examples",
+      "url": "https://images.mein-mmo.de/magazin/medien/2017/06/fifa-17-tots-rest-bank.jpg",
+      "articleUrl": "https://mein-mmo.de/en/fifa-17-tots-rest-of-the-world-the-team-of-the-season%2C161665/",
+      "verification": "historical card image shows blue/gold TOTS variants including lower-tier versions",
+      "rightsStatus": "reference-only-no-redistribution-permission"
+    }
+  ],
+  "visualInspectionConclusion": "The five existing local JPGs are usable as generic Pack Game visual assets only after internal rights review, but they are not the original FIFA 17 plain card designs. The FIFPlay reference gallery image visibly shows the six FIFA 17 base designs; EA campaign images provide exact visual references for TOTW, OTW, Movember and FUT Birthday. These web images are references only and must not be redistributed as game assets without permission.",
+  "nextArtworkSteps": [
+    "Use the FIFPlay six-card image as a visual reference and create six separately named editable templates matching the FIFA 17 silhouette and layout only if permitted; otherwise create clearly original inspired designs.",
+    "For each special family, compare official EA campaign images and record whether the family has a unique design, a tiered variant, or shares a template.",
+    "Keep exact reference URLs and rights status; do not call a downloaded reference an official reusable asset.",
+    "Replace the five generic local JPGs only after an approved art direction and provenance decision."
   ]
 }
