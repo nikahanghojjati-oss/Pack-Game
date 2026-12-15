@@ -3,7 +3,7 @@
   "game": "FIFA 17 FUT",
   "project": "Pack Game",
   "updatedDate": "2026-12-15",
-  "policy": "All SVGs in this directory are original Pack Game artwork, not EA assets or exact reproductions. They use broad color families and generic geometric motifs only. No player, portrait, rating, name, position, nation, club, badge or face stats are baked in. SVG dimensions are 600x840; backgrounds are opaque. Confirm legal review before commercial distribution.",
+  "policy": "All SVGs are original Pack Game artwork informed by FIFA 17's broad card-design language, not EA assets or exact reproductions. Preserve the classic FUT player-item silhouette, metallic framing, restrained gradients and campaign-appropriate surface patterning. No player, portrait, rating, name, position, nation, club, badge or face stats are baked in. SVG dimensions are 600x840; backgrounds are opaque. Confirm legal review before commercial distribution.",
   "ratingRule": "Include each exact FIFA 17 FUT item with its own overall >= 75. Do not deduplicate by player identity. Families with lower-rated items are represented only by qualifying versions.",
   "assets": [
     {
@@ -69,7 +69,7 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Midnight navy/champagne-gold sharp radial starburst and faceted medallion; deliberately distinct from TOTS."
+      "designNotes": "Classic FIFA FUT card silhouette; deep blue field, fine angular crystal facets and gold metallic frame. Distinct from TOTS without changing the overall card system."
     },
     {
       "key": "tots",
@@ -86,11 +86,11 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Aqua/teal organic seasonal ribbons and botanical fan motifs; deliberately distinct from TOTY."
+      "designNotes": "Classic FIFA FUT card silhouette; brighter blue field, layered sweeping bands and fine diagonal engraving with gold metallic frame. Distinct from TOTY without botanical or unrelated motifs."
     },
     {
       "key": "hero",
-      "label": "Hero / POTM / POTY",
+      "label": "Hero",
       "file": "visual-assets/fifa17-card-templates/hero.svg",
       "artworkType": "original-pack-game-inspired",
       "rightsStatus": "original-authored-in-repository",
@@ -102,7 +102,8 @@
       "transparentBackground": false,
       "playerFree": true,
       "fieldsBakedIn": [],
-      "status": "added"
+      "status": "added",
+      "designNotes": "Separate Hero family template; purple satin bands and restrained metallic edging. Not shared with POTM or POTY."
     },
     {
       "key": "motm",
@@ -378,6 +379,40 @@
       "fieldsBakedIn": [],
       "status": "added",
       "designNotes": "Distinct rose-magenta and gold laurel/award motif; separate from nominee template."
+    },
+    {
+      "key": "potm",
+      "label": "Player of the Month",
+      "file": "visual-assets/fifa17-card-templates/potm.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added",
+      "designNotes": "Separate purple award template with fine diagonal engraving; distinct from Hero and POTY."
+    },
+    {
+      "key": "poty",
+      "label": "Player of the Year / Player of the Season",
+      "file": "visual-assets/fifa17-card-templates/poty.svg",
+      "artworkType": "original-pack-game-inspired",
+      "rightsStatus": "original-authored-in-repository",
+      "dimensions": {
+        "width": 600,
+        "height": 840
+      },
+      "format": "svg",
+      "transparentBackground": false,
+      "playerFree": true,
+      "fieldsBakedIn": [],
+      "status": "added",
+      "designNotes": "Separate purple award template with angular layered panels and pale metallic sweep; distinct from Hero and POTM."
     }
   ],
   "catalogueFamilies": [
