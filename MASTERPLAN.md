@@ -694,3 +694,10 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Explicitly separated domestic MOTM, International MOTM and Confederation MOTM; Futties from Futties Winner; SBC Reward from SBC Premium; TOTY from TOTS.
 - Marked Award Winner → POTY as a provisional design alias and Ultimate Scream → Halloween / Green Team → St Patrick's as source-label aliases. Exact original source labels remain unchanged in item data.
 - This closes label-to-template coverage, not visual acceptance. Next: add a fail-closed renderer mapping test and continue the 405 Kagafy unmatched-row disposition; then complete actual-size visual QA.
+
+
+### 2026-12-15 — Stage 2 continuation: enforce campaign mapping in CI
+- Added machine-readable data/fifa17/fifa17-campaign-template-map.json for all 22 exact source campaign labels.
+- Extended scripts/validate-fifa17-draw-pool.py to fail if a candidate campaign label is unmapped, if the mapping references a template absent from the SVG manifest, or if the mapping labels do not exactly match the candidate pool's source labels.
+- The source item campaign labels remain unchanged; the map is a rendering alias layer only. This prevents a new campaign from silently falling through to a generic card design.
+- The updated workflow should now be triggered by the validator commit; its result must be checked before claiming the new gate passes.
