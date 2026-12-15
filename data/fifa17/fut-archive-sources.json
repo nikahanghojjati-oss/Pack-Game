@@ -68,6 +68,16 @@
       "pagination": "filterable database",
       "sourceType": "item database and type filters",
       "status": "discovery-source"
+    },
+    {
+      "key": "fifarosters-fut-list",
+      "name": "FifaRosters FIFA 17 FUT Players List",
+      "url": "https://www.fifarosters.com/futplayerslist?v=17",
+      "rows": 18805,
+      "pagination": "25 rows displayed per page; approximately 753 pages if row count/page size remain stable",
+      "sourceType": "mixed FUT item list (regular/base plus special versions)",
+      "status": "list-count-and-pagination-observed",
+      "notes": "Not a special-only total and not proven complete. Player detail pages expose source-specific futid values and Other FUT 17 Versions chains. See fifarosters-discovery-sample.json."
     }
   ],
   "categoryFilters": [
