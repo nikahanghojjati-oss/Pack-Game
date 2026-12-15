@@ -132,3 +132,10 @@ FIFA 17 iMOTM archive reports 58 rows over three pages. Page 3 shows final rows 
 Other campaign inventory: FUT Birthday 23 rows (visible ratings 81–90); TOTT 45 rows across two pages (page 1 ratings 86–95); FUTTIES 30 rows across two pages (page 2 bottom ratings 75–81); Movember campaign confirmed but total unknown, with one André Hahn 80 ST detail found.
 
 Tier coverage now includes Gold and Silver. No validated Bronze outfield special record has been captured. The iMOTM detail page's other-version chain for Zambo Anguissa includes a 58 CM card, but it is not labelled as iMOTM and must not be assumed special.
+## TOTW17 low-rating samples and tier update (2026-12-15)
+
+TOTW17 archive reports 23 players and exposes four 64-rated outfield rows: R. Santos, K. Guthrie, E. Harrison, and M. Godden. Exact `futid`, player ID, six stats, and detail URL are saved in `fifarosters-totw17-low-rating-discovery.json`. Detail pages were inaccessible, so these are archive-row-only and not eligible for production promotion yet.
+
+Filtered TOTS results show additional 64-rated cards (Onyekuru, Dimata, Lerager), demonstrating that page-one unfiltered TOTS results overrepresent high ratings; filtered result IDs must be reconciled against the unfiltered archive.
+
+Current sampled candidate distribution: 28 outfield rows, 19 Gold and 9 Silver (5 detail-page iMOTM + 4 archive-row-only TOTW17). No validated Bronze special outfield record yet.
