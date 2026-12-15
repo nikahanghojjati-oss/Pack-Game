@@ -233,3 +233,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Stage 2 production catalogue remains 22 items across 12 players (7 cross-checked, 15 source-transcribed). Discovery-only Ronaldo version chain remains separate. Stage 2 is not accepted.
 - Updated `docs/STAGE2_FUT_CARD_RESEARCH.md`, `docs/STAGE2_COVERAGE_REPORT.md`, `data/fifa17/fut-archive-sources.json`, and `docs/STAGE2_MASTERPLAN.md` on the Stage 2 branch.
 - **Next action:** inspect the versioned FUT Search page's raw HTML/network requests and capture a reproducible FIFA 17 result page before designing the extractor. Do not guess pagination or parser fields.
+
+### 2026-12-15 — Stage 2 access limitation and checkpoint verification
+- Stage 2 research checkpoint commit: `d3b38bc1502ac36edda498ee3509b3dfef57c76c` on `stage2/fut-card-catalogue`. Canonical masterplan update preceding this note: `acbd5ecd2ef609e8c0cd1b2a671aeaa4cfed78f6` on `main`.
+- Browser-based source inspection was attempted, but the connected Browser tool reported that the originating browser context was unavailable. Direct public-web opening of the FifaRosters route also failed. No raw HTML, network request, or API endpoint was captured.
+- The Stage 2 source register was parsed as valid JSON during the update. Production catalogue remains unchanged at 22 records / 12 players (7 cross-checked, 15 source-transcribed); no new catalogue coverage is claimed and no Node tests were run.
+- Next action: use an authorized browser/HTTP session to inspect `https://fifarosters.com/fut-search.php?v=17`, capture page one and the exact pagination request, then implement an exporter only after the response shape is verified.
