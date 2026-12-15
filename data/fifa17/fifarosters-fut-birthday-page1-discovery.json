@@ -3,7 +3,7 @@
   "fifaVersion": 17,
   "source": "FifaRosters FIFA 17 FUT Birthday archive page and linked player detail pages",
   "retrievedAt": "2026-12-15",
-  "purpose": "Five full detail-page FUT Birthday item captures from the first archive page; discovery-only.",
+  "purpose": "Ten full detail-page FUT Birthday item captures from the first archive page; discovery-only.",
   "archivePage": "https://www.fifarosters.com/fut-birthday?v=17",
   "archiveScope": "The archive reports 23 players on a single page. Five outfield item detail pages were accessible and captured. This is a selected sample, not full archive extraction.",
   "items": [
@@ -196,10 +196,195 @@
         "Detail page labels 87 LM FUT Birthday and exposes six face stats; exact item position LM is retained separately from base roster positions.",
         "FifaRosters profile age 30 differs from pinned roster age 29; use pinned roster metadata for game clues."
       ]
+    },
+    {
+      "futid": "50503481",
+      "playerId": 171833,
+      "playerName": "Daniel Sturridge",
+      "overall": 86,
+      "position": "ST",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 91,
+        "shooting": 86,
+        "passing": 74,
+        "dribbling": 85,
+        "defending": 35,
+        "physical": 77
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 171833,
+        "name": "D. Sturridge",
+        "age": 26,
+        "positions": "ST,RW",
+        "clubId": 360,
+        "nationId": 45
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50503481&player=171833&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 27,
+        "nation": "England",
+        "league": "England Premier League",
+        "club": "Liverpool"
+      },
+      "notes": [
+        "FifaRosters profile age 27 differs from pinned roster age 26; use pinned roster metadata for game clues."
+      ]
+    },
+    {
+      "futid": "50365727",
+      "playerId": 34079,
+      "playerName": "Ashley Cole",
+      "overall": 86,
+      "position": "LB",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 85,
+        "shooting": 60,
+        "passing": 85,
+        "dribbling": 83,
+        "defending": 84,
+        "physical": 77
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 34079,
+        "name": "A. Cole",
+        "age": 35,
+        "positions": "LB",
+        "clubId": 346,
+        "nationId": 45
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50365727&player=34079&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 36,
+        "nation": "England",
+        "league": "USA Major League Soccer",
+        "club": "Los Angeles Galaxy"
+      },
+      "notes": [
+        "FifaRosters profile age 36 differs from pinned roster age 35; use pinned roster metadata for game clues."
+      ]
+    },
+    {
+      "futid": "50504869",
+      "playerId": 173221,
+      "playerName": "Antonio Candreva",
+      "overall": 85,
+      "position": "RW",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 89,
+        "shooting": 86,
+        "passing": 87,
+        "dribbling": 90,
+        "defending": 62,
+        "physical": 76
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 173221,
+        "name": "A. Candreva",
+        "age": 29,
+        "positions": "RW,CAM",
+        "clubId": 312,
+        "nationId": 75
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50504869&player=173221&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 30,
+        "nation": "Italy",
+        "league": "Italy Serie A",
+        "club": "Inter"
+      },
+      "notes": [
+        "FifaRosters profile age 30 differs from pinned roster age 29; use pinned roster metadata for game clues. Exact card position RW is separate from base roster positions."
+      ]
+    },
+    {
+      "futid": "84085190",
+      "playerId": 199110,
+      "playerName": "Luis Muriel",
+      "overall": 84,
+      "position": "ST",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 92,
+        "shooting": 83,
+        "passing": 77,
+        "dribbling": 89,
+        "defending": 35,
+        "physical": 74
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 199110,
+        "name": "L. Muriel",
+        "age": 25,
+        "positions": "ST",
+        "clubId": 501,
+        "nationId": 30
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84085190&player=199110&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 26,
+        "nation": "Colombia",
+        "league": "Italy Serie A",
+        "club": "Sampdoria"
+      },
+      "notes": [
+        "FifaRosters profile age 26 differs from pinned roster age 25; use pinned roster metadata for game clues."
+      ]
+    },
+    {
+      "futid": "50531483",
+      "playerId": 199835,
+      "playerName": "Emmanuel Emenike",
+      "overall": 84,
+      "position": "ST",
+      "cardLabel": "FUT Birthday",
+      "cardType": "FUT Birthday",
+      "faceStats": {
+        "pace": 91,
+        "shooting": 82,
+        "passing": 70,
+        "dribbling": 80,
+        "defending": 35,
+        "physical": 84
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 199835,
+        "name": "E. Emenike",
+        "age": 29,
+        "positions": "ST,RM",
+        "clubId": 253,
+        "nationId": 109
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50531483&player=199835&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 29,
+        "nation": "Nigeria",
+        "league": "Turkey Süper Lig",
+        "club": "Fenerbahçe"
+      },
+      "notes": [
+        "Source profile age matches pinned roster age 29. Exact item position ST is retained separately from base roster positions."
+      ]
     }
   ],
   "limitations": [
-    "Five of 23 archive items captured; 18 remain unextracted.",
+    "Ten of 23 archive items captured; 13 remain unextracted.",
     "Archive has at least 23 records on one page; GK item Sirigu uses goalkeeper stats and is outside the six-outfield-stat discovery schema.",
     "No independent WeFUT/FUTBIN item-level cross-check has been completed for these five items.",
     "All five records remain discovery-only; no production catalogue promotion."
