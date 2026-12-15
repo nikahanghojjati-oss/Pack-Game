@@ -15,8 +15,8 @@ The canonical normalizer and Node test suite are committed. The full dataset was
 **Status: IN PROGRESS — taxonomy and source register committed; first tranche partially cross-checked.**
 
 - `data/fifa17/fut-card-types.json` defines the FIFA 17 card taxonomy and verification statuses.
-- `data/fifa17/fut-cards.initial.json` contains 18 distinct item records across 12 footballers: 1 TOTY, 11 TOTS, 2 TIF, 2 FIF, 1 SIF, and 1 Premium SBC.
-- Evidence status: 4 cross-checked against exact WeFUT item pages; 14 source-transcribed from FUTBIN and awaiting item-level independent corroboration.
+- `data/fifa17/fut-cards.initial.json` contains 22 distinct item records across 12 footballers: 2 TOTY, 11 TOTS, 2 TIF, 2 FIF, 1 SIF, 1 Premium SBC, 1 Hero, 1 Record Breaker, and 1 MOTM/CMOTM label-disputed item.
+- Evidence status: 7 cross-checked against exact WeFUT item pages and FUTBIN; 15 remain source-transcribed. One Ronaldo 98 ST item has an unresolved MOTM versus CMOTM label difference and is deliberately not marked cross-checked.
 - `docs/STAGE2_FUT_CARD_RESEARCH.md` records source findings, category distinctions, and remaining work.
 - `scripts/audit-fut-card-catalogue.mjs` validates card/player links, exact item IDs, card taxonomy, six face stats, provenance, and evidence status.
 
