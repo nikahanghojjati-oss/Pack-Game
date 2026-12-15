@@ -32,7 +32,7 @@ function parseAttributes(tag) {
   return out;
 }
 function classText(html, className) {
-  const re = new RegExp('<([a-z0-9]+)\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\b'+className+'\\b[^"\\']*["\\'])[^>]*>([\\s\\S]*?)<\\/\\1>',"i");
+  const re = new RegExp("<([a-z0-9]+)\\b(?=[^>]*\\bclass=\"[^\"]*\\b"+className+"\\b[^\"]*\")[^>]*>([\\s\\S]*?)<\\/\\1>","i");
   const m = html.match(re);
   return m ? stripTags(m[2]) : null;
 }
