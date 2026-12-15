@@ -678,3 +678,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Added `scripts/validate-fifa17-discrepancy-review.py` and CI workflow `.github/workflows/validate-fifa17-discrepancy-review.yml`.
 - The validator checks all 47 dual-source-gap FUT items against the successful exact detail archive and verifies retain dispositions (30 live-page confirmed + 17 archive-only); all 13 EA rating differences against exact item OVRs; and all 405 Kagafy unmatched rows against the refined 303-paired / 102-unresolved breakdown.
 - It also ensures every dual-source-gap record remains in the 4,044-item candidate pool. CI result is pending.
+
+
+### 2026-12-15 — Stage 2 continuation: close 47-item FifaRosters evidence gap
+- Revisited the 17 exact detail pages that the interactive browser could not open. The successful exhaustive detail workflow had already captured all **18,780/18,780** unique FifaRosters item detail pages with zero failures; the 17 records are present in that archive.
+- Updated each of the 17 records to distinguish archived exact-detail confirmation from live interactive confirmation. They are not marked as live-opened, but they are no longer incorrectly described as lacking item-detail evidence.
+- The 47 dual-source-gap items now have exact FifaRosters detail evidence: 30 additionally live-confirmed, 17 archive-confirmed only. They remain unmatched by EA exact-ID and Kagafy normalized comparison; this is explicitly distinguished from source absence.
+- Updated docs/STAGE2_SOURCE_RECONCILIATION.md to supersede the stale pre-crawl text. It now records 753/753 list pages, 18,780/18,780 item detail pages, 4,044 eligible item versions, and the current remaining gates.
+- Next major reconciliation task is the **405 Kagafy unmatched rows** (336 one-candidate EA matches, 44 multiple-candidate matches, 25 no-candidate rows), followed by exact campaign/template mapping and resolving the user's latest rating-64 tier correction before Stage 3.
