@@ -43,25 +43,28 @@
       "rows": 23,
       "pagination": "single page",
       "sourceType": "historical campaign archive",
-      "status": "discovery-count-observed"
+      "status": "archive-count-and-list-observed",
+      "notes": "FIFA 17 FUT Birthday archive shows 23 players; visible ratings range 81–90, so the displayed sample is Gold tier only under Pack Game bands. No detail IDs yet captured."
     },
     {
       "key": "tott",
       "name": "Team of the Tournaments",
       "url": "https://www.fifarosters.com/tott?v=17",
       "rows": 45,
-      "pagination": "25 rows per page",
+      "pagination": "25 rows per page; two pages",
       "sourceType": "historical campaign archive",
-      "status": "discovery-count-observed"
+      "status": "archive-count-and-page1-observed",
+      "notes": "FIFA 17 TOTT archive reports 45 players and exposes Group Stage/Knockout Stage filters. Page 1 displays ratings 86–95, with at least one 86 item; detail IDs not yet captured."
     },
     {
       "key": "futties",
       "name": "FUTTIES",
       "url": "https://www.fifarosters.com/futties?v=17",
       "rows": 30,
-      "pagination": "25 rows per page",
+      "pagination": "25 rows per page; two pages",
       "sourceType": "historical campaign archive",
-      "status": "discovery-count-observed"
+      "status": "archive-count-and-page1-page2-observed",
+      "notes": "FIFA 17 FUTTIES archive reports 30 players. Page 2 rows 26–30 show ratings down to 75; the visible sample does not reach Silver tier."
     },
     {
       "key": "wefut-all-types",
@@ -101,6 +104,26 @@
       "sourceType": "historical campaign archive",
       "status": "listing-and-ten-outfield-detail-items-captured",
       "notes": "FIFA 17 TOTY archive displays 11 item links. Ten outfield items have detail summaries: Ronaldo 99 LW (futid 117461313) in fifarosters-discovery-sample.json; Suárez 98 ST and Messi 98 RW in fifarosters-toty-tots-discovery-batch2.json; Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, Dani Alves in fifarosters-toty-discovery-batch2.json. Neuer is GK and uses DIV/HAN/KIC/REF/SPD/POS rather than the outfield six-stat schema. Ronaldo item is now linked to pinned roster 170002. The visible listing count is not independently reconciled to a separate export."
+    },
+    {
+      "key": "imotm",
+      "name": "International Man of the Match",
+      "url": "https://www.fifarosters.com/imotm?v=17",
+      "rows": 58,
+      "pagination": "25 rows per page; three pages; page 3 shows rows 51–58",
+      "sourceType": "historical campaign archive",
+      "status": "archive-count-and-page3-silver-sample-observed",
+      "notes": "FIFA 17 iMOTM archive reports 58 rows. Page 3 displays final rows 51–58; five outfield detail items captured (ratings 73,72,71,71,70) in fifarosters-imotm-page3-discovery.json. Page 2 shows additional 74-rated outfield entries. Counts are source-reported and not reconciled to unique futid values."
+    },
+    {
+      "key": "movember",
+      "name": "Movember",
+      "url": "https://www.fifarosters.com/movember?v=17",
+      "rows": null,
+      "pagination": "archive page has no count exposed in captured text",
+      "sourceType": "historical campaign archive",
+      "status": "campaign-page-and-one-detail-observed",
+      "notes": "FIFA 17 Movember campaign page confirms campaign; one detail page found for André Hahn 80 ST (futid 50543510). Archive count and full list not captured."
     }
   ],
   "categoryFilters": [
