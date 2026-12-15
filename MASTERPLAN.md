@@ -282,3 +282,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Opened FifaRosters TOTS page 3 (`tots.php?pageNum=3&v=17`, rows 51–75). Captured Iago Aspas 92 ST (`151187573`) and David Luiz 92 CB (`117620456`) from linked details; four other attempted links were inaccessible.
 - Combined discovery sample now 32 records / 32 unique futid, 28 detail-page captures and 4 archive-row-only, 23 Gold + 9 Silver, no Bronze. All pass six-stat range and pinned-roster link checks.
 - TOTS pages 1–3 are now directly addressable by the observed `pageNum` pagination pattern. Only selected details are extracted; full archive remains incomplete. Production catalogue remains 22.
+### 2026-12-15 — Stage 2: TOTS pages 4–5 extraction
+- Added four new TOTS detail records from page 4 (Acuña, Al Soma, Salah, Ziyech) and five from page 5 (Quaresma, Eto'o, Mbappé, Talisca, Werner). All exact item IDs and six face stats are in page4/page5 discovery files.
+- TOTS listing pages 4–9 (rows 76–225) were inspected; visible ratings are Gold-range only. Do not infer the entire 401-row archive distribution from this slice.
+- Combined discovery sample now 41 records / 41 unique futid, 37 detail captures + 4 archive-row-only, 32 Gold + 9 Silver, no Bronze. All pass structural stat and roster-link checks. Production catalogue remains 22.
