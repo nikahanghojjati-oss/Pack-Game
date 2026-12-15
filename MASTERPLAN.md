@@ -323,3 +323,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Updated Stage 2 branch normalizer (`js/fifa17PlayerDatabase.js`), audit tier counts (`scripts/audit-fifa17-data.mjs`), boundary tests, Stage 1 audit documents, and all 49 discovery records with derived `packGameTier` values.
 - Recalculated current discovery sample: 6 Bronze, 8 Silver, 35 Gold. The source's original card label/color is retained separately from Pack Game's rating tier.
 - Stage 2 remains open. Node test/audit execution is still pending.
+
+
+### 2026-12-15 — Stage 2 campaign expansion: FUT Birthday and Legends
+- Captured five FUT Birthday outfield details from the 23-row archive: Eto'o, David Villa, Fernando Torres, David Luiz, and Nani. All five link to pinned roster 170002 with six face stats; source profile ages are one year higher than roster ages.
+- Captured one Marco van Basten 91 ST Icon/Legend detail from the 76-row Legends archive. Source ID 192181 is absent from pinned roster 170002, so the record is quarantined pending identity mapping.
+- Current 16-file discovery inventory: 55 unique source item IDs; 43 full detail captures, 7 archive-row-only, 5 title/ID-only; 50 six-stat records, 54 roster-linked, 49 with both stats and roster link, no duplicate IDs.
+- Pack Game tier sample: 6 Bronze, 8 Silver, 41 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
+- Production catalogue remains 22. No discovery-only promotion. Stage 2 remains in progress.
