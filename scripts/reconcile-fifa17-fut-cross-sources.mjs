@@ -61,6 +61,7 @@ const audit={
 };
 await fs.writeFile(OUT+"/fifa17-fut-cross-source-reconciliation.json",JSON.stringify(audit,null,2)+"\n");
 console.log("CROSS-SOURCE RECONCILIATION "+JSON.stringify({
+ completed: true,
  fifaRostersItems:audit.fifaRostersItems,
  pinnedRosterIds:audit.pinnedRosterIds,
  playerIdsMatchedToPinnedRoster:audit.playerIdsMatchedToPinnedRoster,
