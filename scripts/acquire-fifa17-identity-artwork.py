@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Acquire verified FIFA 17 identity badges for every player version in the 75+ pool.
+"""Acquire verified FIFA 17 identity artwork for every club and nationality in the 75+ pool.
 
-Club crests: SoFIFA FIFA 17 team image CDN, keyed by sourceClubId.
-Flags: FlagCDN / Flagpedia public-domain country flag PNGs.
+Club source: JoseArroyave/football-logos SVG collection, with an explicit ID-to-file
+alias table for historic FIFA 17 naming differences. Flags: FlagCDN / Flagpedia.
 """
 from __future__ import annotations
 import json
@@ -10,19 +10,21 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
 from io import BytesIO
+from PIL import Image, ImageDraw, ImageFont
+import cairosvg
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data/fifa17/fifa17-identity-artwork-manifest.json"
+SOURCE_LOGOS = Path("/tmp/football-logos/logos")
 CLUB_DIR = ROOT / "visual-assets/fifa17-identity/clubs"
 NATION_DIR = ROOT / "visual-assets/fifa17-identity/nations"
 ICON_DIR = ROOT / "visual-assets/fifa17-identity/icons"
 REPORT = ROOT / "artifacts/fifa17-identity-acquisition-report.json"
 
-# FIFA 17 database labels that differ from ISO country names.
 SPECIAL_CODES = {
     "Holland": "nl", "Korea Republic": "kr", "Czech Republic": "cz",
     "United States": "us", "Congo DR": "cd", "Iran": "ir", "Turkey": "tr",
@@ -30,7 +32,77 @@ SPECIAL_CODES = {
     "Republic of Ireland": "ie", "England": "gb-eng", "Scotland": "gb-sct",
     "Wales": "gb-wls", "Northern Ireland": "gb-nir", "Ivory Coast": "ci",
     "Côte d'Ivoire": "ci", "Russia": "ru", "Syria": "sy", "Moldova": "md",
-    "Georgia": "ge", "Macedonia": "mk", "Turkey": "tr", "Bosnia and Herzegovina": "ba",
+    "Georgia": "ge", "Macedonia": "mk", "Bosnia and Herzegovina": "ba",
+}
+
+# Explicit historical-name mapping, keyed by FIFA 17 club ID.
+ALIASES = {
+    "18":"logos/england/Tottenham.svg", "219":"logos/france/Marseille.svg",
+    "234":"logos/portugal/Benfica.svg", "450":"logos/spain/Celta.svg",
+    "100769":"logos/russia/Zenit.svg", "100767":"logos/russia/Spartak_Moscow.svg",
+    "481":"logos/spain/Sevilla.svg", "31":"logos/germany/Cologne.svg",
+    "23":"logos/germany/Borussia_Mönchengladbach.svg",
+    "229":"logos/belgium/RSC_Anderlecht.svg", "247":"logos/netherlands/PSV_Eindhoven.svg",
+    "101085":"logos/argentina/Racing_Club.svg", "72":"logos/france/Nice.svg",
+    "59":"logos/france/Bordeaux.svg", "10029":"logos/germany/Hoffenheim.svg",
+    "112828":"logos/usa/New_York_City_Football_Club.svg",
+    "101059":"logos/ukraine/Shakhtar.svg", "110822":"logos/russia/Ufa.svg",
+    "111575":"logos/japan/Urawa_Reds.svg", "900":"logos/switzerland/Young_Boys.svg",
+    "702":"logos/sweden/Norrköping.svg", "110231":"logos/russia/Rostov.svg",
+    "315":"logos/russia/CSKA_Moscow.svg", "467":"logos/spain/Eibar.svg",
+    "1881":"logos/mexico/UNAM_Pumas.svg", "113142":"logos/turkey/Alanyaspor.svg",
+    "1028":"logos/mexico/Club_Atlético_Morelia.svg",
+    "111678":"logos/mexico/Club_Tijuana.svg", "819":"logos/denmark/F.C._Copenhagen.svg",
+    "393":"logos/greece/PAOK.svg", "1879":"logos/mexico/Club_America.svg",
+    "101014":"logos/turkey/Başakşehir.svg", "1906":"logos/netherlands/AZ_Alkmaar.svg",
+    "1853":"logos/spain/Levante.svg", "19":"logos/england/West_Ham.svg",
+    "1808":"logos/england/Brighton.svg", "110569":"logos/france/Dijon_FCO.svg",
+    "479":"logos/spain/Osasuna.svg", "65":"logos/france/Lille.svg",
+    "175":"logos/germany/Wolfsburg.svg", "100888":"logos/spain/Leganés.svg",
+    "896":"logos/switzerland/Basel.svg", "74":"logos/france/Rennes.svg",
+    "1530":"logos/france/Angers.svg", "110150":"logos/mexico/Queretaro_FC.svg",
+    "112885":"logos/usa/Atlanta_United.svg", "452":"logos/spain/Espanyol.svg",
+    "573":"logos/spain/Málaga.svg", "169":"logos/germany/Mainz_05.svg",
+    "101101":"logos/colombia/Atlético_Junior.svg", "110832":"logos/spain/Granada.svg",
+    "1477":"logos/south-korea/Jeonbuk.svg", "191":"logos/austria/Salzburg.svg",
+    "242":"logos/spain/Deportivo_La_Coruña.svg",
+    "210":"logos/france/Stade_Malherbe_Caen.svg", "62":"logos/france/EA_Guingamp.svg",
+    "280":"logos/greece/Olympiacos.svg", "271":"logos/denmark/AGF.svg",
+    "449":"logos/spain/Real_Betis.svg", "710":"logos/sweden/Djurgården.svg",
+    "113173":"logos/sweden/Östersund.svg", "459":"logos/spain/Sporting_Gijón.svg",
+    "322":"logos/switzerland/Grasshoppers.svg", "71":"logos/france/Nantes.svg",
+    "111239":"logos/germany/Ingolstadt.svg", "110781":"logos/mexico/Club_Leon.svg",
+    "217":"logos/france/Lorient_FC.svg", "897":"logos/switzerland/Luzern.svg",
+    "1439":"logos/sweden/Kalmar.svg", "101024":"logos/turkey/Gaziantep.svg",
+    "64":"logos/france/RC_Lens.svg", "110770":"logos/switzerland/Sion.svg",
+    "110827":"logos/spain/Oviedo.svg", "111264":"logos/russia/Ural.svg",
+    "111657":"logos/italy/Frosinone_Calcio.svg", "101033":"logos/turkey/Konyaspor.svg",
+    "1861":"logos/spain/Almería.svg", "1860":"logos/spain/Getafe.svg",
+    "101088":"logos/argentina/Vélez_Sarsfield.svg",
+    "112398":"logos/italy/FC_Pro_Vercelli_1892.svg", "57":"logos/france/Auxerre.svg",
+    "820":"logos/denmark/AaB.svg", "111395":"logos/australia/Brisbane_Roar_FC.svg",
+    "453":"logos/spain/Mallorca.svg", "29":"logos/germany/FC_Kaiserslautern.svg",
+    "100831":"logos/spain/Alcorcón.svg", "110145":"logos/mexico/CD_Veracruz.svg",
+    "696":"logos/usa/Sporting_Kansas_City.svg",
+    "665":"logos/portugal/Vitória_de_Setúbal.svg", "111715":"logos/argentina/Tigre.svg",
+    "110062":"logos/spain/Girona.svg", "111399":"logos/australia/Perth_Glory_FC.svg",
+    "112224":"logos/australia/Melbourne_City_FC.svg", "113160":"logos/japan/Sagan_Tosu.svg",
+    "101146":"logos/japan/Vissel_Kobe.svg", "110930":"logos/south-africa/Orlando_Pirates.svg",
+    "110929":"logos/south-africa/Kaizer_Chiefs.svg",
+    "112122":"logos/turkey/Kardemir_Karabükspor.svg",
+    "898":"logos/switzerland/St._Gallen.svg",
+    "1891":"logos/portugal/Nacional_da_Madeira.svg",
+    "1862":"logos/switzerland/Lausanne-Sport.svg",
+    "1878":"logos/mexico/Cruz_Azul.svg",
+    "111140":"logos/usa/Portland_Timbers.svg",
+}
+
+# These clubs have no suitable file in the primary collection. Use a documented
+# historical or page-image fallback rather than substituting another club.
+FALLBACKS = {
+    "100766": "https://en.wikipedia.org/wiki/FC_Anzhi_Makhachkala",
+    "110109": "https://en.wikipedia.org/wiki/FC_Terek_Grozny",
+    "111139": "https://commons.wikimedia.org/wiki/Special:Redirect/file/MLS_crest_logo_RGB_-_Montreal_Impact_2015.svg",
 }
 
 def slug(value: str) -> str:
@@ -38,101 +110,153 @@ def slug(value: str) -> str:
     value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
+def norm(value: str) -> str:
+    import unicodedata
+    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "", value.lower())
+
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "PackGame-FIFA17-IdentityAssets/1.0 (non-commercial game project)"})
-    with urllib.request.urlopen(req, timeout=10) as response:
-        data = response.read()
-    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise ValueError(f"Response is not PNG: {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": "PackGame-FIFA17-IdentityAssets/1.0 (non-commercial game project; contact: pack-game)"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return response.read()
+
+def save_raster(data: bytes, target: Path) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(BytesIO(data)) as im:
+        im.convert("RGBA").save(target, format="PNG", optimize=True)
+
+def source_index():
+    entries = []
+    for path in SOURCE_LOGOS.rglob("*.svg"):
+        entries.append((path, norm(path.stem)))
+    return entries
+
+def pick_source(club, entries):
+    cid = str(club["id"])
+    alias = ALIASES.get(cid)
+    if alias:
+        candidate = SOURCE_LOGOS.parent / alias
+        if candidate.is_file():
+            return candidate
+    name = club.get("name") or ""
+    target = norm(name)
+    exact = [path for path, key in entries if target and key == target]
+    if len(exact) == 1:
+        return exact[0]
+    if exact:
+        league = club.get("league") or ""
+        country = league.split(" ")[0].lower()
+        preferred = [p for p in exact if country and country in p.parts]
+        if len(preferred) == 1:
+            return preferred[0]
+    return None
+
+def page_image(url: str) -> bytes:
+    # Wikimedia pageimages fallback for defunct clubs not present in the SVG set.
+    title = url.rsplit("/", 1)[-1]
+    api = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
+        "action": "query", "titles": title, "prop": "pageimages",
+        "format": "json", "pithumbsize": "512"
+    })
+    payload = json.loads(fetch(api).decode("utf-8"))
+    page = next(iter(payload["query"]["pages"].values()))
+    thumb = page.get("thumbnail", {}).get("source")
+    if not thumb:
+        raise ValueError("Wikipedia page has no thumbnail")
+    data = fetch(thumb)
     return data
 
-def save_png(data: bytes, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with Image.open(BytesIO(data)) as im:
-        im.convert("RGBA").save(path, format="PNG", optimize=True)
+def convert_svg(source: Path, target: Path) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    cairosvg.svg2png(url=str(source), write_to=str(target), output_width=160)
 
 def create_icon_mark(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     im = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    shield = [(64, 5), (116, 22), (108, 82), (64, 122), (20, 82), (12, 22)]
-    d.polygon(shield, fill=(18, 24, 38, 255), outline=(218, 177, 91, 255), width=5)
-    star = []
+    d.polygon([(64,5),(116,22),(108,82),(64,122),(20,82),(12,22)],
+              fill=(18,24,38,255), outline=(218,177,91,255), width=5)
     import math
+    star=[]
     for i in range(10):
-        radius = 27 if i % 2 == 0 else 12
-        angle = -math.pi / 2 + i * math.pi / 5
-        star.append((64 + radius * math.cos(angle), 47 + radius * math.sin(angle)))
-    d.polygon(star, fill=(238, 205, 126, 255))
-    d.rounded_rectangle((31, 78, 97, 101), radius=5, fill=(238, 205, 126, 255))
+        r=27 if i%2==0 else 12
+        a=-math.pi/2+i*math.pi/5
+        star.append((64+r*math.cos(a),47+r*math.sin(a)))
+    d.polygon(star, fill=(238,205,126,255))
+    d.rounded_rectangle((31,78,97,101), radius=5, fill=(238,205,126,255))
     try:
-        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15)
+        f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",15)
     except OSError:
-        f = ImageFont.load_default()
-    d.text((64, 89), "ICON", anchor="mm", font=f, fill=(18, 24, 38, 255))
-    im.save(path, optimize=True)
+        f=ImageFont.load_default()
+    d.text((64,89),"ICON",anchor="mm",font=f,fill=(18,24,38,255))
+    im.save(path,optimize=True)
 
 def main() -> int:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    results = {"clubDownloaded": [], "clubFailed": [], "flagDownloaded": [], "flagFailed": []}
-    CLUB_DIR.mkdir(parents=True, exist_ok=True)
-    NATION_DIR.mkdir(parents=True, exist_ok=True)
-
+    manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
+    results={"clubDownloaded":[],"clubFailed":[],"flagDownloaded":[],"flagFailed":[]}
+    entries=source_index()
     for club in manifest["clubs"]:
-        cid = club["id"]
-        target = CLUB_DIR / f"{cid}.png"
-        if target.exists() and target.stat().st_size > 100:
-            results["clubDownloaded"].append({"id": cid, "name": club["name"], "cached": True})
+        cid=str(club["id"])
+        target=CLUB_DIR/(cid+".png")
+        if target.exists() and target.stat().st_size>100:
+            results["clubDownloaded"].append({"id":cid,"name":club["name"],"cached":True})
             continue
-        urls = [f"https://cdn.sofifa.net/teams/{cid}/{size}.png" for size in (60, 120, 30)]
-        error = None
-        for url in urls:
-            try:
-                save_png(fetch(url), target)
-                results["clubDownloaded"].append({"id": cid, "name": club["name"], "url": url})
-                break
-            except Exception as exc:
-                error = str(exc)
-        else:
-            results["clubFailed"].append({"id": cid, "name": club["name"], "error": error})
-        time.sleep(0.04)
-
+        source=pick_source(club,entries)
+        try:
+            if source:
+                convert_svg(source,target)
+                results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":str(source.relative_to(SOURCE_LOGOS.parent))})
+            elif cid in FALLBACKS:
+                url=FALLBACKS[cid]
+                if "commons.wikimedia.org/wiki/Special:Redirect/file/" in url:
+                    data=fetch(url)
+                    # SVG response: render through CairoSVG; PNG/JPEG response uses Pillow.
+                    if b"<svg" in data[:2000]:
+                        target.parent.mkdir(parents=True,exist_ok=True)
+                        cairosvg.svg2png(bytestring=data,write_to=str(target),output_width=160)
+                    else:
+                        save_raster(data,target)
+                else:
+                    save_raster(page_image(url),target)
+                results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url})
+            else:
+                raise FileNotFoundError("No verified source SVG or fallback")
+        except Exception as exc:
+            results["clubFailed"].append({"id":cid,"name":club["name"],"error":str(exc)})
     for nation in manifest["nationalities"]:
-        name = nation["name"]
-        code = SPECIAL_CODES.get(name)
+        name=nation["name"]
+        code=SPECIAL_CODES.get(name)
         if not code:
             try:
                 import pycountry
-                match = pycountry.countries.lookup(name)
-                code = match.alpha_2.lower()
+                code=pycountry.countries.lookup(name).alpha_2.lower()
             except Exception:
-                code = None
+                code=None
         if not code:
-            results["flagFailed"].append({"name": name, "error": "No verified ISO/FlagCDN code mapping"})
+            results["flagFailed"].append({"name":name,"error":"No verified ISO code"})
             continue
-        target = NATION_DIR / f"{slug(name)}.png"
-        if target.exists() and target.stat().st_size > 100:
-            results["flagDownloaded"].append({"name": name, "code": code, "cached": True})
-            continue
+        target=NATION_DIR/(slug(name)+".png")
         try:
-            url = f"https://flagcdn.com/w160/{code}.png"
-            save_png(fetch(url), target)
-            results["flagDownloaded"].append({"name": name, "code": code, "url": url})
+            if target.exists() and target.stat().st_size>100:
+                results["flagDownloaded"].append({"name":name,"code":code,"cached":True})
+            else:
+                data=fetch("https://flagcdn.com/w160/"+code+".png")
+                save_raster(data,target)
+                results["flagDownloaded"].append({"name":name,"code":code,"source":"FlagCDN/Flagpedia"})
         except Exception as exc:
-            results["flagFailed"].append({"name": name, "code": code, "error": str(exc)})
-
-    create_icon_mark(ICON_DIR / "icon-legend.png")
-    results["iconMark"] = "visual-assets/fifa17-identity/icons/icon-legend.png"
-    results["expectedClubCount"] = len(manifest["clubs"])
-    results["expectedFlagCount"] = len(manifest["nationalities"])
-    results["complete"] = not results["clubFailed"] and not results["flagFailed"] and len(results["clubDownloaded"]) == len(manifest["clubs"]) and len(results["flagDownloaded"]) == len(manifest["nationalities"])
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Club crests: {len(results['clubDownloaded'])}/{len(manifest['clubs'])}; flags: {len(results['flagDownloaded'])}/{len(manifest['nationalities'])}; complete={results['complete']}")
+            results["flagFailed"].append({"name":name,"code":code,"error":str(exc)})
+    create_icon_mark(ICON_DIR/"icon-legend.png")
+    results["iconMark"]="visual-assets/fifa17-identity/icons/icon-legend.png"
+    results["expectedClubCount"]=len(manifest["clubs"])
+    results["expectedFlagCount"]=len(manifest["nationalities"])
+    results["complete"]=not results["clubFailed"] and not results["flagFailed"] and len(results["clubDownloaded"])==len(manifest["clubs"]) and len(results["flagDownloaded"])==len(manifest["nationalities"])
+    REPORT.parent.mkdir(parents=True,exist_ok=True)
+    REPORT.write_text(json.dumps(results,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Club crests: "+str(len(results["clubDownloaded"]))+"/"+str(len(manifest["clubs"]))+"; flags: "+str(len(results["flagDownloaded"]))+"/"+str(len(manifest["nationalities"]))+"; complete="+str(results["complete"]))
     if not results["complete"]:
         print(REPORT.read_text(encoding="utf-8"))
         return 1
     return 0
 
-if __name__ == "__main__":
+if __name__=="__main__":
     raise SystemExit(main())
