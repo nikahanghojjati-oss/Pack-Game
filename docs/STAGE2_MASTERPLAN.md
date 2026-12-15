@@ -257,3 +257,11 @@ When continuing this project in a new chat:
 - Updated research, coverage, and source inventory documents. Production catalogue remains at 22 items; no discovery-only item has been promoted.
 - Latest changes on this branch are committed. Continue from the next action in canonical `/MASTERPLAN.md` on `main`: investigate the FifaRosters list/detail underlying data endpoint or a reproducible HTTP export; implement checkpointed pagination and reconciliation if feasible.
 - Do not mark Stage 2 complete. The full item archive, complete fields, coverage reconciliation, and artwork provenance remain open.
+
+### 2026-12-15 — Stage 2 continuation: second FifaRosters route
+- Rechecked live repository state and confirmed `stage2/fut-card-catalogue` remains the research branch. Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no new item records were promoted.
+- Found a second FifaRosters route: https://fifarosters.com/fut-search.php?v=17. Public indexing identifies it as “FUT Player Search FIFA 17” and exposes filters for player name, nation, league, club, position, rating, and card color.
+- The same search interface's indexed pages for other game versions show paginated player rows containing overall, position, and all six face stats. The FIFA 17 result body, page count, pagination request parameters, and exact `futid` links were not retrievable in this session. This is a promising route to inspect, not a verified export.
+- Updated the Stage 2 research report, coverage report, and source register. Coverage counts and the production catalogue are unchanged.
+- No extractor or automated tests were added because the actual FIFA 17 request/response shape is still unknown; writing a parser against guessed markup or parameters would be premature.
+- **Next exact action:** inspect `fut-search.php?v=17` in a browser/HTTP session; capture the first page's raw response, pagination controls/requests, and one linked detail row. Compare it against the Ronaldo `futid` sample and the starter catalogue. If repeatable, design a checkpointed, rate-limited exporter that saves immutable raw pages before normalization.
