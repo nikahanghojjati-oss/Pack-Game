@@ -35,7 +35,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact card summary and six face stats from linked detail page. FifaRosters profile age 29 differs from pinned roster age 28; use pinned roster for clue age."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "117620456",
@@ -65,7 +66,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Exact card summary and six face stats from linked detail page. FifaRosters profile age 30 differs from pinned roster age 29; use pinned roster for clue age."
-      ]
+      ],
+      "packGameTier": "Gold"
     }
   ],
   "limitations": [
