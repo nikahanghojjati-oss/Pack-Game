@@ -1,0 +1,34 @@
+name: Build FIFA 17 75-plus draw pool
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build-fifa17-75plus-draw-pool.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build and audit exact-item 75-plus pool
+        run: node scripts/build-fifa17-75plus-draw-pool.mjs
+      - name: Commit audited 75-plus draw pool
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fifa17/fifa17-75plus-draw-pool.json data/fifa17/fifa17-75plus-draw-pool-audit.json
+          git commit -m "Add FIFA 17 75-plus FUT draw pool" || echo "No draw-pool changes to commit"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
