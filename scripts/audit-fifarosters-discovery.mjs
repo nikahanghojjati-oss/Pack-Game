@@ -10,7 +10,7 @@ if (!dataDir || !rosterPath) {
 const roster = JSON.parse(fs.readFileSync(rosterPath, "utf8"));
 const rosterIds = new Set((roster.cols?.id ?? []).map(String));
 const files = fs.readdirSync(dataDir)
-  .filter(name => name.startsWith("fifarosters-") && name.endsWith("-discovery.json"))
+  .filter(name => name.startsWith("fifarosters-") && name.includes("discovery") && name.endsWith(".json"))
   .sort();
 const errors = [];
 const warnings = [];
