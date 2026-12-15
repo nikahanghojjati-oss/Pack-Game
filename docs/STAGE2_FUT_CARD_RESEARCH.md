@@ -1,5 +1,8 @@
 # Stage 2 — FIFA 17 FUT special-card archive research
 
+> **Current Pack Game rating rule (owner-confirmed 2026-12-15): Bronze 45–64, Silver 65–74, Gold 75+. Rating 64 is Bronze. Any earlier dated tier counts or 64-as-Silver notes below are historical snapshots and are superseded by the latest inventory section. Source card colour labels remain separate from Pack Game rating tiers.**
+
+
 **Status: IN PROGRESS — source taxonomy established; 7 of 22 current records are cross-checked against WeFUT and FUTBIN, and 15 remain source-transcribed.**  
 **Branch:** `stage2/fut-card-catalogue`  
 **Research snapshot date:** 2026-12-15
