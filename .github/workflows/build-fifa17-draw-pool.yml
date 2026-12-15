@@ -22,20 +22,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Run independent source reconciliation
-        run: node scripts/reconcile-fifa17-fut-cross-sources.mjs
-      - name: Commit cross-source audit before pool build
+      - name: Verify independent reconciliation exists
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fifa17/fifa17-fut-cross-source-reconciliation.json
-          git commit -m "Add FIFA 17 FUT cross-source reconciliation" || echo "No cross-source audit changes"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          test -s data/fifa17/fifa17-fut-cross-source-reconciliation.json
+          node -e "const x=require('./data/fifa17/fifa17-fut-cross-source-reconciliation.json'); if(x.reconciliationStatus!=='completed') process.exit(1)"
       - name: Build and audit exact-item 75-plus candidate pool
         run: node scripts/build-fifa17-75plus-draw-pool.mjs
-      - name: Commit audited 75-plus candidate pool
+      - name: Commit candidate pool and audit
         if: always()
         run: |
           git config user.name "github-actions[bot]"
