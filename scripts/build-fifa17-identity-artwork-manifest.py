@@ -21,11 +21,13 @@ def main() -> None:
             club_versions[cid][p.get("club") or f"FIFA 17 club {cid}"] += 1
     clubs = []
     for cid, names in sorted(club_versions.items(), key=lambda x: int(x[0])):
-        name = names.most_common(1)[0][0]\n        if cid == "112885" and not name:\n            name = "Atlanta United"
+        name = names.most_common(1)[0][0]
+        if cid == "112885" and not name:
+            name = "Atlanta United"
         clubs.append({
             "id": cid, "name": name, "playerVersions": sum(names.values()),
             "asset": f"visual-assets/fifa17-identity/clubs/{cid}.png",
-            "sourceUrl": f"https://cdn.sofifa.net/teams/{cid}/60.png"
+            "source": "JoseArroyave/football-logos SVG collection; see acquisition report for per-file path"
         })
     nation_versions = Counter(p.get("nation") for p in players if p.get("nation"))
     nations = [
