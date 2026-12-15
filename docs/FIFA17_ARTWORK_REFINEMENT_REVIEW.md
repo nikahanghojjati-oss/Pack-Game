@@ -142,6 +142,6 @@ Nik requested that nationality and club not appear as a text footer. The populat
 
 The populated-preview renderer now resolves the nation to its country flag image and the FIFA 17 club ID to its SoFIFA club crest image. The 22 representative campaign previews must be regenerated and checked for correct assets, scale, alignment and contrast. Icon/Legend items have no domestic club in the source data; their source team ID is retained for the special-item crest slot rather than inventing a club name. If a source image cannot be resolved, fail the preview job rather than silently substitute text or a generic icon.
 
-Asset provenance: flags and club crests are loaded at render time from the SoFIFA image CDN (`cdn.sofifa.net/flags/` and `cdn.sofifa.net/teams/`). They are not embedded in the original-authored blank SVG templates. Their use is limited to preview/QA pending rights review; commercial distribution requires legal review.
+Asset provenance: national flags are loaded at render time from FlagCDN (`flagcdn.com`); FIFA 17 club crests are loaded from the historical SoFIFA FIFA 17 team-image endpoint, with a current SoFIFA CDN fallback. These images are not embedded in the original-authored blank SVG templates. They are not embedded in the original-authored blank SVG templates. Their use is limited to preview/QA pending rights review; commercial distribution requires legal review.
 
 This refinement changes presentation only. It does not alter item identities, source IDs, ratings, card-family mapping or the 75+ draw-pool candidate data.
