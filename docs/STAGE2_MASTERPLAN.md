@@ -265,3 +265,10 @@ When continuing this project in a new chat:
 - Updated the Stage 2 research report, coverage report, and source register. Coverage counts and the production catalogue are unchanged.
 - No extractor or automated tests were added because the actual FIFA 17 request/response shape is still unknown; writing a parser against guessed markup or parameters would be premature.
 - **Next exact action:** inspect `fut-search.php?v=17` in a browser/HTTP session; capture the first page's raw response, pagination controls/requests, and one linked detail row. Compare it against the Ronaldo `futid` sample and the starter catalogue. If repeatable, design a checkpointed, rate-limited exporter that saves immutable raw pages before normalization.
+
+### 2026-12-15 — Stage 2 access check and commit verification
+- The new Stage 2 research checkpoint was committed on `stage2/fut-card-catalogue` as `d3b38bc1502ac36edda498ee3509b3dfef57c76c`; the corresponding canonical `main` masterplan update was committed as `acbd5ecd2ef609e8c0cd1b2a671aeaa4cfed78f6`.
+- Rechecked the source access path. The connected Browser tool could not access the originating browser context in this session, and direct page opening through the public web reader returned an access error for FifaRosters. No page source, XHR request, API endpoint, or raw response was captured.
+- Repository checks: fetched the updated source register and parsed it as JSON during the update; fetched the production catalogue and confirmed it remains the same 22-record file. No Node runtime tests were run.
+- The new FUT Search route remains a lead only. No data rows, campaign counts, or card records are added from it.
+- **Next action:** regain an authorized browser/HTTP capture session and inspect `https://fifarosters.com/fut-search.php?v=17`; capture raw page one and its pagination request before implementing extraction code.
