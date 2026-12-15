@@ -1,0 +1,693 @@
+{
+  "generatedAt": "2026-12-15T21:56:39.278Z",
+  "fifaRostersItems": 18780,
+  "fifaRostersDistinctPlayers": 14640,
+  "pinnedRosterCount": 17597,
+  "pinnedRosterIds": 17597,
+  "playerIdsMatchedToPinnedRoster": 14485,
+  "playerIdsMissingFromPinnedRoster": 155,
+  "missingPlayerIds": [
+    "190043",
+    "168473",
+    "166906",
+    "1109",
+    "192181",
+    "191189",
+    "226764",
+    "214100",
+    "191695",
+    "190053",
+    "13038",
+    "10264",
+    "5589",
+    "4833",
+    "4000",
+    "1088",
+    "1075",
+    "222481",
+    "222000",
+    "214267",
+    "190044",
+    "166124",
+    "164000",
+    "161840",
+    "51539",
+    "6235",
+    "1183",
+    "1116",
+    "246",
+    "241",
+    "51",
+    "222257",
+    "214649",
+    "214098",
+    "13128",
+    "7518",
+    "7289",
+    "5681",
+    "5680",
+    "5673",
+    "5419",
+    "1605",
+    "1419",
+    "1041",
+    "1040",
+    "1025",
+    "805",
+    "240",
+    "1",
+    "215732",
+    "214101",
+    "166120",
+    "156353",
+    "117106",
+    "195",
+    "244",
+    "388",
+    "393",
+    "1845",
+    "5467",
+    "6975",
+    "7743",
+    "46747",
+    "177845",
+    "215558",
+    "222680",
+    "230666",
+    "208008",
+    "213051",
+    "204956",
+    "189729",
+    "231560",
+    "220180",
+    "221553",
+    "212310",
+    "193414",
+    "220177",
+    "198962",
+    "156542",
+    "178194",
+    "170936",
+    "198266",
+    "202959",
+    "218895",
+    "220185",
+    "197775",
+    "231132",
+    "212139",
+    "201897",
+    "223569",
+    "227514",
+    "167691",
+    "188376",
+    "189658",
+    "194324",
+    "199966",
+    "201522",
+    "227918",
+    "177874",
+    "224565",
+    "233192",
+    "224753",
+    "226256",
+    "210206",
+    "211144",
+    "212347",
+    "213170",
+    "223895",
+    "216398",
+    "191900",
+    "234351",
+    "222800",
+    "228636",
+    "234191",
+    "206138",
+    "221951",
+    "210196",
+    "214088",
+    "223001",
+    "213688",
+    "228067",
+    "230861",
+    "233578",
+    "234941",
+    "215974",
+    "224257",
+    "231379",
+    "232387",
+    "233080",
+    "234098",
+    "226735",
+    "201242",
+    "222650",
+    "224723",
+    "234940",
+    "235722",
+    "220554",
+    "221545",
+    "220902",
+    "220956",
+    "225986",
+    "226048",
+    "228246",
+    "229921",
+    "231553",
+    "224366",
+    "224818",
+    "233629",
+    "220187",
+    "229385",
+    "234130",
+    "231153",
+    "235329",
+    "234497",
+    "235535"
+  ],
+  "eligible75PlusItems": 4044,
+  "eligible75PlusDistinctPlayers": 2230,
+  "eligible75PlusPlayerIdsMissingFromPinnedRoster": 69,
+  "eligibleMissingPlayerIds": [
+    "190043",
+    "168473",
+    "166906",
+    "1109",
+    "192181",
+    "191189",
+    "226764",
+    "214100",
+    "191695",
+    "190053",
+    "13038",
+    "10264",
+    "5589",
+    "4833",
+    "4000",
+    "1088",
+    "1075",
+    "222481",
+    "222000",
+    "214267",
+    "190044",
+    "166124",
+    "164000",
+    "161840",
+    "51539",
+    "6235",
+    "1183",
+    "1116",
+    "246",
+    "241",
+    "51",
+    "222257",
+    "214649",
+    "214098",
+    "13128",
+    "7518",
+    "7289",
+    "5681",
+    "5680",
+    "5673",
+    "5419",
+    "1605",
+    "1419",
+    "1041",
+    "1040",
+    "1025",
+    "805",
+    "240",
+    "1",
+    "215732",
+    "214101",
+    "166120",
+    "156353",
+    "117106",
+    "195",
+    "244",
+    "388",
+    "393",
+    "1845",
+    "5467",
+    "6975",
+    "7743",
+    "46747",
+    "177845",
+    "215558",
+    "222680",
+    "230666",
+    "208008",
+    "213051"
+  ],
+  "eaIndexStatus": "available",
+  "eaIndexFetchError": null,
+  "eaIndexPlayers": 20269,
+  "eaIndexLegends": 76,
+  "eaIndexTotalItems": 20345,
+  "exactSourceItemIdMatchesToEA": 17999,
+  "exactSourceItemIdNotFoundInEA": 781,
+  "eaItemIdMissingSamples": [
+    {
+      "sourceItemId": "201524811",
+      "playerId": "198219",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Insigne"
+    },
+    {
+      "sourceItemId": "184750775",
+      "playerId": "201399",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Icardi"
+    },
+    {
+      "sourceItemId": "184721253",
+      "playerId": "171877",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Hamšik"
+    },
+    {
+      "sourceItemId": "167950678",
+      "playerId": "178518",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Nainggolan"
+    },
+    {
+      "sourceItemId": "100863685",
+      "playerId": "200389",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Oblak"
+    },
+    {
+      "sourceItemId": "100845817",
+      "playerId": "182521",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Kroos"
+    },
+    {
+      "sourceItemId": "184748932",
+      "playerId": "199556",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Verratti"
+    },
+    {
+      "sourceItemId": "151173547",
+      "playerId": "178603",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Hummels"
+    },
+    {
+      "sourceItemId": "84008019",
+      "playerId": "121939",
+      "overall": 94,
+      "sourceColor": "tots_gold",
+      "name": "Lahm"
+    },
+    {
+      "sourceItemId": "201347393",
+      "playerId": "20801",
+      "overall": 99,
+      "sourceColor": "tots_gold",
+      "name": "Cristiano Ronaldo"
+    },
+    {
+      "sourceItemId": "151152967",
+      "playerId": "158023",
+      "overall": 99,
+      "sourceColor": "tots_gold",
+      "name": "Messi"
+    },
+    {
+      "sourceItemId": "285380336",
+      "playerId": "167664",
+      "overall": 98,
+      "sourceColor": "tots_gold",
+      "name": "Higuaín"
+    },
+    {
+      "sourceItemId": "184740247",
+      "playerId": "190871",
+      "overall": 98,
+      "sourceColor": "tots_gold",
+      "name": "Neymar"
+    },
+    {
+      "sourceItemId": "218292353",
+      "playerId": "188545",
+      "overall": 98,
+      "sourceColor": "tots_gold",
+      "name": "Lewandowski"
+    },
+    {
+      "sourceItemId": "218261831",
+      "playerId": "158023",
+      "overall": 97,
+      "sourceColor": "totw_gold",
+      "name": "Messi"
+    },
+    {
+      "sourceItemId": "251849111",
+      "playerId": "190871",
+      "overall": 97,
+      "sourceColor": "totw_gold",
+      "name": "Neymar"
+    },
+    {
+      "sourceItemId": "151171524",
+      "playerId": "176580",
+      "overall": 97,
+      "sourceColor": "tots_gold",
+      "name": "Suárez"
+    },
+    {
+      "sourceItemId": "67276359",
+      "playerId": "167495",
+      "overall": 97,
+      "sourceColor": "tots_gold",
+      "name": "Neuer"
+    },
+    {
+      "sourceItemId": "151185815",
+      "playerId": "190871",
+      "overall": 97,
+      "sourceColor": "totw_gold",
+      "name": "Neymar"
+    },
+    {
+      "sourceItemId": "251846785",
+      "playerId": "188545",
+      "overall": 96,
+      "sourceColor": "totw_gold",
+      "name": "Lewandowski"
+    },
+    {
+      "sourceItemId": "67110102",
+      "playerId": "1238",
+      "overall": 96,
+      "sourceColor": "sbc_premium",
+      "name": "Totti"
+    },
+    {
+      "sourceItemId": "100802252",
+      "playerId": "138956",
+      "overall": 96,
+      "sourceColor": "tots_gold",
+      "name": "Chiellini"
+    },
+    {
+      "sourceItemId": "251856021",
+      "playerId": "197781",
+      "overall": 96,
+      "sourceColor": "tots_gold",
+      "name": "Isco"
+    },
+    {
+      "sourceItemId": "134400221",
+      "playerId": "182493",
+      "overall": 96,
+      "sourceColor": "tots_gold",
+      "name": "Godín"
+    },
+    {
+      "sourceItemId": "235092134",
+      "playerId": "211110",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Dybala"
+    },
+    {
+      "sourceItemId": "218279751",
+      "playerId": "175943",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Mertens"
+    },
+    {
+      "sourceItemId": "83887259",
+      "playerId": "1179",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Buffon"
+    },
+    {
+      "sourceItemId": "151150806",
+      "playerId": "155862",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Sergio Ramos"
+    },
+    {
+      "sourceItemId": "117635277",
+      "playerId": "194765",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Griezmann"
+    },
+    {
+      "sourceItemId": "251838053",
+      "playerId": "179813",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Cavani"
+    },
+    {
+      "sourceItemId": "184742677",
+      "playerId": "193301",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Lacazette"
+    },
+    {
+      "sourceItemId": "84050320",
+      "playerId": "164240",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Thiago Silva"
+    },
+    {
+      "sourceItemId": "184738885",
+      "playerId": "189509",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Thiago"
+    },
+    {
+      "sourceItemId": "184737943",
+      "playerId": "188567",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Aubameyang"
+    },
+    {
+      "sourceItemId": "167781174",
+      "playerId": "9014",
+      "overall": 95,
+      "sourceColor": "tots_gold",
+      "name": "Robben"
+    },
+    {
+      "sourceItemId": "218296793",
+      "playerId": "192985",
+      "overall": 93,
+      "sourceColor": "totw_gold",
+      "name": "De Bruyne"
+    },
+    {
+      "sourceItemId": "134370807",
+      "playerId": "153079",
+      "overall": 93,
+      "sourceColor": "totw_gold",
+      "name": "Agüero"
+    },
+    {
+      "sourceItemId": "201522456",
+      "playerId": "195864",
+      "overall": 93,
+      "sourceColor": "totw_gold",
+      "name": "Pogba"
+    },
+    {
+      "sourceItemId": "201518979",
+      "playerId": "192387",
+      "overall": 93,
+      "sourceColor": "tots_gold",
+      "name": "Immobile"
+    },
+    {
+      "sourceItemId": "184750400",
+      "playerId": "201024",
+      "overall": 93,
+      "sourceColor": "tots_gold",
+      "name": "Koulibaly"
+    },
+    {
+      "sourceItemId": "167953090",
+      "playerId": "180930",
+      "overall": 93,
+      "sourceColor": "tots_gold",
+      "name": "Džeko"
+    },
+    {
+      "sourceItemId": "167980578",
+      "playerId": "208418",
+      "overall": 93,
+      "sourceColor": "tots_gold",
+      "name": "Carrasco"
+    },
+    {
+      "sourceItemId": "167972305",
+      "playerId": "200145",
+      "overall": 93,
+      "sourceColor": "tots_gold",
+      "name": "Casemiro"
+    },
+    {
+      "sourceItemId": "134381897",
+      "playerId": "164169",
+      "overall": 93,
+      "sourceColor": "tots_gold",
+      "name": "Filipe Luís"
+    },
+    {
+      "sourceItemId": "201531562",
+      "playerId": "204970",
+      "overall": 93,
+      "sourceColor": "tots_gold",
+      "name": "Thauvin"
+    },
+    {
+      "sourceItemId": "184726145",
+      "playerId": "176769",
+      "overall": 93,
+      "sourceColor": "tots_gold",
+      "name": "Jonas"
+    },
+    {
+      "sourceItemId": "167915236",
+      "playerId": "143076",
+      "overall": 92,
+      "sourceColor": "tots_gold",
+      "name": "Gómez"
+    },
+    {
+      "sourceItemId": "100854339",
+      "playerId": "191043",
+      "overall": 92,
+      "sourceColor": "tots_gold",
+      "name": "Alex Sandro"
+    },
+    {
+      "sourceItemId": "151187573",
+      "playerId": "192629",
+      "overall": 92,
+      "sourceColor": "tots_gold",
+      "name": "Iago Aspas"
+    },
+    {
+      "sourceItemId": "100839972",
+      "playerId": "176676",
+      "overall": 92,
+      "sourceColor": "tots_gold",
+      "name": "Marcelo"
+    }
+  ],
+  "eaRatingConflicts": 13,
+  "eaRatingConflictSamples": [
+    {
+      "sourceItemId": "84053744",
+      "playerId": "167664",
+      "fifaRostersOverall": 98,
+      "eaOverall": 90,
+      "name": "Higuaín"
+    },
+    {
+      "sourceItemId": "50527512",
+      "playerId": "195864",
+      "fifaRostersOverall": 92,
+      "eaOverall": 90,
+      "name": "Pogba"
+    },
+    {
+      "sourceItemId": "50510251",
+      "playerId": "178603",
+      "fifaRostersOverall": 89,
+      "eaOverall": 88,
+      "name": "Hummels"
+    },
+    {
+      "sourceItemId": "117621442",
+      "playerId": "180930",
+      "fifaRostersOverall": 87,
+      "eaOverall": 86,
+      "name": "Džeko"
+    },
+    {
+      "sourceItemId": "100865852",
+      "playerId": "202556",
+      "fifaRostersOverall": 86,
+      "eaOverall": 80,
+      "name": "Depay"
+    },
+    {
+      "sourceItemId": "50523875",
+      "playerId": "192227",
+      "fifaRostersOverall": 85,
+      "eaOverall": 83,
+      "name": "Mustafi"
+    },
+    {
+      "sourceItemId": "50532801",
+      "playerId": "201153",
+      "fifaRostersOverall": 84,
+      "eaOverall": 82,
+      "name": "Morata"
+    },
+    {
+      "sourceItemId": "50537248",
+      "playerId": "205600",
+      "fifaRostersOverall": 84,
+      "eaOverall": 82,
+      "name": "Umtiti"
+    },
+    {
+      "sourceItemId": "67290684",
+      "playerId": "181820",
+      "fifaRostersOverall": 84,
+      "eaOverall": 81,
+      "name": "Jovetić"
+    },
+    {
+      "sourceItemId": "67307547",
+      "playerId": "198683",
+      "fifaRostersOverall": 84,
+      "eaOverall": 81,
+      "name": "Gabbiadini"
+    },
+    {
+      "sourceItemId": "67339530",
+      "playerId": "230666",
+      "fifaRostersOverall": 82,
+      "eaOverall": 78,
+      "name": "Gabriel Jesus"
+    },
+    {
+      "sourceItemId": "67295054",
+      "playerId": "186190",
+      "fifaRostersOverall": 81,
+      "eaOverall": 75,
+      "name": "van Aanholt"
+    },
+    {
+      "sourceItemId": "84108437",
+      "playerId": "222357",
+      "fifaRostersOverall": 76,
+      "eaOverall": 81,
+      "name": "Embolo"
+    }
+  ]
+}
