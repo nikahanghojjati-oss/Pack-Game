@@ -289,3 +289,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 ### 2026-12-15 — Stage 2 handoff correction
 - Corrected TOTS pagination metadata: 401 rows at 25/page imply 17 pages if stable; pages 1–9 have been directly inspected, but exact last page remains to be confirmed. Removed stale six-page note.
 - Combined discovery sample remains 41 unique item IDs (32 detail captures? Current exact split: 37 detail-page captures + 4 archive-row-only). Structural checks passed; Node audit and CI tests were not run because local repository clone could not resolve github.com.
+
+### 2026-12-15 — Stage 2 continuation: TOTS page 6 and inventory reconciliation
+- Continued TOTS extraction on `stage2/fut-card-catalogue`. Inspected page 5 (rows 101–125), page 6 (126–150), and page 8 (176–200); page 7 was inaccessible in this pass. Captured three page-6 detail items: Hirving Lozano 88 LW (`84108072`), Youri Tielemans 88 CM (`84102473`), and Bruno Soriano 89 CM (`67292984`). New file: `data/fifa17/fifarosters-tots-page6-discovery.json`.
+- All three player IDs resolve to pinned roster 170002. FifaRosters profile ages are each one year higher than pinned roster ages; use pinned roster ages for clue generation. Exact card positions remain distinct from base roster positions.
+- Rechecked all 11 discovery JSON files against the pinned roster. Current inventory is 44 unique source `futid` values: 35 full detail captures with six face stats, 4 archive-row-only records with six stats, and 5 title/item-ID-only captures without full stats. 39 have six valid integer 0–99 face stats; 37 player IDs resolve; 37 have both valid stats and a resolved roster link. Seven remain without resolved player IDs. This corrects earlier shorthand that treated all 44 as fully validated.
+- Sample campaign counts: TOTY 3, TOTS 22, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Tier counts: 35 Gold, 9 Silver, no Bronze. The Regular item is not a special-card candidate. Counts are sample-only.
+- Stage 2 production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery promotion. No Node audit/CI run.
+- Stage 2 branch documentation updated: `docs/STAGE2_COVERAGE_REPORT.md`, `docs/STAGE2_FUT_CARD_RESEARCH.md`, `docs/STAGE2_MASTERPLAN.md`, and `data/fifa17/fut-archive-sources.json`.
+- Next exact action: resolve/quarantine seven unlinked source rows, continue TOTS pages 7 and 9–17, and independently cross-check detail records before any promotion.
