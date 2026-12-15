@@ -305,3 +305,13 @@ Added `data/fifa17/card-artwork-manifest.json`. The current repository contains 
 Updated `data/fifa17/fut-card-types.json` to add explicit Confederation MOTM and Squad Builder Reward families, FUT Champions tier labels, and source-label alias guidance. Updated the main catalogue document to link the new matrix and artwork manifest.
 
 **Artwork status remains open:** no clean original EA card-front template files have yet been authenticated or added by this change. The FIFA 17 card-style selector is a reliable style checklist, not proof of source-image ownership or redistribution rights. Existing JPGs must be visually inspected before assigning them to any campaign.
+
+## Mixed archive extraction pipeline checkpoint (2026-12-15)
+
+The FIFA 17 FifaRosters FUT Search selector has been transcribed into the extraction queue. It explicitly distinguishes all six normal designs and the major special card filters, including Green Team, Icon/Legend, MOTM, Hero, TOTY, Record Breaker, iMOTM, FUTTIES and Winner, FUT Champions tiers, Confederation MOTM, Squad Builder Reward/Premium, Journey Reward, OTW, Movember, Ultimate Scream, TOTT, Award Winner and FUT Birthday. Concept Card is excluded as unreleased.
+
+The general list reports 18,805 rows, 25 per page. Approximately 753 pages is arithmetic only, not a completed extraction. Queue file: `data/fifa17/fut-archive-extraction-queue.json`.
+
+The card schema now separates source `futid` (`sourceItemId`) from roster `playerId` and has separate goalkeeper attribute support. A discovery index builder was added; it merges same-source-ID sightings, preserves provenance, computes Pack Game tier, and reports metadata conflicts. No discovery records were promoted to production.
+
+The source selector and row count were independently observed at https://fifarosters.com/fut-search.php?v=17 and https://www.fifarosters.com/futplayerslist?v=17. Remaining work is still substantial: page/filter extraction, source-ID reconciliation, item-detail capture, independent validation, and original/recreated artwork acquisition.
