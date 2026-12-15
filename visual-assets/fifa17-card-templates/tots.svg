@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
+<title id="title">Pack Game Team of the Season — FIFA 17-inspired clean card face</title>
+<desc id="desc">A classic FIFA-style blue-and-gold special-card silhouette with a brighter layered blue field, fine diagonal scoring lines and sweeping inset bands, distinct from TOTY. Player-free original artwork; no player data or EA marks.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07316d"/><stop offset=".42" stop-color="#1674bd"/><stop offset="1" stop-color="#082957"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2c7"/><stop offset=".48" stop-color="#c7a35d"/><stop offset="1" stop-color="#fff0bf"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d4"/><stop offset=".5" stop-color="#b38b4c"/><stop offset="1" stop-color="#f7e6b6"/></linearGradient>
+ <clipPath id="card"><path d="M82 18H518Q536 18 546 38L578 102V700Q578 728 558 747L300 822L42 747Q22 728 22 700V102L54 38Q64 18 82 18Z"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+ <rect width="600" height="840" fill="url(#bg)"/>
+ 
+ <path d="M-40 210Q120 85 300 185T640 170V300Q460 390 300 290T-40 345Z" fill="#9bd9ff" opacity=".16"/>
+ <path d="M-40 570Q120 445 300 545T640 530V660Q460 750 300 650T-40 705Z" fill="#d8edff" opacity=".13"/>
+ <g fill="none" stroke="#b9e2ff" stroke-opacity=".42">
+  <path d="M65 145Q300 300 535 145M65 695Q300 540 535 695" stroke-width="3"/>
+  <path d="M85 205Q300 345 515 205M85 635Q300 495 515 635" stroke-width="1.5"/>
+  <path d="M115 110Q300 235 485 110M115 730Q300 605 485 730" stroke-width="1.5"/>
+ </g>
+ <g stroke="url(#metal)" stroke-opacity=".72" fill="none">
+  <path d="M70 270Q300 410 530 270M70 570Q300 430 530 570" stroke-width="7"/>
+  <path d="M100 315Q300 430 500 315V525Q300 640 100 525Z" stroke-width="3"/>
+ </g>
+ <g stroke="#d9efff" stroke-opacity=".18" stroke-width="1">
+  <path d="M92 105L508 735"/><path d="M118 105L482 735"/><path d="M144 105L456 735"/><path d="M170 105L430 735"/><path d="M196 105L404 735"/><path d="M222 105L378 735"/><path d="M248 105L352 735"/><path d="M274 105L326 735"/><path d="M300 105L300 735"/><path d="M326 105L274 735"/><path d="M352 105L248 735"/><path d="M378 105L222 735"/><path d="M404 105L196 735"/><path d="M430 105L170 735"/><path d="M456 105L144 735"/><path d="M482 105L118 735"/>
+ </g>
+
+ <path d="M82 28H518Q528 28 536 45L566 108V696Q566 720 548 736L300 808L52 736Q34 720 34 696V108L64 45Q72 28 82 28Z" fill="none" stroke="url(#edge)" stroke-width="8"/>
+ <path d="M88 43H512Q520 43 526 56L550 112V690Q550 710 535 722L300 790L65 722Q50 710 50 690V112L74 56Q80 43 88 43Z" fill="none" stroke="#f7e9c8" stroke-opacity=".58" stroke-width="2"/>
+</g>
+</svg>
