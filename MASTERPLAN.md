@@ -160,7 +160,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 
 - Repository: `nikahanghojjati-oss/Pack-Game`; default branch: `main`.
 - Stage 1/Stage 2 work is now present on `main`. The previous statement that main was README-only is obsolete.
-- Current main HEAD at this checkpoint: `3b6d805512f74677d7fa0131f166aa3d196b063c` — records the latest passing Stage 2 gates. Do not modify the separate Career Mode Showdown repository.
+- Current main HEAD at this checkpoint: `d37c5575d9ddb1bdc8070d67c8e50b58be2603fc` — updates the reconciliation report after the populated-card preview pass. Do not modify the separate Career Mode Showdown repository.
 - Full FIFA 17 FUT list extraction is complete: 753/753 pages, 18,805 listing rows, 18,780 unique item IDs, and 25 repeated list appearances reconciled to unique detail records.
 - Full exact-item detail extraction is complete: 18,780/18,780 item detail pages succeeded, zero failures, and zero missing campaign labels.
 - Canonical catalogue: `data/fifa17/fifa17-fut-items-reconciled.json` (18,780 distinct item versions).
@@ -766,3 +766,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Updated the artwork review document and template manifest with render evidence. The review explicitly says these are original Pack Game interpretations, not exact EA reproductions.
 - **Stage 2 status remains data-complete / visual-acceptance-pending.** Nik's review and approval are still required; Confederation MOTM and Squad Builder Premium retain provisional historical-reference notes, and Award Winner/POTY remains a provisional visual alias.
 - No Stage 3 game UI work was started in this pass.
+
+
+### 2026-12-15 — Stage 2 checkpoint: final documentation and CI refresh
+- Main HEAD verified as `d37c5575d9ddb1bdc8070d67c8e50b58be2603fc`; all Stage 2 files and documentation are committed on `main`.
+- Updated `docs/STAGE2_SOURCE_RECONCILIATION.md` and `docs/FIFA17_ARTWORK_REFINEMENT_REVIEW.md` to reflect the completed extraction, candidate pool, full-size rendering and populated campaign samples.
+- Latest campaign mapping validation passed in [run 49666395962](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666395962); latest artwork structural validation passed in [run 49666396056](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396056). The populated preview workflow passed in [run 49666219282](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666219282).
+- The 4,044-item Gold candidate pool and 18,780-item catalogue remain unchanged by artwork/preview tooling. All candidate source IDs and player-version multiplicity are preserved.
+- Stage 2 remains **data-complete / visual-acceptance-pending**. Final closure requires owner review of the preview sheets and resolution or explicit acceptance of provisional family aliases. Do not start Stage 3 before this acceptance gate.
