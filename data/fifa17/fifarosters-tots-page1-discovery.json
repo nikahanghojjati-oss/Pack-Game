@@ -42,7 +42,8 @@
         "Nation, league, and club align with the pinned roster's player identity."
       ],
       "sourceUrl": "https://www.fifarosters.com/players?futid=151152967&player=158023&v=17",
-      "captureStatus": "detail-page-fields-captured"
+      "captureStatus": "detail-page-fields-captured",
+      "packGameTier": "Gold"
     }
   ],
   "limitations": [
