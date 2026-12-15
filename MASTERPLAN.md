@@ -391,3 +391,18 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Structural scope: 25 SVG files revised (2 base Gold + 23 current special-category templates). No player data, portrait, rating, name, position, nation, club, crest or stats are baked in. No EA card art, logos or exact proprietary textures were copied.
 - Validation limitation: GitHub source files and manifest were updated, but browser rendering/card-size inspection has not yet been run. Do not call this final or approved. Next action is to render the full contact sheet, inspect proportions/texture density and correct any SVG rendering defects before Nik reviews it.
 - Design review doc: https://github.com/nikahanghojjati-oss/Pack-Game/blob/main/docs/FIFA17_CARD_TEMPLATE_DESIGN_REVIEW.md
+
+
+### 2026-12-15 — Stage 2: candidate archive acquired and reconciliation tooling added
+- Preserved `kafagy/fifa-FUT-Data`'s historical `FIFA17.csv` in `data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv` and its MIT licence. Upstream blob SHA: `711272d86ab5d5e69de1f0185722e2a2a7642c90`.
+- Parsed the upstream CSV directly: 18,326 rows; 4,001 rows rated 75+; 14,325 below 75; 18,325 distinct composite rows across player name, club, position, overall and six stats, with one repeated composite row preserved.
+- Compared the CSV against the 22-record Stage 2 starter catalogue. 21 of 22 records matched on exact player name, overall, position and all six face stats. Manuel Neuer 97 GK was the unmatched record. This is corroboration only; the CSV has no FUT item IDs, exact campaign labels or pinned roster IDs and is not promoted to production.
+- Confirmed a separate SoFIFA-style FIFA17 CSV contains 17,560 roster rows, not an exact item-version archive; it is not used as the draw source.
+- Added `docs/STAGE2_SOURCE_RECONCILIATION.md` with source sizes, limitations, match results, and next extraction gates.
+- Added `scripts/import-fifa17-fut-candidates.mjs` to import the historical CSV while preserving source row numbers and explicitly leaving `sourceItemId` and `playerId` unresolved. Added tests for parsing, duplicate preservation and Pack Game tier boundaries.
+- Added `scripts/build-fifa17-draw-pool.mjs`. It includes all exact FIFA 17 items rated 75+, including normal and special items; keeps same-player versions separate; requires a real source item ID; and fails on duplicate source item IDs. It is intentionally not run against the incomplete starter tranche.
+- Added a FifaRosters source-probe script and GitHub Actions workflow to capture list pages 1, 2, 17, the estimated final page and one known detail page. The workflow has not yet returned a run, so no probe output or test execution is claimed.
+- The current runtime cannot reach FifaRosters directly and the connected browser context is unavailable. No full 18,805-row extraction has been completed. No production catalogue records or draw-pool entries were fabricated.
+- **Locked draw rule reaffirmed:** every distinct released FIFA 17 FUT item with its own overall rating >=75 is eligible, normal/base and special alike. No player-ID deduplication. 64 remains Bronze; 65–74 Silver; 75+ Gold.
+- Latest main commits for this work include source archive `863f6a71d702e88484d4f233a12c8886eabf19bc`, draw-pool builder `7183534f5f8a530003d904a57d27cc4165543e0b`, and reconciliation report `7edbd12556be5a7dbbc4695cfe8287f35bd7a122`.
+- **Next action:** obtain a working HTTP/browser execution route for the FifaRosters archive; validate pagination and detail-page parsing from raw HTML, then build the checkpointed full crawler. Do not publish the 4,001 candidate count as the final 75+ draw count.
