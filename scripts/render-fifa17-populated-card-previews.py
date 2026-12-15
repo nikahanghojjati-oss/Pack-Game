@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "fifa17"
 TEMPLATE_DIR = ROOT / "visual-assets" / "fifa17-card-templates"
 OUT = ROOT / "artifacts" / "fifa17-card-previews"
+IDENTITY_DIR = ROOT / "artifacts" / "fifa17-identity-assets"
 POOL = DATA / "fifa17-75plus-draw-pool-candidate.json"
 CAMPAIGN_MAP = DATA / "fifa17-75plus-campaign-template-map.json"
 W, H = 600, 840
@@ -114,15 +115,35 @@ def fetch_icon(urls, label: str) -> Image.Image:
     raise RuntimeError(f"Could not load authentic {label} asset. Tried: " + " | ".join(errors))
 
 
-def draw_contained_icon(draw, image: Image.Image, bounds, outline=(255, 255, 255, 220)):
+def draw_contained_icon(draw, image: Image.Image, bounds):
+    """Fit an identity image and choose a backing that preserves logo contrast."""
     x1, y1, x2, y2 = bounds
     max_w, max_h = x2 - x1, y2 - y1
-    image.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-    x = x1 + (max_w - image.width) // 2
-    y = y1 + (max_h - image.height) // 2
-    draw.rounded_rectangle((x - 1, y - 1, x + image.width + 1, y + image.height + 1),
-                           radius=2, fill=(8, 13, 24, 105), outline=outline, width=1)
-    return x, y
+    icon = image.copy()
+    icon.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+    visible = [pixel for pixel in icon.getdata() if pixel[3] > 40]
+    brightness = [0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b, a in visible]
+    mean_brightness = sum(brightness) / max(1, len(brightness))
+    dark_share = sum(value < 88 for value in brightness) / max(1, len(brightness))
+    dark_logo = mean_brightness < 118 or dark_share > 0.58
+    x = x1 + (max_w - icon.width) // 2
+    y = y1 + (max_h - icon.height) // 2
+    if dark_logo:
+        # Dark crests such as Juventus need a white field.
+        backing, edge = (255, 255, 255, 255), (225, 225, 225, 255)
+    else:
+        backing, edge = (247, 248, 250, 245), (255, 255, 255, 230)
+    draw.rounded_rectangle((x - 3, y - 3, x + icon.width + 3, y + icon.height + 3),
+                           radius=4, fill=backing, outline=edge, width=1)
+    return icon, (x, y)
+
+
+def load_identity_asset(kind: str, key: str) -> Image.Image:
+    path = IDENTITY_DIR / kind / f"{key}.png"
+    if not path.is_file():
+        raise RuntimeError(f"Missing verified {kind} identity asset: {path}")
+    with Image.open(path) as source:
+        return source.convert("RGBA")
 
 
 def main() -> int:
@@ -207,19 +228,13 @@ def main() -> int:
 
         # FIFA 17 identity rail: national flag below position, club crest below flag.
         flag_code = nation_alpha2(item["nation"])
-        flag = fetch_icon(f"https://flagcdn.com/w40/{flag_code}.png",
-                          f"{item['nation']} national flag")
-        flag_xy = draw_contained_icon(draw, flag, (94, 218, 130, 242))
-        card.alpha_composite(flag, flag_xy)
-        # FIFA 17 Icons/Legends have no domestic club. Keep the crest slot empty
-        # rather than inventing a club or substituting an unrelated badge.
-        if item.get("club") and str(item.get("sourceClubId")) != "112658":
-            crest = fetch_icon([
-                f"https://cdn.sofifa.org/24/17/teams/{item['sourceClubId']}.png",
-                f"https://cdn.sofifa.net/teams/{item['sourceClubId']}/60.png",
-            ], f"{item['club']} club crest")
-            crest_xy = draw_contained_icon(draw, crest, (96, 248, 128, 280))
-            card.alpha_composite(crest, crest_xy)
+        flag = load_identity_asset("flags", flag_code)
+        flag_icon, flag_xy = draw_contained_icon(draw, flag, (86, 216, 138, 250))
+        card.alpha_composite(flag_icon, flag_xy)
+        # Every player record receives its FIFA 17 team crest, including Legends.
+        crest = load_identity_asset("clubs", str(item["sourceClubId"]))
+        crest_icon, crest_xy = draw_contained_icon(draw, crest, (88, 256, 136, 304))
+        card.alpha_composite(crest_icon, crest_xy)
 
         filename = f"sample-{key}-{safe_name(item['playerName'])}.png"
         out_path = OUT / filename
@@ -256,7 +271,7 @@ def main() -> int:
     sheet.save(target, optimize=True)
     print(f"Rendered {len(rendered)} populated campaign samples from {len(pool)} Gold candidates.")
     print(f"Contact sheet: {target.relative_to(ROOT)}")
-    print("Typography/identity QA: adaptive contrast, condensed names, separated stat labels/values, dark stat panel, authentic national flags and club crests in the FIFA 17 left rail.")
+    print("Typography/identity QA: adaptive contrast, readable stat grid, enlarged flags and verified crests with automatic white backing for dark logos.")
     print("Samples use a generic silhouette, not player portraits. They are visual QA fixtures, not game assets.")
     return 0
 
