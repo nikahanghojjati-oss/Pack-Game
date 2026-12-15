@@ -116,13 +116,16 @@ try {
   multisetMatchesByNormalizedSurnameRatingPosition:matched,
   fifaRosters75PlusUnmatched:unmatchedFifa.length,
   kagafy75PlusUnmatched:remaining,
+  unmatchedKagafyRows:unmatchedKagafy,
   unmatchedKagafySamples:unmatchedKagafy.slice(0,150),
   eaNameRatingUniqueMatchesForKagafyExtras:eaUniqueKagafyMatches,
   eaNameRatingMultipleMatchesForKagafyExtras:eaMultipleKagafyMatches,
   eaNameRatingNoMatchesForKagafyExtras:eaNoKagafyMatches,
+  eaNameRatingCandidateMatchesForAllKagafyUnmatched:eaCandidatesForKagafy,
   eaNameRatingCandidateMatchesForKagafyExtras:eaCandidatesForKagafy.slice(0,150),
   fifaRosters75PlusMatchRate:Number((matched/eligible.length*100).toFixed(2)),
   unmatchedFifaRostersByCampaign:byCampaign,
+  unmatchedFifaRostersItems:unmatchedFifa,
   unmatchedFifaRostersSamples:unmatchedFifa.slice(0,150),
   comparisonLimit:"The CSV has no exact FUT item IDs or card-family field. This is a multiset comparison by normalized surname + item OVR + position, useful for coverage review but not proof of exact item-version identity. Do not discard unmatched FifaRosters items based on this comparison."
  };
