@@ -285,3 +285,10 @@ When continuing this project in a new chat:
 - Messi TOTS detail bio age 30 conflicts with pinned roster age 29; pinned roster remains authoritative for game clue age unless reconciled.
 - These counts are campaign archive row counts, not unique items; do not add them to TOTW or mixed-list totals. No new production records promoted.
 - Next: systematically capture page rows and linked detail IDs from each archive, beginning with TOTW weeks and TOTS; keep overlaps keyed by source-specific futid.
+### 2026-12-15 — TOTY archive and second TOTS batch
+- Opened FIFA 17 TOTY archive. It displays 11 item links (Ronaldo, Neuer, Suárez, Messi, Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, Dani Alves). Followed Suárez 98 ST (`futid=84062660`) and Messi 98 RW (`67266887`) detail pages; captured all six outfield face stats.
+- Inspected Neuer 98 GK detail page but did not add it to the outfield six-stat batch: GK cards expose DIV/HAN/KIC/REF/SPD/POS, which is not the six-stat outfield data contract. If GK items are ever included, define a separate GK stats model.
+- Verified TOTS page 1/2 pagination: 401 reported rows, 25 per page, six pages; page 2 represents rows 26–50. Followed detail pages for Neymar 98 LW (`184740247`), Lewandowski 98 ST (`218292353`), Robben 95 RM (`167781174`), and Kane 94 ST (`251860366`).
+- Added `data/fifa17/fifarosters-toty-tots-discovery-batch2.json` with six records (2 TOTY, 4 TOTS). All six have unique futid, complete six face stats, and player IDs resolving against pinned roster 170002. Structural check only; no independent verification or production promotion.
+- Current sampled discovery across TOTW/TOTS/TOTY is 11 items (4/5/2). This is not exhaustive coverage; production catalogue remains 22 items.
+- Updated source register, research report, coverage report, and this Stage 2 masterplan. Next: capture all TOTY outfield detail pages, complete six TOTS pages, then Legends and the 42 TOTW weeks.
