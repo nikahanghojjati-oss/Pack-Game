@@ -6,23 +6,38 @@
 
 **Status: ACCEPTED for game-engine integration.** See [Stage 1 player database audit](STAGE1_PLAYER_DATABASE_AUDIT.md).
 
-The committed roster snapshot contains 17,597 players, 10 aligned columns, 17,597 unique IDs, and valid name, rating, position, age, club, nationality, and league references. The full dataset was traversed against the canonical normalization invariants. The derived Pack Game tier counts are Bronze 6,046; Silver 9,464; Gold 2,087.
+The pinned roster snapshot contains 17,597 players, 10 aligned columns, 17,597 unique IDs, and valid name, rating, position, age, club, nationality, and league references. Pack Game tiers: Bronze 6,046; Silver 9,464; Gold 2,087.
 
-The new `js/fifa17PlayerDatabase.js` module normalizes compact source arrays into named player records. Tests are authored in `tests/fifa17PlayerDatabase.test.cjs`; execute them under Node/CI before release. The upstream CSV's recorded SHA-256 has not yet been independently recomputed, and that limitation is documented. Stage 1 is accepted for integration against the pinned snapshot, not as a claim that every FIFA 17 database revision is represented.
+The canonical normalizer and Node test suite are committed. The full dataset was traversed against the normalization invariants, but the committed Node tests still need execution under Node/CI and the upstream CSV SHA-256 still needs independent recomputation. These limitations are documented and do not block integration against the pinned snapshot.
 
-## Stage 2 — FUT special-card catalogue
+## Stage 2 — FIFA 17 FUT card archive
 
-**Status: FOUNDATION ONLY; NOT COMPLETE.**
+**Status: IN PROGRESS — taxonomy and source register committed; first tranche partially cross-checked.**
 
-- `docs/FIFA17_FUT_CARD_CATALOGUE.md` defines one record per exact FUT item, source provenance, deduplication and verification requirements.
-- `data/fifa17/fut-cards.initial.json` contains an initial, non-exhaustive tranche of 18 records.
-- The audit script can validate the catalogue's player links, unique card IDs, ratings, face stats, and provenance.
-- The full historical FIFA 17 special-card archive, campaign coverage, exact release metadata, and art-rights review remain outstanding.
+- `data/fifa17/fut-card-types.json` defines the FIFA 17 card taxonomy and verification statuses.
+- `data/fifa17/fut-cards.initial.json` contains 18 distinct item records across 12 footballers: 1 TOTY, 11 TOTS, 2 TIF, 2 FIF, 1 SIF, and 1 Premium SBC.
+- Evidence status: 4 cross-checked against exact WeFUT item pages; 14 source-transcribed from FUTBIN and awaiting item-level independent corroboration.
+- `docs/STAGE2_FUT_CARD_RESEARCH.md` records source findings, category distinctions, and remaining work.
+- `scripts/audit-fut-card-catalogue.mjs` validates card/player links, exact item IDs, card taxonomy, six face stats, provenance, and evidence status.
 
-Do not treat Stage 1 completion as completion of Stage 2. Multiple special versions of the same footballer must remain distinct FUT item records.
+The WeFUT cross-checks cover Cristiano Ronaldo TOTY and TOTS, Lionel Messi TOTS, and Francesco Totti Premium SBC Reward. The archive remains non-exhaustive. No complete count of all FIFA 17 cards or campaigns has been established, and artwork rights remain unresolved.
+
+### Stage 2 integrity rules
+
+- Keep each exact item as its own record; never merge multiple special versions into one player record.
+- Do not infer a card type from rating or colour.
+- Do not infer the card's club, league, nation, or position from the base roster when item-specific evidence exists.
+- A `verified` record requires at least two recorded sources in the catalogue. One-source transcription is not verification.
+- Concept cards are not released FUT items. Pro Player items are tracked separately and excluded from the default pool.
+- Do not bundle official card artwork without a clear redistribution basis.
 
 ## Next authorized sequence
 
-1. Continue Stage 2 research and verification of exact FIFA 17 FUT special items.
-2. Do not start the shared game engine until its rules/data contracts are recorded.
-3. Keep the original player snapshot immutable; version any later corrections or refreshed roster separately.
+1. Capture and reconcile WeFUT/FUTBIN item-level records for each FIFA 17 card type and campaign.
+2. Resolve each exact item to the canonical FIFA 17 roster player ID.
+3. Add the full special-card catalogue, including all distinct in-forms, campaign cards, SBC rewards, Legends, and other supported categories.
+4. Build the art asset index with rights/reuse status.
+5. Run the catalogue audit and publish a campaign/type coverage report.
+6. Do not begin shared game-engine integration until the game rules/data contracts are documented.
+
+Stage 1 acceptance does not imply Stage 2 completion. Do not start the game engine using the 18-record starter tranche as though it were the full special-card pool.
