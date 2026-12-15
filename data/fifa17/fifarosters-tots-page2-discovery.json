@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTS archive page 2 and linked detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Four detail-page-verified TOTS outfield records from archive rows 26–50. Discovery-only; not promoted to production catalogue.",
+  "archivePage": "https://www.fifarosters.com/tots.php?pageNum=2&v=17",
+  "archiveScope": "Page 2 shows rows 26–50 of the 401-row TOTS archive. Four linked detail pages were accessible and captured in this batch.",
+  "items": [
+    {
+      "futid": "167781174",
+      "playerId": 9014,
+      "playerName": "Arjen Robben",
+      "overall": 95,
+      "position": "RM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 94,
+        "shooting": 96,
+        "passing": 95,
+        "dribbling": 98,
+        "defending": 51,
+        "physical": 83
+      },
+      "pinnedRoster": {
+        "playerId": 9014,
+        "name": "A. Robben",
+        "age": 32,
+        "positions": "RM,RW",
+        "clubId": 212,
+        "nationId": 105
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=167781174&player=9014&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Card summary and six face stats captured from exact linked detail page. Player clue metadata taken from pinned roster 170002; FifaRosters detail age is 33 versus pinned roster age 32."
+      ]
+    },
+    {
+      "futid": "251860366",
+      "playerId": 202126,
+      "playerName": "Harry Kane",
+      "overall": 94,
+      "position": "ST",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 85,
+        "shooting": 98,
+        "passing": 94,
+        "dribbling": 95,
+        "defending": 62,
+        "physical": 96
+      },
+      "pinnedRoster": {
+        "playerId": 202126,
+        "name": "H. Kane",
+        "age": 22,
+        "positions": "ST",
+        "clubId": 569,
+        "nationId": 45
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=251860366&player=202126&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Card summary and six face stats captured from exact linked detail page. Player clue metadata taken from pinned roster 170002; FifaRosters detail age is 23 versus pinned roster age 22."
+      ]
+    },
+    {
+      "futid": "184750775",
+      "playerId": 201399,
+      "playerName": "Mauro Icardi",
+      "overall": 94,
+      "position": "ST",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 90,
+        "shooting": 98,
+        "passing": 85,
+        "dribbling": 96,
+        "defending": 40,
+        "physical": 90
+      },
+      "pinnedRoster": {
+        "playerId": 201399,
+        "name": "M. Icardi",
+        "age": 23,
+        "positions": "ST",
+        "clubId": 312,
+        "nationId": 5
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=184750775&player=201399&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Card summary and six face stats captured from exact linked detail page. Player clue metadata taken from pinned roster 170002; FifaRosters detail age is 24 versus pinned roster age 23."
+      ]
+    },
+    {
+      "futid": "100845817",
+      "playerId": 182521,
+      "playerName": "Toni Kroos",
+      "overall": 94,
+      "position": "CM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 51,
+        "shooting": 88,
+        "passing": 97,
+        "dribbling": 86,
+        "defending": 78,
+        "physical": 79
+      },
+      "pinnedRoster": {
+        "playerId": 182521,
+        "name": "T. Kroos",
+        "age": 26,
+        "positions": "CM,CDM",
+        "clubId": 460,
+        "nationId": 57
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=100845817&player=182521&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Card summary and six face stats captured from exact linked detail page. Player clue metadata taken from pinned roster 170002; FifaRosters detail age is 27 versus pinned roster age 26."
+      ]
+    }
+  ],
+  "limitations": [
+    "These are four linked detail captures from TOTS page 2, not the entire page or archive.",
+    "FifaRosters player bio ages differ from pinned roster ages for all four; pinned roster metadata is retained for clue generation.",
+    "All records remain discovery-only pending independent second-source comparison, complete clue-field reconciliation, and archive-wide coverage."
+  ]
+}
