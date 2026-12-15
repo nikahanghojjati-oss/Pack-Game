@@ -1,10 +1,11 @@
-name: Probe FIFA 17 FUT archive source
+name: Extract FIFA 17 FUT item archive
 
 on:
   push:
     branches: [main]
     paths:
       - "scripts/probe-fifarosters-source.mjs"
+      - "scripts/extract-fifa17-fifarosters-archive.mjs"
       - "scripts/import-fifa17-fut-candidates.mjs"
       - "scripts/build-fifa17-draw-pool.mjs"
       - "tests/**"
@@ -18,7 +19,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,12 +29,13 @@ jobs:
         run: node --test tests/fifa17-draw-pool.test.mjs tests/import-fifa17-fut-candidates.test.mjs
       - name: Import and count historical 75+ candidates
         run: node scripts/import-fifa17-fut-candidates.mjs data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv /tmp/fifa17-candidates.json
-      - name: Probe FifaRosters pages and detail route
-        run: node scripts/probe-fifarosters-source.mjs
-      - name: Upload source HTML and probe report
+      - name: Extract all FIFA 17 FUT list pages
+        run: node scripts/extract-fifa17-fifarosters-archive.mjs
+      - name: Upload extraction data and compressed raw pages
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fifarosters-source-probe
-          path: probe-output/
-          if-no-files-found: error
-          retention-days: 7
+          name: fifarosters-fifa17-full-extraction
+          path: fifarosters-extraction-output/
+          if-no-files-found: warn
+          retention-days: 30
