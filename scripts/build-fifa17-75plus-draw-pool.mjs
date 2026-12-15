@@ -3,8 +3,19 @@ import fs from "node:fs/promises";
 
 const INPUT = "data/fifa17/fifa17-fut-items-reconciled.json";
 const OUT = "data/fifa17";
+const CROSS_AUDIT = OUT + "/fifa17-fut-cross-source-reconciliation.json";
+const cross = JSON.parse(await fs.readFile(CROSS_AUDIT, "utf8"));
 const rows = JSON.parse(await fs.readFile(INPUT, "utf8"));
 if (!Array.isArray(rows) || rows.length === 0) throw new Error("Reconciled catalogue is empty.");
+if (cross.eligible75PlusItems !== rows.filter(x => x.fifaVersion === 17 && Number(x.overall) >= 75).length) {
+  throw new Error("Cross-source audit 75+ count does not match the reconciled catalogue.");
+}
+if (cross.eligible75PlusPlayerIdsMissingFromPinnedRoster !== 0) {
+  throw new Error("Draw pool blocked: one or more 75+ player IDs are missing from the pinned FIFA 17 roster.");
+}
+if (cross.eaIndexStatus === "available" && cross.eaRatingConflicts !== 0) {
+  throw new Error("Draw pool blocked: EA item-index rating conflicts require investigation.");
+}
 
 const ids = new Set();
 const duplicateIds = [];
@@ -69,6 +80,7 @@ const pool = eligible.map(x => ({
   height: x.height,
   weight: x.weight,
   detailTitle: x.detailTitle,
+  detailTitle: x.detailTitle,
   detailUrl: x.detailUrl
 }));
 const poolIds = new Set(pool.map(x=>x.sourceItemId));
@@ -77,6 +89,10 @@ const below75Excluded = rows.filter(x=>x.overall<75).every(x=>!poolIds.has(Strin
 const audit = {
   generatedAt:new Date().toISOString(),
   rule:"fifaVersion === 17 && overall >= 75",
+  crossSourceAuditStatus:"passed",
+  pinnedRosterMissingEligiblePlayerIds:cross.eligible75PlusPlayerIdsMissingFromPinnedRoster,
+  eaIndexStatus:cross.eaIndexStatus,
+  eaRatingConflicts:cross.eaRatingConflicts,
   sourceCatalogueItems:rows.length,
   sourceCatalogueDistinctItemIds:ids.size,
   drawPoolItems:pool.length,
