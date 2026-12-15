@@ -472,3 +472,14 @@ When continuing this project in a new chat:
 - Added official/historical visual references for FIFA 17 TOTW, OTW Winter, Movember and FUT Birthday, plus a TOTS reference. URLs and reference-only rights status are in `data/fifa17/card-artwork-manifest.json`.
 - Visually opened the five existing local JPGs. `card_bronze.jpg`, `card_silver.jpg`, and `card_gold.jpg` are generic metallic frames; `card_black.jpg` and `card_blue.jpg` are generic special frames. None is an exact match for the FIFA 17 base/special reference set. Their source and reuse rights remain unknown.
 - Added `docs/FIFA17_ARTWORK_REFERENCE_AUDIT.md`. Research reference checkpoint is complete; actual clean original/reusable templates are not. Do not describe existing JPGs as original FIFA 17 artwork.
+
+### 2026-12-15 — Continued Stage 2 final checkpoint for this work session
+
+- Added archive extraction queue with 35 exact source filter labels, archive URLs/counts, sample counts and per-campaign next actions.
+- Added source-ID discovery index builder. It is committed but has **not been executed** because the current GitHub connector session can inspect/commit repository files but does not provide a Node runtime against the repository checkout.
+- Updated item schema to separate source item ID from player ID and separate goalkeeper stats from outfield stats.
+- Inspected all five existing card JPGs visually; none is an authenticated exact FIFA 17 original design. Added six historical/official reference links and a visual audit document.
+- Structural re-fetch checks passed: all five JSON files parse; 24 card taxonomy families; 35 source filter labels; six artwork reference entries; schema includes sourceItemId and goalkeeperStats; 22 starter card IDs remain unique with no duplicates.
+- The 70-item discovery count remains the last audited source-discovery count; no new item rows were added or promoted during this session. The 18,805 mixed-list crawl remains outstanding.
+- Latest branch head at end of this session: `ec5e87c5a64e32d8f38f205f84ab53b424fbfd0a`.
+- `main` was not modified.
