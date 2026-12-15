@@ -241,3 +241,22 @@ Nik clarified that **64 is Bronze**. The canonical Pack Game tiers are now:
 - Gold: 75–99 inclusive
 
 The pinned 17,597-player roster was recounted directly: Bronze 7,040; Silver 8,470; Gold 2,087. In the current 49-item discovery sample, the corrected derived tier counts are **6 Bronze, 8 Silver, 35 Gold**. Six sample records are rated 64 and are now Bronze; do not carry forward the previous 35 Gold / 14 Silver / 0 Bronze tally. The original source `cardLabel` remains unchanged: source card colour and Pack Game rating tier are separate concepts. All 49 discovery items now carry a derived `packGameTier` field based solely on `overall`.
+
+
+## Legends and FUT Birthday detail continuation (2026-12-15)
+
+### FUT Birthday
+The FifaRosters FIFA 17 FUT Birthday archive reports 23 player rows on one page. Five outfield detail pages were captured in `data/fifa17/fifarosters-fut-birthday-page1-discovery.json`:
+- Samuel Eto'o — 90 ST, `futid` `100672972`
+- David Villa — 89 ST, `futid` `67222286`
+- Fernando Torres — 88 ST, `futid` `83935449`
+- David Luiz — 87 CB, `futid` `84066024`
+- Nani — 87 LM, `futid` `50470716`
+
+All five resolve to pinned roster 170002 and include six face stats. FifaRosters profile ages are one year higher than pinned roster ages; the pinned roster remains the clue source. Nani's item position LM is retained separately from base roster positions. The 85-rated Sirigu GK listing uses goalkeeper attributes and is not part of the current six-outfield-stat capture schema. This is 5 of 23, not full extraction.
+
+### Legends
+The 76-row Legends archive was opened. One first-page detail item was captured: Marco van Basten 91 ST Icon/Legend (`futid` `192181`) with six face stats in `data/fifa17/fifarosters-legends-page1-discovery.json`. Its source player ID does not resolve in pinned roster 170002, so it is quarantined from game use until a reliable identity and clue-metadata mapping is found. Several other detail links failed. Do not assume every Legend can map to the career-mode player roster.
+
+### Latest combined discovery inventory
+Across 16 discovery JSON files there are 55 unique FifaRosters `futid` values, with no duplicates: 43 full detail captures, 7 archive-row-only records, and 5 title/item-ID-only records. Fifty records have six integer 0–99 face stats; 54 player IDs resolve to pinned roster 170002; 49 records have both complete six-stat data and a resolved roster link. The Legend sample is the single unlinked record. Campaign sample counts: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5, FUT Birthday 5, Legend 1. Pack Game rating tiers using Bronze 45–64 / Silver 65–74 / Gold 75+: 6 Bronze, 8 Silver, 41 Gold. These are sample counts, not archive totals. Production catalogue remains 22 records, unchanged.
