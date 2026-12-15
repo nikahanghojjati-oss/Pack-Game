@@ -156,23 +156,33 @@ The first testable version is a **local two-player alpha**, not the final comple
 
 **Planning estimate:** after the basic app scaffold and data loader are integrated, a first testable local alpha is a short, focused implementation milestone (roughly 2–4 substantial build/test sessions). This is an estimate, not a promise or a claim that work has already been completed. The complete catalogue and online multiplayer will take longer and remain separate acceptance gates.
 
-## 8. Current repository state (verified 2026-12-15)
-- Pack Game default branch: `main`.
-- Pack Game branches observed: `main`, `foundation/fifa17-source-import`, `stage2/fut-card-catalogue`.
-- `main` was a minimal repository at inspection time (README only); the Stage 1/2 implementation work is on the other branches and has not been merged into main.
-- Stage 2 branch latest head observed through GitHub branch listing: `743d3a2c2a4e841bb84c3f5e9d9362632c4ee650`. Prior handoff notes refer to an earlier checkpoint SHA; always re-check the live branch head before continuing.
-- Career Mode Showdown repository was inspected read-only. No changes were made to it.
-- No first playable UI, game engine, or asset copy has been completed yet.
+## 8. Current repository state (verified 2026-12-15, 17:36 ET)
 
-## 9. Next work order (start here next session)
-1. Re-check Pack Game branches and compare `foundation/fifa17-source-import` and `stage2/fut-card-catalogue` against `main`.
-2. Bring the accepted Stage 1 roster loader/data into main with a focused, auditable commit. Do not copy unaccepted Stage 2 catalogue data as if complete.
-3. Set up the static app shell and local run instructions.
-4. Build/test the framework-independent round engine and clue/scoring state machine.
-5. Use the 7 cross-checked Stage 2 starter cards (or a separate fixture) for a clearly labelled demo pack while archive extraction continues.
-6. Inspect the Prime Pack and stadium/pack animation source assets in detail, select the minimum reusable subset, and copy it into Pack Game with provenance.
-7. Build the local two-player UI and meet the first-playable definition of done.
-8. Update this masterplan with commit SHAs, exact tests, and the next action.
+- Repository: `nikahanghojjati-oss/Pack-Game`; default branch: `main`.
+- Stage 1/Stage 2 work is now present on `main`. The previous statement that main was README-only is obsolete.
+- Current main HEAD at this checkpoint: `3b6d805512f74677d7fa0131f166aa3d196b063c` — records the latest passing Stage 2 gates. Do not modify the separate Career Mode Showdown repository.
+- Full FIFA 17 FUT list extraction is complete: 753/753 pages, 18,805 listing rows, 18,780 unique item IDs, and 25 repeated list appearances reconciled to unique detail records.
+- Full exact-item detail extraction is complete: 18,780/18,780 item detail pages succeeded, zero failures, and zero missing campaign labels.
+- Canonical catalogue: `data/fifa17/fifa17-fut-items-reconciled.json` (18,780 distinct item versions).
+- Gold draw candidate: `data/fifa17/fifa17-75plus-draw-pool-candidate.json` (4,044 exact item versions, OVR >=75); all 4,044 are retained, including 945 players with multiple eligible versions.
+- Tier boundary is owner-confirmed: Bronze 45–64 (5,806 items), Silver 65–74 (8,930 items), Gold 75+ (4,044 items). Rating 64 is Bronze.
+- Cross-source review: all 47 FifaRosters/Kagafy/EA dual-source-gap items have exact FifaRosters detail archive evidence (30 also live-confirmed, 17 archive-confirmed); all 13 EA rating-field differences are explicitly handled using exact item OVR.
+- Kagafy unmatched-row review: 303/405 useful pairings are documented; 102 rows remain explicitly unresolved secondary-source discrepancies. They are preserved and are not promoted into or used to delete exact FUT items without stronger item identity evidence.
+- Campaign coverage: all 22 exact source campaign labels in the 4,044-item Gold pool map to an existing one of 27 player-free SVG templates. TOTY/TOTS, MOTM/International MOTM/Confederation MOTM, Futties/Futties Winner, and SBC Reward/SBC Premium remain distinct.
+- Latest recorded CI gates passed: full catalogue, Gold candidate pool, discrepancy dispositions, campaign/template coverage, and SVG inventory/structure. Relevant runs are recorded in the Stage 2 log below.
+- **Stage 2 is not yet owner-accepted.** The data extraction and automated completeness gates are closed, but 27 templates still need actual-card-size visual QA, historical reference comparison, and Nik's visual approval. Some aliases (especially Award Winner/POTY, Ultimate Scream/Halloween, and Green Team/St Patrick's) remain provisional design mappings.
+- No first playable game UI, local two-player match, or online multiplayer has been completed yet; these are later Masterplan stages.
+
+## 9. Next work order (continue Stage 2 before Stage 3)
+
+1. Render all 27 SVG templates at the actual in-game card dimensions and assemble a review sheet with readable labels. Do not claim visual acceptance from SVG structural tests alone.
+2. Compare each distinct campaign family against FIFA 17 historical references. Preserve the user's explicit design direction: TOTY uses a darker, sharper, symmetrical midnight/royal-blue and gold treatment; TOTS uses a brighter cyan/teal field with flowing ribbons and a visibly different curved nameplate. Do not make them color-swapped copies.
+3. Perform a separate family review for every mapped campaign. Prioritize provisional aliases and families whose exact clean historical face reference is still missing. Keep original source campaign labels and item IDs unchanged.
+4. Investigate the 102 unresolved Kagafy rows only where stronger source evidence can be found. Keep them explicitly unresolved otherwise; do not fabricate item IDs, merge item versions, or alter the canonical 4,044-item pool based on ambiguous player-level matches.
+5. Re-run all Stage 2 validators after any data, mapping, or artwork changes. Confirm the final candidate pool still equals all unique FifaRosters item IDs with FIFA 17 OVR >=75 and that the 64-rated item tier remains Bronze.
+6. Publish a Stage 2 acceptance report with data counts, source limitations, CI run links, visual-review evidence, and explicit remaining caveats. Request Nik's approval of the visual sheet before marking Stage 2 accepted.
+7. Only after Stage 2 acceptance, begin Stage 3: integrate the roster loader into the local game shell, implement the round/clue/scoring engine, and build the first playable local two-player flow.
+8. Keep every Pack Game commit in this repository. Keep Career Mode Showdown read-only. Update this Masterplan with each verified commit, test result, and next action.
 
 ## 10. Session progress log
 ### 2026-12-15 — masterplan and implementation direction
@@ -735,3 +745,14 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Cross-source disposition validator passed in [run 49664336331](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49664336331): 47 dual-source-gap items retained with exact archive evidence; 13 EA rating-field differences match exact item OVR; 405 Kagafy unmatched rows resolve to 303 useful pairings + 102 explicit unresolved rows; no candidate item was removed.
 - Full-catalogue validator passed in [run 49664647676](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49664647676): all 753 list pages; 18,805 rows reconcile to 18,780 unique FUT item IDs plus 25 repeated appearances; all 25 repeats resolve to one unique detail item; 18,780/18,780 detail extractions succeeded; all 30 campaign-label counts match; locked tiers verified as Bronze 45–64 (5,806), Silver 65–74 (8,930), Gold 75+ (4,044).
 - This closes the automated list/detail identity, item-pool completeness, campaign-map coverage and discrepancy-disposition gates. It does **not** approve the candidate pool for production: the 102 secondary-source rows remain unresolved and all templates still require card-size visual review and Nik approval.
+
+
+### 2026-12-15 — Stage 2 continuation: corrected canonical repository status
+- Re-audited the live `main` tree, latest commit, all catalogue/audit JSONs, artwork manifest, docs, and recent GitHub Actions runs.
+- Corrected stale Masterplan sections that still described `main` as README-only and incorrectly pointed the next session to old branches. The complete Stage 2 catalogue, candidate pool, scripts, tests, docs, workflows and 27 SVG templates are already on `main`.
+- Reconfirmed extraction totals: 753/753 list pages; 18,805 list appearances; 18,780 unique FUT item IDs; 18,780/18,780 detail pages; 4,044 Gold (75+) item versions; 2,230 distinct Gold-pool players; 945 players with multiple eligible versions.
+- Reconfirmed tier counts and owner correction: Bronze 45–64 = 5,806; Silver 65–74 = 8,930; Gold 75+ = 4,044. Rating 64 is Bronze.
+- Reconfirmed source reconciliation: 47 dual-source-gap items have exact detail archive evidence (30 live-confirmed + 17 archive-confirmed); 13 EA rating differences are dispositioned; Kagafy unmatched rows comprise 303 useful pairings and 102 documented unresolved secondary-source rows.
+- Reconfirmed all 22 Gold-pool source campaign labels map to the 27-template manifest. Latest recorded passing CI: full catalogue run 49664647676; Gold pool run 49664507827; discrepancy dispositions run 49664336331; campaign mapping run 49663020760; artwork structure/inventory run 49662169770.
+- Explicitly retained Stage 2 as **data-complete / visual-acceptance-pending**. CI does not prove historical visual fidelity. The next task is actual-size rendering and family-by-family review, especially the user's required TOTY/TOTS distinction and provisional aliases.
+- No Career Mode Showdown files were changed. No Stage 3 implementation is claimed complete.
