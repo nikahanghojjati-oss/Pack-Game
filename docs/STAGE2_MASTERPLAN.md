@@ -521,3 +521,15 @@ When continuing this project in a new chat:
 - Rechecked Fuji's 2016 FIFA17 PSD giveaway video description: it lists Common/Rare Gold among the included designs plus IF/TOTW, TOTS, TOTY, Record Breaker, FUTTIES, iMOTM, St Patrick's, Euro iMOTM, MOTM, Pro Player and Legend. A current download archive and reuse permission remain unverified.
 - PNGKey's generic blank FIFA17 card explicitly says “not for commercial use”; do not add it to production assets.
 - No binary artwork files were added in this checkpoint. Artwork acquisition remains open; do not claim completion until clean player-free files are obtained and their reuse basis is documented, or original Pack Game templates are authored.
+
+
+### 2026-12-15 — expanded FIFA 17 card-design acquisition pass
+- Added `docs/FIFA17_CARD_DESIGN_ACQUISITION_LOG.md` with a consolidated checklist of the FIFA 17 base and special/reward families, source leads, rights gates and next actions.
+- New evidence: Fuji's verified 2016 video description advertised a full FIFA 17 PSD giveaway and enumerated base common/rare, IF, TOTS, TOTY, Record Breaker, FUTTIES, iMOTM, St Patrick's, MOTM, Pro Player and Legend designs. The video does not establish that a current PSD download exists or that redistribution is permitted.
+- FifaRosters' legacy FIFA 17 selector confirms a broad set of styles including TOTW/TOTS tiers, Green Team, Icon/Legend, MOTM, Hero, TOTY, Record Breaker, iMOTM, FUTTIES/Winner, Pro Player, FUT Champions tiers and Confederation MOTM. Its card generator may produce blank renders, but no reuse permission for official card artwork was verified.
+- FUTWIZ's FIFA 17 generator is another inspection lead, not a cleared asset source.
+- The acquisition log records additional families to verify: OTW, Movember, Ultimate Scream, FUT Birthday, TOTT, Award Winner, Journey reward and SBC reward variants. Some selector labels may share a visual frame; do not assume one unique template per label.
+- **No binary card artwork was added in this pass.** The candidate sources are either populated references/generator output or have unverified rights. PNGKey's blank image remains excluded because its page says not for commercial use.
+- Required production templates remain Common Gold and Rare Gold plus every confirmed released FIFA 17 special/reward frame, clean and player-free. No normal Bronze/Silver assets are needed.
+- Next: investigate Fuji's original PSD giveaway links and permissions; test FifaRosters blank exports privately; if no redistributable originals are available, create original Pack Game SVG/CSS designs and add the actual binary/renderable assets with hashes and provenance.
+- All changes remain on `stage2/fut-card-catalogue`; `main` and the original Career Mode Showdown repository are untouched.
