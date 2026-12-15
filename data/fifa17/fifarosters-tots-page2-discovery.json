@@ -35,7 +35,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Card summary and six face stats captured from exact linked detail page. Player clue metadata taken from pinned roster 170002; FifaRosters detail age is 24 versus pinned roster age 23."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "100845817",
@@ -65,7 +66,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Card summary and six face stats captured from exact linked detail page. Player clue metadata taken from pinned roster 170002; FifaRosters detail age is 27 versus pinned roster age 26."
-      ]
+      ],
+      "packGameTier": "Gold"
     }
   ],
   "limitations": [
