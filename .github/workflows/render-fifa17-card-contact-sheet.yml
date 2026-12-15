@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install SVG and image renderers
-        run: python -m pip install --disable-pip-version-check cairosvg pillow
+        run: python -m pip install --disable-pip-version-check cairosvg pillow pycountry
       - name: Render all card templates and contact sheet
         run: python scripts/render-fifa17-card-contact-sheet.py
       - name: Render populated sample cards for every Gold-pool campaign
