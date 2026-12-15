@@ -33,7 +33,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fifa17/fifa17-75plus-draw-pool-candidate.json data/fifa17/fifa17-75plus-draw-pool-candidate-audit.json data/fifa17/fifa17-75plus-pool-blockers.json || true
+          git add data/fifa17/fifa17-75plus-draw-pool-candidate.json data/fifa17/fifa17-75plus-draw-pool-candidate-audit.json
+          if [ -f data/fifa17/fifa17-75plus-pool-blockers.json ]; then git add data/fifa17/fifa17-75plus-pool-blockers.json; fi
           git commit -m "Add provisional FIFA 17 75-plus FUT candidate pool" || echo "No candidate-pool changes to commit"
           git fetch origin main
           git rebase origin/main
