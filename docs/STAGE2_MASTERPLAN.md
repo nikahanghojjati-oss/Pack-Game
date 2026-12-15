@@ -511,3 +511,13 @@ When continuing this project in a new chat:
 - Found FUTWIZ's FIFA17 card generator and a 2016 YouTube video whose description advertises a full FIFA17 PSD template giveaway. No currently accessible, verified, licensed blank PSD pack was located.
 - **Conclusion:** this search did not obtain a complete or production-cleared blank template set. Do not ship the PNGKey candidate (non-commercial restriction), do not use populated player cards as blank templates, and do not assume the old PSD giveaway remains available/licensed.
 - Next: inspect the creator's original PSD-giveaway links and the FifaRosters/FUTWIZ generator in a real browser for exportable blank layers. For each family, capture direct source, dimensions, blank-vs-populated status and reuse permission. If no lawful originals exist, author original Pack Game card frames inspired by the FIFA17 look.
+
+
+### 2026-12-15 — owner narrowed production card artwork scope
+- Nik confirmed that normal production card templates should include **Common Gold (Non-Rare Gold)** and **Rare Gold** only. Normal Bronze and Silver templates are not needed because the draw pool is 75+.
+- All relevant released FIFA 17 special-card design families remain required. The asset set must contain clean player-free backgrounds suitable for dynamic card population and pack-opening animation.
+- Proposed production location: visual-assets/fifa17-card-templates/; each asset needs manifest metadata (family, source URL, dimensions, transparency, owner, license/permission, hash and verification status).
+- Investigated public repository thomasrye/fut-cards. Its tree contains FIFA15 and FIFA16 card PNGs/CSS, but no FIFA17 asset folder; README states only that it is a FUT card-type/size collection and does not state a license. Reference/technical lead only; do not copy its artwork into production.
+- Rechecked Fuji's 2016 FIFA17 PSD giveaway video description: it lists Common/Rare Gold among the included designs plus IF/TOTW, TOTS, TOTY, Record Breaker, FUTTIES, iMOTM, St Patrick's, Euro iMOTM, MOTM, Pro Player and Legend. A current download archive and reuse permission remain unverified.
+- PNGKey's generic blank FIFA17 card explicitly says “not for commercial use”; do not add it to production assets.
+- No binary artwork files were added in this checkpoint. Artwork acquisition remains open; do not claim completion until clean player-free files are obtained and their reuse basis is documented, or original Pack Game templates are authored.
