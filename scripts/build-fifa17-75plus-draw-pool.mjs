@@ -14,6 +14,9 @@ if (cross.eligible75PlusItems !== rows.filter(x => x.fifaVersion === 17 && Numbe
 if (cross.reconciliationStatus !== "completed") {
   throw new Error("Cross-source reconciliation is not marked complete.");
 }
+if (cross.eaIndexStatus !== "available" || cross.kagafyAudit?.status !== "available") {
+  throw new Error("Independent EA and Kagafy reconciliation evidence must both be available before candidate generation.");
+}
 // Secondary indexes are reconciliation evidence, not eligibility authorities.
  // Preserve every FifaRosters item even when a secondary source omits it; surface
  // coverage gaps in the audit and keep this candidate pool explicitly provisional.
