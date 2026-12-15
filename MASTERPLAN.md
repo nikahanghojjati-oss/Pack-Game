@@ -540,3 +540,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Updated the artwork manifest. The TOTS template is still marked for card-size rendering and Nik approval; no template is being called approved. No third-party images, EA marks, club crests, flags, or player likenesses were copied into the SVG.
 - Reference checks also reinforce separate identities for black/orange Ultimate Scream, charcoal OTW, pink FUTTIES nominee versus gold-trimmed winner, and Movember. See the artwork review for exact source URLs.
 - **Next action:** render and inspect all 24 SVGs at actual card size, then refine any families that remain generic/recolor-only. Continue exact source-label-to-template mapping and the full discrepancy dispositions before approving the 75+ pool.
+
+
+### 2026-12-15 — Stage 2 continuation: artwork validation automation
+- Added `scripts/validate-card-artwork.py` and `.github/workflows/validate-card-artwork.yml`.
+- The automated check parses every manifest-listed SVG as XML, verifies 600×840 dimensions, unique SVG IDs, player-free metadata, empty baked-in dynamic fields, no embedded raster/external linked artwork, exact manifest-to-file inventory, and a non-identical TOTY/TOTS distinction marker.
+- The workflow is configured to run on relevant pushes to `main`. Its first CI result is pending verification; the existence of the script/workflow is not itself a passing test.
