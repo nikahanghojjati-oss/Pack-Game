@@ -140,8 +140,11 @@ Nik requested that nationality and club not appear as a text footer. The populat
 - Preserve the familiar left-side vertical sequence: overall rating, position, national flag, club crest.
 - Remove the nationality/club text footer entirely.
 
-The populated-preview renderer now resolves the nation to its country flag image and the FIFA 17 club ID to its SoFIFA club crest image. The 22 representative campaign previews must be regenerated and checked for correct assets, scale, alignment and contrast. Icon/Legend items have no domestic club in the source data; their source team ID is retained for the special-item crest slot rather than inventing a club name. If a source image cannot be resolved, fail the preview job rather than silently substitute text or a generic icon.
+The populated-preview renderer now resolves the nation to its country flag image and the FIFA 17 club ID to its SoFIFA club crest image. The 22 representative campaign previews must be regenerated and checked for correct assets, scale, alignment and contrast. Icon/Legend items have no domestic club in the source data; their crest slot is intentionally left empty rather than inventing a club or substituting an unrelated badge. If a source image cannot be resolved, fail the preview job rather than silently substitute text or a generic icon.
 
 Asset provenance: national flags are loaded at render time from FlagCDN (`flagcdn.com`); FIFA 17 club crests are loaded from the historical SoFIFA FIFA 17 team-image endpoint, with a current SoFIFA CDN fallback. These images are not embedded in the original-authored blank SVG templates. They are not embedded in the original-authored blank SVG templates. Their use is limited to preview/QA pending rights review; commercial distribution requires legal review.
 
 This refinement changes presentation only. It does not alter item identities, source IDs, ratings, card-family mapping or the 75+ draw-pool candidate data.
+
+
+The first identity-rail render exposed a horizontal stat divider crossing the second stat row. That divider has been removed; the final stat grid keeps the vertical column separator only, leaving all three rows unobstructed.
