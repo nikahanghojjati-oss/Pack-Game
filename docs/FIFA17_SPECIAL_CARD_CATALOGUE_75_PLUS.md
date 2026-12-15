@@ -54,7 +54,7 @@ Directory: `visual-assets/fifa17-card-templates/`
 Added 20 original editable SVG faces:
 - Common Gold, Rare Gold
 - TOTW, TOTY, TOTS
-- Hero/POTM/POTY
+- Hero, POTM, and POTY (separate families)
 - MOTM
 - FUTTIES
 - Record Breaker
@@ -99,3 +99,8 @@ Additional original player-free templates added:
 - `futties-winner.svg` — rose-magenta/gold laurel award treatment, separate from FUTTIES nominee.
 
 These are original Pack Game designs, not original EA files. The campaign labels remain separate in the catalogue; exact item-level evidence is still required before normalizing any aliases. The artwork remains 600×840 SVG, with no player or card data baked in.
+
+
+## Artwork family separation correction — 2026-12-15
+
+Do not map Hero, Player of the Month (POTM), and Player of the Year/Season (POTY) to one shared artwork template. They must remain separately identifiable families in the artwork manifest and rendering layer. TOTY and TOTS are also separate templates even though both use blue/gold visual cues. The current Pack Game SVGs are original interpretations of FIFA 17's broad FUT card language, not official EA artwork. Family taxonomy and item-level card type must remain evidence-led; a shared palette does not imply a shared family.
