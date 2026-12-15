@@ -56,6 +56,22 @@ export function buildDrawPool(catalogue) {
       belowThreshold.push(item);
       continue;
     }
+    if (item.rosterLinkStatus !== "linked") {
+      invalid.push(`${where}: eligible 75+ item is not linked to the pinned FIFA 17 roster`);
+      continue;
+    }
+    if (item.cardType === "Unclassified") {
+      invalid.push(`${where}: eligible 75+ item has an unclassified card family`);
+      continue;
+    }
+    const statObject = item.position === "GK" ? item.goalkeeperStats : item.faceStats;
+    const statKeys = item.position === "GK"
+      ? ["diving","handling","kicking","reflexes","speed","positioning"]
+      : ["pace","shooting","passing","dribbling","defending","physical"];
+    if (!statObject || !statKeys.every(key => Number.isInteger(statObject[key]) && statObject[key] >= 0 && statObject[key] <= 99)) {
+      invalid.push(`${where}: eligible 75+ item is missing complete exact-item clue stats`);
+      continue;
+    }
     eligible.push({
       drawId: `fifa17-${sourceItemId}`,
       sourceItemId,
