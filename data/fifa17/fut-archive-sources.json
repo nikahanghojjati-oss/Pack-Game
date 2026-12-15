@@ -23,8 +23,8 @@
       "rows": 401,
       "pagination": "25 rows per page",
       "sourceType": "historical campaign archive",
-      "status": "archive-count-and-detail-sample-observed",
-      "notes": "FIFA 17 TOTS archive reports 401 rows, 25 displayed per page. One first-page detail item (Messi 99 RW, futid 151152967) was captured in data/fifa17/fifarosters-tots-page1-discovery.json. Source-reported count is not reconciled to unique futid values; full archive extraction pending."
+      "status": "page1-and-page2-observed;five-detail-items-captured",
+      "notes": "FIFA 17 TOTS archive reports 401 rows, 25 per page, with six pages. Detail samples: Messi 99 RW (futid 151152967) from page 1; Neymar 98 LW (184740247) and Lewandowski 98 ST (218292353) from page 1; Robben 95 RM (167781174) and Kane 94 ST (251860366) from page 2. See fifarosters-tots-page1-discovery.json and fifarosters-toty-tots-discovery-batch2.json. Source-reported 401 rows not reconciled to unique futid values."
     },
     {
       "key": "legends",
@@ -91,6 +91,16 @@
       "sourceType": "filterable FUT item search interface",
       "status": "discovery-route-observed",
       "notes": "Indexed page identifies itself as FUT Player Search FIFA 17 and exposes name, nation, league, club, position, rating, and color filters. Other-version indexed results show paginated rows with overall, position, and six face stats; FIFA 17 result rows and exact item links still require direct capture. Not a bulk export."
+    },
+    {
+      "key": "toty",
+      "name": "Team of the Year",
+      "url": "https://www.fifarosters.com/toty?v=17",
+      "rows": 11,
+      "pagination": "11 item links displayed; no pagination controls observed",
+      "sourceType": "historical campaign archive",
+      "status": "listing-and-two-detail-items-observed",
+      "notes": "FIFA 17 TOTY archive displays 11 item links: Ronaldo, Neuer, Suárez, Messi, Sergio Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, Dani Alves. Two outfield detail pages captured in data/fifa17/fifarosters-toty-tots-discovery-batch2.json (Suárez 98 ST and Messi 98 RW). Neuer is a goalkeeper and was not captured into the outfield discovery batch. Eleven is the visible listing size; archive-wide completeness has not been independently established."
     }
   ],
   "categoryFilters": [
