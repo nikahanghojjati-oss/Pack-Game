@@ -652,3 +652,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Confirmed Pack Game's locked rating boundaries: **Bronze 45–64, Silver 65–74, Gold 75+** (Nik's correction: 64 is Bronze). Full FUT item-version counts are Bronze **5,806**, Silver **8,930**, Gold **4,044**. These are item-version counts and must not be confused with pinned standard-roster player counts.
 - Added `scripts/validate-fifa17-full-catalogue.py` and `.github/workflows/validate-fifa17-full-catalogue.yml` to continuously check the entire archive, unique IDs, all extraction statuses, all campaign counts, OVR range, and all six stats.
 - CI result is pending; the counts above were independently computed from the current committed archive in this review pass.
+
+
+### 2026-12-15 — Stage 2 continuation: all 13 EA rating-field differences dispositioned
+- Confirmed all 13 EA `r`-field discrepancy records against the exact-item detail archive. All 13 archived detail records have `detailStatus=ok` and the same item OVR as the candidate pool.
+- 10 remain marked as live-browser confirmed. The other 3 (Mustafi, Jovetić, Embolo) are now explicitly marked archive-detail verified, not live-verified.
+- The item-level OVR is authoritative for the 75+ eligibility gate; the EA index `r` field is retained as a discrepant secondary field and must not overwrite the item OVR.
