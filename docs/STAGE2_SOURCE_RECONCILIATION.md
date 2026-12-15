@@ -82,3 +82,13 @@ A GitHub Actions runner successfully fetched the FifaRosters archive pages and a
 6. Produce the canonical exact-item catalogue with evidence statuses and a conflict report.
 7. Run the 75+ draw-pool builder against that reconciled catalogue and publish exact counts by base/special family and player/version multiplicity.
 8. Only then ask Nik to review the Stage 2 acceptance report.
+
+
+## 2026-12-15 — full FifaRosters raw archive parse
+
+- Raw source pagination: 18,805 listing rows across 753 pages; all page hashes match the original capture manifest.
+- Exact item identity: 18,780 unique `futid` values. There are 25 repeated listing rows; every repeated `futid` was compared across player ID, rating, position, label, color, stats and source IDs, and all 25 repeats are exact copies. Keep one canonical record per `futid`, and preserve duplicate page/row locations in the audit file.
+- Current unique 75+ candidate set: 4,044 items, consisting of 2,512 normal/base cards and 1,532 special cards. This is still a source-capture count, not the final accepted draw-pool count.
+- The Kagafy candidate CSV contains 4,001 75+ rows, leaving 43 more FifaRosters items to reconcile against the second source. Do not discard these without item-level evidence.
+- The first parser pass exposed two truncated card labels for a player whose name begins with Unicode dotted capital I. The label parser now uses a capture regex rather than applying a lowercased-string index to the original Unicode string. The same pass now distinguishes `Int'l Man of the Match` as International MOTM and maps the generic `Futties` label to FUTTIES Nominee; FUTTIES Winner remains separate.
+- Item-specific club, league and nation lookup enrichment is in progress. Reconciliation and the final 75+ pool remain gated on exact item IDs, roster linkage, card-family classification, complete exact-version stats, and item-level clue names.
