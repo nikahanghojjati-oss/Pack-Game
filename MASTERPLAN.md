@@ -331,3 +331,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Current 16-file discovery inventory: 55 unique source item IDs; 43 full detail captures, 7 archive-row-only, 5 title/ID-only; 50 six-stat records, 54 roster-linked, 49 with both stats and roster link, no duplicate IDs.
 - Pack Game tier sample: 6 Bronze, 8 Silver, 41 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
 - Production catalogue remains 22. No discovery-only promotion. Stage 2 remains in progress.
+
+
+### 2026-12-15 — Stage 2 FUT Birthday expansion and discovery audit tooling
+- Expanded FUT Birthday item detail captures to 10 of the 23 archive rows, adding Daniel Sturridge, Ashley Cole, Antonio Candreva, Luis Muriel and Emmanuel Emenike. All five link to pinned roster 170002 and have six face stats.
+- Latest discovery inventory: 60 unique source `futid` values across 16 JSON files; 48 full detail captures, 7 archive-row-only, 5 title/ID-only; 55 six-stat records, 59 roster-linked, 54 with both stats and roster link; no duplicate IDs. Van Basten Legend is the one unlinked item.
+- Correct rating sample: 6 Bronze, 8 Silver, 46 Gold under Bronze 45–64 / Silver 65–74 / Gold 75+.
+- Added `scripts/audit-fifarosters-discovery.mjs` for repeatable inventory validation. Node execution is still pending.
+- Production catalogue remains 22. Stage 2 is not accepted or complete.
