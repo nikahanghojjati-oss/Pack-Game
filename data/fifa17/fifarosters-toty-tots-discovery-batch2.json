@@ -33,7 +33,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "FifaRosters detail page identifies this exact item as 98 ST Team of the Year. Pinned roster age/club/nation are used for clues."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "67266887",
@@ -63,7 +64,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "FifaRosters detail page identifies this exact item as 98 RW Team of the Year."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "167781174",
@@ -93,7 +95,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Detail page reached from TOTS archive page 2 (rows 26–50)."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "251860366",
@@ -123,7 +126,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Detail page reached from TOTS archive page 2 (rows 26–50)."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "184740247",
@@ -153,7 +157,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Detail page reached from TOTS archive page 1. Neymar has multiple FIFA 17 versions; retain this separate futid."
-      ]
+      ],
+      "packGameTier": "Gold"
     },
     {
       "futid": "218292353",
@@ -183,7 +188,8 @@
       "captureStatus": "detail-page-fields-captured",
       "notes": [
         "Detail page reached from TOTS archive page 1. Keep distinct from this player's TOTW item and other special versions."
-      ]
+      ],
+      "packGameTier": "Gold"
     }
   ],
   "limitations": [
