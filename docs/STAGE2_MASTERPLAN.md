@@ -501,3 +501,13 @@ When continuing this project in a new chat:
 - Important distinction: normal Common/Rare and Bronze/Silver/Gold are separate axes; six normal base designs exist. Special campaigns may have distinct frames, while some reward families share or tier a frame and need closer visual verification.
 - Concept cards are excluded from released-player designs. FUT Champions and SBC rewards are catalogued as reward items even though historical guides describe them as non-pack-found.
 - Next artwork task: collect clean single-card close-ups for the remaining special families (Hero, MOTM/iMOTM, FUTTIES, Pro Player, Record Breaker, Legend, Journey, FUT Champions and SBC reward), then make a user review sheet before authoring any reusable Pack Game card templates.
+
+
+### 2026-12-15 — blank FIFA 17 card-template source hunt
+- User clarified the actual deliverable: plain/player-free card faces or background source images for every eligible FIFA 17 item, suitable for the pack-opening animation; completed player cards are not acceptable.
+- Searched for blank FIFA 17 templates and special-family PSD/PNG sources. Found one generic PNGKey “Blank Fifa 17 Card” candidate (540×810 PNG, 26 KB), but its page explicitly says **not for commercial use** and does not identify which card family it represents. It is not approved for production.
+- Reconfirmed the six normal base styles in the FIFPlay/EA reveal image, but that image is a populated presentation image rather than six clean blank files.
+- Identified FifaRosters' FIFA 17 selector as a detailed family index: six normal styles plus TOTW/TOTS tiers, Green Team, Icon/Legend, MOTM, Hero, TOTY, Record Breaker, iMOTM, FUTTIES/Winner, Pro Player, FUT Champions tiers, Confederation MOTM, Squad Builder Reward/Premium, Journey Reward, OTW, Movember, Ultimate Scream, TOTT, Award Winner and FUT Birthday. This is a taxonomy/creator lead, not proof of downloadable blank artwork.
+- Found FUTWIZ's FIFA17 card generator and a 2016 YouTube video whose description advertises a full FIFA17 PSD template giveaway. No currently accessible, verified, licensed blank PSD pack was located.
+- **Conclusion:** this search did not obtain a complete or production-cleared blank template set. Do not ship the PNGKey candidate (non-commercial restriction), do not use populated player cards as blank templates, and do not assume the old PSD giveaway remains available/licensed.
+- Next: inspect the creator's original PSD-giveaway links and the FifaRosters/FUTWIZ generator in a real browser for exportable blank layers. For each family, capture direct source, dimensions, blank-vs-populated status and reuse permission. If no lawful originals exist, author original Pack Game card frames inspired by the FIFA17 look.
