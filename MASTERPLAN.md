@@ -513,3 +513,14 @@ The first testable version is a **local two-player alpha**, not the final comple
 ### 2026-12-15 — Stage 2: expand discrepancy evidence for complete review
 - Extended `scripts/reconcile-fifa17-fut-cross-sources.mjs` (commit `987595d`) to persist the **full** 448 FifaRosters/Kagafy unmatched item records, all 405 unmatched Kagafy rows, and the full 405-row EA name/rating candidate analysis. Previously only the first 150 of each list were retained in the report, which was insufficient for a complete manual review.
 - A fresh independent reconciliation workflow run (`49660909037`) was queued/in progress at this checkpoint. After it completes, verify the full arrays are present in the committed report, inspect every mismatch group, and rebuild the provisional candidate/audit from that refreshed report. Do not mark Stage 2 accepted until the discrepancy dispositions and artwork provenance are complete.
+
+
+### 2026-12-15 — Stage 2 continuation: full discrepancy inventory
+- Confirmed reconciliation workflow run [49660909037](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49660909037) completed successfully on commit `987595d8e3eedd07e2c359b5ae02394716df0cee`; full Kagafy mismatch arrays are now present in the reconciliation output.
+- Added `data/fifa17/fifa17-cross-source-discrepancy-review.json` as a transparent review inventory: all 448 FifaRosters items unmatched by the Kagafy surname+OVR+position multiset, all 405 unmatched Kagafy rows, and all 13 EA `r`-field rating differences. Each row carries a conservative disposition and rationale; no unmatched FifaRosters item is automatically excluded.
+- Of the 448 FifaRosters/Kagafy unmatched items, 401 have an exact item ID present in the EA index and 47 do not; 72 belong to players absent from the pinned standard roster. This demonstrates why the two secondary sources must not be treated as a complete FUT-version authority.
+- For the 405 unmatched Kagafy rows, EA name/rating lookup yields 336 single-candidate rows, 44 multiple-candidate rows, and 25 no-candidate rows. These are player-resource leads only, not proof of a matching FUT item version.
+- Preserved the per-item FifaRosters OVR as the 75+ gate. The 13 EA `r`-field differences remain flagged for exact detail-page review rather than silently changing draw eligibility.
+- Production approval remains blocked pending exact item-level spot checks, complete discrepancy dispositions, campaign taxonomy/artwork evidence, and automated acceptance tests. The candidate pool is still provisional.
+- Tier boundary confirmed in this masterplan: Bronze 45–64, Silver 65–74, Gold 75+ (Nik's correction: 64 is Bronze).
+- **Next action:** inspect the full 13 rating-difference item detail records and systematically sample/verify unmatched campaign families, then complete the FIFA 17 card-family visual reference matrix and art implementation review.
