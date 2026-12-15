@@ -105,9 +105,9 @@
       "playerFree": true,
       "fieldsBakedIn": [],
       "status": "added",
-      "designNotes": "Brighter blue/teal with layered flowing seasonal ribbons and fine diagonal surface engraving. Organic and luminous; distinct from TOTY's angular geometry.",
-      "designVersion": 2,
-      "visualReviewStatus": "needs-card-size-render-and-Nik-approval",
+      "designNotes": "Reworked to read independently from TOTY at thumbnail size: luminous cyan/teal-blue field, broad flowing seasonal ribbons, curved portrait aperture and bowed gold nameplate. TOTY retains the darker royal/midnight-blue crystal geometry and sharper symmetrical facets. Both share the FIFA 17-era player-card silhouette, not the same surface pattern.",
+      "designVersion": 3,
+      "visualReviewStatus": "refined-version-3-awaiting-card-size-render-and-Nik-approval",
       "owner": "Pack Game project",
       "license": "Original Pack Game-authored SVG; no EA artwork or logos copied; commercial-use legal review pending"
     },
