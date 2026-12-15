@@ -6391,9 +6391,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6407,9 +6408,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6423,9 +6425,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6439,9 +6442,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6455,9 +6459,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6507,9 +6512,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6523,9 +6529,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6539,9 +6546,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6555,9 +6563,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6571,9 +6580,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6640,13 +6650,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "117629079",
-          "134406295"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "117629079",
+          "playerId": "188567",
+          "playerName": "Aubameyang",
+          "overall": 89,
+          "position": "ST",
+          "campaignLabel": "Team of the Week Gold",
+          "club": "Borussia Dortmund",
+          "league": "Germany 1. Bundesliga",
+          "detailUrl": "https://www.fifarosters.com/players?player=188567&futid=117629079&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -6660,9 +6677,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6737,14 +6755,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "50520215",
-          "67297431",
           "84074647"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -6783,14 +6801,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "50520215",
-          "67297431",
           "84074647"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -6804,9 +6822,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6820,9 +6839,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6836,9 +6856,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6852,9 +6873,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6868,9 +6890,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -6968,9 +6991,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
-        "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "classification": "strong_name_OVR_position_club_league_match_without_EA_candidate",
+        "confidence": "high_metadata_match_not_exact_item_ID",
+        "matchedItem": {
+          "sourceItemId": "117667988",
+          "playerId": "227476",
+          "playerName": "Tiquinho Soares",
+          "overall": 87,
+          "position": "ST",
+          "campaignLabel": "Team of the Season Gold",
+          "club": "FC Porto",
+          "league": "Portugal Liga NOS",
+          "detailUrl": "https://www.fifarosters.com/players?player=227476&futid=117667988&v=17"
+        },
+        "note": "No EA resource candidate existed, but normalized player name, exact OVR, exact position, club and league align uniquely to one archived item. Treat as strong cross-source metadata pairing, not exact-ID proof."
       }
     },
     {
@@ -7575,9 +7609,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -7591,9 +7626,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -7643,9 +7679,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
-        "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "classification": "strong_name_OVR_position_club_league_match_without_EA_candidate",
+        "confidence": "high_metadata_match_not_exact_item_ID",
+        "matchedItem": {
+          "sourceItemId": "151225610",
+          "playerId": "230666",
+          "playerName": "Gabriel Jesus",
+          "overall": 85,
+          "position": "ST",
+          "campaignLabel": "Futties Winner",
+          "club": "Manchester City",
+          "league": "England Premier League",
+          "detailUrl": "https://www.fifarosters.com/players?player=230666&futid=151225610&v=17"
+        },
+        "note": "No EA resource candidate existed, but normalized player name, exact OVR, exact position, club and league align uniquely to one archived item. Treat as strong cross-source metadata pairing, not exact-ID proof."
       }
     },
     {
@@ -7947,9 +7994,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
-        "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "classification": "strong_name_OVR_position_club_league_match_without_EA_candidate",
+        "confidence": "high_metadata_match_not_exact_item_ID",
+        "matchedItem": {
+          "sourceItemId": "67313393",
+          "playerId": "204529",
+          "playerName": "Batshuayi",
+          "overall": 84,
+          "position": "ST",
+          "campaignLabel": "Team of the Week Gold",
+          "club": "Chelsea",
+          "league": "England Premier League",
+          "detailUrl": "https://www.fifarosters.com/players?player=204529&futid=67313393&v=17"
+        },
+        "note": "No EA resource candidate existed, but normalized player name, exact OVR, exact position, club and league align uniquely to one archived item. Treat as strong cross-source metadata pairing, not exact-ID proof."
       }
     },
     {
@@ -8509,13 +8567,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "201153",
-          "50532801"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "201153",
+          "playerId": "201153",
+          "playerName": "Morata",
+          "overall": 82,
+          "position": "ST",
+          "campaignLabel": "Rare Gold",
+          "club": "Real Madrid",
+          "league": "Spain Primera Division",
+          "detailUrl": "https://www.fifarosters.com/players?player=201153&futid=201153&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -8529,9 +8594,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -8886,13 +8952,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "67318195",
           "151204275"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -8923,13 +8990,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "84116746",
-          "117671178"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "84116746",
+          "playerId": "230666",
+          "playerName": "Gabriel Jesus",
+          "overall": 82,
+          "position": "ST",
+          "campaignLabel": "Team of the Week Gold",
+          "club": "Manchester City",
+          "league": "England Premier League",
+          "detailUrl": "https://www.fifarosters.com/players?player=230666&futid=84116746&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -8960,13 +9034,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "84116746",
-          "117671178"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "84116746",
+          "playerId": "230666",
+          "playerName": "Gabriel Jesus",
+          "overall": 82,
+          "position": "ST",
+          "campaignLabel": "Team of the Week Gold",
+          "club": "Manchester City",
+          "league": "England Premier League",
+          "detailUrl": "https://www.fifarosters.com/players?player=230666&futid=84116746&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -8980,9 +9061,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -9235,14 +9317,11 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_no_exact_item_match",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "202477",
-          "50534125",
-          "67311341"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "exactCandidateMatchCount": 0,
+        "exactItemIds": [],
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -9328,9 +9407,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -9344,9 +9424,10 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "no_EA_resource_candidate",
+        "classification": "no_EA_resource_or_unique_full_metadata_match",
         "confidence": "unresolved",
-        "note": "No EA resource candidate was identified for this Kagafy row. It cannot establish a FUT item version."
+        "fullMetadataCandidateCount": 0,
+        "note": "No EA candidate and no unique full name+OVR+position+club+league match. Keep as unresolved secondary-source row; do not add a FUT item."
       }
     },
     {
@@ -9911,13 +9992,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "195363",
-          "50543016"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "50543016",
+          "playerId": "211368",
+          "playerName": "Bruma",
+          "overall": 80,
+          "position": "LM",
+          "campaignLabel": "Rare Gold",
+          "club": "Galatasaray",
+          "league": "Turkey Süper Lig",
+          "detailUrl": "https://www.fifarosters.com/players?player=211368&futid=50543016&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -10164,13 +10252,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "162131",
-          "184134"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "184134",
+          "playerId": "184134",
+          "playerName": "Fernando",
+          "overall": 79,
+          "position": "CDM",
+          "campaignLabel": "Rare Gold",
+          "club": "Manchester City",
+          "league": "England Premier League",
+          "detailUrl": "https://www.fifarosters.com/players?player=184134&futid=184134&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -10201,13 +10296,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "192620",
-          "50524268"
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
+          "50524268",
+          "192620"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -10288,15 +10384,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "166072",
-          "223517",
-          "50530952",
-          "50555165"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "50530952",
+          "playerId": "199304",
+          "playerName": "Danilo",
+          "overall": 79,
+          "position": "RB",
+          "campaignLabel": "Rare Gold",
+          "club": "Real Madrid",
+          "league": "Spain Primera Division",
+          "detailUrl": "https://www.fifarosters.com/players?player=199304&futid=50530952&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -10507,13 +10608,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "138110",
           "200228"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -10616,13 +10718,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "51123",
           "50382771"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -11474,14 +11577,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "50562314",
-          "67339530",
-          "100893962"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "50562314",
+          "playerId": "230666",
+          "playerName": "Gabriel Jesus",
+          "overall": 78,
+          "position": "ST",
+          "campaignLabel": "Rare Gold",
+          "club": "Manchester City",
+          "league": "Brazil Campeonato Brasileiro",
+          "detailUrl": "https://www.fifarosters.com/players?player=230666&futid=50562314&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -11512,13 +11621,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "164029",
-          "179768"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "164029",
+          "playerId": "164029",
+          "playerName": "Charles",
+          "overall": 78,
+          "position": "ST",
+          "campaignLabel": "Non Rare Gold",
+          "club": "Málaga CF",
+          "league": "Spain Primera Division",
+          "detailUrl": "https://www.fifarosters.com/players?player=164029&futid=164029&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -12159,13 +12275,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "189595",
-          "50521243"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "189595",
+          "playerId": "189595",
+          "playerName": "Ekici",
+          "overall": 78,
+          "position": "CAM",
+          "campaignLabel": "Rare Gold",
+          "club": "Trabzonspor",
+          "league": "Turkey Süper Lig",
+          "detailUrl": "https://www.fifarosters.com/players?player=189595&futid=189595&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -12519,14 +12642,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "50562314",
-          "67339530",
-          "100893962"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "50562314",
+          "playerId": "230666",
+          "playerName": "Gabriel Jesus",
+          "overall": 78,
+          "position": "ST",
+          "campaignLabel": "Rare Gold",
+          "club": "Manchester City",
+          "league": "Brazil Campeonato Brasileiro",
+          "detailUrl": "https://www.fifarosters.com/players?player=230666&futid=50562314&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -12692,13 +12821,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "173818",
           "50505466"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -13267,13 +13397,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "163303",
           "50494951"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -13842,13 +13973,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "154950",
           "183512"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -14707,13 +14839,11 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_no_exact_item_match",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "186197",
-          "50517845"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "exactCandidateMatchCount": 0,
+        "exactItemIds": [],
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -15019,13 +15149,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "191053",
-          "50522701"
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
+          "50522701",
+          "191053"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -15554,13 +15685,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "204247",
           "50535895"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -15591,13 +15723,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "180334",
-          "184982"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "180334",
+          "playerId": "180334",
+          "playerName": "Marcelo",
+          "overall": 76,
+          "position": "CB",
+          "campaignLabel": "Non Rare Gold",
+          "club": "Beşiktaş",
+          "league": "Turkey Süper Lig",
+          "detailUrl": "https://www.fifarosters.com/players?player=180334&futid=180334&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -15770,13 +15909,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "113045",
           "50444693"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -16491,13 +16631,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "187858",
-          "50519506"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "187858",
+          "playerId": "187858",
+          "playerName": "Mpoku",
+          "overall": 76,
+          "position": "LM",
+          "campaignLabel": "Non Rare Gold",
+          "club": "Panathinaikos FC",
+          "league": "",
+          "detailUrl": "https://www.fifarosters.com/players?player=187858&futid=187858&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -16600,13 +16747,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "173608",
-          "219626"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "173608",
+          "playerId": "173608",
+          "playerName": "Joselu",
+          "overall": 76,
+          "position": "ST",
+          "campaignLabel": "Non Rare Gold",
+          "club": "RC Deportivo",
+          "league": "Spain Primera Division",
+          "detailUrl": "https://www.fifarosters.com/players?player=173608&futid=173608&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -16709,13 +16863,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "194020",
-          "50525668"
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
+          "50525668",
+          "194020"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -17356,13 +17511,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "183130",
-          "207707"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "207707",
+          "playerId": "207707",
+          "playerName": "Marçal",
+          "overall": 76,
+          "position": "LB",
+          "campaignLabel": "Non Rare Gold",
+          "club": "En Avant Guingamp",
+          "league": "France Ligue 1",
+          "detailUrl": "https://www.fifarosters.com/players?player=207707&futid=207707&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -17778,13 +17940,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "221750",
           "50553398"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -18004,13 +18167,11 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_no_exact_item_match",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "207645",
-          "50539293"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "exactCandidateMatchCount": 0,
+        "exactItemIds": [],
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -18149,13 +18310,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "768",
-          "203796"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "768",
+          "playerId": "768",
+          "playerName": "Felipe",
+          "overall": 75,
+          "position": "CB",
+          "campaignLabel": "Non Rare Gold",
+          "club": "Udinese",
+          "league": "Italy Serie A",
+          "detailUrl": "https://www.fifarosters.com/players?player=768&futid=768&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -18284,21 +18452,11 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_no_exact_item_match",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "22800",
-          "22801",
-          "22802",
-          "22803",
-          "22804",
-          "22805",
-          "22806",
-          "22807",
-          "22808",
-          "22809"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "exactCandidateMatchCount": 0,
+        "exactItemIds": [],
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -18509,13 +18667,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "211361",
           "50543009"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -19110,16 +19269,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "139064",
-          "158969",
-          "194135",
-          "215331",
-          "220685"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "194135",
+          "playerId": "194135",
+          "playerName": "Leonardo",
+          "overall": 75,
+          "position": "LM",
+          "campaignLabel": "Non Rare Gold",
+          "club": "Jeonbuk Hyundai Motors",
+          "league": "Korea K-League Classic",
+          "detailUrl": "https://www.fifarosters.com/players?player=194135&futid=194135&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -19150,13 +19313,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "155885",
           "84041965"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -19367,13 +19531,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "138436",
           "50470084"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -19724,13 +19889,20 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
-        "confidence": "unresolved",
-        "candidateResourceIds": [
-          "170569",
-          "189701"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "classification": "exact_FUT_item_ID_match_resolved_from_multiple_EA_candidates",
+        "confidence": "high_exact_item_id_OVR_position",
+        "matchedItem": {
+          "sourceItemId": "170569",
+          "playerId": "170569",
+          "playerName": "David Rodríguez",
+          "overall": 75,
+          "position": "ST",
+          "campaignLabel": "Non Rare Gold",
+          "club": "AD Alcorcón",
+          "league": "Spain Segunda A",
+          "detailUrl": "https://www.fifarosters.com/players?player=170569&futid=170569&v=17"
+        },
+        "note": "Among multiple EA candidates, exactly one candidate is an exact FifaRosters FUT item ID and matches OVR+position. This resolves the item ID; Kagafy club/league values may reflect a different roster snapshot."
       }
     },
     {
@@ -20319,13 +20491,11 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_no_exact_item_match",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "112392",
-          "50444040"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "exactCandidateMatchCount": 0,
+        "exactItemIds": [],
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -20356,13 +20526,11 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_no_exact_item_match",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "172768",
-          "50504416"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "exactCandidateMatchCount": 0,
+        "exactItemIds": [],
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -20393,13 +20561,11 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_no_exact_item_match",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "157301",
-          "50488949"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "exactCandidateMatchCount": 0,
+        "exactItemIds": [],
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -20526,14 +20692,14 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_remain_ambiguous",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "204550",
+        "exactCandidateMatchCount": 2,
+        "exactItemIds": [
           "50536198",
-          "84090630"
+          "204550"
         ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     },
     {
@@ -20662,21 +20828,11 @@
       "disposition": "unresolved_secondary_source_row",
       "rationale": "A Kagafy row without a multiset match is not sufficient to add or remove a FUT item. Candidate EA resource matches identify possible player records, not exact campaign/item-version identity.",
       "reconciliationReview": {
-        "classification": "ambiguous_multiple_EA_resource_candidates",
+        "classification": "multiple_EA_candidates_no_exact_item_match",
         "confidence": "unresolved",
-        "candidateResourceIds": [
-          "22800",
-          "22801",
-          "22802",
-          "22803",
-          "22804",
-          "22805",
-          "22806",
-          "22807",
-          "22808",
-          "22809"
-        ],
-        "note": "Multiple EA resource candidates prevent reliable player identity resolution from this row alone."
+        "exactCandidateMatchCount": 0,
+        "exactItemIds": [],
+        "note": "Multiple EA candidates remain; exact item identity is not unique from this Kagafy row. Do not force a match."
       }
     }
   ],
@@ -21526,6 +21682,27 @@
     },
     "exactPlayerRatingPositionPairs": 282,
     "stillNotExactItemMatches": 123,
-    "caveat": "Even an exact player-resource+OVR+position join is not a new item: it is a cross-source row pairing to an already extracted FifaRosters item. The 44 multiple-candidate and 25 no-candidate rows remain unresolved. Same-rating or same-position-only rows are not exact matches."
+    "caveat": "Even an exact player-resource+OVR+position join is not a new item: it is a cross-source row pairing to an already extracted FifaRosters item. The 44 multiple-candidate and 25 no-candidate rows remain unresolved. Same-rating or same-position-only rows are not exact matches.",
+    "refined": {
+      "totalRows": 405,
+      "singleCandidateExactResourceRatingPositionRows": 282,
+      "singleCandidateDistinctItemIds": 282,
+      "singleCandidateRowsWithMultiplePossibleFUTVersions": 1,
+      "multiCandidateRowsResolvedByExactFUTItemId": 18,
+      "multiCandidateResolvedDistinctItemIds": 16,
+      "noCandidateRowsResolvedByUniqueFullMetadata": 3,
+      "noCandidateResolvedDistinctItemIds": 3,
+      "totalRowsWithUsefulItemPairing": 303,
+      "unresolvedRows": 102,
+      "unresolvedBuckets": {
+        "sameResourceAndRatingPositionDiffers": 24,
+        "sameResourceAndPositionRatingDiffers": 9,
+        "singleCandidateNoExactItemMatch": 21,
+        "multipleCandidateAmbiguous": 18,
+        "multipleCandidateNoExactMatch": 8,
+        "noCandidateNoUniqueFullMetadata": 22
+      },
+      "note": "Exact FUT item IDs from EA candidate IDs are stronger than the original normalized surname multiset. Unique name+OVR+position+club+league matches without EA IDs are marked strong metadata pairings, not exact-ID proof. Repeated Kagafy rows are not treated as extra FUT items."
+    }
   }
 }
