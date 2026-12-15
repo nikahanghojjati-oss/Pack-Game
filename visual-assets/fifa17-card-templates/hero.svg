@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
-<title id="title">Pack Game original Hero / POTM / POTY player-free card face</title>
-<desc id="desc">Original decorative card background for Hero / POTM / POTY. No player portrait, rating, text fields, club, nation, badge or statistics are included.</desc>
+<title id="title">Pack Game Hero — FIFA 17-inspired clean card face</title>
+<desc id="desc">A separate purple hero-style card face with broad diagonal satin bands and restrained metallic edging. Player-free original artwork; no player data or EA marks.</desc>
 <defs>
- <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25113f"/><stop offset=".52" stop-color="#7544a0"/><stop offset="1" stop-color="#25113f"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7a4ef" stop-opacity=".9"/><stop offset=".5" stop-color="#d7a4ef" stop-opacity=".12"/><stop offset="1" stop-color="#d7a4ef" stop-opacity=".65"/></linearGradient>
- <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18L18 0" stroke="#d7a4ef" stroke-opacity=".12" stroke-width="1"/></pattern>
- <clipPath id="clip"><path d="M70 18H530L580 100V740L530 822H70L20 740V100Z"/></clipPath>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d0c55"/><stop offset=".5" stop-color="#7134a2"/><stop offset="1" stop-color="#27094b"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d7ff"/><stop offset=".5" stop-color="#9d6bc1"/><stop offset="1" stop-color="#f0d4ff"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d4"/><stop offset=".5" stop-color="#b38b4c"/><stop offset="1" stop-color="#f7e6b6"/></linearGradient>
+ <clipPath id="card"><path d="M82 18H518Q536 18 546 38L578 102V700Q578 728 558 747L300 822L42 747Q22 728 22 700V102L54 38Q64 18 82 18Z"/></clipPath>
 </defs>
-<g clip-path="url(#clip)">
- <rect width="600" height="840" fill="url(#base)"/>
- <rect width="600" height="840" fill="url(#grain)"/>
- <path d="M-40 180L300 -30L640 180L640 300L300 90L-40 300Z" fill="url(#metal)" opacity=".45"/>
- <path d="M-50 610L300 400L650 610L650 700L300 490L-50 700Z" fill="url(#metal)" opacity=".24"/>
- <path d="M70 0L300 170L530 0M70 840L300 670L530 840" fill="none" stroke="#d7a4ef" stroke-opacity=".6" stroke-width="3"/>
- <path d="M42 112L300 255L558 112M42 728L300 585L558 728" fill="none" stroke="#d7a4ef" stroke-opacity=".35" stroke-width="2"/>
- <circle cx="300" cy="420" r="205" fill="none" stroke="#d7a4ef" stroke-opacity=".12" stroke-width="2"/>
- <circle cx="300" cy="420" r="176" fill="none" stroke="#d7a4ef" stroke-opacity=".1" stroke-width="1"/>
- <path d="M95 280L505 560M505 280L95 560" stroke="#d7a4ef" stroke-opacity=".08" stroke-width="2"/>
- <rect x="45" y="45" width="510" height="750" rx="12" fill="none" stroke="#d7a4ef" stroke-width="5" stroke-opacity=".75"/>
- <rect x="57" y="57" width="486" height="726" rx="8" fill="none" stroke="#d7a4ef" stroke-width="1.5" stroke-opacity=".5"/>
+<g clip-path="url(#card)">
+ <rect width="600" height="840" fill="url(#bg)"/>
+ 
+ <path d="M-30 180L300 15L630 180V290L300 125L-30 290Z" fill="#d6a7f0" opacity=".22"/>
+ <path d="M-30 570L300 405L630 570V680L300 515L-30 680Z" fill="#e5c5f6" opacity=".13"/>
+ <g stroke="#f1d9ff" stroke-opacity=".35" fill="none">
+  <path d="M75 160L525 680M525 160L75 680" stroke-width="2"/>
+  <path d="M95 250L300 365L505 250M95 590L300 475L505 590" stroke-width="3"/>
+ </g>
+
+ <path d="M82 28H518Q528 28 536 45L566 108V696Q566 720 548 736L300 808L52 736Q34 720 34 696V108L64 45Q72 28 82 28Z" fill="none" stroke="url(#edge)" stroke-width="8"/>
+ <path d="M88 43H512Q520 43 526 56L550 112V690Q550 710 535 722L300 790L65 722Q50 710 50 690V112L74 56Q80 43 88 43Z" fill="none" stroke="#f7e9c8" stroke-opacity=".58" stroke-width="2"/>
 </g>
 </svg>
