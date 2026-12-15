@@ -5,7 +5,9 @@ const ITEMS_PATH="data/fifa17/fifa17-fut-items-reconciled.json";
 const OUT="data/fifa17";
 const ROSTER_URL="https://raw.githubusercontent.com/nikahanghojjati-oss/Pack-Game/foundation/fifa17-source-import/data/fifa17/players-170002.0aeb6a8d.json";
 const EA_URL="https://fifa17.content.easports.com/fifa/fltOnlineAssets/CC8267B6-0817-4842-BB6A-A20F88B05418/2017/fut/items/web/players.json";
+const KAGAFY_URL="https://raw.githubusercontent.com/kafagy/fifa-FUT-Data/master/FIFA17.csv";
 const items=JSON.parse(await fs.readFile(ITEMS_PATH,"utf8"));
+async function getText(url){const r=await fetch(url,{headers:{"user-agent":"PackGame-FIFA17-Reconciliation/1.0"},signal:AbortSignal.timeout(60000)});if(!r.ok)throw new Error(`HTTP ${r.status} for ${url}`);return r.text();}
 async function getJson(url){
   const r=await fetch(url,{headers:{"user-agent":"PackGame-FIFA17-Reconciliation/1.0","accept":"application/json"},signal:AbortSignal.timeout(60000)});
   if(!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
@@ -51,6 +53,58 @@ for(const x of itemIdMissing){
  missingByCampaign[f]=(missingByCampaign[f]||0)+1;
 }
 const ratingDiffByColor={},ratingDiffByCampaign={};
+let kagafyAudit={status:"unavailable",fetchError:null};
+try {
+ const csvText=await getText(KAGAFY_URL);
+ function parseCSV(text){
+  const out=[];let row=[],field="",quoted=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+   if(quoted){if(ch==='"'&&text[i+1]==='"'){field+='"';i++;}else if(ch==='"')quoted=false;else field+=ch;}
+   else if(ch==='"')quoted=true;else if(ch===","){row.push(field);field="";}
+   else if(ch==="\\n"){row.push(field.replace(/\\r$/,""));out.push(row);row=[];field="";}
+   else field+=ch;
+  }
+  if(field.length||row.length){row.push(field.replace(/\\r$/,""));out.push(row);}
+  return out;
+ }
+ const parsed=parseCSV(csvText),headers=parsed[0]||[];
+ const csvRows=parsed.slice(1).map(a=>Object.fromEntries(headers.map((h,i)=>[h,a[i]??""])));
+ const csv75=csvRows.filter(x=>Number(x.RATING)>=75);
+ const normName=v=>String(v||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const surname=v=>normName(String(v||"").trim().split(/\\s+/).at(-1));
+ const signature=(name,rating,position)=>[surname(name),String(rating),normName(position)].join("|");
+ const counts=new Map();
+ for(const x of csv75){const k=signature(x.NAME,x.RATING,x.POSITION);counts.set(k,(counts.get(k)||0)+1);}
+ const unmatchedFifa=[];
+ let matched=0;
+ for(const x of eligible){
+  const k=signature(x.playerName,x.overall,x.position),n=counts.get(k)||0;
+  if(n){matched++;counts.set(k,n-1);}
+  else unmatchedFifa.push({sourceItemId:String(x.sourceItemId),playerId:String(x.playerId),name:x.playerName,overall:x.overall,position:x.position,campaignLabel:x.campaignLabel,sourceColor:x.sourceColor});
+ }
+ const unmatchedKagafy=[];
+ for(const x of csv75){const k=signature(x.NAME,x.RATING,x.POSITION),n=counts.get(k)||0;
+  // The multiset was consumed by the FIFArosters pass; remaining counts are extras.
+ }
+ const remaining=[...counts.values()].reduce((a,b)=>a+b,0);
+ const byCampaign={};
+ for(const x of unmatchedFifa){const k=x.campaignLabel||"UNRESOLVED";byCampaign[k]=(byCampaign[k]||0)+1;}
+ kagafyAudit={
+  status:"available",
+  repository:"kafagy/fifa-FUT-Data",
+  csvRows:csvRows.length,
+  csv75PlusRows:csv75.length,
+  fifaRosters75PlusItems:eligible.length,
+  multisetMatchesByNormalizedSurnameRatingPosition:matched,
+  fifaRosters75PlusUnmatched:unmatchedFifa.length,
+  kagafy75PlusUnmatched:remaining,
+  fifaRosters75PlusMatchRate:Number((matched/eligible.length*100).toFixed(2)),
+  unmatchedFifaRostersByCampaign:byCampaign,
+  unmatchedFifaRostersSamples:unmatchedFifa.slice(0,150),
+  comparisonLimit:"The CSV has no exact FUT item IDs or card-family field. This is a multiset comparison by normalized surname + item OVR + position, useful for coverage review but not proof of exact item-version identity. Do not discard unmatched FifaRosters items based on this comparison."
+ };
+} catch(e){kagafyAudit.fetchError=String(e);}
+
 for(const x of ratingDifferences){
  ratingDiffByColor[x.sourceColor]=(ratingDiffByColor[x.sourceColor]||0)+1;
  ratingDiffByCampaign[x.campaignLabel]=(ratingDiffByCampaign[x.campaignLabel]||0)+1;
@@ -85,7 +139,7 @@ const audit={
  eligible75PlusItemsMatchedToEA:ea?eligible.length-eligibleEaMissing.length:null,
  eligible75PlusEAItemIdMatchRate:ea?Number(((eligible.length-eligibleEaMissing.length)/eligible.length*100).toFixed(2)):null,
  eaItemIdMissingDetails:itemIdMissing.map(x=>({sourceItemId:String(x.sourceItemId),playerId:String(x.playerId),overall:x.overall,sourceColor:x.sourceColor,campaignLabel:x.campaignLabel,name:x.playerName})),
- eaRatingFieldDifferences:ea?ratingDifferences.length:null,
+ kagafyAudit,\n eaRatingFieldDifferences:ea?ratingDifferences.length:null,
  eaRatingFieldDifferencesBySourceColor:ratingDiffByColor,
  eaRatingFieldDifferencesByCampaign:ratingDiffByCampaign,
  eaRatingFieldDifferenceSamples:ratingDifferences.slice(0,100),
