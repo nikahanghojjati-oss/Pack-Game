@@ -1,0 +1,22 @@
+name: Validate FIFA 17 75-plus candidate pool
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
+      - "data/fifa17/fifa17-75plus-draw-pool-candidate-audit.json"
+      - "scripts/validate-fifa17-draw-pool.py"
+      - ".github/workflows/validate-fifa17-draw-pool.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-draw-pool:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate 75-plus FUT item identity, stats, versions and audit
+        run: python scripts/validate-fifa17-draw-pool.py
