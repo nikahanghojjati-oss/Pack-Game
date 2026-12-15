@@ -707,3 +707,5 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The discrepancy-review CI surfaced that the 47 dual-source-gap records had exact archive evidence but lacked the explicit retain disposition required by the acceptance validator. This was a metadata/acceptance-gate gap, not a mismatch in item OVR or campaign data.
 - Added disposition=retain_confirmed_by_exact_item_detail_archive to all 47 records and normalized the evidence split to the validator's explicit statuses: 30 live-confirmed + 17 browser-unavailable/archive-detail-verified.
 - The validator is expected to rerun on this commit. I will check the result before treating the discrepancy gate as passed.
+
+- The first run of the expanded pool validator found a validator-field mismatch: candidate records store the exact source label in cardFamily, not campaignLabel. Corrected the comparison to use cardFamily; no candidate data was changed. Follow-up CI run is pending.
