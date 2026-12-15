@@ -564,3 +564,24 @@ Nik clarified that Team of the Year and Team of the Season are distinct FIFA 17 
 Added three additional original player-free designs: International MOTM (copper globe/orbits), TOTT (indigo/cyan stadium-light geometry, distinct from TOGS), and FUTTIES Winner (rose-magenta/gold laurel, distinct from nominee). Updated the artwork manifest and special-card catalogue. No EA binary artwork was copied or claimed as redistributable; continue searching for clean source files with explicit reuse rights, and keep original Pack Game designs as the safe fallback. No player portraits or item fields are baked into any template.
 
 Remaining: visually inspect all templates at card size; identify any further FIFA 17 subfamilies that require separate faces; acquire item-level 75+ campaign data; integrate the templates into the pack/card renderer. All work remains on `stage2/fut-card-catalogue`; the Career Mode Showdown repository remains untouched.
+
+
+## 2026-12-15 — Artwork direction correction from Nik
+
+Nik rejected the later TOTY/TOTS visual direction as too far removed from FIFA 17. The design rule is now explicit:
+
+- Preserve the classic FIFA 17 FUT player-card silhouette, framing, metallic edge treatment, restrained gradients, and campaign-specific surface patterns.
+- Do not invent a new badge system, unrelated decorative language, or redesign the overall card system.
+- TOTY and TOTS are separate templates. Their palette can be related, but their surface patterns and detailing must remain distinct.
+- Hero, Player of the Month (POTM), and Player of the Year/Season (POTY) are separate template families; do not merge them into a shared Hero artwork file.
+- All artwork remains original Pack Game vector work informed by broad FIFA 17 design characteristics. Do not trace, copy, or bundle EA artwork, logos, or proprietary card textures.
+
+### Changes made in response
+- Reworked `toty.svg` and `tots.svg` around a common classic FUT-style shield silhouette and metallic frame, with separate restrained blue/gold pattern systems.
+- Reworked `hero.svg` as Hero-only artwork.
+- Added separate `potm.svg` and `poty.svg`.
+- Updated `manifest.json` to reflect the split and new design direction.
+
+### Validation still required
+- Render all five files at card size and compare against contemporaneous FIFA 17 references before calling the direction accepted.
+- Nik has not yet approved these revisions. Treat them as a corrected iteration, not final sign-off.
