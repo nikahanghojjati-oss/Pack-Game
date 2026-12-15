@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "status": "research taxonomy; categories are not a claim of complete item coverage",
+  "cardTypes": [
+    {"type":"Regular","subtypes":["Rare","Non-Rare","Bronze","Silver","Gold"],"special":false,"includeInPlayerPool":true,"notes":"Base items. Rare/non-rare and tier are separate properties where possible."},
+    {"type":"Upgrade","subtypes":["Winter Upgrade"],"special":false,"includeInPlayerPool":true,"notes":"Only retain a distinct item when FIFA 17 FUT actually issued one."},
+    {"type":"Transfer","subtypes":["January/Summer Transfer"],"special":false,"includeInPlayerPool":true,"notes":"A club update is not automatically a distinct item; verify the actual card."},
+    {"type":"Team of the Week","subtypes":["IF","SIF","TIF","FIF","TOTW"],"special":true,"includeInPlayerPool":true,"notes":"Every separately released in-form item is a distinct record."},
+    {"type":"Team of the Year","subtypes":["TOTY"],"special":true,"includeInPlayerPool":true},
+    {"type":"Team of the Season","subtypes":["TOTS"],"special":true,"includeInPlayerPool":true,"notes":"Keep league, regional, and Ultimate squads distinguishable in campaign metadata."},
+    {"type":"Man of the Match","subtypes":["MOTM","iMOTM","CMOTM"],"special":true,"includeInPlayerPool":true},
+    {"type":"Hero","subtypes":["Hero","Award Winner","POTM","POTY"],"special":true,"includeInPlayerPool":true,"notes":"Preserve exact displayed label and award subtype; do not infer subtype from card colour."},
+    {"type":"Record Breaker","subtypes":["RB"],"special":true,"includeInPlayerPool":true},
+    {"type":"Ones to Watch","subtypes":["OTW"],"special":true,"includeInPlayerPool":true,"notes":"Capture the FIFA 17 item version as released; do not use later dynamic ratings."},
+    {"type":"Halloween","subtypes":["Halloween","Ultimate Scream"],"special":true,"includeInPlayerPool":true,"notes":"Use exact FIFA 17-era label from item-level evidence."},
+    {"type":"Movember","subtypes":["Movember"],"special":true,"includeInPlayerPool":true},
+    {"type":"St. Patrick's Day","subtypes":["St. Patrick's Day"],"special":true,"includeInPlayerPool":true},
+    {"type":"FUT Birthday","subtypes":["FUT Birthday"],"special":true,"includeInPlayerPool":true},
+    {"type":"FUTTIES","subtypes":["FUTTIES","FUTTIES Winner"],"special":true,"includeInPlayerPool":true,"notes":"Nominee and winner are separate records when both items exist; winner upgrade must not overwrite nominee."},
+    {"type":"Team of the Tournaments","subtypes":["Team of the Group Stage","TOGS"],"special":true,"includeInPlayerPool":true},
+    {"type":"Legend","subtypes":["Legend"],"special":true,"includeInPlayerPool":true,"notes":"FIFA 17 Legends were platform-specific; preserve platform availability metadata."},
+    {"type":"FUT Champions Reward","subtypes":["FUT Champions Reward"],"special":true,"includeInPlayerPool":true},
+    {"type":"SBC Reward","subtypes":["SBC Reward","Premium SBC Reward"],"special":true,"includeInPlayerPool":true,"notes":"Distinct rewards are separate cards; do not conflate with the player's FUT Birthday squad item."},
+    {"type":"The Journey Reward","subtypes":["The Journey Reward"],"special":true,"includeInPlayerPool":true,"notes":"Alex Hunter reward; club can depend on Journey choice."},
+    {"type":"Pro Player","subtypes":["Pro Player"],"special":true,"includeInPlayerPool":false,"notes":"Track separately; not part of the ordinary guessing pool unless explicitly enabled."},
+    {"type":"Concept","subtypes":["Concept"],"special":false,"includeInPlayerPool":false,"notes":"Not a released FUT item; exclude from the card catalogue."}
+  ],
+  "verificationStatuses": ["unverified","source-transcribed","cross-checked","verified"],
+  "exactItemIdentity": ["fifaVersion","playerId","cardType","cardLabel","overall","position","campaign","itemVariant"],
+  "requiredFaceStats": ["pace","shooting","passing","dribbling","defending","physical"]
+}
