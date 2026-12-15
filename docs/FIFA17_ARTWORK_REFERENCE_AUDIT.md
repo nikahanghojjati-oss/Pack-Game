@@ -115,3 +115,33 @@ The official base-card reveal image shows all six combinations in one reference:
 - Concept cards are mock-ups, not released player items; exclude them from production artwork and the draw.
 - FUT Champions and SBC reward designs are real player-item families, but the guide says they are untradeable/reward-only rather than pack-found. They can still be catalogued; draw inclusion follows Nik's 75+ item rule unless he later narrows eligible acquisition methods.
 - The image links above are visual references only. They are not licensed Pack Game assets.
+
+
+## Blank / player-free source-image hunt — 2026-12-15
+
+**User requirement:** find the actual plain card-face/background source for every FIFA 17 FUT item eligible for Pack Game's draw (every exact FIFA 17 item with its own OVR >= 75, normal/base and special alike). A completed card with a footballer's portrait, rating, name, club or stats is not an acceptable production template.
+
+### Results found
+
+| Candidate | Direct source | What was actually found | Status for Pack Game |
+|---|---|---|---|
+| Generic blank FIFA 17 card | https://www.pngkey.com/png/detail/835-8352479_blank-fifa-17-card.png | PNGKey labels it a 540×810 transparent PNG, 26 KB, titled “Blank Fifa 17 Card.” The page explicitly says **not for commercial use**. | Candidate only; not approved for shipping, and the page does not establish which FIFA 17 card family it represents. |
+| Six normal FIFA 17 base designs | https://www.fifplay.com/img/public/fifa-17-ultimate-team-cards-design.jpg | EA reveal image showing Non-Rare/Rare Bronze, Silver and Gold together. It is a populated presentation/reveal image, not six isolated blank source files. | Reference only; not a usable plain-template pack. |
+| FIFA 17 special-family selector | https://www.fifarosters.com/create-card?example_card=84055801&v=17 | Selector lists FIFA 17 styles including six base variants; TOTW Bronze/Silver/Gold; TOTS Bronze/Silver/Gold; Green Team; Icon/Legend; MOTM; Hero; TOTY; Record Breaker; iMOTM; FUTTIES/Winner; Pro Player; FUT Champions Bronze/Silver/Gold; Confederation MOTM; Squad Builder Reward/Premium; Journey Reward; OTW; Movember; Ultimate Scream; TOTT; Award Winner; FUT Birthday. | Strong taxonomy/design-family index, but the accessible page/search result does not expose clean downloadable blank source images for each family. |
+| FIFA 17 FUTWIZ card generator | https://www.futwiz.com/fifa17/custom-player | Generator can render a selected FIFA 17 card type and download a card image, but its documented workflow is player-card generation, not a verified clean blank-background export. | Useful inspection/possible manual extraction lead; not accepted as blank artwork. |
+| 2016 “every FUT special card” video | https://www.youtube.com/watch?v=tnmkJE1tgEs | Video description says the creator offered a full FIFA 17 PSD card-template pack, including base, IF, TOTS, TOTY, Record Breaker, FUTTIES, iMOTM, St Patrick's, MOTM, Pro Player and Legend designs. The giveaway was historical; no verified currently accessible source PSD was found. | Lead for locating the original creator/template archive; do not assume a download is available or licensed. |
+
+### Eligibility scope for the template inventory
+
+The artwork inventory must cover every card style that can occur on a FIFA 17 item rated 75+; it cannot be limited to special cards. At minimum, keep separate template targets for the six normal base faces and all relevant released special/reward families in the FIFA 17 selector. The selector is a source taxonomy, not proof that every label has a wholly unique blank frame: compare the actual art and record shared-frame aliases explicitly. Concept Card is not a released item and is excluded. The game's draw rule remains per exact item/version, fifaVersion === 17 && overall >= 75, with no player-ID deduplication.
+
+### Important result / blocker
+
+This search did **not** locate a verified, commercially reusable set of clean, player-free FIFA 17 card-face source images for all eligible styles. It found one generic blank PNG candidate (explicitly non-commercial), one populated six-base reveal image, historical special-card reference galleries, and card-generator/selector tools. Do not download or bundle the PNGKey image as a production asset; do not scrape a populated player card and erase its contents; do not treat the creator's old PSD giveaway as currently available. The exact plain source files remain unacquired.
+
+### Next acquisition path
+
+1. Inspect the 2016 PSD-giveaway creator/video description and linked creator channels for a still-live original PSD/asset archive and explicit reuse terms.
+2. Inspect FifaRosters' FIFA 17 card creator and FUTWIZ generator in a real browser to determine whether the underlying blank layer/background can be exported without player data; if not, treat them as visual references only.
+3. For each eligible visual family, record a direct source image, dimensions, transparent/opaque background, whether player data is baked in, source owner, and explicit reuse permission.
+4. If no lawful blank source is available, build original Pack Game card frames from scratch, clearly labelled as inspired/original rather than FIFA 17 originals. Keep the user's requested FIFA17 visual direction as the reference target, not a claim of exact EA asset reuse.
