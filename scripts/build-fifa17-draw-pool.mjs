@@ -93,8 +93,13 @@ export function buildDrawPool(catalogue) {
     eligible.push({
       drawId: `fifa17-${sourceItemId}`,
       sourceItemId,
+      sourcePage: item.sourcePage ?? null,
+      sourceGlobalRow: item.sourceGlobalRow ?? null,
+      sourcePageSha256: item.sourcePageSha256 ?? null,
+      sourceItemUrl: item.sourceItemUrl ?? null,
       playerId: String(item.playerId),
       playerName: item.playerName,
+      fullName: item.fullName ?? null,
       playerDisplayName: item.playerDisplayName ?? item.rosterDisplayName ?? null,
       age: item.age ?? null,
       clubName: item.clubName ?? item.rosterClubName ?? null,
@@ -107,6 +112,7 @@ export function buildDrawPool(catalogue) {
       overall: item.overall,
       packGameTier: "Gold",
       cardType: item.cardType,
+      itemKind: item.itemKind ?? "unclassified",
       cardLabel: item.cardLabel ?? null,
       position: item.position ?? null,
       faceStats: item.faceStats ?? null,
@@ -140,6 +146,13 @@ export function buildDrawPool(catalogue) {
   const versionsByPlayer = new Map();
   for (const item of eligible) versionsByPlayer.set(item.playerId, (versionsByPlayer.get(item.playerId) ?? 0) + 1);
 
+  const eligibleItemKindCounts = {base:0,special:0,unclassified:0};
+  const eligibleCardTypeCounts = {};
+  for (const item of eligible) {
+    eligibleItemKindCounts[item.itemKind] = (eligibleItemKindCounts[item.itemKind] ?? 0) + 1;
+    eligibleCardTypeCounts[item.cardType] = (eligibleCardTypeCounts[item.cardType] ?? 0) + 1;
+  }
+
   return {
     schemaVersion: 1,
     fifaVersion: 17,
@@ -147,6 +160,11 @@ export function buildDrawPool(catalogue) {
     eligibilityRule: "Every distinct released FIFA 17 FUT item with its own overall rating >= 75; include normal/base and special items; do not deduplicate by playerId.",
     threshold: { minOverallInclusive: 75, packGameTier: "Gold" },
     sourceCatalogueRecordCount: catalogue.items.length,
+    sourceListingRows: catalogue.sourceListingRows ?? catalogue.sourceRows ?? catalogue.items.length,
+    uniqueItemRecords: catalogue.uniqueItemRecords ?? catalogue.items.length,
+    duplicateListingRowCount: catalogue.duplicateListingRowCount ?? 0,
+    eligibleItemKindCounts,
+    eligibleCardTypeCounts,
     eligibleDrawEntryCount: eligible.length,
     distinctFootballerCount: new Set(eligible.map(x => x.playerId)).size,
     multipleVersionFootballers: [...versionsByPlayer.values()].filter(count => count > 1).length,
