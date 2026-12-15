@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTS archive page 5 and linked detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Five additional detail-page captures from TOTS rows 101–125; discovery-only.",
+  "archivePage": "https://www.fifarosters.com/tots.php?pageNum=5&v=17",
+  "archiveScope": "Page 5 reports rows 101–125 of the 401-row archive. Six links were attempted; five detail pages were accessible and captured; Nélson Semedo's page was inaccessible.",
+  "items": [
+    {
+      "futid": "83906855",
+      "playerId": 20775,
+      "playerName": "Ricardo Quaresma",
+      "overall": 90,
+      "position": "RM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 91,
+        "shooting": 88,
+        "passing": 93,
+        "dribbling": 96,
+        "defending": 25,
+        "physical": 73
+      },
+      "pinnedRoster": {
+        "playerId": 20775,
+        "name": "Quaresma",
+        "age": 32,
+        "positions": "RM,LM",
+        "clubId": 75,
+        "nationId": 121
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=83906855&player=20775&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item summary and six stats from linked detail page. FifaRosters age 33 differs from pinned roster age 32."
+      ]
+    },
+    {
+      "futid": "151004620",
+      "playerId": 9676,
+      "playerName": "Samuel Eto'o",
+      "overall": 90,
+      "position": "ST",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 81,
+        "shooting": 95,
+        "passing": 89,
+        "dribbling": 92,
+        "defending": 47,
+        "physical": 85
+      },
+      "pinnedRoster": {
+        "playerId": 9676,
+        "name": "S. Eto'o",
+        "age": 35,
+        "positions": "ST",
+        "clubId": 46,
+        "nationId": 22
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=151004620&player=9676&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item summary and six stats from linked detail page. FifaRosters age 36 differs from pinned roster age 35."
+      ]
+    },
+    {
+      "futid": "168003907",
+      "playerId": 231747,
+      "playerName": "Kylian Mbappé",
+      "overall": 89,
+      "position": "ST",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 91,
+        "shooting": 91,
+        "passing": 87,
+        "dribbling": 92,
+        "defending": 60,
+        "physical": 87
+      },
+      "pinnedRoster": {
+        "playerId": 231747,
+        "name": "K. Mbappe Lottin",
+        "age": 17,
+        "positions": "LW",
+        "clubId": 13,
+        "nationId": 53
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=168003907&player=231747&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item position ST is retained separately from pinned roster position LW. FifaRosters age 18 differs from pinned roster age 17."
+      ]
+    },
+    {
+      "futid": "84098603",
+      "playerId": 212523,
+      "playerName": "Anderson Talisca",
+      "overall": 89,
+      "position": "CAM",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 83,
+        "shooting": 90,
+        "passing": 91,
+        "dribbling": 89,
+        "defending": 72,
+        "physical": 84
+      },
+      "pinnedRoster": {
+        "playerId": 212523,
+        "name": "Anderson Talisca",
+        "age": 22,
+        "positions": "CM,ST,CAM",
+        "clubId": 75,
+        "nationId": 19
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84098603&player=212523&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item summary and six stats from linked detail page. FifaRosters age 23 differs from pinned roster age 22."
+      ]
+    },
+    {
+      "futid": "134429916",
+      "playerId": 212188,
+      "playerName": "Timo Werner",
+      "overall": 89,
+      "position": "ST",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 98,
+        "shooting": 94,
+        "passing": 85,
+        "dribbling": 92,
+        "defending": 40,
+        "physical": 81
+      },
+      "pinnedRoster": {
+        "playerId": 212188,
+        "name": "T. Werner",
+        "age": 20,
+        "positions": "ST,LM",
+        "clubId": 447,
+        "nationId": 57
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=134429916&player=212188&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Exact item summary and six stats from linked detail page. FifaRosters age 21 differs from pinned roster age 20."
+      ]
+    }
+  ],
+  "limitations": [
+    "Nélson Semedo detail page returned an access error and is not included.",
+    "This is not full page or archive extraction.",
+    "FifaRosters profile ages are one year higher than pinned roster ages for all five; pinned roster metadata is retained for clue generation.",
+    "All records remain discovery-only pending independent second-source comparison and archive-wide reconciliation."
+  ]
+}
