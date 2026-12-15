@@ -22,7 +22,7 @@ MANIFEST = TEMPLATE_DIR / "manifest.json"
 OUT = ROOT / "artifacts" / "fifa17-card-previews"
 CARD_W, CARD_H = 600, 840
 THUMB_W, THUMB_H = 200, 280
-LABEL_H = 34
+LABEL_H = 48
 COLS = 4
 GAP = 18
 
@@ -104,15 +104,42 @@ def main() -> int:
         "#20242c",
     )
     draw = ImageDraw.Draw(sheet)
-    label_font = font(13)
+    label_font = font(10)
+    key_font = font(9)
 
     for index, (key, label, thumb) in enumerate(rendered):
         row, col = divmod(index, COLS)
         x = GAP + col * (THUMB_W + GAP)
         y = GAP + row * (cell_h + GAP)
         sheet.paste(thumb, (x, y))
-        caption = f"{label} [{key}]"
-        draw.text((x + 2, y + THUMB_H + 7), caption, fill="#f4f1e9", font=label_font)
+        words = label.split()
+        lines = []
+        current = ""
+        for word in words:
+            candidate = f"{current} {word}".strip()
+            if current and draw.textlength(candidate, font=label_font) > THUMB_W - 8:
+                lines.append(current)
+                current = word
+            else:
+                current = candidate
+        if current:
+            lines.append(current)
+        if len(lines) > 2:
+            lines = lines[:2]
+            lines[-1] = lines[-1].rstrip(" .") + "…"
+        draw.multiline_text(
+            (x + 3, y + THUMB_H + 2),
+            "\n".join(lines),
+            fill="#f4f1e9",
+            font=label_font,
+            spacing=1,
+        )
+        draw.text(
+            (x + 3, y + THUMB_H + 31),
+            f"[{key}]",
+            fill="#aeb8c8",
+            font=key_font,
+        )
 
     sheet_path = OUT / "fifa17-card-template-contact-sheet.png"
     sheet.save(sheet_path, optimize=True)
