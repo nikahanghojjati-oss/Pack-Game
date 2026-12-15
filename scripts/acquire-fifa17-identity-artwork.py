@@ -138,8 +138,8 @@ ALIASES = {
 # These clubs have no suitable file in the primary collection. Use a documented
 # historical or page-image fallback rather than substituting another club.
 FALLBACKS = {
-    "100766": "https://en.wikipedia.org/wiki/FC_Anzhi_Makhachkala",
-    "110109": "https://en.wikipedia.org/wiki/FC_Terek_Grozny",
+    "100766": "https://www.sportslogos.net/logos/list_by_team/4313/Anzhi-Makhachkala-Logos/",
+    "110109": "https://www.sportslogos.net/logos/list_by_team/4329/Terek-Grozny-Logos/",
     "111139": "https://commons.wikimedia.org/wiki/Special:Redirect/file/MLS_crest_logo_RGB_-_Montreal_Impact_2015.svg",
 }
 
@@ -189,20 +189,25 @@ def pick_source(club, entries):
             return preferred[0]
     return None
 
-def page_image(url: str) -> bytes:
-    # Wikimedia pageimages fallback for defunct clubs not present in the SVG set.
-    title = url.rsplit("/", 1)[-1]
-    api = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
-        "action": "query", "titles": title, "prop": "pageimages",
-        "format": "json", "pithumbsize": "512"
-    })
-    payload = json.loads(fetch(api).decode("utf-8"))
-    page = next(iter(payload["query"]["pages"].values()))
-    thumb = page.get("thumbnail", {}).get("source")
-    if not thumb:
-        raise ValueError("Wikipedia page has no thumbnail")
-    data = fetch(thumb)
-    return data
+def sportslogos_image(url: str, target: Path, keyword: str) -> None:
+    html = fetch(url).decode("utf-8", errors="ignore")
+    candidates = re.findall(r"""<(?:img|source)[^>]+(?:src|data-src)=["']([^"']+)["']""", html, flags=re.I)
+    candidates += re.findall(r"""<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']""", html, flags=re.I)
+    candidates = [urllib.parse.urljoin(url, item.replace("&amp;", "&")) for item in candidates]
+    preferred = [item for item in candidates if keyword.lower() in item.lower()]
+    if not preferred:
+        preferred = [item for item in candidates if "logo" in item.lower()]
+    for image_url in preferred + candidates:
+        try:
+            data = fetch(image_url)
+            if data.startswith(b"<svg") or b"<svg" in data[:1000]:
+                cairosvg.svg2png(bytestring=data, write_to=str(target), output_width=160)
+            else:
+                save_raster(data, target)
+            return
+        except Exception:
+            continue
+    raise ValueError("No usable club-logo image found on SportsLogos page")
 
 def convert_svg(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
