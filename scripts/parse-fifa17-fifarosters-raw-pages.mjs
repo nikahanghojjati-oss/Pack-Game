@@ -115,11 +115,13 @@ async function main(){
  const itemsPath=path.join(outputDir,"fifarosters-fifa17-items.jsonl");
  await fs.writeFile(itemsPath,"");
  const retrievedAt=original.generatedAt??new Date().toISOString();
- const idCounts=new Map(),qualityCounts={},colorCounts={},labelCounts={};
+ const seenItems=new Map(),duplicateGroups=new Map(),conflictingDuplicates=[],missingItemRecords=[];
+ const qualityCounts={},colorCounts={},labelCounts={};
  const tierCounts={Bronze:0,Silver:0,Gold:0,unclassified:0};
  const itemKindCounts={base:0,special:0,unclassified:0};
- let totalItems=0,eligible75Plus=0,base75Plus=0,special75Plus=0,unclassified75Plus=0,goalkeeperCount=0,conceptCount=0;
+ let sourceRowsCaptured=0,uniqueItemRecords=0,eligible75Plus=0,base75Plus=0,special75Plus=0,unclassified75Plus=0,goalkeeperCount=0,conceptCount=0;
  const updatedPages=[];
+ const identityFields=["sourceItemId","playerId","fifaPlayerId","playerName","overall","position","cardType","cardLabel","sourceColor","sourceCardClasses","itemKind","releaseStatus","faceStats","goalkeeperStats","clubId","leagueId","nationId","sourceItemUrl","sourcePlayerImageUrl","sourceRowParseStatus"];
  for(const p of pages){
   const file=path.join(inputDir,p.rawGzipFile);
   const html=gunzipSync(await fs.readFile(file)).toString("utf8");
@@ -133,11 +135,30 @@ async function main(){
   const lines=[];
   for(let i=0;i<records.length;i++){
    const item=records[i];
+   sourceRowsCaptured++;
    item.sourcePage=p.page;item.sourcePageRow=i+1;item.sourceGlobalRow=(p.page-1)*25+i+1;
    item.sourcePageUrl=p.url;item.sourcePageSha256=pageHash;item.retrievedAt=retrievedAt;
    item.dataSources=[{sourceName:"FifaRosters FIFA 17 FUT Players List",sourceUrl:item.sourceItemUrl??p.url,retrievedAt:retrievedAt.slice(0,10),fieldsSupported:["sourceItemId","playerId","playerName","overall","position","cardLabel","sourceColor","faceStats","goalkeeperStats","clubId","leagueId","nationId"],confidence:"high"}];
-   lines.push(JSON.stringify(item));totalItems++;
-   if(item.sourceItemId)idCounts.set(item.sourceItemId,(idCounts.get(item.sourceItemId)??0)+1);else qualityCounts.missingSourceItemId=(qualityCounts.missingSourceItemId??0)+1;
+   if(!item.sourceItemId){
+    qualityCounts.missingSourceItemId=(qualityCounts.missingSourceItemId??0)+1;
+    missingItemRecords.push({sourcePage:p.page,sourcePageRow:i+1,sourceGlobalRow:item.sourceGlobalRow,playerName:item.playerName,overall:item.overall});
+    continue;
+   }
+   const signature=JSON.stringify(identityFields.map(key=>item[key]??null));
+   const location={sourcePage:p.page,sourcePageRow:i+1,sourceGlobalRow:item.sourceGlobalRow};
+   const prior=seenItems.get(item.sourceItemId);
+   if(prior){
+    if(prior.signature===signature){
+     const group=duplicateGroups.get(item.sourceItemId)??{sourceItemId:item.sourceItemId,first:prior.location,duplicates:[]};
+     group.duplicates.push(location);duplicateGroups.set(item.sourceItemId,group);
+    }else{
+     conflictingDuplicates.push({sourceItemId:item.sourceItemId,first:prior.location,duplicate:location,firstSignature:prior.signature,duplicateSignature:signature});
+    }
+    continue;
+   }
+   seenItems.set(item.sourceItemId,{signature,location});
+   uniqueItemRecords++;
+   lines.push(JSON.stringify(item));
    if(!item.playerId)qualityCounts.missingPlayerId=(qualityCounts.missingPlayerId??0)+1;
    if(!item.playerName)qualityCounts.missingPlayerName=(qualityCounts.missingPlayerName??0)+1;
    if(!Number.isInteger(item.overall))qualityCounts.missingOverall=(qualityCounts.missingOverall??0)+1;
@@ -152,7 +173,8 @@ async function main(){
   }
   await fs.appendFile(itemsPath,lines.join("\n")+(lines.length?"\n":""));
  }
- const duplicates=[...idCounts].filter(([,count])=>count>1).map(([sourceItemId,count])=>({sourceItemId,count}));
+ const duplicateDetails=[...duplicateGroups.values()].map(group=>({...group,count:group.duplicates.length+1}));
+ const duplicateListingRowCount=duplicateDetails.reduce((sum,group)=>sum+group.duplicates.length,0);
  const detailPath=path.join(inputDir,"raw-pages/detail-ronaldo-tots.html.gz");
  const detailHtml=gunzipSync(await fs.readFile(detailPath)).toString("utf8");
  const detailItem=parsePlayerBlocks(detailHtml).find(x=>x.sourceItemId==="201347393");
