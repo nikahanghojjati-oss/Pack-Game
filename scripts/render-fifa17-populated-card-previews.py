@@ -92,17 +92,26 @@ def nation_alpha2(nation: str) -> str:
         raise RuntimeError(f"No flag-country mapping for FIFA 17 nation: {nation}") from exc
 
 
-def fetch_icon(url: str, label: str) -> Image.Image:
-    request = urllib.request.Request(url, headers={"User-Agent": "PackGame-FIFA17-Preview/1.0"})
-    try:
-        with urllib.request.urlopen(request, timeout=15) as response:
-            payload = response.read()
-        image = Image.open(io.BytesIO(payload)).convert("RGBA")
-        if image.width < 2 or image.height < 2:
-            raise ValueError("image is empty")
-        return image
-    except Exception as exc:
-        raise RuntimeError(f"Could not load authentic {label} asset from {url}: {exc}") from exc
+def fetch_icon(urls, label: str) -> Image.Image:
+    if isinstance(urls, str):
+        urls = [urls]
+    errors = []
+    for url in urls:
+        request = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+            "Referer": "https://sofifa.com/",
+            "Origin": "https://sofifa.com",
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=12) as response:
+                payload = response.read()
+            image = Image.open(io.BytesIO(payload)).convert("RGBA")
+            if image.width < 2 or image.height < 2:
+                raise ValueError("image is empty")
+            return image
+        except Exception as exc:
+            errors.append(f"{url}: {exc}")
+    raise RuntimeError(f"Could not load authentic {label} asset. Tried: " + " | ".join(errors))
 
 
 def draw_contained_icon(draw, image: Image.Image, bounds, outline=(255, 255, 255, 220)):
@@ -198,10 +207,12 @@ def main() -> int:
 
         # FIFA 17 identity rail: national flag below position, club crest below flag.
         flag_code = nation_alpha2(item["nation"])
-        flag = fetch_icon(f"https://cdn.sofifa.net/flags/{flag_code}.png",
+        flag = fetch_icon(f"https://flagcdn.com/w40/{flag_code}.png",
                           f"{item['nation']} national flag")
-        crest = fetch_icon(f"https://cdn.sofifa.net/teams/{item['sourceClubId']}/60.png",
-                           f"{item['club'] or 'FUT Legends'} club crest")
+        crest = fetch_icon([
+            f"https://cdn.sofifa.org/24/17/teams/{item['sourceClubId']}.png",
+            f"https://cdn.sofifa.net/teams/{item['sourceClubId']}/60.png",
+        ], f"{item['club'] or 'FUT Legends'} club crest")
         flag_xy = draw_contained_icon(draw, flag, (94, 218, 130, 242))
         card.alpha_composite(flag, flag_xy)
         crest_xy = draw_contained_icon(draw, crest, (96, 248, 128, 280))
