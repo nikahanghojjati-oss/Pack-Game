@@ -50,3 +50,15 @@ These figures are discovery baselines, not a complete count of every FIFA 17 spe
 ## Important data-quality issue
 
 The public FifaRosters archive exposes a broad TOTW table and TOTS archive. The current starter catalogue is only 22 items and is not representative of full campaign coverage. It must not be used as the production pack pool yet.
+
+## Expanded source-type filter and item-level extraction plan (2026-12-15)
+
+The FifaRosters FIFA 17 FUT Player Search exposes the following exact Color/type filters: Non Rare Bronze/Silver/Gold; Rare Bronze/Silver/Gold; Team of the Week Bronze/Silver/Gold; Team of the Season Bronze/Silver/Gold; Green Team; Icon / Legend; Man of the Match; Hero; Team of the Year; Record Breaker; Int'l Man of the Match; Concept Card; Futties; Futties Winner; Pro Player; FUT Champions Bronze/Silver/Gold; Confederation MOTM; Squad Builder Reward; Squad Builder Premium; The Journey Reward; Ones to Watch; Movember; Ultimate Scream; Team of the Tournaments; Award Winner; FUT Birthday.
+
+Source: https://fifarosters.com/fut-search.php?v=17 (FIFA 17 selector). Concept Card is explicitly excluded from released player items. Green Team is retained as the source label and provisionally mapped to the St. Patrick's Day family pending item-level confirmation.
+
+The mixed FUT list reports 18,805 rows and displays 25 per page. 753 pages is an arithmetic estimate only; no archive-wide crawl has been completed. This mixed list must be classified by source type before it can be used as a special-card inventory.
+
+Added `data/fifa17/fut-archive-extraction-queue.json` with all known archive URLs, source-reported row totals, existing sample counts, next extraction action, source type filters, and rules for deduplication and goalkeeper attributes. Archive counts overlap and must not be summed.
+
+The exact source item key is now represented as `sourceItemId` in the FUT item schema, separate from `playerId`. Goalkeeper attributes have a separate `goalkeeperStats` group (DIV/HAN/KIC/REF/SPD/POS), avoiding misinterpretation as outfield PAC/SHO/PAS/DRI/DEF/PHY. The discovery index builder is `scripts/build-fut-card-discovery-index.mjs`; it consolidates discovery JSON by source `futid`, retains source provenance, computes Pack Game tiers, and flags conflicting metadata. Its generated output remains discovery-only and must not be promoted automatically.
