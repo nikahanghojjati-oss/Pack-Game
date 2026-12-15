@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "updatedDate": "2026-12-15",
+  "status": "extraction-queue-not-complete",
+  "rules": [
+    "One source item ID (futid) per exact released FUT item; playerId is not the item ID.",
+    "Never merge two cards because player name/overall match; compare source item ID, type, position, campaign/week and stats.",
+    "The 18,805 mixed FUT list includes normal and special items; classify via exact FIFA 17 source color/type filter before import.",
+    "Campaign archive row counts overlap the mixed list and each other; never sum them.",
+    "Capture GK attributes separately from outfield PAC/SHO/PAS/DRI/DEF/PHY.",
+    "A source listing row is not a fully captured item until its linked detail page or an independent source supplies exact metadata."
+  ],
+  "mixedArchive": {
+    "name": "FifaRosters FIFA 17 FUT Players List",
+    "url": "https://www.fifarosters.com/futplayerslist?v=17",
+    "reportedRows": 18805,
+    "rowsPerPage": 25,
+    "estimatedPages": 753,
+    "estimatedPagesNote": "Arithmetic estimate only (18,805 / 25); pagination and final page count have not been checked page by page.",
+    "status": "count-and-first-page-observed"
+  },
+  "sourceTypeFilters": [
+    "Non Rare Bronze",
+    "Non Rare Silver",
+    "Non Rare Gold",
+    "Rare Bronze",
+    "Rare Silver",
+    "Rare Gold",
+    "Team of the Week Bronze",
+    "Team of the Week Silver",
+    "Team of the Week Gold",
+    "Team of the Season Bronze",
+    "Team of the Season Silver",
+    "Team of the Season Gold",
+    "Green Team",
+    "Icon / Legend",
+    "Man of the Match",
+    "Hero",
+    "Team of the Year",
+    "Record Breaker",
+    "Int'l Man of the Match",
+    "Futties",
+    "Futties Winner",
+    "Pro Player",
+    "FUT Champions Bronze",
+    "FUT Champions Silver",
+    "FUT Champions Gold",
+    "Confederation MOTM",
+    "Squad Builder Reward",
+    "Squad Builder Premium",
+    "'The Journey' Reward",
+    "Ones to Watch",
+    "Movember",
+    "Ultimate Scream",
+    "Team of the Tournaments",
+    "Award Winner",
+    "FUT Birthday"
+  ],
+  "campaignArchives": [
+    {
+      "key": "totw",
+      "name": "Team of the Week",
+      "url": "https://www.fifarosters.com/totw.php?v=17",
+      "reportedRows": 1140,
+      "status": "archive-count-and-page1-detail-sample-observed",
+      "pagination": "25 rows per page",
+      "currentKnownSample": 11,
+      "nextAction": "Extract each of 1,140 rows and linked item detail; include repeats and lower-rated items."
+    },
+    {
+      "key": "tots",
+      "name": "Team of the Season",
+      "url": "https://www.fifarosters.com/tots.php?v=17",
+      "reportedRows": 401,
+      "status": "page-17-confirmed-final-row-observed; pages-1-to-16-inspected-except-page-7; 18-additional-detail-records-from-pages-2-to-6-and-16-to-17",
+      "pagination": "25 rows per page; 401 source-reported rows imply 17 pages if page size is stable; pages 1–9 directly opened in this research session",
+      "currentKnownSample": 27,
+      "nextAction": "Complete 401-row archive; page 7 and remaining details need attention."
+    },
+    {
+      "key": "legends",
+      "name": "Legends",
+      "url": "https://fifarosters.com/legends?v=17",
+      "reportedRows": 76,
+      "status": "76-row-archive-observed; one-full-detail-record-captured; roster-link-unresolved",
+      "pagination": "25 rows per page",
+      "currentKnownSample": 1,
+      "nextAction": "Extract all 76; resolve Van Basten roster link and platform availability."
+    },
+    {
+      "key": "fut-birthday",
+      "name": "FUT Birthday",
+      "url": "https://www.fifarosters.com/fut-birthday?v=17",
+      "reportedRows": 23,
+      "status": "23-row-archive-observed; ten-full-detail-records-captured",
+      "pagination": "single page",
+      "currentKnownSample": 10,
+      "nextAction": "Capture remaining 13 of 23."
+    },
+    {
+      "key": "tott",
+      "name": "Team of the Tournaments",
+      "url": "https://www.fifarosters.com/tott?v=17",
+      "reportedRows": 45,
+      "status": "45-row-archive-observed; ten-full-detail-records-captured-across-pages-1-and-2",
+      "pagination": "25 rows per page; two pages",
+      "currentKnownSample": 10,
+      "nextAction": "Capture remaining 35 of 45; include Group Stage/Knockout Stage identity."
+    },
+    {
+      "key": "futties",
+      "name": "FUTTIES",
+      "url": "https://www.fifarosters.com/futties?v=17",
+      "reportedRows": 30,
+      "status": "archive-count-and-page1-page2-observed",
+      "pagination": "25 rows per page; two pages",
+      "currentKnownSample": 0,
+      "nextAction": "Capture all 30 and distinguish nominee/winner exact items."
+    },
+    {
+      "key": "wefut-all-types",
+      "name": "WeFUT FIFA 17 card database",
+      "url": "https://wefut.com/player-database/17",
+      "reportedRows": null,
+      "status": "discovery-source",
+      "pagination": "filterable database",
+      "currentKnownSample": null,
+      "nextAction": "Establish archive row count and item IDs, then capture linked details."
+    },
+    {
+      "key": "fifarosters-fut-list",
+      "name": "FifaRosters FIFA 17 FUT Players List",
+      "url": "https://www.fifarosters.com/futplayerslist?v=17",
+      "reportedRows": 18805,
+      "status": "list-count-and-pagination-observed",
+      "pagination": "25 rows displayed per page; approximately 753 pages if row count/page size remain stable",
+      "currentKnownSample": null,
+      "nextAction": "Capture every result page and classify by source type; reconcile item IDs to campaign archives."
+    },
+    {
+      "key": "fifarosters-fut-search",
+      "name": "FifaRosters FIFA 17 FUT Player Search",
+      "url": "https://fifarosters.com/fut-search.php?v=17",
+      "reportedRows": null,
+      "status": "discovery-route-observed",
+      "pagination": "versioned search/filter interface; FIFA 17 result pagination and request parameters not yet captured",
+      "currentKnownSample": null,
+      "nextAction": "Establish archive row count and item IDs, then capture linked details."
+    },
+    {
+      "key": "toty",
+      "name": "Team of the Year",
+      "url": "https://www.fifarosters.com/toty?v=17",
+      "reportedRows": 11,
+      "status": "listing-and-ten-outfield-detail-items-captured",
+      "pagination": "11 item links displayed; no pagination controls observed",
+      "currentKnownSample": 3,
+      "nextAction": "Reconcile 11 listed items; 10 outfield details previously captured."
+    },
+    {
+      "key": "imotm",
+      "name": "International Man of the Match",
+      "url": "https://www.fifarosters.com/imotm?v=17",
+      "reportedRows": 58,
+      "status": "archive-count-and-page3-silver-sample-observed",
+      "pagination": "25 rows per page; three pages; page 3 shows rows 51–58",
+      "currentKnownSample": 5,
+      "nextAction": "Capture all 58, including page 3 Silver items."
+    },
+    {
+      "key": "movember",
+      "name": "Movember",
+      "url": "https://www.fifarosters.com/movember?v=17",
+      "reportedRows": null,
+      "status": "campaign-page-and-one-detail-observed",
+      "pagination": "archive page has no count exposed in captured text",
+      "currentKnownSample": null,
+      "nextAction": "Establish archive row count and item IDs, then capture linked details."
+    }
+  ]
+}
