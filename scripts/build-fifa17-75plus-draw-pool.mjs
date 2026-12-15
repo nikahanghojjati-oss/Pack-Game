@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Keep generated candidate and audit JSON as durable tracked outputs.
 // Stage 2 candidate build: production approval remains gated on full discrepancy review.
 import fs from "node:fs/promises";
 
