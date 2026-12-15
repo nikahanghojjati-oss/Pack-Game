@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
+<title id="title">Pack Game Player of the Year or Season — FIFA 17-inspired clean card face</title>
+<desc id="desc">A separate purple award-card face with layered angular satin panels and a pale metallic lower sweep, visually distinct from Player of the Month. Player-free original artwork; no player data or EA marks.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#260b50"/><stop offset=".5" stop-color="#64258f"/><stop offset="1" stop-color="#210842"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ff"/><stop offset=".5" stop-color="#a77bc1"/><stop offset="1" stop-color="#f1d8ff"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d4"/><stop offset=".5" stop-color="#b38b4c"/><stop offset="1" stop-color="#f7e6b6"/></linearGradient>
+ <clipPath id="card"><path d="M82 18H518Q536 18 546 38L578 102V700Q578 728 558 747L300 822L42 747Q22 728 22 700V102L54 38Q64 18 82 18Z"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+ <rect width="600" height="840" fill="url(#bg)"/>
+ 
+ <path d="M40 165L300 45L560 165V310L300 190L40 310Z" fill="#e6c7f6" opacity=".17"/>
+ <path d="M40 675L300 555L560 675V810L300 690L40 810Z" fill="#f5e6ff" opacity=".19"/>
+ <path d="M80 260L300 365L520 260V580L300 690L80 580Z" fill="none" stroke="#e8d3f6" stroke-opacity=".5" stroke-width="3"/>
+ <path d="M100 280L300 375L500 280M100 560L300 465L500 560" fill="none" stroke="#fff1ff" stroke-opacity=".3" stroke-width="2"/>
+
+ <path d="M82 28H518Q528 28 536 45L566 108V696Q566 720 548 736L300 808L52 736Q34 720 34 696V108L64 45Q72 28 82 28Z" fill="none" stroke="url(#edge)" stroke-width="8"/>
+ <path d="M88 43H512Q520 43 526 56L550 112V690Q550 710 535 722L300 790L65 722Q50 710 50 690V112L74 56Q80 43 88 43Z" fill="none" stroke="#f7e9c8" stroke-opacity=".58" stroke-width="2"/>
+</g>
+</svg>
