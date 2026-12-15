@@ -1,23 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
-<title id="title">Pack Game original Rare Gold player-free card face</title>
-<desc id="desc">Original decorative card background for Rare Gold. No player portrait, rating, text fields, club, nation, badge or statistics are included.</desc>
+<title id="title">Pack Game Rare Gold — refined FIFA 17-inspired blank card face</title>
+<desc id="desc">Original player-free Rare Gold card background. No player portrait, rating, name, position, nationality, club, badge or statistics are baked in.</desc>
 <defs>
- <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2230"/><stop offset=".52" stop-color="#667"/><stop offset="1" stop-color="#1b2230"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1c98d" stop-opacity=".9"/><stop offset=".5" stop-color="#e1c98d" stop-opacity=".12"/><stop offset="1" stop-color="#e1c98d" stop-opacity=".65"/></linearGradient>
- <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18L18 0" stroke="#e1c98d" stroke-opacity=".12" stroke-width="1"/></pattern>
- <clipPath id="clip"><path d="M70 18H530L580 100V740L530 822H70L20 740V100Z"/></clipPath>
+ <linearGradient id="bg" x1="0" y1="0" x2=".88" y2="1"><stop stop-color="#fff0b8"/><stop offset=".48" stop-color="#e5bd58"/><stop offset="1" stop-color="#9a702c"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7d7"/><stop offset=".28" stop-color="#a97728"/><stop offset=".55" stop-color="#fff7d7"/><stop offset=".82" stop-color="#a97728"/><stop offset="1" stop-color="#fff7d7"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff7d7" stop-opacity=".88"/><stop offset=".5" stop-color="#a97728" stop-opacity=".55"/><stop offset="1" stop-color="#fff7d7" stop-opacity=".76"/></linearGradient>
+ <radialGradient id="portraitGlow" cx=".5" cy=".42" r=".68"><stop stop-color="#fff7d7" stop-opacity=".17"/><stop offset=".7" stop-color="#fff7d7" stop-opacity=".035"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+ <clipPath id="clip"><path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z"/></clipPath>
+ <pattern id="tex" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V16" stroke="#a97728" stroke-opacity=".22" stroke-width="3"/><path d="M7 0V16" stroke="#fff" stroke-opacity=".12"/></pattern>
 </defs>
+<path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="#000" opacity=".45" filter="url(#shadow)" transform="translate(0 7)"/>
 <g clip-path="url(#clip)">
- <rect width="600" height="840" fill="url(#base)"/>
- <rect width="600" height="840" fill="url(#grain)"/>
- <path d="M-40 180L300 -30L640 180L640 300L300 90L-40 300Z" fill="url(#metal)" opacity=".45"/>
- <path d="M-50 610L300 400L650 610L650 700L300 490L-50 700Z" fill="url(#metal)" opacity=".24"/>
- <path d="M70 0L300 170L530 0M70 840L300 670L530 840" fill="none" stroke="#e1c98d" stroke-opacity=".6" stroke-width="3"/>
- <path d="M42 112L300 255L558 112M42 728L300 585L558 728" fill="none" stroke="#e1c98d" stroke-opacity=".35" stroke-width="2"/>
- <circle cx="300" cy="420" r="205" fill="none" stroke="#e1c98d" stroke-opacity=".12" stroke-width="2"/>
- <circle cx="300" cy="420" r="176" fill="none" stroke="#e1c98d" stroke-opacity=".1" stroke-width="1"/>
- <path d="M95 280L505 560M505 280L95 560" stroke="#e1c98d" stroke-opacity=".08" stroke-width="2"/>
- <rect x="45" y="45" width="510" height="750" rx="12" fill="none" stroke="#e1c98d" stroke-width="5" stroke-opacity=".75"/>
- <rect x="57" y="57" width="486" height="726" rx="8" fill="none" stroke="#e1c98d" stroke-width="1.5" stroke-opacity=".5"/>
+ <rect width="600" height="840" fill="url(#bg)"/>
+ <rect width="600" height="840" fill="url(#tex)"/>
+ <rect width="600" height="840" fill="url(#portraitGlow)"/>
+ <g fill="none" stroke="#fff7d7" stroke-opacity=".3"><path d="M70 130L530 330M70 170L530 370M70 210L530 410M70 610L530 770" stroke-width="2"/></g>
+ <path d="M54 106L92 48H508L546 106V690L300 788L54 690Z" fill="none" stroke="#fff7d7" stroke-opacity=".2" stroke-width="2"/>
+ <path d="M76 125H524V508H76Z" fill="none" stroke="#fff7d7" stroke-opacity=".18" stroke-width="1.5"/>
+ <path d="M76 520L300 546L524 520V575L300 600L76 575Z" fill="url(#plate)" opacity=".44"/>
+ <path d="M76 520L300 546L524 520M76 575L300 600L524 575" fill="none" stroke="#fff7d7" stroke-opacity=".72" stroke-width="2"/>
+ <path d="M82 592H518V770L300 798L82 770Z" fill="#000" opacity=".08"/>
+ <path d="M92 610H508M92 690H508" stroke="#fff7d7" stroke-opacity=".22" stroke-width="1.5"/>
+ <path d="M300 610V770" stroke="#fff7d7" stroke-opacity=".2" stroke-width="1.2"/>
+ <path d="M88 48L300 28L512 48M58 700L300 810L542 700" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+ <path d="M50 105L68 72H532L550 105V688L300 798L50 688Z" fill="none" stroke="url(#rim)" stroke-width="10"/>
+ <path d="M63 109L79 84H521L537 109V680L300 784L63 680Z" fill="none" stroke="#fff7d7" stroke-opacity=".9" stroke-width="2.5"/>
+ <path d="M73 115L87 96H513L527 115V672L300 772L73 672Z" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
+ <path d="M44 108L65 65M556 108L535 65M52 687L300 798L548 687" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+ <path d="M80 130H520M80 505H520M80 585H520" stroke="#000" stroke-opacity=".14" stroke-width="1"/>
 </g>
 </svg>
