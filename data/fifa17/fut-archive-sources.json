@@ -14,7 +14,7 @@
       "pagination": "25 rows per page",
       "sourceType": "historical campaign archive",
       "status": "archive-count-and-page1-detail-sample-observed",
-      "notes": "FIFA 17 archive page reports 1,140 rows across TOTW weeks 1–42, 25 displayed per page. First visible page exposes linked item-detail pages; four detail-linked items captured in data/fifa17/fifarosters-totw-page1-discovery.json. This is a sample only; page 2 link exists but its URL was inaccessible to the public reader in this session. Archive total is source-reported and has not been reconciled to unique futid values."
+      "notes": "FIFA 17 archive page reports 1,140 rows across TOTW weeks 1–42, 25 displayed per page. First visible page exposes linked item-detail pages; four detail-linked items captured in data/fifa17/fifarosters-totw-page1-discovery.json. This is a sample only; page 2 link exists but its URL was inaccessible to the public reader in this session. Archive total is source-reported and has not been reconciled to unique futid values. Additional week-specific check: TOTW17 archive at https://www.fifarosters.com/totw.php?totw=17&v=17 reports 23 players and includes four 64-rated outfield rows; their linked item IDs and archive stats are in fifarosters-totw17-low-rating-discovery.json. Detail pages were inaccessible, so these remain archive-row-only samples."
     },
     {
       "key": "tots",
@@ -24,7 +24,7 @@
       "pagination": "25 rows per page",
       "sourceType": "historical campaign archive",
       "status": "page1-and-page2-observed;five-detail-items-captured",
-      "notes": "FIFA 17 TOTS archive reports 401 rows, 25 per page, with six pages. Detail samples: Messi 99 RW (futid 151152967) from page 1; Neymar 98 LW (184740247) and Lewandowski 98 ST (218292353) from page 1; Robben 95 RM (167781174) and Kane 94 ST (251860366) from page 2. See fifarosters-tots-page1-discovery.json and fifarosters-toty-tots-discovery-batch2.json. Source-reported 401 rows not reconciled to unique futid values."
+      "notes": "FIFA 17 TOTS archive reports 401 rows, 25 per page, with six pages. Detail samples: Messi 99 RW (futid 151152967) from page 1; Neymar 98 LW (184740247) and Lewandowski 98 ST (218292353) from page 1; Robben 95 RM (167781174) and Kane 94 ST (251860366) from page 2. See fifarosters-tots-page1-discovery.json and fifarosters-toty-tots-discovery-batch2.json. Source-reported 401 rows not reconciled to unique futid values. League-filtered TOTS results (e.g. leagueid=4) demonstrate lower-rated 64–74 TOTS items, including Onyekuru, Dimata, and Lerager at 64, but these filtered results need to be reconciled against the 401-row unfiltered archive and should not be added as extra unique totals."
     },
     {
       "key": "legends",
