@@ -329,3 +329,11 @@ When continuing this project in a new chat:
 - Tier distribution: 19 Gold (75+) and 9 Silver (64–74); no Bronze (45–63) special outfield record in this sample. Capture provenance: 24 detail-page captures and 4 archive-row-only TOTW17 entries whose detail pages could not be opened.
 - Campaign split: 10 TOTY, 8 TOTW, 5 TOTS, 5 iMOTM. Counts refer only to current sampled records, not archive totals.
 - This is structural validation, not independent source cross-checking, archive completeness proof, or execution of the repository Node audit. Production catalogue remains 22 records and unchanged.
+
+
+### 2026-12-15 — TOTS page 2 extraction and deduplication
+- Opened `https://www.fifarosters.com/tots.php?pageNum=2&v=17`; confirmed rows 26–50 of the 401-row archive. Followed four item links.
+- Robben 95 RM (`167781174`) and Kane 94 ST (`251860366`) already existed in `fifarosters-toty-tots-discovery-batch2.json`; recorded as duplicate sightings, not additional records.
+- Added two new detail records: Icardi 94 ST (`184750775`) and Kroos 94 CM (`100845817`) in `data/fifa17/fifarosters-tots-page2-discovery.json`.
+- Revalidated eight discovery files against pinned roster 170002: 30 rows, 30 unique futid, six valid 0–99 face stats each, all player IDs resolve. 26 detail captures + 4 archive-row-only; 21 Gold, 9 Silver, no Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 7, iMOTM 5.
+- Production catalogue remains 22 records; no promotion. Full TOTS archive extraction and independent cross-check remain open.
