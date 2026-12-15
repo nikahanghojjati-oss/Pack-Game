@@ -92,7 +92,7 @@ for index, item in enumerate(pool):
 
 if unknown_campaigns:
     fail("candidate contains unmapped campaign labels: %s" % sorted(unknown_campaigns))
-source_campaigns = {str(x.get("campaignLabel")) for x in pool}
+source_campaigns = {str(x.get("cardFamily")) for x in pool}
 if source_campaigns != set(campaign_map):
     fail("campaign map labels do not exactly match candidate source labels; missing=%s; extra=%s" % (sorted(source_campaigns - set(campaign_map)), sorted(set(campaign_map) - source_campaigns)))
 expected = audit.get("drawPoolItems")
