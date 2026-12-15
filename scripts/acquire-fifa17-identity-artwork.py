@@ -40,7 +40,7 @@ def slug(value: str) -> str:
 
 def fetch(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "PackGame-FIFA17-IdentityAssets/1.0 (non-commercial game project)"})
-    with urllib.request.urlopen(req, timeout=25) as response:
+    with urllib.request.urlopen(req, timeout=10) as response:
         data = response.read()
     if not data.startswith(b"\x89PNG\r\n\x1a\n"):
         raise ValueError(f"Response is not PNG: {url}")
@@ -84,7 +84,7 @@ def main() -> int:
         if target.exists() and target.stat().st_size > 100:
             results["clubDownloaded"].append({"id": cid, "name": club["name"], "cached": True})
             continue
-        urls = [f"https://cdn.sofifa.net/teams/{cid}/{size}.png" for size in (120, 60, 30)]
+        urls = [f"https://cdn.sofifa.net/teams/{cid}/{size}.png" for size in (60, 120, 30)]
         error = None
         for url in urls:
             try:
@@ -95,7 +95,7 @@ def main() -> int:
                 error = str(exc)
         else:
             results["clubFailed"].append({"id": cid, "name": club["name"], "error": error})
-        time.sleep(0.12)
+        time.sleep(0.04)
 
     for nation in manifest["nationalities"]:
         name = nation["name"]
