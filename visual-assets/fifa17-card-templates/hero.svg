@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
+<title id="title">Pack Game Hero — FIFA 17-inspired clean card face</title>
+<desc id="desc">A separate purple hero-style card face with broad diagonal satin bands and restrained metallic edging. Player-free original artwork; no player data or EA marks.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d0c55"/><stop offset=".5" stop-color="#7134a2"/><stop offset="1" stop-color="#27094b"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d7ff"/><stop offset=".5" stop-color="#9d6bc1"/><stop offset="1" stop-color="#f0d4ff"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d4"/><stop offset=".5" stop-color="#b38b4c"/><stop offset="1" stop-color="#f7e6b6"/></linearGradient>
+ <clipPath id="card"><path d="M82 18H518Q536 18 546 38L578 102V700Q578 728 558 747L300 822L42 747Q22 728 22 700V102L54 38Q64 18 82 18Z"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+ <rect width="600" height="840" fill="url(#bg)"/>
+ 
+ <path d="M-30 180L300 15L630 180V290L300 125L-30 290Z" fill="#d6a7f0" opacity=".22"/>
+ <path d="M-30 570L300 405L630 570V680L300 515L-30 680Z" fill="#e5c5f6" opacity=".13"/>
+ <g stroke="#f1d9ff" stroke-opacity=".35" fill="none">
+  <path d="M75 160L525 680M525 160L75 680" stroke-width="2"/>
+  <path d="M95 250L300 365L505 250M95 590L300 475L505 590" stroke-width="3"/>
+ </g>
+
+ <path d="M82 28H518Q528 28 536 45L566 108V696Q566 720 548 736L300 808L52 736Q34 720 34 696V108L64 45Q72 28 82 28Z" fill="none" stroke="url(#edge)" stroke-width="8"/>
+ <path d="M88 43H512Q520 43 526 56L550 112V690Q550 710 535 722L300 790L65 722Q50 710 50 690V112L74 56Q80 43 88 43Z" fill="none" stroke="#f7e9c8" stroke-opacity=".58" stroke-width="2"/>
+</g>
+</svg>
