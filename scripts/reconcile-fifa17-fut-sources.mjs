@@ -148,7 +148,7 @@ export function reconcileSources(fifaRows, roster, candidates, lookups=null){
         sourceUrl:"https://github.com/kafagy/fifa-FUT-Data/blob/master/FIFA17.csv",
         retrievedAt:"2018-09-19",
         fieldsSupported:["playerName","clubName","leagueName","position","overall","pace","shooting","passing","dribbling","defending","physical"],
-        confidence:"high"
+        confidence:"medium"
       });
     }
     const record={
