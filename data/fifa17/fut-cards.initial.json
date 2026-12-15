@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "fifaVersion": 17,
-  "description": "Initial 18-record source-transcribed tranche. Not exhaustive; none is yet independently cross-checked at item level.",
-  "sourceRecords": 18,
+  "description": "Initial 22-record tranche; includes exact-item cross-checks and a documented unresolved MOTM/CMOTM label discrepancy. Not exhaustive.",
+  "sourceRecords": 22,
   "items": [
     {
       "cardId": "fifa17-20801-toty",
@@ -961,6 +961,302 @@
       ],
       "verificationStatus": "source-transcribed",
       "verificationNotes": "Values transcribed from the historical FIFA 17 FUTBIN database listing. Club/league/nation, exact campaign naming, release date, and artwork provenance remain unpopulated and must be researched separately. Status is provisional: this record has a FUTBIN transcription source, but item-level independent corroboration has not yet been recorded. Do not treat as fully verified until cross-checked against WeFUT or another independent FIFA 17 FUT archive."
+    },
+    {
+      "cardId": "fifa17-158023-hero",
+      "playerId": "158023",
+      "playerName": "Lionel Messi",
+      "fifaVersion": 17,
+      "cardType": "Hero",
+      "cardLabel": "Hero",
+      "overall": 96,
+      "position": "CAM",
+      "faceStats": {
+        "pace": 92,
+        "shooting": 95,
+        "passing": 91,
+        "dribbling": 99,
+        "defending": 35,
+        "physical": 71
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "clubName": "FC Barcelona",
+      "leagueName": "LaLiga Santander",
+      "nationName": "Argentina",
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "version label",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        },
+        {
+          "sourceName": "WeFUT FIFA 17 player database",
+          "sourceUrl": "https://wefut.com/player/17/19657/lionel-messi",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "cardType",
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical",
+            "club",
+            "league",
+            "nationality"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "cross-checked",
+      "verificationNotes": "FUTBIN version listing and exact WeFUT FIFA 17 item page agree on the item identity, overall, position, and six face stats."
+    },
+    {
+      "cardId": "fifa17-158023-toty",
+      "playerId": "158023",
+      "playerName": "Lionel Messi",
+      "fifaVersion": 17,
+      "cardType": "TOTY",
+      "cardLabel": "Team of the Year",
+      "overall": 98,
+      "position": "RW",
+      "faceStats": {
+        "pace": 97,
+        "shooting": 99,
+        "passing": 97,
+        "dribbling": 99,
+        "defending": 45,
+        "physical": 80
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "clubName": "FC Barcelona",
+      "leagueName": "LaLiga Santander",
+      "nationName": "Argentina",
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "version label",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        },
+        {
+          "sourceName": "WeFUT FIFA 17 player database",
+          "sourceUrl": "https://wefut.com/player/17/16684/lionel-messi",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "cardType",
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical",
+            "club",
+            "league",
+            "nationality"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "cross-checked",
+      "verificationNotes": "FUTBIN version listing and exact WeFUT FIFA 17 item page agree on the item identity, overall, position, and six face stats."
+    },
+    {
+      "cardId": "fifa17-20801-rb",
+      "playerId": "20801",
+      "playerName": "Cristiano Ronaldo",
+      "fifaVersion": 17,
+      "cardType": "RB",
+      "cardLabel": "Record Breaker",
+      "overall": 98,
+      "position": "LW",
+      "faceStats": {
+        "pace": 96,
+        "shooting": 97,
+        "passing": 90,
+        "dribbling": 96,
+        "defending": 42,
+        "physical": 88
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "clubName": "Real Madrid",
+      "leagueName": "LaLiga Santander",
+      "nationName": "Portugal",
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "version label",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        },
+        {
+          "sourceName": "WeFUT FIFA 17 player database",
+          "sourceUrl": "https://wefut.com/player/17/19575/cristiano-ronaldo",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "cardType",
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical",
+            "club",
+            "league",
+            "nationality"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "cross-checked",
+      "verificationNotes": "FUTBIN version listing and exact WeFUT FIFA 17 item page agree on the item identity, overall, position, and six face stats."
+    },
+    {
+      "cardId": "fifa17-20801-motm",
+      "playerId": "20801",
+      "playerName": "Cristiano Ronaldo",
+      "fifaVersion": 17,
+      "cardType": "MOTM",
+      "cardLabel": "MOTM (WeFUT) / CMOTM (FUTBIN)",
+      "overall": 98,
+      "position": "ST",
+      "faceStats": {
+        "pace": 96,
+        "shooting": 97,
+        "passing": 90,
+        "dribbling": 96,
+        "defending": 42,
+        "physical": 88
+      },
+      "clubId": null,
+      "leagueId": null,
+      "nationId": null,
+      "clubName": "Real Madrid",
+      "leagueName": "LaLiga Santander",
+      "nationName": "Portugal",
+      "campaign": null,
+      "releaseDate": null,
+      "availabilityNotes": null,
+      "artwork": {
+        "assetKey": null,
+        "sourceUrl": null,
+        "sourceName": null,
+        "rightsStatus": "unknown"
+      },
+      "dataSources": [
+        {
+          "sourceName": "FUTBIN FIFA 17 player database",
+          "sourceUrl": "https://www.futbin.com/17/players",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "overall",
+            "position",
+            "version label",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical"
+          ],
+          "confidence": "high"
+        },
+        {
+          "sourceName": "WeFUT FIFA 17 player database",
+          "sourceUrl": "https://wefut.com/player/17/19807/cristiano-ronaldo",
+          "retrievedAt": "2026-12-15",
+          "fieldsSupported": [
+            "cardType",
+            "overall",
+            "position",
+            "pace",
+            "shooting",
+            "passing",
+            "dribbling",
+            "defending",
+            "physical",
+            "club",
+            "league",
+            "nationality"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "verificationStatus": "The stats and 98 ST item match across sources, but the version label differs: WeFUT calls it MOTM while FUTBIN's table calls it CMOTM. Kept as source-transcribed pending exact label resolution.",
+      "verificationNotes": "FUTBIN version listing and exact WeFUT FIFA 17 item page agree on the item identity, overall, position, and six face stats."
     }
   ]
 }
