@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T22:05:45.307Z",
+  "generatedAt": "2026-12-15T22:07:05.316Z",
   "reconciliationStatus": "completed",
   "fifaRostersItems": 18780,
   "fifaRostersDistinctPlayers": 14640,
@@ -2272,6 +2272,299 @@
   "eaIndexPlayers": 20269,
   "eaIndexLegends": 76,
   "eaIndexTotalItems": 20345,
+  "eaIndexObjectFields": [
+    "id",
+    "r",
+    "n",
+    "f",
+    "l",
+    "c"
+  ],
+  "eaIndexItemsNotInFifaRostersCount": 2346,
+  "eaIndexItemsNotInFifaRostersSamples": [
+    {
+      "id": 3622,
+      "r": 79,
+      "n": 38,
+      "f": "Ricardo Alberto",
+      "l": "Silveira Carvalho",
+      "c": "Ricardo Carvalho"
+    },
+    {
+      "id": 7766,
+      "r": 67,
+      "n": 27,
+      "f": "Emiliano",
+      "l": "Bonazzoli"
+    },
+    {
+      "id": 9014,
+      "r": 87,
+      "n": 34,
+      "f": "Arjen",
+      "l": "Robben"
+    },
+    {
+      "id": 17725,
+      "r": 71,
+      "n": 35,
+      "f": "Aaron",
+      "l": "Hughes"
+    },
+    {
+      "id": 20798,
+      "r": 76,
+      "n": 38,
+      "f": "Carlos Jorge",
+      "l": "Neto Martins",
+      "c": "Carlos Martins"
+    },
+    {
+      "id": 22800,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22801,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22802,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22803,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22804,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22805,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22806,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22807,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22808,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22809,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22810,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22811,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22812,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22813,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22814,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22815,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22816,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22817,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22818,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22819,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22820,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22821,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22822,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22823,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22824,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22825,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22826,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22827,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22828,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22829,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22830,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22831,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22832,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22833,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    },
+    {
+      "id": 22834,
+      "r": 75,
+      "n": 14,
+      "f": "Alex",
+      "l": "Hunter"
+    }
+  ],
   "exactSourceItemIdMatchesToEA": 17999,
   "exactSourceItemIdNotFoundInEA": 781,
   "eaItemIdMatchRate": 95.84,
