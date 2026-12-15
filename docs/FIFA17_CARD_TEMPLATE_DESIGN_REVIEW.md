@@ -82,8 +82,9 @@ These references inform broad period-appropriate structure, material, color and 
 3. Check silhouette proportions, border thickness, top shoulders, bottom point, portrait-safe area, name strip and stat panel.
 4. Inspect at full size and thumbnail size; remove any pattern that becomes noisy or distracts from the player portrait.
 5. Confirm all SVGs render without missing references, invalid markup or clipping.
-6. Compare campaign cards side by side; correct any pair that appears interchangeable.
-7. Review the full sheet with Nik. Do not change any asset's status to approved before that review.
+6. Source-level checks were run on all 25 files: 600x840 dimensions, SVG/defs closure, no text elements, and no unresolved texture-pattern references. This is not a substitute for browser rendering.
+7. Compare campaign cards side by side; correct any pair that appears interchangeable.
+8. Review the full sheet with Nik. Do not change any asset's status to approved before that review.
 
 ## Rights and provenance
 
