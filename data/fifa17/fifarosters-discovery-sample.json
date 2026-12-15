@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 FUT player detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Item-identity discovery sample. This file is not the production card catalogue and is not exhaustive.",
+  "sourcePlayerId": "20801",
+  "playerName": "Cristiano Ronaldo",
+  "sourceDetailPage": "https://www.fifarosters.com/players?futid=201347393&player=20801&v=17",
+  "sourceObservation": "The detail page's Other FUT 17 Versions section exposes eight distinct FUT 17 item links for this footballer. Each link has its own futid and visible rating/position/type label. Three linked detail pages were fully readable and exposed all six face stats in their list-row/card summary; other linked pages were title-resolved but their detail bodies could not be retrieved in this session.",
+  "items": [
+    {
+      "futid": "117461313",
+      "overall": 99,
+      "position": "LW",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 98,
+        "shooting": 99,
+        "passing": 92,
+        "dribbling": 98,
+        "defending": 50,
+        "physical": 94
+      },
+      "captureStatus": "detail-page-fields-captured",
+      "sourceUrl": "https://www.fifarosters.com/players?futid=117461313&player=20801&v=17"
+    },
+    {
+      "futid": "201347393",
+      "overall": 99,
+      "position": "LW",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 98,
+        "shooting": 99,
+        "passing": 91,
+        "dribbling": 99,
+        "defending": 48,
+        "physical": 92
+      },
+      "captureStatus": "detail-page-fields-captured",
+      "sourceUrl": "https://www.fifarosters.com/players?futid=201347393&player=20801&v=17"
+    },
+    {
+      "futid": "167792961",
+      "overall": 98,
+      "position": "LW",
+      "cardLabel": "Record Breaker",
+      "cardType": "Record Breaker",
+      "faceStats": {
+        "pace": 96,
+        "shooting": 97,
+        "passing": 90,
+        "dribbling": 96,
+        "defending": 42,
+        "physical": 88
+      },
+      "captureStatus": "detail-page-fields-captured",
+      "sourceUrl": "https://www.fifarosters.com/players?futid=167792961&player=20801&v=17"
+    },
+    {
+      "futid": "184570177",
+      "overall": 98,
+      "position": "ST",
+      "cardLabel": "Confederation MOTM",
+      "cardType": "CMOTM",
+      "captureStatus": "detail-title-and-id-captured",
+      "sourceUrl": "https://www.fifarosters.com/players?futid=184570177&player=20801&v=17"
+    },
+    {
+      "futid": "134238529",
+      "overall": 97,
+      "position": "LW",
+      "cardLabel": "Team of the Week Gold",
+      "cardType": "TOTW",
+      "captureStatus": "detail-title-and-id-captured",
+      "sourceUrl": "https://www.fifarosters.com/players?futid=134238529&player=20801&v=17"
+    },
+    {
+      "futid": "83906881",
+      "overall": 96,
+      "position": "ST",
+      "cardLabel": "Team of the Week Gold",
+      "cardType": "TOTW",
+      "captureStatus": "detail-title-and-id-captured",
+      "sourceUrl": "https://www.fifarosters.com/players?futid=83906881&player=20801&v=17"
+    },
+    {
+      "futid": "50352449",
+      "overall": 95,
+      "position": "ST",
+      "cardLabel": "Team of the Week Gold",
+      "cardType": "TOTW",
+      "captureStatus": "detail-title-and-id-captured",
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50352449&player=20801&v=17"
+    },
+    {
+      "futid": "20801",
+      "overall": 94,
+      "position": "LW",
+      "cardLabel": "Rare Gold",
+      "cardType": "Regular",
+      "captureStatus": "detail-title-and-id-captured",
+      "sourceUrl": "https://www.fifarosters.com/players?futid=20801&player=20801&v=17"
+    }
+  ],
+  "limitations": [
+    "This is one player's version chain only, not an exhaustive archive.",
+    "The FifaRosters futid is a site item identifier; its relationship to EA item/resource IDs must not be assumed without validation.",
+    "Three records include the six face stats captured from the detail-page card summary. The other five require full detail-page capture before catalogue promotion.",
+    "FifaRosters page count is 18,805 rows for its FIFA 17 FUT player list; the page includes regular/base cards as well as special cards, so that total is not the special-card count."
+  ]
+}
