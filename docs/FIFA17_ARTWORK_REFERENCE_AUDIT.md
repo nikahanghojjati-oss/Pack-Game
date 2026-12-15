@@ -64,3 +64,54 @@ These assets are not exact matches for the FIFA 17 base-card reference. They may
 ## Stage 2 status
 
 The reference set and local-image audit are complete as a research checkpoint. The actual six clean base templates and the complete special-family template set are not yet acquired or built. Artwork completion remains open.
+
+
+## Expanded visual reference index — 2026-12-15
+
+The following references were located during the current Stage 2 pass. These are links for visual verification, not approved game assets.
+
+### Normal / base player items
+
+The official base-card reveal image shows all six combinations in one reference:
+- Non-Rare Bronze, Rare Bronze
+- Non-Rare Silver, Rare Silver
+- Non-Rare Gold, Rare Gold
+
+- **Image:** https://www.fifplay.com/img/public/fifa-17-ultimate-team-cards-design.jpg
+- **Article/context:** https://www.fifplay.com/fut-17-cards-design/
+
+### Special campaign visual references
+
+| Design family | Visual reference | Verification note |
+|---|---|---|
+| TOTW / In Form | https://media.contentapi.ea.com/content/www-easports/en_US/fifa/ultimate-team/news/2016/team-of-the-week-4/_jcr_content/par/image_1.img.jpg | Official EA FIFA 17 gallery; black/gold special face. |
+| Ones to Watch | https://images.mein-mmo.de/magazin/medien/2016/09/fifa-onestowatch.jpg | FIFA 17 OTW lineup; black/gold-edged face. |
+| Team of the Season | https://media.contentapi.ea.com/content/www-easports/zh_HK/fifa/ultimate-team/news/2017/fut-17-tots-ultimate/_jcr_content/par/image.img.jpg | Official EA TOTS Ultimate gallery; blue/gold design. |
+| Movember | https://media.contentapi.ea.com/content/www-easports/pt_BR/fifa/ultimate-team/news/2016/fut-17-movember/_jcr_content/par/image_2.img.jpg | Official EA campaign gallery; brown/bronze moustache-themed frame. |
+| FUT Birthday | https://cdn.resfu.com/media/img_news/imagen-del-equipo-del-fut-birthday-de-fifa-17--easportsfifa--twitter.png?lossy=1&size=1200x | Historical FIFA 17 campaign image; blue/white/red treatment. |
+| St. Patrick's Day / Green Team | https://www.fifplay.com/img/public/fifa-17-the-green-team.jpeg | Historical campaign gallery; green treatment. |
+| Ultimate Scream / Halloween | https://pbs.twimg.com/media/G3xabLAX0AAwr_K.jpg | Image is a 2025 anniversary repost of the original FIFA 17 Ultimate Scream squad, not a contemporaneous 2016 EA-hosted file; useful as a visual lead, verify exact original design before approval. |
+| Team of the Tournaments | https://www.easports.com/fifa/ultimate-team/news/2017/team-of-the-knockout-stage | Official EA campaign article; confirms FIFA 17 tournament special items. Open article images for the card face. |
+| FUT Champions reward | https://fifauteam.com/fifa-17-reward-cards-guide/ | Guide documents exclusive white reward-card design with bronze/silver/gold qualities; not a pack card. |
+| Squad Building Challenge reward | https://fifauteam.com/fifa-17-reward-cards-guide/ | Guide documents unique blue/purple reward-card design; not pack-found. |
+| Record Breaker | https://fifauteam.com/fifa-17-record-breaker-cards-guide-fut/ | Guide documents red/blue FIFA 17 Record Breaker family; article image is the visual lead. |
+| FUTTIES | https://www.fifarosters.com/futties.php?v=17 | FIFA 17 item archive; use alongside the FIFA 17 card guide's pink FUTTIES description. |
+| Hero / POTM / POTY | https://fifauteam.com/fifa-17-players-cards-guide-colours/ | Historical guide describes purple Hero cards and includes POTM/POTY within this family. |
+| Legend | https://www.ea.com/games/fifa/news/fifa-17-legends | FIFA 17 Legends reference; confirm card-face appearance against game capture / gallery before final approval. |
+
+### Master index and category verification
+
+- **FIFA 17 card colour/category guide:** https://fifauteam.com/fifa-17-players-cards-guide-colours/
+- **FIFA 17 reward-card guide:** https://fifauteam.com/fifa-17-reward-cards-guide/
+- **FifaRosters FIFA 17 card-style selector:** https://www.fifarosters.com/create-card?example_card=84055801&v=17
+- **FIFA 17 WeFUT database / card-type filter:** https://wefut.com/player-database/17
+- **Video overview (2016):** https://www.youtube.com/watch?v=tnmkJE1tgEs — its description explicitly lists non-rare/rare Bronze-Silver-Gold, IF Bronze-Silver-Gold, TOTS Bronze-Silver-Gold, TOTY, Record Breaker, FUTTIES, iMOTM, St Patrick's Day, Euro iMOTM, MOTM, Pro Player, Legend and Concept.
+
+### Important taxonomy cautions
+
+- Normal Common/Rare is a separate distinction from Bronze/Silver/Gold. There are six normal designs, not three.
+- The FUT 17 historical guide identifies Halloween/Ultimate Scream, Movember, St Patrick's, FUT Birthday, OTW, TOTT, Heroes, Record Breaker, Pro Player, Legends, TOTW/TOTY/TOTS and reward-only families.
+- Some source selectors are archive categories, not proof that every category has a wholly unique silhouette. Keep "campaign/type" and "visual frame family" as separate fields until the artwork comparison is complete.
+- Concept cards are mock-ups, not released player items; exclude them from production artwork and the draw.
+- FUT Champions and SBC reward designs are real player-item families, but the guide says they are untradeable/reward-only rather than pack-found. They can still be catalogued; draw inclusion follows Nik's 75+ item rule unless he later narrows eligible acquisition methods.
+- The image links above are visual references only. They are not licensed Pack Game assets.
