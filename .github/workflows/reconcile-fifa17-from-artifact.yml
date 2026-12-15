@@ -1,0 +1,49 @@
+name: Reconcile captured FIFA 17 FUT archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/reconcile-fifa17-from-artifact.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out Pack Game
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run data-pipeline tests
+        run: node --test tests/fifa17-draw-pool.test.mjs tests/import-fifa17-fut-candidates.test.mjs tests/reconcile-fifa17-fut-sources.test.mjs
+      - name: Download complete raw-page capture from the first archive crawl
+        uses: actions/download-artifact@v4
+        with:
+          name: fifarosters-fifa17-full-extraction
+          run-id: 49630840980
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: fifarosters-extraction-input
+      - name: Parse all 753 captured raw pages
+        run: node scripts/parse-fifa17-fifarosters-raw-pages.mjs fifarosters-extraction-input fifarosters-extraction-output
+      - name: Resolve item-specific club, league and nation names
+        run: node scripts/enrich-fifa17-fifarosters-lookups.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl fifarosters-extraction-output/fifa17-source-lookups.json
+      - name: Reconcile exact items against the pinned roster and second source
+        run: node scripts/reconcile-fifa17-fut-sources.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv data/fifa17/players-170002.0aeb6a8d.json fifarosters-extraction-output/fifa17-fut-catalogue-candidate.json fifarosters-extraction-output/fifa17-reconciliation-report.json fifarosters-extraction-output/fifa17-source-lookups.json
+      - name: Build exact 75+ draw pool if all gates pass
+        run: node scripts/build-fifa17-draw-pool.mjs fifarosters-extraction-output/fifa17-fut-catalogue-candidate.json fifarosters-extraction-output/fifa17-draw-pool.json
+      - name: Upload reconciled catalogue, lookups and draw pool
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fifarosters-fifa17-reconciled-output
+          path: fifarosters-extraction-output/
+          if-no-files-found: warn
+          retention-days: 30
