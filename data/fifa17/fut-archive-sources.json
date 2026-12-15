@@ -53,8 +53,8 @@
       "rows": 45,
       "pagination": "25 rows per page; two pages",
       "sourceType": "historical campaign archive",
-      "status": "archive-count-and-page1-observed",
-      "notes": "FIFA 17 TOTT archive reports 45 players and exposes Group Stage/Knockout Stage filters. Page 1 displays ratings 86–95, with at least one 86 item; detail IDs not yet captured."
+      "status": "45-row-archive-observed; five-full-detail-records-captured-from-page-1",
+      "notes": "FIFA 17 TOTT archive reports 45 players and exposes Group Stage/Knockout Stage filters. Page 1 displays ratings 86–95, with at least one 86 item; detail IDs not yet captured. Five page-1 outfield detail captures saved in fifarosters-tott-page1-discovery.json: Ibrahimović 95 ST (`151036180`), Neymar 94 LW (`84076951`), Messi 94 RW (`50489671`), Lewandowski 92 ST (`84074625`), and Dybala 91 ST (`218314918`). All five player IDs resolve to pinned roster 170002 and have six face stats. FifaRosters profile ages are each one year higher than pinned roster ages; pinned roster values remain clue source. Page 1 contains 25 rows; 20 page-1 items plus 20 page-2 items remain unextracted (40 of 45 total). GK cards use separate attributes and remain outside the six-outfield-stat batch."
     },
     {
       "key": "futties",
