@@ -307,3 +307,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Rechecked all 13 discovery files against pinned roster 170002: 48 unique source item IDs; 36 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 43 with six valid integer 0–99 face stats; all 48 player IDs resolve; 43 have both valid stats and resolved roster links; no duplicate IDs.
 - Sample counts: 35 Gold, 13 Silver, no Pack Game Bronze; campaigns TOTY 3, TOTS 26, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Not archive totals.
 - Production catalogue remains 22 (7 cross-checked, 15 source-transcribed), unchanged. No Node audit or repository tests run. Stage 2 remains open.
+
+
+### 2026-12-15 — Stage 2: TOTS final page and 49-item inventory
+- Successfully opened the final TOTS page using reordered query parameters (`?v=17&pageNum=17`). It explicitly reports 401 of 401 and contains one final item, confirming 17 pages at 25 rows/page; page 7 remains inaccessible.
+- Captured Pablo Guiñazú 64 CDM (`futid=50493116`, player ID 161468) in `fifarosters-tots-page17-guinazu-discovery.json`. Source label is TOTS Bronze; Pack Game's rating tier is Silver at 64.
+- Revalidated 14 discovery files against pinned roster 170002: 49 unique source IDs, 37 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 44 with six valid 0–99 face stats; all 49 player IDs resolve; 44 have both stats and roster links; no duplicate IDs.
+- Sample campaigns: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Rating sample: 35 Gold, 14 Silver, no Pack Game Bronze. Do not confuse source card-color labels with Pack Game rating tiers.
+- Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery promotions. Node audit and repository tests were not run. Stage 2 remains open.
