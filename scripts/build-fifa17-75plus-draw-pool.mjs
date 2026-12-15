@@ -64,6 +64,9 @@ const pool = eligible.map(x => ({
   goalkeeperStats: x.goalkeeperStats,
   detailUrl: x.detailUrl
 }));
+const poolIds = new Set(pool.map(x=>x.sourceItemId));
+const all75PlusIncluded = rows.filter(x=>x.overall>=75).every(x=>poolIds.has(String(x.sourceItemId)));
+const below75Excluded = rows.filter(x=>x.overall<75).every(x=>!poolIds.has(String(x.sourceItemId)));
 const audit = {
   generatedAt:new Date().toISOString(),
   rule:"fifaVersion === 17 && overall >= 75",
@@ -77,11 +80,11 @@ const audit = {
   specialOrRewardItems:pool.filter(x=>!["gold","rare_gold"].includes(x.sourceColor)).length,
   byCampaign:pool.reduce((a,x)=>(a[x.cardFamily]=(a[x.cardFamily]||0)+1,a),{}),
   bySourceColor:pool.reduce((a,x)=>(a[x.sourceColor]=(a[x.sourceColor]||0)+1,a),{}),
-  belowThresholdExcluded:rows.every(x=>x.overall < 75 || pool.some(p=>p.sourceItemId===String(x.sourceItemId))),
-  aboveThresholdAllIncluded:rows.every(x=>x.overall < 75 || pool.some(p=>p.sourceItemId===String(x.sourceItemId)))
+  below75Excluded,
+  all75PlusIncluded
 };
 if (pool.length !== eligible.length) throw new Error("Internal pool count mismatch.");
-if (!audit.aboveThresholdAllIncluded || !audit.belowThresholdExcluded) throw new Error("Draw pool inclusion audit failed.");
+if (!audit.all75PlusIncluded || !audit.below75Excluded) throw new Error("Draw pool inclusion audit failed.");
 
 await fs.writeFile(OUT + "/fifa17-75plus-draw-pool.json", JSON.stringify(pool,null,2)+"\n");
 await fs.writeFile(OUT + "/fifa17-75plus-draw-pool-audit.json", JSON.stringify(audit,null,2)+"\n");
