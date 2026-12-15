@@ -2,56 +2,89 @@
 
 **Branch:** `main`  
 **Asset directory:** `visual-assets/fifa17-card-templates/`  
-**Status:** 25 original player-free SVG templates transferred; visual review and Nik approval pending.
+**Design revision:** 2  
+**Status:** 25 original player-free SVG templates refined; browser/card-size visual review and Nik approval pending.
 
-## Locked art direction
+## User's visual benchmark
 
-- Stay close to the visual language of FIFA 17 FUT: the familiar shield-like card silhouette, restrained metallic frame, period-appropriate gradients, and campaign-associated colors/patterns.
-- Do not copy EA artwork, logos, exact proprietary textures, or trace an official card face. These are original Pack Game designs informed by broad historical references.
-- Keep the templates player-free: no portrait, OVR, name, position, nationality, club, badge, or face stats baked into the background.
-- Do not invent a new unrelated design language. Avoid excessive ornament, unrelated symbols, modern esports styling, or visual noise.
-- A shared color family does not mean two campaigns should share a design. Their pattern systems and compositions must remain distinct.
+Nik's accepted reference is the first six normal FIFA 17 player-card designs shown earlier:
+1. Bronze Common
+2. Bronze Rare
+3. Silver Common
+4. Silver Rare
+5. Gold Common
+6. Gold Rare
 
-## Template-by-template review register
+These six establish the desired level of detail and the overall visual language. The production pack currently needs only Common Gold and Rare Gold as normal/base templates because the draw pool is restricted to exact FUT items rated 75+, but the Bronze/Silver cards remain important visual references.
 
-| Template | Intended identity | Current status |
+## Historical FIFA 17 reference findings
+
+- EA's FIFA 17 user guide identifies Bronze, Silver and Gold as base player-item tiers, each available as Common or Rare. It also distinguishes special items such as TOTW and Legends. Reference: https://argos-support.co.uk/storage/uploads/5761430_R_D001.pdf
+- Contemporary FIFA 17 gold-card examples show the warm pale-gold/champagne face, darker gold edge treatment, portrait field, narrow name strip and compact lower-stat panel. Reference: https://www.redbull.com/it-it/fifa-17-ultimate-team-la-squadra-pi%C3%B9-forte-in-assoluto
+- Contemporary FIFA 17 TOTW examples show the near-black In Form field with restrained diagonal striping and contrasting gold/silver item trims. EA's own archived TOTW 4 image: https://media.contentapi.ea.com/content/www-easports/en_US/fifa/ultimate-team/news/2016/team-of-the-week-4/_jcr_content/par/image_1.img.jpg
+- FIFA 17 MOTM cards used a distinct orange family. Reference: https://fifauteam.com/fifa-17-man-match-motm-cards/
+
+These references inform broad period-appropriate structure, material, color and pattern choices only. No reference card face, exact proprietary texture, logo, badge or player likeness is copied into Pack Game.
+
+## Locked design language
+
+- Use one coherent FIFA 17-era card construction across the collection: familiar player-item shield silhouette, layered metallic perimeter, upper portrait-safe field, narrow horizontal name band, and lower two-column stats-safe area.
+- Normal cards should look like material finishes, not generic dark posters. Common Gold is warm pale champagne gold; Rare Gold is brighter and more reflective with finer diagonal foil engraving.
+- Keep the outer frame and internal layout consistent. Make campaigns distinctive through palette, engraved surface pattern and trim—not by inventing unrelated silhouettes.
+- Use period-appropriate restrained gradients, bevels, highlights, fine engraving and subtle texture. Avoid modern esports graphics, neon glow, excessive ornament, clip-art symbols, and busy backgrounds.
+- TOTY and TOTS must never share a pattern system: TOTY is sharp, symmetrical, midnight-blue crystal geometry; TOTS is brighter blue/teal flowing ribbons and diagonal engraving.
+- Keep Hero, POTM and POTY separate; MOTM and International MOTM separate; FUTTIES Nominee and Winner separate; TOGS and TOTT separate pending source reconciliation.
+- All files remain player-free: no portrait, OVR, name, position, nation, club, badge/crest, or face stats baked into the SVG.
+
+## Template-by-template visual target
+
+| Template | Target finish / pattern | Status |
 |---|---|---|
-| Common Gold | Non-rare gold base item | Present; visual review pending |
-| Rare Gold | Rare gold base item | Present; visual review pending |
-| TOTW | Black In Form | Present; visual review pending |
-| TOTY | Midnight/royal blue with restrained gold geometry | Present; separate from TOTS; review pending |
-| TOTS | Brighter blue/teal seasonal treatment | Present; separate from TOTY; review pending |
-| Hero | Purple Hero family | Present; review pending |
-| POTM | Purple Player of the Month variant | Present as separate file; nomenclature/art evidence review pending |
-| POTY | Purple Player of the Year/Season candidate | Present as separate file; confirm historical FIFA 17 taxonomy before production use |
-| MOTM | Orange domestic/continental match award | Present; separate from International MOTM |
-| International MOTM | Orange international match award | Present as separate file; review pending |
-| FUTTIES Nominee | Pink nominee | Present; separate from Winner |
-| FUTTIES Winner | Pink winner/upgrade | Present as separate file; review pending |
-| Record Breaker | Blue/red record award | Present; review pending |
-| Pro Player | Cyan pro-player item | Present; eligibility remains a data-policy question |
-| Ones to Watch | Black dynamic item | Present; review pending |
-| Halloween / Ultimate Scream | Dark seasonal item | Present; review pending |
-| Movember | Brown campaign item | Present; review pending |
-| St Patrick's / Green Team | Green campaign item | Present; review pending |
-| FUT Birthday | Blue birthday campaign | Present; review pending |
-| TOGS | Team of the Group Stage | Present; keep separate from TOTT pending source reconciliation |
-| TOTT | Team of the Tournament | Present as separate file; taxonomy review pending |
-| Legend | Pale/white Legend item | Present; review pending |
-| Journey / Storymode | Alex Hunter reward | Present; review pending |
-| FUT Champions Reward | Reward-tier item | Present; review pending |
-| SBC Reward | SBC/Premium SBC item | Present; review pending |
+| Common Gold | Warm pale champagne-gold, quiet brushed grain, understated edge | Revised; visual review pending |
+| Rare Gold | Brighter gold foil, stronger bevel, fine diagonal engraving | Revised; visual review pending |
+| TOTW | Near-black In Form with diagonal engraving and antique-gold trim | Revised; visual review pending |
+| TOTY | Midnight blue, symmetrical sharp crystal geometry, champagne-gold frame | Revised; visual review pending |
+| TOTS | Brighter blue/teal, flowing seasonal ribbons, diagonal engraving | Revised; visual review pending |
+| Hero | Deep purple satin bands and pale metallic edge | Revised; visual review pending |
+| POTM | Plum/purple award field with centered radiating geometry | Revised; taxonomy confirmation pending |
+| POTY | Purple/bronze field with paired engraved laurel arcs | Revised; taxonomy confirmation pending |
+| MOTM | Orange-red field with angular match-energy shards | Revised; visual review pending |
+| International MOTM | Brighter amber/orange with radial international-match burst | Revised; visual review pending |
+| FUTTIES Nominee | Rose-magenta with restrained diamond geometry | Revised; visual review pending |
+| FUTTIES Winner | Brighter magenta with stronger gold award geometry | Revised; visual review pending |
+| Record Breaker | Blue with red/gold accents and radial record burst | Revised; visual review pending |
+| Pro Player | Cyan/teal with fine technical grid | Revised; visual review pending |
+| Ones to Watch | Charcoal/black with warm gold and rising diagonal split | Revised; visual review pending |
+| Halloween / Ultimate Scream | Dark plum/charcoal with muted orange geometric accents | Revised; visual review pending |
+| Movember | Dark brown/burgundy with copper herringbone engraving | Revised; visual review pending |
+| St Patrick's / Green Team | Deep green with pale green geometric curves | Revised; visual review pending |
+| FUT Birthday | Blue/purple with restrained rose-pink and gold confetti accents | Revised; visual review pending |
+| TOGS | Deep blue with cool silver trim and restrained starfield | Revised; visual review pending |
+| TOTT | Blue/indigo with framed competition/bracket geometry | Revised; taxonomy confirmation pending |
+| Legend | Warm ivory/champagne with engraved antique-metal finish | Revised; visual review pending |
+| Journey / Story Mode | Navy/teal with subtle road/journey motif | Revised; visual review pending |
+| FUT Champions Reward | Deep red/black with formal shield geometry and gold trim | Revised; visual review pending |
+| SBC Reward | Green with interlocking geometry and muted metallic trim | Revised; visual review pending |
 
-## Review gates
+## Revision 2 work completed
 
-1. Render every template at the same real card dimensions and inspect the whole set side by side.
-2. Check the FIFA 17 shield silhouette, frame thickness, edge highlights, gradient treatment, and negative space.
-3. Compare color/pattern identity against reliable historical FIFA 17 references without tracing or copying the artwork.
-4. Check that adjacent families remain distinguishable at thumbnail size, especially TOTY/TOTS, MOTM/iMOTM, FUTTIES Nominee/Winner, and TOGS/TOTT.
-5. Confirm player-data safe areas are clear for runtime portrait and text overlays.
-6. Fix any template that looks too ornate, too modern, too generic, or unlike the FIFA 17 period.
-7. Record each reviewed file and revision; do not mark the set approved until Nik reviews the card-size comparison.
+- Rebuilt all 25 SVGs around a consistent shield silhouette and a more deliberate three-zone player-card layout.
+- Replaced the previous dark generic Common Gold background with a warm pale-gold base-card finish.
+- Made Rare Gold visibly different through brighter reflective gold, diagonal foil engraving and stronger edge contrast.
+- Reworked the special families with distinct palette/pattern systems while retaining the shared card construction.
+- Kept TOTY and TOTS separate, and maintained separate files for each user-required campaign distinction.
+- Updated `manifest.json` with design revision, visual-review status, ownership/licensing notes and a per-template design target.
+
+## Required quality-control pass before approval
+
+1. Render all 25 SVGs in a browser at the same card dimensions and in a contact sheet.
+2. Compare Common Gold and Rare Gold directly with the six-card normal-item benchmark.
+3. Check silhouette proportions, border thickness, top shoulders, bottom point, portrait-safe area, name strip and stat panel.
+4. Inspect at full size and thumbnail size; remove any pattern that becomes noisy or distracts from the player portrait.
+5. Confirm all SVGs render without missing references, invalid markup or clipping.
+6. Compare campaign cards side by side; correct any pair that appears interchangeable.
+7. Review the full sheet with Nik. Do not change any asset's status to approved before that review.
 
 ## Rights and provenance
 
-All current templates are Pack Game-authored SVGs. They are not official EA assets. No claim of EA permission, endorsement, or legal clearance is made. The asset manifest is the source of truth for file paths, dimensions, player-free status, and rights notes.
+All current templates are original Pack Game-authored SVGs. They are not official EA assets. No claim of EA permission, endorsement, or legal clearance is made. The manifest records the project ownership and pending legal-review status.
