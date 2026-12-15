@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 Icons / Legends archive and linked detail page",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Initial exact-item Legend detail capture; identity-link limitation documented.",
+  "archivePage": "https://fifarosters.com/legends?v=17",
+  "archiveScope": "Archive reports 76 Legends across four pages. One first-page detail page was accessible and captured.",
+  "items": [
+    {
+      "futid": "192181",
+      "playerId": 192181,
+      "playerName": "Marco van Basten",
+      "overall": 91,
+      "position": "ST",
+      "cardLabel": "Icon / Legend",
+      "cardType": "Legend",
+      "faceStats": {
+        "pace": 83,
+        "shooting": 94,
+        "passing": 73,
+        "dribbling": 81,
+        "defending": 34,
+        "physical": 70
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": null,
+      "rosterLinkStatus": "not-found-in-pinned-roster-170002",
+      "sourceUrl": "https://fifarosters.com/players?futid=192181&player=192181&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 52,
+        "nation": "Holland",
+        "league": "Denmark Superliga",
+        "club": null
+      },
+      "notes": [
+        "FifaRosters detail page confirms 91 ST Icon / Legend and six face stats.",
+        "Source player ID 192181 does not exist in pinned FIFA 17 roster 170002; no roster link is fabricated.",
+        "The detail page's age/nation/league values are retained as source-profile metadata only and are not approved as game clue values. Club is blank.",
+        "Keep this item quarantined from playable card selection until a reliable identity/metadata mapping is established."
+      ]
+    }
+  ],
+  "limitations": [
+    "Only one of 76 Legend archive rows captured as a detail record.",
+    "Several first-page detail links were inaccessible in the web extraction session.",
+    "Icon/Legend player IDs may not map to the Career roster; this requires a separate identity reconciliation policy."
+  ]
+}
