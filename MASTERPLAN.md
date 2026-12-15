@@ -286,3 +286,6 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Added four new TOTS detail records from page 4 (Acuña, Al Soma, Salah, Ziyech) and five from page 5 (Quaresma, Eto'o, Mbappé, Talisca, Werner). All exact item IDs and six face stats are in page4/page5 discovery files.
 - TOTS listing pages 4–9 (rows 76–225) were inspected; visible ratings are Gold-range only. Do not infer the entire 401-row archive distribution from this slice.
 - Combined discovery sample now 41 records / 41 unique futid, 37 detail captures + 4 archive-row-only, 32 Gold + 9 Silver, no Bronze. All pass structural stat and roster-link checks. Production catalogue remains 22.
+### 2026-12-15 — Stage 2 handoff correction
+- Corrected TOTS pagination metadata: 401 rows at 25/page imply 17 pages if stable; pages 1–9 have been directly inspected, but exact last page remains to be confirmed. Removed stale six-page note.
+- Combined discovery sample remains 41 unique item IDs (32 detail captures? Current exact split: 37 detail-page captures + 4 archive-row-only). Structural checks passed; Node audit and CI tests were not run because local repository clone could not resolve github.com.
