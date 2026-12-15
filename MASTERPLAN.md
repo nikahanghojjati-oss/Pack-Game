@@ -431,3 +431,14 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Added `scripts/reconcile-fifa17-fut-sources.mjs` to map exact FifaRosters player IDs to the pinned roster and compare name/OVR/position/six-stat candidates from the Kagafy dataset. Unmatched, ambiguous and unlinked records remain visible; no IDs are invented.
 - Tightened draw-pool generation: every 75+ entry must have its own unique item ID, provenance, a pinned-roster link, a classified card family, complete outfield/GK stats, and item-specific club/league/nation clue names. Normal/base and special items remain included; no player-ID deduplication.
 - The first full extraction run is still in progress. No full 18,805-row catalogue or final draw-pool count is claimed yet. The complete crawl, lookup enrichment, reconciliation, and draw-pool build must pass before Stage 2 can be accepted.
+
+
+### 2026-12-15 — Stage 2: full raw-page parse and exact duplicate reconciliation
+- Reused the complete 753-page compressed raw HTML capture from the first GitHub Actions crawl; no second list-page crawl was needed for this parse.
+- Parsed all **18,805** source listing rows and verified all 753 page hashes against the captured page manifest.
+- Found **25 repeated FifaRosters `futid` listings**. Compared the full item identity fields for every repeat: all 25 are exact duplicates of an earlier listing, with no conflicting item data. These are duplicate source rows, not separate FUT items.
+- Therefore the canonical source archive contains **18,780 distinct FUT item IDs** after exact-`futid` deduplication. The parser preserves all 25 duplicate listing locations in a separate audit file and keeps one canonical record per item ID.
+- The current unique-item 75+ count is **4,044**: **2,512 normal/base** and **1,532 special**. The raw 18,805 listing-row count and the unique 18,780 item count must never be conflated.
+- For comparison, the independent Kagafy candidate CSV contains 4,001 75+ rows. The 43-row difference is an investigation target for the item-level reconciliation; it is not a reason to discard FifaRosters items.
+- The duplicate-aware raw-page parser completed successfully in GitHub Actions. The next workflow step is resolving item-specific club/league/nation names from representative detail pages, followed by pinned-roster linkage, independent candidate reconciliation and strict draw-pool validation.
+- No final draw pool is claimed until all eligible 75+ items pass exact source-ID, roster-link, taxonomy, complete-stat and item-specific clue-name checks.
