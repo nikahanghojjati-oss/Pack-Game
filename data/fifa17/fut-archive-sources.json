@@ -33,8 +33,8 @@
       "rows": 76,
       "pagination": "25 rows per page",
       "sourceType": "historical item archive",
-      "status": "archive-count-observed",
-      "notes": "FIFA 17 Legends page reports 76 rows, 25 displayed per page; no linked detail items have yet been captured into this research batch. Count is source-reported and not reconciled to unique futid values."
+      "status": "76-row-archive-observed; one-full-detail-record-captured; roster-link-unresolved",
+      "notes": "FIFA 17 Legends page reports 76 rows, 25 displayed per page; no linked detail items have yet been captured into this research batch. Count is source-reported and not reconciled to unique futid values. First page was opened; 76 rows across four pages. Marco van Basten 91 ST Icon/Legend (futid 192181) detail page captured in fifarosters-legends-page1-discovery.json with six face stats. Source player ID 192181 does not exist in pinned roster 170002, so the item is quarantined from game use pending identity mapping. Several other first-page detail links were inaccessible."
     },
     {
       "key": "fut-birthday",
@@ -43,8 +43,8 @@
       "rows": 23,
       "pagination": "single page",
       "sourceType": "historical campaign archive",
-      "status": "archive-count-and-list-observed",
-      "notes": "FIFA 17 FUT Birthday archive shows 23 players; visible ratings range 81–90, so the displayed sample is Gold tier only under Pack Game bands. No detail IDs yet captured."
+      "status": "23-row-archive-observed; five-full-detail-records-captured",
+      "notes": "FIFA 17 FUT Birthday archive shows 23 players; visible ratings range 81–90, so the displayed sample is Gold tier only under Pack Game bands. No detail IDs yet captured. Five linked detail pages captured in fifarosters-fut-birthday-page1-discovery.json: Samuel Eto'o 90 ST (100672972), David Villa 89 ST (67222286), Fernando Torres 88 ST (83935449), David Luiz 87 CB (84066024), and Nani 87 LM (50470716). Each resolves to pinned roster 170002 and has six face stats. Detail profile ages are each one year higher than pinned roster ages; use pinned roster values for clue fields. The archive's 85 Sirigu GK uses goalkeeper attributes and is outside the current six-outfield-stat data schema."
     },
     {
       "key": "tott",
