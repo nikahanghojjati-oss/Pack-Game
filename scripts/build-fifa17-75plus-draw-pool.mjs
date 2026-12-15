@@ -1,3 +1,4 @@
+// Stage 2 final build: cross-source reconciliation is a required precondition.
 #!/usr/bin/env node
 import fs from "node:fs/promises";
 
