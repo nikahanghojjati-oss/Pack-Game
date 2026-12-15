@@ -1,0 +1,24 @@
+name: Validate FIFA 17 campaign artwork mapping
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/fifa17/fifa17-75plus-campaign-template-map.json"
+      - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
+      - "data/fifa17/fifa17-75plus-draw-pool-candidate-audit.json"
+      - "visual-assets/fifa17-card-templates/manifest.json"
+      - "scripts/validate-fifa17-campaign-template-map.py"
+      - ".github/workflows/validate-fifa17-campaign-template-map.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-campaign-map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate all eligible campaign mappings
+        run: python scripts/validate-fifa17-campaign-template-map.py
