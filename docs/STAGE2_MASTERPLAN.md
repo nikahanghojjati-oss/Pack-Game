@@ -248,3 +248,12 @@ When continuing this project in a new chat:
 - No Node execution environment or bulk historical archive export was available in this step, so no test-run claim or new card data is recorded.
 - Latest masterplan update commit before this log entry: `dc551155108461cc79d15e6a19cbea3bef9073e7`.
 - Next action: test Work-mode browser or obtain a structured FIFA 17 card-item export; otherwise build the importer/reconciliation tooling while preserving the evidence boundary.
+
+
+## 2026-12-15 continuation checkpoint — FifaRosters item chain
+- Discovered and inspected the FifaRosters FIFA 17 FUT Players List, which reports 18,805 mixed FUT item rows, 25 per page. This is not a special-only total or a proven complete archive.
+- Followed Cristiano Ronaldo's “Other FUT 17 Versions” chain and recorded eight separate item IDs, labels, ratings and positions. Three linked detail pages yielded six face stats; five are still missing full detail-page capture.
+- Added discovery-only file: `data/fifa17/fifarosters-discovery-sample.json`.
+- Updated research, coverage, and source inventory documents. Production catalogue remains at 22 items; no discovery-only item has been promoted.
+- Latest changes on this branch are committed. Continue from the next action in canonical `/MASTERPLAN.md` on `main`: investigate the FifaRosters list/detail underlying data endpoint or a reproducible HTTP export; implement checkpointed pagination and reconciliation if feasible.
+- Do not mark Stage 2 complete. The full item archive, complete fields, coverage reconciliation, and artwork provenance remain open.
