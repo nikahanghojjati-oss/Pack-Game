@@ -70,6 +70,10 @@ export function buildDrawPool(catalogue) {
       belowThreshold.push(item);
       continue;
     }
+    if (!item.playerName || !item.fullName || !item.position || !Number.isInteger(item.age)) {
+      invalid.push(`${where}: eligible 75+ item is missing player name, full name, position or age clue`);
+      continue;
+    }
     if (!item.clubName || !item.leagueName || !item.nationName) {
       invalid.push(`${where}: eligible 75+ item is missing item-specific club, league or nationality clue names`);
       continue;
