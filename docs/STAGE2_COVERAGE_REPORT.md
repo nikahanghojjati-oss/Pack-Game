@@ -120,3 +120,8 @@ All six new records in `fifarosters-toty-tots-discovery-batch2.json` have unique
 Nine of the 11 visible TOTY listing items now have outfield detail records across the two TOTY discovery batches: Suárez, Messi, Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, and Dani Alves. Neuer is a goalkeeper (different six-stat schema); Cristiano Ronaldo detail was inaccessible. Exact `futid` values and stats are stored in the discovery JSON files.
 
 Structural check across sampled TOTW/TOTS/TOTY discovery files: 17 rows, 17 unique `futid` values, all with six integer stats 0–99 and pinned roster player IDs resolving. This is not independent verification or exhaustive archive coverage. Production catalogue remains unchanged.
+## TOTY Ronaldo linkage correction (2026-12-15)
+
+The Ronaldo 99 LW TOTY detail (`futid=117461313`) was already captured in the earlier `fifarosters-discovery-sample.json`; it is now linked to pinned roster player ID 20801 and includes roster clue metadata. Ten of the 11 visible TOTY archive items now have outfield six-stat detail summaries; Neuer is the remaining goalkeeper item with a different stat model.
+
+Sampled outfield detail totals are now 19: 4 TOTW + 5 TOTS + 10 TOTY. This is not exhaustive archive coverage or a complete special-item count.
