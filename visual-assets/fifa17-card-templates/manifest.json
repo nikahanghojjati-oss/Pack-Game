@@ -631,11 +631,14 @@
     "All 27 SVG templates have structural checks and were rendered successfully at 600x840. Structural/render checks do not certify historical visual fidelity or owner approval."
   ],
   "previewRender": {
-    "workflowRun": 49665446293,
+    "workflowRun": 49666219282,
+    "artifactId": 16938658563,
     "artifact": "fifa17-card-template-previews",
     "dimensions": "600x840",
-    "templateCount": 27,
-    "contactSheet": "fifa17-card-template-contact-sheet.png",
-    "status": "rendered-awaiting-visual-review"
+    "blankTemplateCount": 27,
+    "populatedCampaignSampleCount": 22,
+    "blankContactSheet": "fifa17-card-template-contact-sheet.png",
+    "populatedContactSheet": "fifa17-populated-sample-contact-sheet.png",
+    "status": "rendered-awaiting-owner-visual-review"
   }
 }
