@@ -454,3 +454,14 @@ When continuing this project in a new chat:
 - Structural check in this session: taxonomy JSON, artwork manifest JSON, and starter card JSON parse successfully; 24 taxonomy families; 6 normal artwork targets; 23 special design targets; 22 unique starter card IDs; no duplicate starter IDs; no out-of-range overall values.
 - Branch head after this checkpoint: `af2f92b2b5137963a47014c21c4cec7631d09143`. Pack-Game `main` remains unchanged at `31420d65c8de1da23f48d77944e8c88ce1060db7`.
 - **Still open:** complete bulk extraction and reconciliation of the 18,805-row mixed FUT list; extract remaining TOTW/TOTS/TOTT/Legends/FUT Birthday/FUTTIES/iMOTM and all other supported types; resolve the unlinked Legend; independently cross-check production card metadata; visually inspect existing JPGs; acquire/authenticate original design references or create lawful original template artwork; run Node validators and test full campaign/tier coverage.
+
+### 2026-12-15 — Mixed archive extraction pipeline and schema hardening
+
+- Confirmed the FifaRosters FIFA 17 FUT search exposes explicit Color/type filters for all six normal designs and the major special families, including Green Team, Icon/Legend, MOTM, Hero, TOTY, Record Breaker, iMOTM, FUTTIES/Winner, FUT Champions tiers, Confederation MOTM, Squad Builder Reward/Premium, Journey Reward, OTW, Movember, Ultimate Scream, TOTT, Award Winner, and FUT Birthday. Concept Card is visible but excluded from released-item inventory.
+- Confirmed the mixed FIFA 17 FUT list reports 18,805 rows and 25 rows per page. 753 pages is only a mathematical estimate; no full crawl is claimed.
+- Added `data/fifa17/fut-archive-extraction-queue.json`, which records source filter labels, known archive counts, sample coverage, and next actions without summing overlapping archives.
+- Hardened `data/schemas/fifa17-fut-card.schema.json`: added sourceItemId (source futid, distinct from playerId), campaignDetail, itemVariant, and separate goalkeeperStats.
+- Mapped the source label Green Team provisionally to the St. Patrick's Day family while retaining the exact source label for each item.
+- Added `scripts/build-fut-card-discovery-index.mjs` to consolidate discovery files by source item ID, retain source provenance, compute Bronze 45–64 / Silver 65–74 / Gold 75+ tiers, and flag conflicting metadata. Generated index remains discovery-only.
+- The production catalogue remains 22 records; discovery inventory remains 70 source IDs across 18 files at the last audited checkpoint. No production promotion was performed.
+- Next: obtain complete page/filter exports or item-detail links for each type; populate sourceItemId for all items; reconcile campaign archive IDs against the mixed list; extract goalkeeper items using goalkeeperStats; verify lower-rated special cards; inspect artwork assets and collect references.
