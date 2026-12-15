@@ -185,3 +185,27 @@ A fresh combined inventory of all 11 discovery JSON files on `stage2/fut-card-ca
 | Records still missing a resolved player ID | 7 |
 
 The 39 records with six valid face stats comprise 35 detail captures and 4 archive-row-only records. Two of the detail captures have no resolved player ID; five title/ID-only records lack the six-stat payload. Therefore the current usable, linked discovery subset is **37 records**, not 44. All 44 source IDs are unique across the 11 files. The earlier 41-row count referred to a different validated subset and should not be reused as the current total. Campaign distribution across all 44 source IDs: TOTY 3, TOTS 22, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. These are sample counts only; the regular item is not part of the special-card pool. No production catalogue records were added.
+
+
+## TOTS pages 12–16 and latest discovery inventory (2026-12-15)
+
+Pages 9–16 were inspected in this continuation: page 9 rows 201–225, page 10 rows 226–250, page 11 rows 251–275, page 12 rows 276–300, page 13 rows 301–325, page 14 rows 326–350, page 15 rows 351–375, and page 16 rows 376–400. Page 7 and page 17 were inaccessible. Page 12 introduces 74-rated cards; pages 13–14 also show 74s; pages 15–16 include 64-rated items. The 401-row total suggests a 17th page if 25 rows/page is stable, but the final page was not confirmed.
+
+Three 74-rated archive-row-only TOTS entries from page 12 were saved in `data/fifa17/fifarosters-tots-page12-silver-discovery.json`: Djamel Benlamri (`50567147`), Theo Hernández (`67341520`), and Santiago Ascacíbar (`50563892`). Their detail links were inaccessible. One page-16 full detail capture was added for Konrad Laimer 64 CM (`50557023`) in `data/fifa17/fifarosters-tots-page16-laimer-discovery.json`. FifaRosters labels it Team of the Season Bronze, but Pack Game's rating tier for 64 is Silver. The separate 63 CM Laimer version must remain a distinct item.
+
+A fresh 13-file inventory after adding these records and resolving the seven Cristiano Ronaldo source links against player ID 20801:
+
+| Measure | Count |
+|---|---:|
+| Unique source `futid` values | 48 |
+| Full detail-page captures | 36 |
+| Archive-row-only captures | 7 |
+| Detail title/item-ID-only captures without full stats | 5 |
+| Records with six integer 0–99 face stats | 43 |
+| Records linked to pinned roster 170002 | 48 |
+| Records with both six valid stats and a resolved roster link | 43 |
+| Duplicate source item IDs | 0 |
+
+Campaign sample counts: TOTY 3, TOTS 26, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Tier counts using Pack Game's own rating bands: 35 Gold, 13 Silver, 0 Bronze. The source label “TOTS Bronze” on Laimer's 64-rated card does not change the game's rating-tier rule. These remain sample counts, not archive totals. Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery records promoted.
+
+The earlier 44-item inventory section above is superseded by this 48-item recheck. The earlier 41-row validated subset is also superseded. The 5 title/ID-only items still lack full stats, and 7 archive-only items still need item-detail or independent corroboration.
