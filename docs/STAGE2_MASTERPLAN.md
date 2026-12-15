@@ -1,0 +1,245 @@
+# Pack Game — Stage 2 Masterplan & Continuation Checkpoint
+
+**Last updated:** 2026-12-15  
+**Repository:** `nikahanghojjati-oss/Pack-Game`  
+**Working branch:** `stage2/fut-card-catalogue`  
+**Branch head before this checkpoint:** `6c8cb939628ebd928c63fb328ed74f17cc9874d1`  
+**Status:** IN PROGRESS — Stage 2 is not complete and is not accepted.
+
+> This document is the durable handoff for the next ChatGPT session. Update this file after every meaningful Stage 2 work session. Do not treat a source inventory, starter tranche, or estimated archive count as a complete catalogue.
+
+## 1. Non-negotiable project boundaries
+
+- All Pack Game work belongs in this repository only.
+- Do not modify `nikahanghojjati-oss/fifa17-career-showdown2`. It is a separate project and is explicitly out of scope.
+- Do not merge into `main`, change `main`, or create a PR unless Nik explicitly asks.
+- Continue on `stage2/fut-card-catalogue` unless a deliberate, documented branch change is needed.
+- Never invent a FUT card, version, rating, position, face stat, club, league, nation, release campaign, item ID, source, or artwork permission.
+- Keep separate special versions of the same footballer as separate card records. Never collapse a player's distinct cards into one generic player entry.
+- Keep uncertain/conflicting claims visible with source-level notes; do not silently normalize them.
+- Record each completed unit of work, evidence, unresolved issue, and next action in this masterplan before ending a work session.
+
+## 2. Project outcome and Stage 2 definition
+
+The game is a private two-player Nik + Daniel FIFA 17 special-player pack guessing game. It uses the full FIFA 17 player roster (Stage 1), with distinct FIFA Ultimate Team special-card items (Stage 2).
+
+Stage 2 must produce a trustworthy, auditable item-level catalogue of eligible FIFA 17 FUT cards. A card record needs, where available and supported:
+
+- Stable internal card ID and FIFA 17 roster/player ID link.
+- Exact card/player display name.
+- Campaign/card type and exact version (e.g. TOTW, TOTY, TOTS, MOTM/iMOTM, FUT Birthday, Hero, Legend, SBC/Premium SBC, Record Breaker, etc.).
+- Overall rating and item position.
+- Six face stats: PAC, SHO, PAS, DRI, DEF, PHY.
+- Club, league, and nationality as represented for that item.
+- Original item/resource ID when a source exposes it.
+- Source URL(s), evidence notes, retrieval date, and verification status.
+- Artwork source/reference and rights/usage status before artwork is shipped.
+
+A player may have several eligible special items. Every distinct version remains its own card. Concept cards and non-released concepts are not released items. Pro-player cards remain excluded by default unless the project owner explicitly changes the eligibility rule.
+
+## 3. Game rules already established
+
+- Player database: full FIFA 17 roster, approximately 17.6K players (Stage 1 snapshot has 17,597).
+- Rating tiers: Bronze 45–63; Silver 64–74; Gold 75+.
+- Progressive clue round scoring: 10 down to 1. Current agreed clue progression:
+  1. Position + first face stat
+  2. Nationality
+  3. Second face stat
+  4. Third face stat
+  5. League
+  6. Fourth face stat
+  7. Fifth face stat
+  8. Sixth face stat
+  9. Age
+  10. Club
+- Local two-player, one-screen mode is the initial gameplay target. Online Firebase multiplayer is a later phase.
+
+## 4. Stage 1 — accepted foundation
+
+Pinned roster files:
+- `data/fifa17/players-170002.0aeb6a8d.json`
+- `data/fifa17/players-170002.manifest.json`
+
+Roster facts:
+- Roster ID: `170002`
+- 17,597 players; 10 aligned columns.
+- Unique IDs and core player fields validated.
+- Tier counts: Bronze 6,046; Silver 9,464; Gold 2,087.
+- Stage 1 was accepted for engine integration against this pinned snapshot.
+
+Known Stage 1 limitations (documented, nonblocking for pinned-snapshot integration):
+- Upstream CSV SHA-256 was not independently recomputed.
+- Node test suite was authored but not executed under Node/CI.
+
+Stage 1 artifacts include:
+- `scripts/audit-fifa17-data.mjs`
+- `docs/STAGE1_PLAYER_DATABASE_AUDIT.md`
+- `js/fifa17PlayerDatabase.js`
+- `tests/fifa17PlayerDatabase.test.cjs`
+
+## 5. Stage 2 — current repository state
+
+Working branch: `stage2/fut-card-catalogue`
+
+Latest known branch head before adding this masterplan:
+- `6c8cb939628ebd928c63fb328ed74f17cc9874d1`
+
+Current catalogue:
+- `data/fifa17/fut-cards.initial.json`
+- 22 distinct card records across 12 players.
+- 7 records marked `cross-checked`; 15 marked `source-transcribed`.
+- This is a starter tranche only, not an exhaustive FIFA 17 item archive.
+
+Evidence caveats:
+- The Ronaldo 98 ST item has a MOTM vs. CMOTM source discrepancy between WeFUT and FUTBIN. It remains source-transcribed and must not be silently normalized.
+- Some initially transcribed records were deliberately downgraded to `source-transcribed` until independently corroborated.
+- The existence of an entry in a database does not by itself establish artwork rights or permission to redistribute card art.
+
+Existing Stage 2 artifacts:
+- `data/fifa17/fut-card-types.json`
+- `data/fifa17/fut-archive-sources.json`
+- `scripts/audit-fut-card-catalogue.mjs`
+- `docs/STAGE2_FUT_CARD_RESEARCH.md`
+- `docs/STAGE2_COVERAGE_REPORT.md`
+- `docs/STAGE2_ARCHIVE_SCOPE.md`
+- `docs/STAGE1_STAGE2_AUDIT.md`
+
+Taxonomy already covers regular cards, TOTW, TOTY, TOTS, MOTM/iMOTM, Hero/Award Winner, Record Breaker, OTW, Halloween/Ultimate Scream, Movember, St. Patrick's Day, FUT Birthday, FUTTIES, TOTT/Group Stage, Legend, FUT Champions Reward, SBC Reward/Premium SBC, Journey Reward, Pro Player (excluded by default), and Concept (not a released item).
+
+## 6. Archive/source research — current findings
+
+### Primary discovery and cross-check sources
+
+1. **WeFUT FIFA 17 player database**  
+   https://wefut.com/player-database/17  
+   Exposes FIFA 17 filters for card types and six face stats, plus player, club, league, nation, and other attributes. It is a useful cross-check/source-discovery interface. A complete bulk export has not yet been acquired.
+
+2. **FUTBIN FIFA 17 player database**  
+   https://www.futbin.com/17/players  
+   Displays versions, ratings, positions, and PAC/SHO/PAS/DRI/DEF/PHY. Useful for independent item-level comparison. A complete bulk export has not yet been acquired.
+
+3. **FifaRosters FIFA 17 archives**  
+   - TOTW: https://www.fifarosters.com/totw.php?v=17 — discovery count 1,140 rows, weeks 1–42.
+   - TOTS: https://www.fifarosters.com/tots.php?v=17 — discovery count 401 rows.
+   - Legends: https://fifarosters.com/legends?v=17 — discovery count 76 rows.
+   - FUT Birthday: https://www.fifarosters.com/fut-birthday?v=17 — discovery count 23 rows.
+   - TOTT: https://www.fifarosters.com/tott?v=17 — discovery count 45 rows.
+   - FUTTIES: https://www.fifarosters.com/futties?v=17 — discovery count 30 rows.
+   
+   These are archive row counts for discovery, not unique-card counts, and categories can overlap. Do not sum them and claim a total. Counts do not prove full coverage or completeness.
+
+4. **EA campaign announcements**  
+   Official EA 2017 news items confirm the existence of campaign releases, including FUT Birthday (23-player squad and three Premium SBC items), Movember, and TOTW examples. Campaign announcements corroborate campaign existence, not every individual card record.
+
+### Newly rechecked leads on 2026-12-15
+
+5. **kafagy/fifa-FUT-Data — FIFA17.csv**  
+   https://github.com/kafagy/fifa-FUT-Data/blob/master/FIFA17.csv  
+   Search-indexed repository page reports 18,327 CSV lines. This is a useful historical player-data/stat cross-check lead, but the known file does not provide a reliable per-item card-version archive. It must not be treated as the complete Stage 2 card catalogue. It is not a substitute for item-level campaign data.
+
+6. **FUT-DB API documentation**  
+   https://api.fut-db.com/api/doc/index.html  
+   The currently indexed API describes a JSON REST API for players, prices, clubs, leagues, nations, and card types. The public documentation is for a current FC Ultimate Team database; no evidence was found that it exposes a historical FIFA 17 item archive. Do not assume it contains FIFA 17 records or build the archive around it without verifying historical-version support.
+
+7. **FUTBIN unofficial SDK lead**  
+   https://github.com/daojiAnime/futbin-sdk  
+   Search-indexed documentation mentions card-version and player endpoints, but it is an unofficial client and the surfaced material does not establish a working FIFA 17 historical archive/export. Treat only as a lead for further technical investigation, not as verified data.
+
+### Archive count caution
+
+The FifaRosters campaign counts above are category discovery counts only. They may overlap, may represent rows rather than unique items, and may not cover all eligible campaign types. No total card count is currently verified. Do not use the number of roster players, CSV rows, archive category rows, or search results as a proxy for total unique FUT items.
+
+## 7. Known blocker and practical access requirements
+
+Previous investigation established that the connected GitHub integration can read and write the Pack Game repository, but it cannot fetch arbitrary external archive HTML or enumerate paginated archive data in bulk. Web search returns useful indexed snippets but not a complete, structured export. Browser tools previously available in Chat mode could inspect existing tabs only; they could not navigate/click through the external archives.
+
+**To complete item-level extraction, obtain one of the following:**
+- Work-mode browser access capable of navigating the FifaRosters / WeFUT / FUTBIN archives and saving/exporting structured data; or
+- A downloadable CSV/JSON export from a source that demonstrably contains individual FIFA 17 card items and their version metadata; or
+- A user-provided export/archive file.
+
+Do not claim that the blocker is resolved unless the actual data is accessible and inspected. If access remains unavailable, continue useful offline work (schema, import pipeline, reconciliation scripts, source matrix, validation tests) but clearly distinguish tooling progress from catalogue coverage progress.
+
+## 8. Remaining work — ordered master plan
+
+### P0 — Secure reproducible archive access
+- [ ] Test whether Work-mode browser can navigate and inspect the archive pages, including pagination and individual player/version pages.
+- [ ] Identify any publicly downloadable structured FIFA 17 item-level export.
+- [ ] Record exact retrieval method, source version/date, and any access/rate limits.
+- [ ] Preserve raw source exports under a clearly named, immutable source directory with provenance notes; do not overwrite raw inputs.
+
+### P1 — Define and validate import pipeline
+- [ ] Confirm the canonical card schema and stable card ID strategy.
+- [ ] Add an importer that converts raw archive exports into normalized card records.
+- [ ] Keep original source fields and raw source IDs for traceability.
+- [ ] Deduplicate only exact duplicate item records; do not merge distinct versions.
+- [ ] Add validation for roster links, campaign taxonomy, rating, position, six face stats, club/league/nation, source URLs, and evidence status.
+- [ ] Add conflict reporting when sources disagree rather than choosing an unsupported value.
+- [ ] Run the audit script under Node/CI once an execution environment is available.
+
+### P2 — Systematic campaign extraction
+- [ ] Build a campaign inventory from every in-scope FIFA 17 campaign in the taxonomy.
+- [ ] Extract every eligible individual item from each archive, preserving week/round/release group where relevant.
+- [ ] Include multiple versions per player as separate records.
+- [ ] Reconcile overlapping categories and duplicate listings.
+- [ ] Track per-campaign expected/source-observed/imported/verified counts and explicit gaps.
+- [ ] Investigate lower-rated cards and coverage across Bronze/Silver/Gold; do not assume high-profile cards represent full coverage.
+- [ ] Keep excluded types (concept/non-released and Pro Player by default) separately documented.
+
+### P3 — Independent verification and data quality
+- [ ] Independently cross-check each item against a second source where possible.
+- [ ] Record discrepancies at field level, including source and reason.
+- [ ] Do not promote `source-transcribed` to `cross-checked` without actual corroboration.
+- [ ] Validate all six stats against the exact card version, not merely the player's base card.
+- [ ] Validate player/club/league/nation links against the pinned Stage 1 roster while preserving historical item-specific club data where transfers make it differ.
+- [ ] Check item-level identity collisions and repeated versions.
+- [ ] Generate coverage and discrepancy reports.
+
+### P4 — Artwork and rights
+- [ ] Identify source and rights/permission status for every artwork family.
+- [ ] Do not bundle or redistribute scraped card art unless usage rights permit it.
+- [ ] Where rights are unclear, use original game-generated designs or text-only placeholders until resolved.
+- [ ] Document attribution/permission and technical asset provenance.
+
+### P5 — Acceptance gate
+Stage 2 can be marked accepted only when:
+- [ ] All in-scope campaign types have been inventoried.
+- [ ] All source-observed item rows have been imported and reconciled, with documented treatment of duplicates and exclusions.
+- [ ] Coverage is assessed across all rating tiers and the full FIFA 17 roster, with known gaps explicitly quantified.
+- [ ] Every catalogue record passes schema and roster-link validation.
+- [ ] Every record has traceable provenance and a defensible evidence status.
+- [ ] Conflicting source fields are resolved or remain explicitly flagged and excluded from gameplay where necessary.
+- [ ] The audit script and tests run successfully in Node/CI.
+- [ ] Artwork rights are resolved or unlicensed artwork is excluded.
+- [ ] The final report states what is complete, what is missing, and any remaining limitations.
+- [ ] Nik explicitly accepts Stage 2.
+
+## 9. Next-chat exact continuation instructions
+
+When continuing this project in a new chat:
+
+1. Read this file first: `docs/STAGE2_MASTERPLAN.md`.
+2. Confirm the current branch head and working tree before editing.
+3. Stay on `stage2/fut-card-catalogue`; never modify the Career Mode Showdown repository or Pack Game `main`.
+4. Inspect the current catalogue and reports before changing schemas or data.
+5. First priority is to test whether Work-mode browser access or a structured historical FIFA 17 card export is now available. Do not ask Nik to repeat the project rules.
+6. If access is available, start a small reproducible pilot extraction (one complete campaign/week or a well-defined archive slice), save the raw source, import it, audit it, and update this masterplan with exact counts and evidence.
+7. If access is still unavailable, implement/strengthen the importer, reconciliation, and audit pipeline without fabricating catalogue entries. Record the blocker and next access requirement.
+8. At the end of every work session, update this file with:
+   - date/time;
+   - branch and commit SHA;
+   - files changed;
+   - tests/checks run and exact outcomes;
+   - verified catalogue counts by evidence status and campaign (when available);
+   - unresolved discrepancies/blockers;
+   - one precise next action.
+
+## 10. Work log
+
+### 2026-12-15 — continuation checkpoint
+- Reconfirmed the Stage 2 baseline from the prior handoff: 22 starter card records across 12 players; 7 cross-checked and 15 source-transcribed.
+- Rechecked public leads: WeFUT FIFA 17 database, FUTBIN FIFA 17 player database, historical `kafagy/fifa-FUT-Data` FIFA17 CSV, current FUT-DB API documentation, and an unofficial FUTBIN SDK.
+- No newly verified bulk FIFA 17 item-level card export was established by this research. The historical CSV is a player-data/stat cross-check lead, not a version-complete item archive; the current FUT-DB API's historical FIFA 17 coverage is unverified.
+- No new card records were added because search snippets do not establish enough exact item-level facts to create trustworthy records.
+- This masterplan is being added as the persistent continuation document. Update it again only after confirming the write/commit result.
+- Next action: test Work-mode browser or obtain a structured FIFA 17 card-item export; otherwise build the importer/reconciliation tooling while preserving the evidence boundary.
