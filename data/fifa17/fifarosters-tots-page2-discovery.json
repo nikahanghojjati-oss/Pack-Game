@@ -5,68 +5,8 @@
   "retrievedAt": "2026-12-15",
   "purpose": "Four detail-page-verified TOTS outfield records from archive rows 26–50. Discovery-only; not promoted to production catalogue.",
   "archivePage": "https://www.fifarosters.com/tots.php?pageNum=2&v=17",
-  "archiveScope": "Page 2 shows rows 26–50 of the 401-row TOTS archive. Four linked detail pages were accessible and captured in this batch.",
+  "archiveScope": "Page 2 shows rows 26–50 of the 401-row TOTS archive. Two new detail records are retained here (Icardi and Kroos). Robben and Kane were also captured from this page but already exist in fifarosters-toty-tots-discovery-batch2.json with the same futid and are not duplicated.",
   "items": [
-    {
-      "futid": "167781174",
-      "playerId": 9014,
-      "playerName": "Arjen Robben",
-      "overall": 95,
-      "position": "RM",
-      "cardLabel": "Team of the Season Gold",
-      "cardType": "TOTS",
-      "faceStats": {
-        "pace": 94,
-        "shooting": 96,
-        "passing": 95,
-        "dribbling": 98,
-        "defending": 51,
-        "physical": 83
-      },
-      "pinnedRoster": {
-        "playerId": 9014,
-        "name": "A. Robben",
-        "age": 32,
-        "positions": "RM,RW",
-        "clubId": 212,
-        "nationId": 105
-      },
-      "sourceUrl": "https://www.fifarosters.com/players?futid=167781174&player=9014&v=17",
-      "captureStatus": "detail-page-fields-captured",
-      "notes": [
-        "Card summary and six face stats captured from exact linked detail page. Player clue metadata taken from pinned roster 170002; FifaRosters detail age is 33 versus pinned roster age 32."
-      ]
-    },
-    {
-      "futid": "251860366",
-      "playerId": 202126,
-      "playerName": "Harry Kane",
-      "overall": 94,
-      "position": "ST",
-      "cardLabel": "Team of the Season Gold",
-      "cardType": "TOTS",
-      "faceStats": {
-        "pace": 85,
-        "shooting": 98,
-        "passing": 94,
-        "dribbling": 95,
-        "defending": 62,
-        "physical": 96
-      },
-      "pinnedRoster": {
-        "playerId": 202126,
-        "name": "H. Kane",
-        "age": 22,
-        "positions": "ST",
-        "clubId": 569,
-        "nationId": 45
-      },
-      "sourceUrl": "https://www.fifarosters.com/players?futid=251860366&player=202126&v=17",
-      "captureStatus": "detail-page-fields-captured",
-      "notes": [
-        "Card summary and six face stats captured from exact linked detail page. Player clue metadata taken from pinned roster 170002; FifaRosters detail age is 23 versus pinned roster age 22."
-      ]
-    },
     {
       "futid": "184750775",
       "playerId": 201399,
@@ -129,8 +69,9 @@
     }
   ],
   "limitations": [
-    "These are four linked detail captures from TOTS page 2, not the entire page or archive.",
-    "FifaRosters player bio ages differ from pinned roster ages for all four; pinned roster metadata is retained for clue generation.",
+    "Two new unique detail captures from TOTS page 2 are retained here; Robben and Kane are already recorded in another discovery batch and are treated as corroborating duplicate sightings, not new items.",
+    "This is not the entire page or archive.",
+    "FifaRosters player bio ages differ from pinned roster ages for both retained records; pinned roster metadata is retained for clue generation.",
     "All records remain discovery-only pending independent second-source comparison, complete clue-field reconciliation, and archive-wide coverage."
   ]
 }
