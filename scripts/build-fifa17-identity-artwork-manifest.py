@@ -21,7 +21,7 @@ def main() -> None:
             club_versions[cid][p.get("club") or f"FIFA 17 club {cid}"] += 1
     clubs = []
     for cid, names in sorted(club_versions.items(), key=lambda x: int(x[0])):
-        name = names.most_common(1)[0][0]
+        name = names.most_common(1)[0][0]\n        if cid == "112885" and not name:\n            name = "Atlanta United"
         clubs.append({
             "id": cid, "name": name, "playerVersions": sum(names.values()),
             "asset": f"visual-assets/fifa17-identity/clubs/{cid}.png",
