@@ -10,7 +10,7 @@ DATA = ROOT / "data" / "fifa17"
 POOL_FILE = DATA / "fifa17-75plus-draw-pool-candidate.json"
 AUDIT_FILE = DATA / "fifa17-75plus-draw-pool-candidate-audit.json"
 SOURCE_FILE = DATA / "fifa17-fut-items-reconciled.json"
-CAMPAIGN_MAP_FILE = DATA / "fifa17-campaign-template-map.json"
+CAMPAIGN_MAP_FILE = DATA / "fifa17-75plus-campaign-template-map.json"
 TEMPLATE_MANIFEST_FILE = ROOT / "visual-assets" / "fifa17-card-templates" / "manifest.json"
 
 def fail(message):
@@ -20,7 +20,8 @@ def fail(message):
 pool = json.loads(POOL_FILE.read_text(encoding="utf-8"))
 audit = json.loads(AUDIT_FILE.read_text(encoding="utf-8"))
 source = json.loads(SOURCE_FILE.read_text(encoding="utf-8"))
-campaign_map = json.loads(CAMPAIGN_MAP_FILE.read_text(encoding="utf-8"))["mappings"]
+campaign_map_doc = json.loads(CAMPAIGN_MAP_FILE.read_text(encoding="utf-8"))
+campaign_map = {x["campaign"]: x["templateKey"] for x in campaign_map_doc["campaignMappings"]}
 template_manifest = json.loads(TEMPLATE_MANIFEST_FILE.read_text(encoding="utf-8"))
 template_keys = {asset["key"] for asset in template_manifest["assets"]}
 if set(campaign_map.values()) - template_keys:
