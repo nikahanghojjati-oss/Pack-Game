@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 Team of the Tournaments archive page 1 and linked detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Five full detail-page TOTT item captures from page 1; discovery-only.",
+  "archivePage": "https://www.fifarosters.com/tott?v=17",
+  "archiveScope": "Archive reports 45 rows across two pages, with Group Stage and Knockout Stage filters. Five page-1 outfield detail pages were accessible and captured.",
+  "items": [
+    {
+      "futid": "151036180",
+      "playerId": 41236,
+      "playerName": "Zlatan Ibrahimović",
+      "overall": 95,
+      "position": "ST",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 77,
+        "shooting": 96,
+        "passing": 92,
+        "dribbling": 93,
+        "defending": 47,
+        "physical": 95
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 41236,
+        "name": "Z. Ibrahimović",
+        "age": 34,
+        "positions": "ST",
+        "clubId": 367,
+        "nationId": 142
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=151036180&player=41236&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 35,
+        "nation": "Sweden",
+        "league": "England Premier League",
+        "club": "Manchester United"
+      },
+      "notes": [
+        "Detail page confirms 95 ST Team of the Tournaments and six face stats.",
+        "FifaRosters profile age 35 differs from pinned roster age 34; use pinned roster metadata for clues."
+      ]
+    },
+    {
+      "futid": "84076951",
+      "playerId": 190871,
+      "playerName": "Neymar",
+      "overall": 94,
+      "position": "LW",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 93,
+        "shooting": 89,
+        "passing": 87,
+        "dribbling": 97,
+        "defending": 35,
+        "physical": 64
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 190871,
+        "name": "Neymar",
+        "age": 24,
+        "positions": "LW",
+        "clubId": 210,
+        "nationId": 19
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84076951&player=190871&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 25,
+        "nation": "Brazil",
+        "league": "Spain Primera Division",
+        "club": "FC Barcelona"
+      },
+      "notes": [
+        "Detail page confirms 94 LW Team of the Tournaments and six face stats.",
+        "FifaRosters profile age 25 differs from pinned roster age 24; use pinned roster metadata for clues."
+      ]
+    },
+    {
+      "futid": "50489671",
+      "playerId": 158023,
+      "playerName": "Lionel Messi",
+      "overall": 94,
+      "position": "RW",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 90,
+        "shooting": 92,
+        "passing": 88,
+        "dribbling": 97,
+        "defending": 30,
+        "physical": 65
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 158023,
+        "name": "L. Messi",
+        "age": 29,
+        "positions": "RW",
+        "clubId": 210,
+        "nationId": 5
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50489671&player=158023&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 30,
+        "nation": "Argentina",
+        "league": "Spain Primera Division",
+        "club": "FC Barcelona"
+      },
+      "notes": [
+        "Detail page confirms 94 RW Team of the Tournaments and six face stats.",
+        "FifaRosters profile age 30 differs from pinned roster age 29; use pinned roster metadata for clues."
+      ]
+    },
+    {
+      "futid": "84074625",
+      "playerId": 188545,
+      "playerName": "Robert Lewandowski",
+      "overall": 92,
+      "position": "ST",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 83,
+        "shooting": 91,
+        "passing": 80,
+        "dribbling": 89,
+        "defending": 43,
+        "physical": 86
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 188545,
+        "name": "R. Lewandowski",
+        "age": 27,
+        "positions": "ST",
+        "clubId": 212,
+        "nationId": 120
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84074625&player=188545&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 28,
+        "nation": "Poland",
+        "league": "Germany 1. Bundesliga",
+        "club": "Bayern München"
+      },
+      "notes": [
+        "Detail page confirms 92 ST Team of the Tournaments and six face stats.",
+        "FifaRosters profile age 28 differs from pinned roster age 27; use pinned roster metadata for clues."
+      ]
+    },
+    {
+      "futid": "218314918",
+      "playerId": 211110,
+      "playerName": "Paulo Dybala",
+      "overall": 91,
+      "position": "ST",
+      "cardLabel": "Team of the Tournaments",
+      "cardType": "Team of the Tournaments",
+      "faceStats": {
+        "pace": 93,
+        "shooting": 93,
+        "passing": 90,
+        "dribbling": 96,
+        "defending": 38,
+        "physical": 82
+      },
+      "packGameTier": "Gold",
+      "pinnedRoster": {
+        "playerId": 211110,
+        "name": "P. Dybala",
+        "age": 22,
+        "positions": "ST,CF",
+        "clubId": 324,
+        "nationId": 5
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=218314918&player=211110&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "sourceProfile": {
+        "age": 23,
+        "nation": "Argentina",
+        "league": "Italy Serie A",
+        "club": "Juventus"
+      },
+      "notes": [
+        "Detail page confirms 91 ST Team of the Tournaments and six face stats.",
+        "FifaRosters profile age 23 differs from pinned roster age 22; use pinned roster metadata for clues."
+      ]
+    }
+  ],
+  "limitations": [
+    "Five of 45 archive rows captured; remaining 40 rows not extracted.",
+    "This sample covers five outfield items only; goalkeeper cards use different stat attributes and are outside the current six-outfield-stat schema.",
+    "No independent WeFUT/FUTBIN item-level cross-check has yet been completed for these five items.",
+    "All records remain discovery-only; no production catalogue promotion."
+  ]
+}
