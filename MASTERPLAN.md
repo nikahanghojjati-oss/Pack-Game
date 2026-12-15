@@ -170,12 +170,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Kagafy unmatched-row review: 303/405 useful pairings are documented; 102 rows remain explicitly unresolved secondary-source discrepancies. They are preserved and are not promoted into or used to delete exact FUT items without stronger item identity evidence.
 - Campaign coverage: all 22 exact source campaign labels in the 4,044-item Gold pool map to an existing one of 27 player-free SVG templates. TOTY/TOTS, MOTM/International MOTM/Confederation MOTM, Futties/Futties Winner, and SBC Reward/SBC Premium remain distinct.
 - Latest recorded CI gates passed: full catalogue, Gold candidate pool, discrepancy dispositions, campaign/template coverage, and SVG inventory/structure. Relevant runs are recorded in the Stage 2 log below.
-- **Stage 2 is not yet owner-accepted.** The data extraction and automated completeness gates are closed, but 27 templates still need actual-card-size visual QA, historical reference comparison, and Nik's visual approval. Some aliases (especially Award Winner/POTY, Ultimate Scream/Halloween, and Green Team/St Patrick's) remain provisional design mappings.
+- **Stage 2 is not yet owner-accepted.** Data extraction and automated completeness gates are closed. All 27 templates have now rendered at 600x840, and 22 populated campaign samples have been generated; historical reference comparison and Nik's visual approval remain open. Some aliases (especially Award Winner/POTY, Ultimate Scream/Halloween, and Green Team/St Patrick's) remain provisional design mappings.
 - No first playable game UI, local two-player match, or online multiplayer has been completed yet; these are later Masterplan stages.
 
 ## 9. Next work order (continue Stage 2 before Stage 3)
 
-1. Render all 27 SVG templates at the actual in-game card dimensions and assemble a review sheet with readable labels. Do not claim visual acceptance from SVG structural tests alone.
+1. Review the generated 27-template blank contact sheet and 22 populated campaign sample sheet at actual 600x840 dimensions. Confirm the pattern, name band, rating/position and stat layout before marking any family approved.
 2. Compare each distinct campaign family against FIFA 17 historical references. Preserve the user's explicit design direction: TOTY uses a darker, sharper, symmetrical midnight/royal-blue and gold treatment; TOTS uses a brighter cyan/teal field with flowing ribbons and a visibly different curved nameplate. Do not make them color-swapped copies.
 3. Perform a separate family review for every mapped campaign. Prioritize provisional aliases and families whose exact clean historical face reference is still missing. Keep original source campaign labels and item IDs unchanged.
 4. Investigate the 102 unresolved Kagafy rows only where stronger source evidence can be found. Keep them explicitly unresolved otherwise; do not fabricate item IDs, merge item versions, or alter the canonical 4,044-item pool based on ambiguous player-level matches.
@@ -756,3 +756,13 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Reconfirmed all 22 Gold-pool source campaign labels map to the 27-template manifest. Latest recorded passing CI: full catalogue run 49664647676; Gold pool run 49664507827; discrepancy dispositions run 49664336331; campaign mapping run 49663020760; artwork structure/inventory run 49662169770.
 - Explicitly retained Stage 2 as **data-complete / visual-acceptance-pending**. CI does not prove historical visual fidelity. The next task is actual-size rendering and family-by-family review, especially the user's required TOTY/TOTS distinction and provisional aliases.
 - No Career Mode Showdown files were changed. No Stage 3 implementation is claimed complete.
+
+
+### 2026-12-15 — Stage 2 continuation: full-size and populated campaign preview pipeline
+- Added a GitHub Actions workflow to render all 27 player-free SVG templates at their full 600x840 dimensions and upload a labelled contact sheet plus individual PNGs.
+- Added a second renderer that overlays real candidate item data (OVR, position, player name, six face/GK stats, nation and club) on one sample card per exact campaign label. It uses a generic silhouette and no player likenesses/logos; these are QA previews, not game assets and do not modify the candidate pool.
+- Latest preview workflow passed: [run 49666219282](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666219282). Artifact ID 16938658563 contains 27 blank template renders and 22 populated campaign samples.
+- Reviewed the contact sheet and selected full-size samples. TOTY/TOTS are visually distinct; Futties/Futties Winner are distinct; domestic MOTM, International MOTM and Confederation MOTM use separate motifs; SBC Reward and SBC Premium are distinct. Populated name contrast was improved after the first preview pass.
+- Updated the artwork review document and template manifest with render evidence. The review explicitly says these are original Pack Game interpretations, not exact EA reproductions.
+- **Stage 2 status remains data-complete / visual-acceptance-pending.** Nik's review and approval are still required; Confederation MOTM and Squad Builder Premium retain provisional historical-reference notes, and Award Winner/POTY remains a provisional visual alias.
+- No Stage 3 game UI work was started in this pass.
