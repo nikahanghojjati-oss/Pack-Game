@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 Team of the Season archive and linked item detail page",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Verified TOTS item-level discovery sample, kept separate from the production catalogue.",
+  "archivePage": "https://www.fifarosters.com/tots?v=17",
+  "archiveScope": "FIFA 17 Team of the Season archive reports 401 rows, 25 displayed per page. One first-page item detail is captured here; this is not a full archive extraction.",
+  "items": [
+    {
+      "futid": "151152967",
+      "playerId": "158023",
+      "playerName": "Lionel Messi",
+      "overall": 99,
+      "position": "RW",
+      "cardLabel": "Team of the Season Gold",
+      "cardType": "TOTS",
+      "faceStats": {
+        "pace": 97,
+        "shooting": 99,
+        "passing": 98,
+        "dribbling": 99,
+        "defending": 45,
+        "physical": 82
+      },
+      "sourcePlayerInfo": {
+        "age": 30,
+        "nation": "Argentina",
+        "league": "Spain Primera Division",
+        "club": "FC Barcelona"
+      },
+      "pinnedRoster": {
+        "playerId": 158023,
+        "name": "L. Messi",
+        "age": 29,
+        "positions": "RW",
+        "clubId": 210,
+        "nationId": 5
+      },
+      "reconciliationNotes": [
+        "FifaRosters detail-page age is 30; pinned FIFA 17 roster age is 29. Use pinned roster age for game clues pending adjudication.",
+        "Nation, league, and club align with the pinned roster's player identity."
+      ],
+      "sourceUrl": "https://www.fifarosters.com/players?futid=151152967&player=158023&v=17",
+      "captureStatus": "detail-page-fields-captured"
+    }
+  ],
+  "limitations": [
+    "The 401 row count is source-reported and not reconciled to unique futid values.",
+    "Only one detail page is captured; this is not an exhaustive TOTS dataset.",
+    "FifaRosters futid is source-specific and is not assumed to equal an EA resource/item ID.",
+    "Keep separate from fut-cards.initial.json until full required-field reconciliation and independent source checks."
+  ]
+}
