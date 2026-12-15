@@ -292,3 +292,8 @@ When continuing this project in a new chat:
 - Added `data/fifa17/fifarosters-toty-tots-discovery-batch2.json` with six records (2 TOTY, 4 TOTS). All six have unique futid, complete six face stats, and player IDs resolving against pinned roster 170002. Structural check only; no independent verification or production promotion.
 - Current sampled discovery across TOTW/TOTS/TOTY is 11 items (4/5/2). This is not exhaustive coverage; production catalogue remains 22 items.
 - Updated source register, research report, coverage report, and this Stage 2 masterplan. Next: capture all TOTY outfield detail pages, complete six TOTS pages, then Legends and the 42 TOTW weeks.
+### 2026-12-15 — TOTY outfield extraction expanded
+- Captured seven additional TOTY detail pages: Ramos (`84041942`), Modrić (`67285867`), Piqué (`50484377`), Kroos (`50514169`), Iniesta (`50331689`), Marcelo (`84062756`), and Dani Alves (`84032610`). Added to `data/fifa17/fifarosters-toty-discovery-batch2.json`.
+- Nine of 11 visible TOTY archive items now have outfield details across two batches. Neuer is a GK card with a different stat schema; Ronaldo detail was inaccessible. Archive completeness is not proven.
+- Structural validation over 17 sampled TOTW/TOTS/TOTY records: 17 unique `futid` values, each with six integer 0–99 face stats and player ID resolving against pinned roster 170002. Structural check only, not independent value verification.
+- Updated archive source register, research report, coverage report, and Stage 2 handoff. Production catalogue remains at 22 records and is unchanged.
