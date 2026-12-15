@@ -187,3 +187,16 @@ Across the current discovery batches there are 28 candidate outfield rows: 19 Go
 After adding the four TOTW17 archive-row-only records, the combined discovery validation now covers 28 candidate outfield rows across seven JSON files. All 28 have unique FifaRosters `futid` values, exactly six required face-stat keys, integer stat values in the 0–99 range, and player IDs resolving in pinned roster 170002.
 
 Tier distribution: 19 Gold (75+) and 9 Silver (64–74); no Bronze (45–63) special outfield item captured. Provenance: 24 detail-page captures, four archive-row-only TOTW17 entries. Campaign split: TOTY 10, TOTW 8, TOTS 5, iMOTM 5. These are discovery sample counts only. No independent second-provider verification, full archive reconciliation, or repository Node audit execution has occurred.
+## TOTS page 2 extraction and duplicate reconciliation (2026-12-15)
+
+Opened the observed pagination URL `https://www.fifarosters.com/tots.php?pageNum=2&v=17`; the page explicitly reports rows 26–50 of 401. Four detail links were followed:
+- Arjen Robben 95 RM, `futid=167781174`, player 9014, stats 94/96/95/98/51/83.
+- Harry Kane 94 ST, `futid=251860366`, player 202126, stats 85/98/94/95/62/96.
+- Mauro Icardi 94 ST, `futid=184750775`, player 201399, stats 90/98/85/96/40/90.
+- Toni Kroos 94 CM, `futid=100845817`, player 182521, stats 51/88/97/86/78/79.
+
+Robben and Kane were already present in `fifarosters-toty-tots-discovery-batch2.json` with the same exact `futid`; their page-2 sightings are duplicate confirmations, not new card records. To avoid double counting, `fifarosters-tots-page2-discovery.json` retains only the two new unique records (Icardi and Kroos). All four detail pages identify the campaign as Team of the Season Gold. For all four, FifaRosters profile age is one year above the pinned roster age; pinned roster age/club/nation remain the clue source.
+
+### Updated combined discovery validation
+
+Re-fetched eight discovery JSON files and pinned roster snapshot `170002`. The combined sample now has **30 records with 30 unique `futid` values**. All 30 have exactly six required face-stat keys, integer values 0–99, and player IDs resolving in the pinned roster. Capture status: 26 detail-page records, 4 archive-row-only TOTW17 records. Tier split: 21 Gold, 9 Silver, 0 Bronze. Campaign split: 10 TOTY, 8 TOTW, 7 TOTS, 5 iMOTM. This remains structural validation of a sample, not independent second-source verification or full archive completeness. Production catalogue remains 22 records and unchanged.
