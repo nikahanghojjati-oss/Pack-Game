@@ -3,7 +3,7 @@
 **Updated:** 2026-12-15  
 **Repository:** `nikahanghojjati-oss/Pack-Game`  
 **Branch:** `main`  
-**Status (verified 2026-12-15):** Full source extraction and exact-item catalogue reconciliation are complete. The 4,044-item OVR 75+ Gold draw candidate is built and passes automated source-equality validation, but remains provisional pending visual QA and owner acceptance. The historical early sections below are retained as an audit trail; later status sections supersede their pre-crawl assumptions.
+**Status (verified 2026-12-15):** Full source extraction and exact-item catalogue reconciliation are complete. The 4,044-item OVR 75+ Gold draw candidate is built and passes automated source-equality validation. All 27 templates and 22 populated campaign samples now render at 600×840; the pool remains provisional pending historical visual review and owner acceptance. The historical early sections below are retained as an audit trail; later status sections supersede their pre-crawl assumptions.
 
 ## 1. Sources and what they contain
 
