@@ -148,3 +148,12 @@ This refinement changes presentation only. It does not alter item identities, so
 
 
 The first identity-rail render exposed a horizontal stat divider crossing the second stat row. That divider has been removed; the final stat grid keeps the vertical column separator only, leaving all three rows unobstructed.
+
+
+## Full player-pool identity coverage and contrast — 2026-12-15
+
+Nik requested larger national flags and club crests, and that dark badges must never disappear against dark card art. The renderer now gives dark crests (including Juventus-style black marks) a solid white backing; lighter and multicolour marks receive a pale neutral backing with a light edge. Identity assets are larger and remain in the FIFA 17 left-side order: rating, position, flag, team crest.
+
+A dedicated asset-build step now enumerates every identity represented in the 75+ candidate pool and downloads/verifies the complete image set before any populated sample is rendered. Current pool coverage at the time of implementation: 4,044 item versions, 2,230 distinct players, 91 nationalities, and 296 team IDs. The 296 include 295 club entries plus the FIFA 17 Legends team (ID 112658); Atlanta United (ID 112885) is explicitly named in the asset manifest override because five source rows omitted its display name. No team ID is silently skipped. Any missing flag or crest fails the workflow and is listed in the generated manifest.
+
+The verified local cache and manifest are packaged with the preview artifact so the full set can be audited, not just the 22 representative campaign examples. This changes identity presentation and resolves missing team metadata only; it does not change player ratings, item versions, card-family mapping, or the 75+ selection rule. Rights review is still required before commercial redistribution of third-party club marks and flags.
