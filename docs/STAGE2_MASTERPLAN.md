@@ -279,3 +279,9 @@ When continuing this project in a new chat:
 - Cross-checked linked player IDs against pinned roster `170002`: all four player IDs resolve. Found player-bio discrepancies: FifaRosters age vs roster age (Messi 30/29, Neymar 25/24, Lewandowski 29/27); one Neymar detail page says Paris Saint-Germain while the pinned FIFA 17 roster says FC Barcelona, and the page pairs PSG with Spain Primera Division. Use pinned roster fields for player clues unless independently reconciled.
 - Updated source register, research report, and coverage report. Production catalogue remains 22 items; no Stage 2 acceptance claim. Page 2 link is visible but its target was inaccessible to the public reader; full archive extraction remains pending.
 - **Next exact action:** establish repeatable capture of all TOTW archive pages / weeks and collect unique futid values, then compare against the 1,140 source-reported rows and existing catalogues. Keep immutable raw page captures and discovery batches separate from production.
+### 2026-12-15 — TOTS and Legends archive checks
+- Verified FifaRosters FIFA 17 TOTS archive at `https://www.fifarosters.com/tots?v=17`: 401 source-reported rows, 25 displayed per page. Captured one detail-linked Messi 99 RW TOTS item (`futid=151152967`) with all six face stats in `data/fifa17/fifarosters-tots-page1-discovery.json`.
+- Verified FifaRosters FIFA 17 Legends archive at `https://www.fifarosters.com/legends?v=17`: 76 source-reported rows, 25 displayed per page. No detail item IDs captured yet.
+- Messi TOTS detail bio age 30 conflicts with pinned roster age 29; pinned roster remains authoritative for game clue age unless reconciled.
+- These counts are campaign archive row counts, not unique items; do not add them to TOTW or mixed-list totals. No new production records promoted.
+- Next: systematically capture page rows and linked detail IDs from each archive, beginning with TOTW weeks and TOTS; keep overlaps keyed by source-specific futid.
