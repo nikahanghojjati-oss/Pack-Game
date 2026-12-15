@@ -337,7 +337,7 @@ async function main() {
   console.log(JSON.stringify({
     reportedTotalRows:reportedTotal,pagesFetched:pages.length,rowsCaptured:totalItems,
     uniqueSourceItemIds:idCounts.size,duplicateSourceItemIdCount:duplicates.length,
-    eligible75PlusCount,eligible75PlusByKind:summary.eligible75PlusByKind,
+    eligible75PlusCount:eligible75Plus,eligible75PlusByKind:summary.eligible75PlusByKind,
     tierCounts,qualityCounts,detailValidation,completenessChecks:summary.completenessChecks
   },null,2));
 
