@@ -254,3 +254,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Verified TOTS pagination: 401 source-reported rows, 25 per page, six pages; page 2 shows rows 26–50. Captured four additional detail records: Neymar 98 LW, Lewandowski 98 ST, Robben 95 RM, Kane 94 ST. New discovery file: `data/fifa17/fifarosters-toty-tots-discovery-batch2.json` on Stage 2 branch.
 - All six new records have unique FifaRosters `futid`, complete six face stats, and pinned roster player IDs. They remain discovery-only. Combined sampled TOTW/TOTS/TOTY count is 11 (4/5/2), not exhaustive archive coverage.
 - Production catalogue remains 22 records; Stage 2 not accepted. Research, coverage, source register, and Stage 2 handoff updated.
+### 2026-12-15 — Stage 2: expanded TOTY detail extraction
+- Captured seven more TOTY outfield items (Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, Dani Alves); nine of the 11 visible TOTY list items now have detail records across two discovery files. Neuer GK was excluded from the outfield six-stat set; Ronaldo detail was inaccessible.
+- Structural validation across sampled TOTW/TOTS/TOTY files found 17 records, 17 unique FifaRosters `futid` values, six valid face stats per item, and all linked player IDs resolving in pinned roster 170002. This is not independent value verification or archive completeness.
+- Production catalogue remains 22 items and was not changed. Stage 2 remains incomplete.
