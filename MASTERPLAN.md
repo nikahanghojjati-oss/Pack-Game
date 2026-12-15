@@ -413,3 +413,9 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Updated the source archive README and reconciliation report to link the 4,001-row candidate tranche.
 - Corrected the Stage 2 research-branch taxonomy and handoff: Pro Player is no longer blanket-excluded; any released FIFA 17 item in that family qualifies when its exact item rating is 75+. Concepts/unreleased placeholders remain excluded.
 - No final draw-pool count is published. The 4,001 candidate rows still need exact item-ID mapping, campaign/version identification, duplicate reconciliation and source coverage checks.
+
+
+### 2026-12-15 — Stage 2: stricter draw-pool validation
+- Tightened `scripts/build-fifa17-draw-pool.mjs`: every released catalogue item (not just 75+ items) must have a unique exact source item ID and source provenance before a pool can be built. Duplicate source IDs fail loudly; the same player ID across distinct item IDs remains valid.
+- Added tests for missing provenance and retained same-player multi-version inclusion. Updated the GitHub Actions source-probe workflow to run both test files and import the preserved 18,326-row candidate CSV before probing the archive.
+- These tests/import commands are committed but have not been observed running in GitHub Actions yet. No execution success is claimed.
