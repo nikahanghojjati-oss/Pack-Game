@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 Int'l Man of the Match archive page 3 and linked detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Low-rated silver-tier iMOTM discovery tranche. All entries are detail-linked and kept separate from the production catalogue.",
+  "archivePage": "https://www.fifarosters.com/imotm.php?pageNum=3",
+  "archiveScope": "Page 3 shows rows 51–58 of 58. This tranche captures five outfield details among the final eight visible archive rows.",
+  "items": [
+    {
+      "futid": "67336100",
+      "playerId": 227236,
+      "playerName": "André Franck Zambo Anguissa",
+      "overall": 73,
+      "position": "CM",
+      "cardLabel": "Int'l Man of the Match",
+      "cardType": "iMOTM",
+      "faceStats": {
+        "pace": 77,
+        "shooting": 65,
+        "passing": 65,
+        "dribbling": 70,
+        "defending": 72,
+        "physical": 88
+      },
+      "pinnedRoster": {
+        "playerId": 227236,
+        "name": "A. Zambo Anguissa",
+        "age": 20,
+        "positions": "CM",
+        "clubId": 408,
+        "nationId": 22
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=67336100&player=227236&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Silver tier under Pack Game rating bands. FifaRosters bio age 21 differs from pinned roster age 20; use pinned roster clue age."
+      ]
+    },
+    {
+      "futid": "50557683",
+      "playerId": 226035,
+      "playerName": "Jordan Morris",
+      "overall": 72,
+      "position": "ST",
+      "cardLabel": "Int'l Man of the Match",
+      "cardType": "iMOTM",
+      "faceStats": {
+        "pace": 89,
+        "shooting": 73,
+        "passing": 62,
+        "dribbling": 67,
+        "defending": 33,
+        "physical": 76
+      },
+      "pinnedRoster": {
+        "playerId": 226035,
+        "name": "J. Morris",
+        "age": 21,
+        "positions": "ST",
+        "clubId": 515,
+        "nationId": 154
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50557683&player=226035&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Silver tier under Pack Game rating bands. FifaRosters bio age 22 differs from pinned roster age 21; use pinned roster clue age."
+      ]
+    },
+    {
+      "futid": "50538278",
+      "playerId": 206630,
+      "playerName": "Darren Mattocks",
+      "overall": 71,
+      "position": "ST",
+      "cardLabel": "Int'l Man of the Match",
+      "cardType": "iMOTM",
+      "faceStats": {
+        "pace": 92,
+        "shooting": 70,
+        "passing": 60,
+        "dribbling": 72,
+        "defending": 26,
+        "physical": 72
+      },
+      "pinnedRoster": {
+        "playerId": 206630,
+        "name": "D. Mattocks",
+        "age": 25,
+        "positions": "ST,LM,RM",
+        "clubId": 440,
+        "nationId": 77
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50538278&player=206630&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Silver tier under Pack Game rating bands. FifaRosters bio age 26 differs from pinned roster age 25; use pinned roster clue age."
+      ]
+    },
+    {
+      "futid": "50496229",
+      "playerId": 164581,
+      "playerName": "Marcel de Jong",
+      "overall": 71,
+      "position": "LW",
+      "cardLabel": "Int'l Man of the Match",
+      "cardType": "iMOTM",
+      "faceStats": {
+        "pace": 72,
+        "shooting": 62,
+        "passing": 68,
+        "dribbling": 70,
+        "defending": 70,
+        "physical": 75
+      },
+      "pinnedRoster": {
+        "playerId": 164581,
+        "name": "M. de Jong",
+        "age": 29,
+        "positions": "LB,LM",
+        "clubId": 590,
+        "nationId": 23
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50496229&player=164581&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Silver tier under Pack Game rating bands. FifaRosters page position LW differs from pinned roster primary positions LB/LM; retain item position LW for the card and pinned roster position list for player identity."
+      ]
+    },
+    {
+      "futid": "67311760",
+      "playerId": 202896,
+      "playerName": "Marcos Ureña",
+      "overall": 70,
+      "position": "ST",
+      "cardLabel": "Int'l Man of the Match",
+      "cardType": "iMOTM",
+      "faceStats": {
+        "pace": 88,
+        "shooting": 68,
+        "passing": 62,
+        "dribbling": 72,
+        "defending": 46,
+        "physical": 67
+      },
+      "pinnedRoster": {
+        "playerId": 202896,
+        "name": "M. Ureña",
+        "age": 26,
+        "positions": "ST,RM",
+        "clubId": 98,
+        "nationId": 33
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=67311760&player=202896&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "Silver tier under Pack Game rating bands. FifaRosters bio age 27 differs from pinned roster age 26; use pinned roster clue age."
+      ]
+    }
+  ],
+  "limitations": [
+    "These five are a sample from the final page of the 58-row iMOTM archive, not complete iMOTM coverage.",
+    "All five ratings fall in Pack Game Silver tier (64–74). No Bronze outfield item was captured in this tranche.",
+    "FifaRosters player bio ages differ from pinned FIFA 17 roster ages for all five; pinned roster values are retained for clue generation.",
+    "FifaRosters futid is source-specific; no assumption is made that it equals EA resource/item ID.",
+    "All entries remain discovery-only."
+  ]
+}
