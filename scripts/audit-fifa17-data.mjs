@@ -77,8 +77,8 @@ if (nationCount !== manifest.nationalities) errors.push("nationality count diffe
 
 const tierCounts = { bronze: 0, silver: 0, gold: 0, belowBronze: 0 };
 for (const value of ratings) {
-  if (value >= 45 && value <= 63) tierCounts.bronze++;
-  else if (value >= 64 && value <= 74) tierCounts.silver++;
+  if (value >= 45 && value <= 64) tierCounts.bronze++;
+  else if (value >= 65 && value <= 74) tierCounts.silver++;
   else if (value >= 75 && value <= 99) tierCounts.gold++;
   else tierCounts.belowBronze++;
 }
