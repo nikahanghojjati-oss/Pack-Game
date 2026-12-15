@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "updatedDate": "2026-12-15",
+  "status": "inventory-and-acquisition-plan; original EA card-front templates not yet verified as locally present",
+  "policy": "Keep original reference evidence separate from reusable files. Do not redistribute EA/FIFA card artwork unless reuse permission is confirmed. If no lawful reusable original is available, create a clearly original template inspired by broad visual attributes, not a traced or copied card face.",
+  "normalCardDesigns": [
+    {
+      "key": "normal-bronze-nonrare",
+      "label": "Non-Rare Bronze",
+      "status": "reference-needed",
+      "source": "FIFA 17 card creator selector"
+    },
+    {
+      "key": "normal-bronze-rare",
+      "label": "Rare Bronze",
+      "status": "reference-needed",
+      "source": "FIFA 17 card creator selector"
+    },
+    {
+      "key": "normal-silver-nonrare",
+      "label": "Non-Rare Silver",
+      "status": "reference-needed",
+      "source": "FIFA 17 card creator selector"
+    },
+    {
+      "key": "normal-silver-rare",
+      "label": "Rare Silver",
+      "status": "reference-needed",
+      "source": "FIFA 17 card creator selector"
+    },
+    {
+      "key": "normal-gold-nonrare",
+      "label": "Non-Rare Gold",
+      "status": "reference-needed",
+      "source": "FIFA 17 card creator selector"
+    },
+    {
+      "key": "normal-gold-rare",
+      "label": "Rare Gold",
+      "status": "reference-needed",
+      "source": "FIFA 17 card creator selector"
+    }
+  ],
+  "specialCardDesigns": [
+    {
+      "label": "Team of the Week Bronze/Silver/Gold",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Team of the Year",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Team of the Season Bronze/Silver/Gold",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Man of the Match",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Hero",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Record Breaker",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "International Man of the Match",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Confederation MOTM",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "FUTTIES Nominee",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "FUTTIES Winner",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Pro Player",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "FUT Champions Bronze/Silver/Gold",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Squad Builder Reward",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Squad Builder Premium / Premium SBC",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "The Journey Reward",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Ones to Watch",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Movember",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Ultimate Scream",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Team of the Tournaments",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Award Winner",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "FUT Birthday",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "St. Patrick's Day",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    },
+    {
+      "label": "Legend",
+      "status": "reference-needed",
+      "note": "Verify that FIFA 17 used a distinct visual design; some labels may share artwork or be variants."
+    }
+  ],
+  "existingRepositoryAssets": [
+    {
+      "path": "visual-assets/v10_1/special-player/assets/card_bronze.jpg",
+      "sha": "2581f2bc5539298432ecfd5585d0a73350edaa72",
+      "status": "present; visual role not yet confirmed as original FIFA 17 card-front template",
+      "rightsStatus": "unknown"
+    },
+    {
+      "path": "visual-assets/v10_1/special-player/assets/card_silver.jpg",
+      "sha": "47a09ca1f2c52830d1bb5b8788f73708b90a51f4",
+      "status": "present; visual role not yet confirmed as original FIFA 17 card-front template",
+      "rightsStatus": "unknown"
+    },
+    {
+      "path": "visual-assets/v10_1/special-player/assets/card_gold.jpg",
+      "sha": "04bd7b5da894ec506363be572f3456682c8bccd5",
+      "status": "present; visual role not yet confirmed as original FIFA 17 card-front template",
+      "rightsStatus": "unknown"
+    },
+    {
+      "path": "visual-assets/v10_1/special-player/assets/card_black.jpg",
+      "sha": "a28a128e7662d4fb1015946018032fc0144d46e4",
+      "status": "present; visual role not yet confirmed as FIFA 17 special card design",
+      "rightsStatus": "unknown"
+    },
+    {
+      "path": "visual-assets/v10_1/special-player/assets/card_blue.jpg",
+      "sha": "f08b5b9a7fadb1dfe8df456f16973f8aae4219aa",
+      "status": "present; visual role not yet confirmed as FIFA 17 special card design",
+      "rightsStatus": "unknown"
+    }
+  ],
+  "requiredMetadata": [
+    "assetKey",
+    "campaignOrCardType",
+    "fifaVersion",
+    "referenceSourceUrl",
+    "referenceSourceName",
+    "retrievedAt",
+    "localPath",
+    "fileFormat",
+    "dimensions",
+    "transparentBackground",
+    "isOriginalReferenceOrRecreation",
+    "rightsStatus",
+    "visualVerificationStatus"
+  ],
+  "rightsStatusValues": [
+    "unknown",
+    "permission-confirmed",
+    "public-domain",
+    "original-inspired",
+    "not-for-redistribution"
+  ],
+  "acquisitionPlan": [
+    "Capture a reference image for each of the six normal designs and every FIFA 17 special design confirmed by the FIFA 17 card creator selector and historical sources.",
+    "Prefer clean, uncropped card-front references; preserve source URL and retrieval date.",
+    "Do not describe an image as an original EA asset unless its origin is established.",
+    "Inspect existing card_bronze/silver/gold/black/blue repository assets before reuse; current filenames alone do not prove they are player-card faces.",
+    "Where clean source files cannot lawfully be bundled, build original editable SVG/CSS templates with distinct campaign silhouettes, palettes, border treatments and typography while avoiding copied EA logos, crests, or exact protected artwork.",
+    "Build a renderer that overlays player portrait, overall, position, nation, club, league and six attributes on a reusable frame."
+  ]
+}
