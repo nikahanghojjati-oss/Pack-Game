@@ -270,3 +270,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Added four 64-rated TOTW17 archive rows (R. Santos, K. Guthrie, E. Harrison, M. Godden) to `data/fifa17/fifarosters-totw17-low-rating-discovery.json`. Exact item IDs/player IDs/stats are present, but detail pages were inaccessible; archive-row-only, not production-ready.
 - Filtered TOTS results also reveal 64-rated items, so first-page samples are rating-biased and filtered results must be reconciled to the 401-row archive.
 - Candidate sample now 28 rows: 19 Gold, 9 Silver (5 detail-level iMOTM + 4 archive-row-only TOTW17). No validated Bronze 45–63 special outfield item yet.
+### 2026-12-15 — Stage 2: combined 28-row validation
+- Combined structural validation now covers 28 discovery rows across TOTY/TOTW/TOTS/iMOTM: 28 unique source `futid`, six valid face stats (0–99), and every linked player ID resolves in pinned roster 170002.
+- Tier sample: 19 Gold, 9 Silver, no Bronze. Provenance: 24 detail-page records and 4 archive-row-only TOTW17 rows. Campaign split: TOTY 10, TOTW 8, TOTS 5, iMOTM 5.
+- Structural validation only; no independent second-source verification, archive-completeness reconciliation, or Node audit run. Production catalogue remains 22 records.
