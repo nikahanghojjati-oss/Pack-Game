@@ -42,7 +42,7 @@ A player may have several eligible special items. Every distinct version remains
 ## 3. Game rules already established
 
 - Player database: full FIFA 17 roster, approximately 17.6K players (Stage 1 snapshot has 17,597).
-- Rating tiers: Bronze 45–63; Silver 64–74; Gold 75+.
+- Rating tiers: Bronze 45–64; Silver 65–74; Gold 75+.
 - Progressive clue round scoring: 10 down to 1. Current agreed clue progression:
   1. Position + first face stat
   2. Nationality
@@ -66,7 +66,7 @@ Roster facts:
 - Roster ID: `170002`
 - 17,597 players; 10 aligned columns.
 - Unique IDs and core player fields validated.
-- Tier counts: Bronze 6,046; Silver 9,464; Gold 2,087.
+- Tier counts: Bronze 7,040; Silver 8,470; Gold 2,087.
 - Stage 1 was accepted for engine integration against this pinned snapshot.
 
 Known Stage 1 limitations (documented, nonblocking for pinned-snapshot integration):
@@ -311,7 +311,7 @@ When continuing this project in a new chat:
 - The 19 items are discovery-only. Production catalogue remains 22 records; no promotion performed.
 ### 2026-12-15 — iMOTM Silver tranche and campaign inventory
 - Verified iMOTM archive reports 58 rows over three pages. Page 3 shows final rows 51–58. Captured five outfield detail items: Zambo Anguissa 73 CM (`67336100`), Jordan Morris 72 ST (`50557683`), Darren Mattocks 71 ST (`50538278`), Marcel de Jong 71 LW (`50496229`), Marcos Ureña 70 ST (`67311760`). Saved in `data/fifa17/fifarosters-imotm-page3-discovery.json`.
-- All five new iMOTM items are Silver tier (64–74). Their FifaRosters bio ages differ from pinned roster ages; pinned roster metadata is stored for clue use. De Jong's item position LW differs from his pinned roster position list LB/LM; preserve card position separately.
+- All five new iMOTM items are Silver tier (65–74). Their FifaRosters bio ages differ from pinned roster ages; pinned roster metadata is stored for clue use. De Jong's item position LW differs from his pinned roster position list LB/LM; preserve card position separately.
 - Additional archive inventory: FUT Birthday 23 rows; TOTT 45 rows across two pages; FUTTIES 30 rows across two pages; Movember campaign confirmed but no count. TOTT/FUT Birthday/FUTTIES have not had detail IDs captured in this tranche.
 - Tier coverage now Gold + Silver. No validated Bronze outfield special item yet. Do not mistake Zambo Anguissa's 58 CM alternate version for an iMOTM item.
 - Updated source register, research report, coverage report. Production catalogue remains 22 items; new records remain discovery-only.
@@ -319,14 +319,14 @@ When continuing this project in a new chat:
 - Inspected `https://www.fifarosters.com/totw.php?totw=17&v=17`: 23 players, including four 64-rated outfield rows (R. Santos, K. Guthrie, E. Harrison, M. Godden). Captured their source item IDs, linked player IDs, stats, and detail URLs in `data/fifa17/fifarosters-totw17-low-rating-discovery.json`.
 - The four linked detail pages were inaccessible; classify these as archive-row-only, not detail-verified. Do not promote to production until details or a second provider confirms them.
 - Filtered TOTS result pages show additional 64-rated cards, demonstrating rating-tier bias in the unfiltered first page. Need deduplication against the main 401-row TOTS archive.
-- Current candidate discovery sample: 28 outfield rows, 19 Gold + 9 Silver (5 detail-captured iMOTM, 4 archive-row-only TOTW17). No Bronze 45–63 special outfield item validated.
+- Current candidate discovery sample: 28 outfield rows, 19 Gold + 9 Silver (5 detail-captured iMOTM, 4 archive-row-only TOTW17). No Bronze 45–64 special outfield item validated.
 - Production catalogue remains 22 records. Stage 2 remains open.
 
 
 ### 2026-12-15 — Combined 28-row validation
 - Re-fetched seven discovery JSON files plus pinned roster snapshot 170002 and ran a combined in-memory check over all records with six face stats and explicit player IDs.
 - Result: 28 candidate outfield rows, 28 unique FifaRosters `futid` values, six required stat keys present, all stat values integer 0–99, and all linked player IDs resolve in the pinned roster.
-- Tier distribution: 19 Gold (75+) and 9 Silver (64–74); no Bronze (45–63) special outfield record in this sample. Capture provenance: 24 detail-page captures and 4 archive-row-only TOTW17 entries whose detail pages could not be opened.
+- Tier distribution: 19 Gold (75+) and 9 Silver (65–74); no Bronze (45–64) special outfield record in this sample. Capture provenance: 24 detail-page captures and 4 archive-row-only TOTW17 entries whose detail pages could not be opened.
 - Campaign split: 10 TOTY, 8 TOTW, 5 TOTS, 5 iMOTM. Counts refer only to current sampled records, not archive totals.
 - This is structural validation, not independent source cross-checking, archive completeness proof, or execution of the repository Node audit. Production catalogue remains 22 records and unchanged.
 
@@ -382,7 +382,7 @@ When continuing this project in a new chat:
 - Added three page-12 archive-row-only 74-rated TOTS items (Benlamri `50567147`, Theo Hernández `67341520`, Ascacíbar `50563892`) and one full detail-page capture for Konrad Laimer 64 CM (`50557023`) from page 16. Laimer's source label is TOTS Bronze, but Pack Game's rating tier is Silver at 64. A distinct 63 CM Laimer version must remain separate.
 - Added/updated discovery files: `fifarosters-tots-page12-silver-discovery.json`, `fifarosters-tots-page16-laimer-discovery.json`. Resolved all seven Ronaldo sample entries to pinned roster player ID 20801 from their exact detail URLs.
 - Revalidated all 13 discovery JSON files against pinned roster 170002: 48 records / 48 unique source `futid`; 36 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 43 records have six integer 0–99 face stats; all 48 player IDs resolve; 43 have both six valid stats and a resolved roster link; no duplicate source IDs.
-- Sample campaigns: TOTY 3, TOTS 26, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Rating bands: 35 Gold, 13 Silver, no Pack Game Bronze (45–63). These are discovery sample counts, not archive totals.
+- Sample campaigns: TOTY 3, TOTS 26, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Rating bands: 35 Gold, 13 Silver, no Pack Game Bronze (45–64). These are discovery sample counts, not archive totals.
 - The 401-row TOTS archive implies 17 pages at 25/page, but page 17 could not be opened; final row remains unverified. Page 7 also remains inaccessible.
 - Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed). No discovery-only promotion. Node audit and repository tests were not run.
 - Next exact action: inspect page 17 with another capture path, then resolve remaining 5 title/ID-only entries with missing stats and independently cross-check the 7 archive-row-only entries before expanding production.
@@ -395,3 +395,11 @@ When continuing this project in a new chat:
 - Sample counts: campaigns TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5; rating bands 35 Gold, 14 Silver, no Pack Game Bronze. Sample-only, not archive totals.
 - Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed). No discovery-only promotion. No Node audit or repository tests run.
 - Next exact action: resolve the five title/item-ID-only records with missing six-stat payloads and independently cross-check the seven archive-row-only records. Then broaden other campaign coverage and only promote items after evidence review.
+
+
+### 2026-12-15 — Owner-confirmed rating boundary correction
+- Nik clarified that rating 64 is Bronze. Canonical Pack Game bands: Bronze 45–64, Silver 65–74, Gold 75–99.
+- Recounted pinned roster 170002: 7,040 Bronze, 8,470 Silver, 2,087 Gold (17,597 total).
+- Recalculated the 49-item discovery sample: 6 Bronze, 8 Silver, 35 Gold. All 49 discovery records now include a derived `packGameTier`; original source `cardLabel` is preserved independently.
+- Updated the player normalizer, player audit script, boundary tests, Stage 1 audit docs and discovery files. Node tests have not yet been executed; do not claim runtime test success.
+- Next: continue Legend/FUT Birthday/TOTT item extraction, preserve non-roster Icon link limitations, and resolve incomplete discovery records.
