@@ -161,3 +161,9 @@ Page 4 (rows 76–100): four new detail records — Acuña (`100887630`), Al Som
 Listings through page 9 (rows 201–225) were inspected; visible overall ratings are still 87–99 (Gold). This does not prove the rating distribution of all TOTS rows.
 
 Combined sample across 11 discovery files: 41 records / 41 unique `futid`; six valid 0–99 stats each; all player IDs resolve in pinned roster 170002. 37 detail-page captures, four archive-row-only. Tiers: 32 Gold, 9 Silver, zero Bronze. Campaign split: TOTY 10, TOTW 8, TOTS 18, iMOTM 5. Structural check only.
+
+## TOTS page 5–8 continuation (2026-12-15)
+
+Opened FifaRosters TOTS page 5 (rows 101–125), page 6 (rows 126–150), and page 8 (rows 176–200). Page 7 returned an access error. The visible ratings were 89–90 on page 5, 88–89 on page 6, and 87 on page 8; these observed listings remain Gold under Pack Game's 75+ rule and do not establish the distribution of the full 401-row archive. Page 6 yielded three additional detail-page records—Hirving Lozano 88 LW (`84108072`), Youri Tielemans 88 CM (`84102473`), and Bruno Soriano 89 CM (`67292984`)—stored in `data/fifa17/fifarosters-tots-page6-discovery.json`. All three resolve to pinned roster IDs; each FifaRosters profile age is one year higher than the pinned roster age. They remain discovery-only.
+
+The combined discovery sample increases from 41 to **44 unique FifaRosters item IDs**: 40 detail-page captures and 4 archive-row-only records; campaign counts are TOTY 10, TOTW 8, TOTS 21, iMOTM 5. Structural validation is still pending for the newly expanded full set; these counts are a file-level inventory based on the existing 41-record validation plus three newly captured detail records. The production catalogue remains 22 records and unchanged. No completion percentage is justified.
