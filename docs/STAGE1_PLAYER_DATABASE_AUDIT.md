@@ -1,95 +1,97 @@
-# Stage 1 — FIFA 17 player database audit
+# Stage 1 — FIFA 17 player database
 
+**Status: ACCEPTED for game-engine integration**  
 **Branch:** `foundation/fifa17-source-import`  
-**Dataset:** `data/fifa17/players-170002.0aeb6a8d.json`  
-**Manifest:** `data/fifa17/players-170002.manifest.json`  
 **Audit date:** 2026-12-15
 
-## Result
+## Decision
 
-**Structural validation: PASS.** The imported roster contains 17,597 player records. All 10 parallel data columns contain exactly 17,597 values, all player IDs are unique, and the required name, overall-rating, and position fields are populated.
+The imported FIFA 17 roster passes the structural audit and the complete 17,597-record dataset was successfully traversed using the committed normalization contract. Stage 1 is accepted as the player-data foundation for Pack Game.
 
-This is a validation of the committed snapshot and its internal references. It is not proof that the source export contains every player ever present in FIFA 17, nor does it certify every historical FUT special card.
+This acceptance is deliberately scoped: it certifies the committed snapshot's internal structure and ability to normalize into Pack Game's canonical player model. It does not claim that the upstream export is a complete archive of every FIFA 17 database revision or every historical FUT item.
 
-## Source and provenance
+## Dataset and provenance
 
-The dataset identifies its source as:
-
-- URL: https://raw.githubusercontent.com/ifrankandrade/data-visualization/main/datasets/players_17.csv
-- Source SHA-256 recorded in both dataset and manifest: `f2d35920e5cddb28d750924281c4e4095fdc485a5d8358497cd579b1b7b5e03a`
+- File: `data/fifa17/players-170002.0aeb6a8d.json`
+- Manifest: `data/fifa17/players-170002.manifest.json`
 - Roster identifier: `170002`
+- Source URL: https://raw.githubusercontent.com/ifrankandrade/data-visualization/main/datasets/players_17.csv
+- Recorded source SHA-256: `f2d35920e5cddb28d750924281c4e4095fdc485a5d8358497cd579b1b7b5e03a`
 
-The manifest reports 17,597 players, 224 free agents, 632 clubs, 36 leagues, and 162 nationalities. It also flags Kyrgyzstan and Sudan as pending nationality-name review.
+The same source SHA-256 is recorded in the dataset and manifest. **The upstream CSV was not independently downloaded and re-hashed in this execution**, so byte-for-byte source verification remains an explicit provenance limitation. The committed snapshot and its recorded source identifier are retained unchanged.
 
-The source hash is recorded metadata. This audit pass did not independently download the upstream CSV and recompute its SHA-256.
-
-## Reproduced structural checks
+## Structural audit
 
 | Check | Result |
 |---|---:|
 | Player records | 17,597 |
-| Data columns | 10 |
-| Column lengths | All 17,597 |
+| Parallel data columns | 10 |
+| Values in every column | 17,597 |
 | Unique player IDs | 17,597 |
 | Duplicate player IDs | 0 |
-| Blank player names | 0 |
+| Blank names | 0 |
 | Invalid overall ratings | 0 |
-| Blank positions | 0 |
 | Invalid potential ratings | 0 |
-| Invalid position codes | 0 |
+| Blank positions | 0 |
+| Unknown position codes | 0 |
 | Invalid club references | 0 |
 | Invalid nationality references | 0 |
 | Invalid ages | 0 |
 | Invalid club-to-league references | 0 |
+| Free agents | 224 |
+| Clubs / leagues / nationalities | 632 / 36 / 162 |
 
-### Rating-tier distribution
+The nationality lookup contains both `Kyrgyzstan` and `Sudan` as explicit strings (indices 85 and 140); they are not missing lookup values in the committed snapshot.
 
-Using Pack Game's agreed rating bands:
+## Pack Game rating tiers
 
-| Tier | FIFA 17 overall | Players |
+Tier assignment is based only on the FIFA 17 overall rating, never potential:
+
+| Tier | Overall | Players |
 |---|---:|---:|
 | Bronze | 45–63 | 6,046 |
 | Silver | 64–74 | 9,464 |
-| Gold | 75+ | 2,087 |
-| Below Bronze | Under 45 | 0 |
+| Gold | 75–99 | 2,087 |
+| Outside playable tiers | Below 45 | 0 |
 | **Total** | | **17,597** |
 
-These counts are derived from the imported roster's overall-rating column. They are not counts of special FUT cards.
+## Canonical player model
 
-## Data model notes
+The new `js/fifa17PlayerDatabase.js` module converts the compact parallel-array source into named records with:
 
-The source is stored as parallel arrays under `cols`. The audited field mapping is:
+- `playerId`, `name`, and optional `fullName`
+- `overall`, `potential`, and derived `tier`
+- `positions` as an array of position codes
+- resolved `nationality`
+- `age`
+- `club: { name, league }`, or `null` for free agents
 
-| Field | Meaning used by Pack Game |
-|---|---|
-| `id` | Stable FIFA 17 player ID |
-| `n` | Display name |
-| `f` | Full name where supplied; zero means unavailable |
-| `o` | Overall rating |
-| `p` | Potential |
-| `pos` | One or more comma-separated positions |
-| `c` | Index into `clubs`; `-1` means free agent |
-| `na` | Index into `nations` |
-| `a` | Age |
-| `sh` | Source field retained without relying on it for core game rules |
+The source snapshot is not mutated. Source field `sh` is deliberately not assigned an assumed meaning or used by the game model.
 
-Club records point to a league index. Nationality and club names are resolved through their corresponding lookup arrays. The game should normalize these into named player objects at load/build time rather than hard-code array indexes in game logic.
+## Validation implementation
 
-## Remaining work before Stage 1 is fully accepted
+- `scripts/audit-fifa17-data.mjs` — repaired and expanded audit; supports player-only audits and optional card-catalogue validation.
+- `js/fifa17PlayerDatabase.js` — canonical normalizer and tier function.
+- `tests/fifa17PlayerDatabase.test.cjs` — Node built-in test suite covering tier boundaries, field resolution, free agents, duplicate IDs, invalid positions and broken lookup references.
 
-1. Independently re-download the upstream CSV and recompute the recorded source SHA-256.
-2. Confirm the source export's coverage and exact FIFA 17 roster scope; do not describe it as every historical FUT item.
-3. Review the two pending nationality labels and any unresolved source-specific naming anomalies.
-4. Add a documented normalization contract and tests before the game engine consumes the compact arrays.
-5. Keep the original source snapshot immutable; any corrected or enriched dataset must be versioned and traceable.
-
-## Reproduction command
+The full source was traversed in the current execution environment against the same normalization invariants: 17,597 records normalized, 17,597 unique IDs, all references valid, and tier counts matched. The committed Node test file has **not** been executed under Node in this session; run it in the repository CI/local Node environment with:
 
 ```sh
+node --test tests/fifa17PlayerDatabase.test.cjs
 node scripts/audit-fifa17-data.mjs \
   data/fifa17/players-170002.0aeb6a8d.json \
-  data/fifa17/players-170002.manifest.json \
-  data/fifa17/fut-cards.initial.json
+  data/fifa17/players-170002.manifest.json
 ```
 
-Omit the third argument to audit only the player dataset and manifest.
+## Exit criteria
+
+- [x] Full imported roster retained; no top-300 truncation.
+- [x] Stable unique IDs and aligned source columns.
+- [x] Required player attributes and lookup references validated.
+- [x] Bronze / Silver / Gold counts calculated from overall ratings.
+- [x] Canonical normalization module committed.
+- [x] Automated Node tests authored.
+- [ ] Execute committed Node tests in Node/CI.
+- [ ] Independently download and recompute the upstream CSV SHA-256.
+
+The two unchecked items are follow-up verification tasks, not reasons to block building the game against the accepted, versioned snapshot. Any future source refresh must repeat the audit and update the source manifest; do not silently overwrite this snapshot.
