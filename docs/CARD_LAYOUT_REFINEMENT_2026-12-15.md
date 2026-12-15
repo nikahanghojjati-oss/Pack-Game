@@ -22,7 +22,7 @@ Updated `scripts/render-fifa17-populated-card-previews.py` on `main`.
 
 ## Validation
 
-The existing GitHub Actions workflow `Render FIFA 17 card template contact sheet` is triggered by the `main` commit that updates the populated preview renderer. Its result and generated contact sheet are the visual QA gate for this change.
+The existing GitHub Actions workflow `Render FIFA 17 card template contact sheet` completed successfully for renderer commit `6942bc3f58bb58306cac77694b9fd5e2c0f29afe` (run [49674044036](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49674044036)). Both blank-template rendering and populated campaign preview rendering passed; the `fifa17-card-template-previews` artifact was uploaded. The automated render is green, but the owner visual-review checklist below remains open.
 
 ## Acceptance checklist
 
