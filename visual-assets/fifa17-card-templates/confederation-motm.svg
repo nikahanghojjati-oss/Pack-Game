@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
+<title id="title">Pack Game Confederation MOTM — original tournament award card face</title>
+<desc id="desc">Original player-free Confederation Man of the Match card treatment. Separate from domestic MOTM and International MOTM. Exact historical face reference remains pending.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#162c59"/><stop offset=".48" stop-color="#b64c25"/><stop offset="1" stop-color="#35132d"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe3a1"/><stop offset=".3" stop-color="#b56b34"/><stop offset=".58" stop-color="#f7c66e"/><stop offset="1" stop-color="#ffe3a1"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8e2e1e"/><stop offset=".5" stop-color="#e68b38"/><stop offset="1" stop-color="#8e2e1e"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".38" r=".68"><stop stop-color="#ffd98a" stop-opacity=".22"/><stop offset=".65" stop-color="#e76b37" stop-opacity=".08"/><stop offset="1" stop-color="#080d24" stop-opacity=".35"/></radialGradient>
+ <clipPath id="clip"><path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z"/></clipPath>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="#000" opacity=".4" filter="url(#shadow)" transform="translate(0 7)"/>
+<g clip-path="url(#clip)">
+ <rect width="600" height="840" fill="url(#bg)"/><rect width="600" height="840" fill="url(#glow)"/>
+ <g fill="none" stroke="#ffe3a1" stroke-opacity=".36">
+  <circle cx="300" cy="285" r="170" stroke-width="3"/><circle cx="300" cy="285" r="142" stroke-width="1.5"/>
+  <path d="M300 65L342 190L475 170L390 285L475 400L342 380L300 505L258 380L125 400L210 285L125 170L258 190Z" stroke-width="4"/>
+  <path d="M300 90V480M105 285H495M162 147L438 423M438 147L162 423" stroke-width="1.5"/>
+ </g>
+ <path d="M76 125H524V508H76Z" fill="#0d1b3c" fill-opacity=".12" stroke="#ffe3a1" stroke-opacity=".28" stroke-width="2"/>
+ <path d="M76 520L300 546L524 520V575L300 600L76 575Z" fill="url(#plate)" opacity=".9"/>
+ <path d="M76 520L300 546L524 520M76 575L300 600L524 575" fill="none" stroke="#ffe3a1" stroke-width="2"/>
+ <path d="M82 592H518V770L300 798L82 770Z" fill="#11152d" fill-opacity=".42"/>
+ <path d="M92 610H508M92 690H508M300 610V770" stroke="#ffe3a1" stroke-opacity=".3" stroke-width="1.5"/>
+ <path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="none" stroke="url(#rim)" stroke-width="11"/>
+ <path d="M62 108L91 51H509L538 108V681L300 794L62 681Z" fill="none" stroke="#ffe3a1" stroke-opacity=".86" stroke-width="2"/>
+ <path d="M80 48L300 28L520 48M60 700L300 810L540 700" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+</g>
+</svg>
