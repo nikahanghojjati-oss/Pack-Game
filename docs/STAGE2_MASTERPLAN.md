@@ -493,3 +493,11 @@ When continuing this project in a new chat:
 - Keep Pack Game tiers Bronze 45–64, Silver 65–74, Gold 75+. Do not confuse FUT card rarity/campaign labels with Pack Game tiers.
 - Implementation requirement: build the draw pool from item records, filter by fifaVersion = 17 and overall >= 75, and do not deduplicate by playerId. A full draw pool must wait until the catalogue extraction/reconciliation is complete.
 - This is a rule update only; it does not change the current 22-record production starter count or imply archive completeness.
+
+
+## 2026-12-15 — card artwork reference catalogue expanded
+- Added a visual reference index to `docs/FIFA17_ARTWORK_REFERENCE_AUDIT.md` covering the six normal designs and visual leads for TOTW, OTW, TOTS, Movember, FUT Birthday, Green Team, Ultimate Scream, Team of the Tournaments, FUT Champions, SBC reward, Record Breaker, Hero/POTM/POTY and Legends.
+- Added verified/reference-only image entries to `data/fifa17/card-artwork-manifest.json`. No external image is represented as a licensed reusable game asset.
+- Important distinction: normal Common/Rare and Bronze/Silver/Gold are separate axes; six normal base designs exist. Special campaigns may have distinct frames, while some reward families share or tier a frame and need closer visual verification.
+- Concept cards are excluded from released-player designs. FUT Champions and SBC rewards are catalogued as reward items even though historical guides describe them as non-pack-found.
+- Next artwork task: collect clean single-card close-ups for the remaining special families (Hero, MOTM/iMOTM, FUTTIES, Pro Player, Record Breaker, Legend, Journey, FUT Champions and SBC reward), then make a user review sheet before authoring any reusable Pack Game card templates.
