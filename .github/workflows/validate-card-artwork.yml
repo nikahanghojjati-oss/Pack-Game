@@ -1,0 +1,21 @@
+name: Validate FIFA 17 card artwork
+on:
+  push:
+    branches: [main]
+    paths:
+      - "visual-assets/fifa17-card-templates/**"
+      - "scripts/validate-card-artwork.py"
+      - ".github/workflows/validate-card-artwork.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate template XML, manifest, and campaign distinctions
+        run: python scripts/validate-card-artwork.py
