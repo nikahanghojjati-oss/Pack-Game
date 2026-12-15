@@ -23,8 +23,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Crawl all 753 FIFA 17 FUT list pages
-        run: node scripts/extract-fifarosters-fifa17-list.mjs
+      - name: Download completed 753-page list extraction
+        uses: actions/download-artifact@v4
+        with:
+          name: fifa17-fut-full-list-extraction
+          run-id: 49637420890
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: fut-extraction
       - name: Commit full list extraction and initial audit
         run: |
           mkdir -p data/fifa17
