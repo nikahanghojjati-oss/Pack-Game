@@ -261,3 +261,12 @@ Latest combined inventory across 14 discovery files: 49 unique source `futid` va
 ## Owner-confirmed rating tier boundary (2026-12-15)
 
 Pack Game's canonical rating bands are Bronze 45–64, Silver 65–74, Gold 75–99. Nik explicitly clarified that 64 is Bronze. This overrides earlier research notes that assigned 64 to Silver. The discovery JSON records now include `packGameTier`, derived from `overall`, while preserving the exact source `cardLabel` separately. Source campaign colour labels must not override Pack Game's own tier rule.
+
+
+## FUT Birthday and Legend detail captures (2026-12-15)
+
+FifaRosters FUT Birthday archive reports 23 players. Five outfield details captured in `fifarosters-fut-birthday-page1-discovery.json`: Eto'o 90 ST (`100672972`), David Villa 89 ST (`67222286`), Fernando Torres 88 ST (`83935449`), David Luiz 87 CB (`84066024`), Nani 87 LM (`50470716`). All five link to pinned roster 170002 and include six face stats. Detail profile ages are one year higher than pinned roster ages; pinned roster values remain the clue source. Sirigu is a GK listing and uses goalkeeper stats, outside the current outfield schema.
+
+FifaRosters Legends archive reports 76 rows. One detail capture, Marco van Basten 91 ST Icon/Legend (`192181`), is stored in `fifarosters-legends-page1-discovery.json`. The source player ID does not exist in pinned roster 170002. The record is retained for research but quarantined from game use pending a reliable mapping; its page age/nation/league are not approved as game clues.
+
+Across 16 discovery files: 55 unique `futid` values; 43 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 50 records with six integer 0–99 stats; 54 linked to pinned roster; 49 with both full stats and roster link; no duplicate source IDs. Pack Game tiers: 6 Bronze, 8 Silver, 41 Gold. These are sample counts only; production catalogue remains 22.
