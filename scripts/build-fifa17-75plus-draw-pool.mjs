@@ -14,9 +14,9 @@ if (cross.eligible75PlusItems !== rows.filter(x => x.fifaVersion === 17 && Numbe
 if (cross.reconciliationStatus !== "completed") {
   throw new Error("Cross-source reconciliation is not marked complete.");
 }
-if (cross.eaIndexStatus !== "available" || Number(cross.eaItemIdMatchRate) < 95) {
-  throw new Error("Draw pool blocked: independent EA item-index coverage is unavailable or below 95%; investigate source coverage first.");
-}
+// Secondary indexes are reconciliation evidence, not eligibility authorities.
+ // Preserve every FifaRosters item even when a secondary source omits it; surface
+ // coverage gaps in the audit and keep this candidate pool explicitly provisional.
 
 const ids = new Set();
 const duplicateIds = [];
@@ -90,9 +90,18 @@ const audit = {
   generatedAt:new Date().toISOString(),
   status:"provisional",
   productionApproved:false,
-  pendingManualReview:"517 eligible FifaRosters item IDs are absent from the EA item index; 448 eligible FifaRosters entries do not match the Kagafy CSV by surname+OVR+position. These are source-coverage differences, not grounds for exclusion.",
+  pendingManualReview:{
+    eaIndexStatus:cross.eaIndexStatus,
+    eligibleItemsMissingFromEA:cross.eligible75PlusItemsMissingFromEA,
+    eaEligibleItemIdMatchRate:cross.eligible75PlusEAItemIdMatchRate,
+    eligibleFifaRostersItemsUnmatchedToKagafy:cross.kagafyAudit?.fifaRosters75PlusUnmatched??null,
+    kagafyEligibleRowsUnmatched:cross.kagafyAudit?.kagafy75PlusUnmatched??null,
+    pinnedRosterEligiblePlayerIdsMissing:cross.eligible75PlusPlayerIdsMissingFromPinnedRoster,
+    note:"Secondary-source gaps are retained for review and never used to delete FifaRosters item versions."
+  },
   rule:"fifaVersion === 17 && overall >= 75",
-  crossSourceAuditStatus:"passed",
+  crossSourceAuditStatus:"completed-with-review-items",
+  crossSourceReconciliationStatus:cross.reconciliationStatus,
   pinnedRosterMissingEligiblePlayerIds:cross.eligible75PlusPlayerIdsMissingFromPinnedRoster,
   pinnedRosterMissingEligiblePlayerDetails:cross.eligibleMissingPlayerDetails,
   eligible75PlusItemsMissingFromEA:cross.eligible75PlusItemsMissingFromEA,
