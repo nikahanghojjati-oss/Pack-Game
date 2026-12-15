@@ -576,3 +576,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Final artwork validation passed in [run 49662169770](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49662169770): 27 manifest templates parse as valid player-free 600×840 SVGs; exact manifest/file inventory match; no linked or raster artwork; no duplicate SVG IDs; TOTY/TOTS distinct markers present.
 - Two intermediate CI runs failed while the new Confederation MOTM and SBC Premium SVGs had been committed before their manifest entries. The subsequent manifest commit resolved the inventory mismatch and the final run passed. No final template is omitted from the manifest.
 - The pool validator remains green from run 49661874464. Candidate data remains provisional pending full discrepancy resolution and manual source/visual acceptance.
+
+
+### 2026-12-15 — Stage 2 continuation: live item-page verification
+- Opened the exact FifaRosters FIFA 17 item detail pages for the 13 EA `r`-field discrepancies.
+- **10 of 13 pages opened successfully**, and their displayed item OVRs matched the candidate pool: Higuaín 98, Pogba 92, Hummels 89, Džeko 87, Depay 86, Morata 84, Umtiti 84, Gabbiadini 84, Gabriel Jesus 82, and van Aanholt 81.
+- **3 pages could not be opened in this pass** (Mustafi, Jovetić, Embolo). Their exact detail URLs and extracted item records remain in the audit, but these three are not marked live-confirmed.
+- Updated `data/fifa17/fifa17-cross-source-discrepancy-review.json` with page-level verification statuses and values.
+- The live checks confirm that EA index `r` must not overwrite the exact FUT item's OVR: it differs from the exact version on the 10 pages checked. Continue using the item-level OVR for the 75+ gate; resolve the remaining three pages separately.
