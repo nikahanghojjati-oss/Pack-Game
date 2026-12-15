@@ -6,7 +6,8 @@ test("rating tiers use Pack Game's exact boundaries",()=>{
   assert.equal(tierForOverall(44),null);
   assert.equal(tierForOverall(45),"bronze");
   assert.equal(tierForOverall(63),"bronze");
-  assert.equal(tierForOverall(64),"silver");
+  assert.equal(tierForOverall(64),"bronze");
+  assert.equal(tierForOverall(65),"silver");
   assert.equal(tierForOverall(74),"silver");
   assert.equal(tierForOverall(75),"gold");
   assert.equal(tierForOverall(99),"gold");
