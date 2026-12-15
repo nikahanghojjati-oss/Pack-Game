@@ -245,3 +245,7 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Pinned roster reconciliation resolved all four player IDs but revealed age discrepancies and one Neymar club conflict. FifaRosters player bio values must not override the pinned FIFA 17 roster for age/club/league/nation clues without further verification.
 - Stage 2 production catalogue remains 22 items; Stage 2 is not accepted. The 1,140 archive rows have not been extracted or reconciled; page 2 was not accessible to the public reader during this session.
 - See Stage 2 branch research, coverage, source register, and masterplan for exact item IDs and next actions.
+### 2026-12-15 — Stage 2: TOTS and Legends source checks
+- Verified FifaRosters FIFA 17 TOTS archive reports 401 rows; captured one detail-linked Messi 99 RW TOTS sample (`futid=151152967`) with six face stats in `data/fifa17/fifarosters-tots-page1-discovery.json` on the Stage 2 branch.
+- Verified FIFA 17 Legends archive reports 76 rows; no detail IDs captured yet. These are source-reported campaign row counts, not unique-item totals and not additive with TOTW or the mixed FUT list.
+- TOTS sample age differs from pinned roster age (30 vs 29); pinned roster remains authoritative for clue fields pending reconciliation. Production catalogue unchanged; Stage 2 remains open.
