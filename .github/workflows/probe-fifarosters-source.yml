@@ -37,7 +37,7 @@ jobs:
       - name: Resolve item-specific club, league and nation names
         run: node scripts/enrich-fifa17-fifarosters-lookups.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl fifarosters-extraction-output/fifa17-source-lookups.json
       - name: Reconcile exact items against the pinned roster and second source
-        run: node scripts/reconcile-fifa17-fut-sources.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv data/fifa17/players-170002.0aeb6a8d.json fifarosters-extraction-output/fifa17-fut-catalogue-candidate.json fifarosters-extraction-output/fifa17-reconciliation-report.json fifarosters-extraction-output/fifa17-source-lookups.json
+        run: node scripts/reconcile-fifa17-fut-sources.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv data/fifa17/players-170002.0aeb6a8d.json fifarosters-extraction-output/fifa17-fut-catalogue-candidate.json fifarosters-extraction-output/fifa17-reconciliation-report.json fifarosters-extraction-output/fifa17-source-lookups.json fifarosters-extraction-output/extraction-summary.json
       - name: Build exact 75+ draw pool if all gates pass
         run: node scripts/build-fifa17-draw-pool.mjs fifarosters-extraction-output/fifa17-fut-catalogue-candidate.json fifarosters-extraction-output/fifa17-draw-pool.json
       - name: Upload reconciled catalogue, lookups and draw pool
