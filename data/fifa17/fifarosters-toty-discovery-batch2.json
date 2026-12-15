@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "fifaVersion": 17,
+  "source": "FifaRosters FIFA 17 TOTY archive linked item detail pages",
+  "retrievedAt": "2026-12-15",
+  "purpose": "Second outfield-detail tranche for the 11-item FIFA 17 TOTY listing. Discovery only; not production catalogue data.",
+  "items": [
+    {
+      "futid": "84041942",
+      "playerId": 155862,
+      "playerName": "Sergio Ramos",
+      "overall": 96,
+      "position": "CB",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 85,
+        "shooting": 77,
+        "passing": 86,
+        "dribbling": 87,
+        "defending": 97,
+        "physical": 96
+      },
+      "pinnedRoster": {
+        "playerId": 155862,
+        "name": "Sergio Ramos",
+        "age": 30,
+        "positions": "CB",
+        "clubId": 460,
+        "nationId": 139
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84041942&player=155862&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FUT item summary and six face stats captured from the linked FifaRosters detail page; player identity/clue fields linked to pinned roster 170002."
+      ]
+    },
+    {
+      "futid": "67285867",
+      "playerId": 177003,
+      "playerName": "Luka Modrić",
+      "overall": 96,
+      "position": "CM",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 80,
+        "shooting": 85,
+        "passing": 96,
+        "dribbling": 97,
+        "defending": 83,
+        "physical": 80
+      },
+      "pinnedRoster": {
+        "playerId": 177003,
+        "name": "L. Modrić",
+        "age": 30,
+        "positions": "CM,CDM",
+        "clubId": 460,
+        "nationId": 34
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=67285867&player=177003&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FUT item summary and six face stats captured from the linked FifaRosters detail page; player identity/clue fields linked to pinned roster 170002."
+      ]
+    },
+    {
+      "futid": "50484377",
+      "playerId": 152729,
+      "playerName": "Gerard Piqué",
+      "overall": 95,
+      "position": "CB",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 74,
+        "shooting": 75,
+        "passing": 83,
+        "dribbling": 76,
+        "defending": 95,
+        "physical": 87
+      },
+      "pinnedRoster": {
+        "playerId": 152729,
+        "name": "Piqué",
+        "age": 29,
+        "positions": "CB",
+        "clubId": 210,
+        "nationId": 139
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50484377&player=152729&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FUT item summary and six face stats captured from the linked FifaRosters detail page; player identity/clue fields linked to pinned roster 170002."
+      ]
+    },
+    {
+      "futid": "50514169",
+      "playerId": 182521,
+      "playerName": "Toni Kroos",
+      "overall": 95,
+      "position": "CM",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 60,
+        "shooting": 90,
+        "passing": 98,
+        "dribbling": 88,
+        "defending": 80,
+        "physical": 80
+      },
+      "pinnedRoster": {
+        "playerId": 182521,
+        "name": "T. Kroos",
+        "age": 26,
+        "positions": "CM,CDM",
+        "clubId": 460,
+        "nationId": 57
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50514169&player=182521&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FUT item summary and six face stats captured from the linked FifaRosters detail page; player identity/clue fields linked to pinned roster 170002."
+      ]
+    },
+    {
+      "futid": "50331689",
+      "playerId": 41,
+      "playerName": "Andrés Iniesta",
+      "overall": 95,
+      "position": "CM",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 80,
+        "shooting": 82,
+        "passing": 97,
+        "dribbling": 97,
+        "defending": 70,
+        "physical": 72
+      },
+      "pinnedRoster": {
+        "playerId": 41,
+        "name": "Iniesta",
+        "age": 32,
+        "positions": "CM",
+        "clubId": 210,
+        "nationId": 139
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=50331689&player=41&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FUT item summary and six face stats captured from the linked FifaRosters detail page; player identity/clue fields linked to pinned roster 170002."
+      ]
+    },
+    {
+      "futid": "84062756",
+      "playerId": 176676,
+      "playerName": "Marcelo",
+      "overall": 93,
+      "position": "LB",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 90,
+        "shooting": 80,
+        "passing": 94,
+        "dribbling": 94,
+        "defending": 92,
+        "physical": 90
+      },
+      "pinnedRoster": {
+        "playerId": 176676,
+        "name": "Marcelo",
+        "age": 28,
+        "positions": "LB",
+        "clubId": 460,
+        "nationId": 19
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84062756&player=176676&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FUT item summary and six face stats captured from the linked FifaRosters detail page; player identity/clue fields linked to pinned roster 170002."
+      ]
+    },
+    {
+      "futid": "84032610",
+      "playerId": 146530,
+      "playerName": "Dani Alves",
+      "overall": 93,
+      "position": "RB",
+      "cardLabel": "Team of the Year",
+      "cardType": "TOTY",
+      "faceStats": {
+        "pace": 95,
+        "shooting": 84,
+        "passing": 90,
+        "dribbling": 93,
+        "defending": 89,
+        "physical": 82
+      },
+      "pinnedRoster": {
+        "playerId": 146530,
+        "name": "Dani Alves",
+        "age": 33,
+        "positions": "RB",
+        "clubId": 324,
+        "nationId": 19
+      },
+      "sourceUrl": "https://www.fifarosters.com/players?futid=84032610&player=146530&v=17",
+      "captureStatus": "detail-page-fields-captured",
+      "notes": [
+        "FUT item summary and six face stats captured from the linked FifaRosters detail page; player identity/clue fields linked to pinned roster 170002."
+      ]
+    }
+  ],
+  "limitations": [
+    "Seven outfield TOTY item details captured in this batch; the archive displays 11 items. The other visible items include goalkeeper Neuer and Cristiano Ronaldo, whose item detail could not be opened in this session.",
+    "FifaRosters futid is source-specific and not assumed to equal EA resource/item ID.",
+    "All records remain discovery-only until independent source reconciliation and full catalogue audit."
+  ]
+}
