@@ -1,31 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840" role="img" aria-labelledby="title desc">
-<title id="title">Pack Game Team of the Year — FIFA 17-inspired clean card face</title>
-<desc id="desc">A classic FIFA-style blue-and-gold special-card silhouette with restrained angular crystal facets and diagonal engraved texture. Player-free original artwork; no player data or EA marks.</desc>
+<title id="title">Pack Game Team of the Year — refined FIFA 17-inspired blank card face</title>
+<desc id="desc">Original player-free Team of the Year card background. No player portrait, rating, name, position, nationality, club, badge or statistics are baked in.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061b4b"/><stop offset=".48" stop-color="#1451a0"/><stop offset="1" stop-color="#071b45"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1c5"/><stop offset=".5" stop-color="#b98c43"/><stop offset="1" stop-color="#f8df9a"/></linearGradient>
- <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d4"/><stop offset=".5" stop-color="#b38b4c"/><stop offset="1" stop-color="#f7e6b6"/></linearGradient>
- <clipPath id="card"><path d="M82 18H518Q536 18 546 38L578 102V700Q578 728 558 747L300 822L42 747Q22 728 22 700V102L54 38Q64 18 82 18Z"/></clipPath>
+ <linearGradient id="bg" x1="0" y1="0" x2=".88" y2="1"><stop stop-color="#09275d"/><stop offset=".48" stop-color="#123f85"/><stop offset="1" stop-color="#061638"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d78c"/><stop offset=".28" stop-color="#9f7837"/><stop offset=".55" stop-color="#f4d78c"/><stop offset=".82" stop-color="#9f7837"/><stop offset="1" stop-color="#f4d78c"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4d78c" stop-opacity=".88"/><stop offset=".5" stop-color="#9f7837" stop-opacity=".55"/><stop offset="1" stop-color="#f4d78c" stop-opacity=".76"/></linearGradient>
+ <radialGradient id="portraitGlow" cx=".5" cy=".42" r=".68"><stop stop-color="#f4d78c" stop-opacity=".17"/><stop offset=".7" stop-color="#f4d78c" stop-opacity=".035"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+ <clipPath id="clip"><path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z"/></clipPath>
+ <pattern id="tex" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32L16 0L32 32Z" fill="none" stroke="#f4d78c" stroke-opacity=".16"/><path d="M16 0V32" stroke="#fff" stroke-opacity=".08"/></pattern>
 </defs>
-<g clip-path="url(#card)">
+<path d="M112 18H488Q520 18 536 44L568 105V687Q568 714 548 731L300 820L52 731Q32 714 32 687V105L64 44Q80 18 112 18Z" fill="#000" opacity=".45" filter="url(#shadow)" transform="translate(0 7)"/>
+<g clip-path="url(#clip)">
  <rect width="600" height="840" fill="url(#bg)"/>
- 
- <path d="M-30 175L300 40L630 175V290L300 160L-30 290Z" fill="#8db6ec" opacity=".13"/>
- <path d="M-30 500L300 355L630 500V610L300 475L-30 610Z" fill="#d7e8ff" opacity=".1"/>
- <g stroke="#c9dcf5" stroke-opacity=".28" fill="none">
-  <path d="M60 115L300 235L540 115M60 725L300 605L540 725" stroke-width="2"/>
-  <path d="M85 85L515 755M515 85L85 755M300 20V805" stroke-width="1.5"/>
-  <path d="M95 165L300 285L505 165V675L300 795L95 675Z" stroke-width="2"/>
- </g>
- <g fill="none" stroke="url(#metal)" stroke-opacity=".68">
-  <path d="M65 250L300 120L535 250M65 590L300 720L535 590" stroke-width="7"/>
-  <path d="M100 300L300 190L500 300V540L300 650L100 540Z" stroke-width="3"/>
- </g>
- <g stroke="#d9e9ff" stroke-opacity=".2" stroke-width="1">
-  <path d="M85 125L515 715"/><path d="M109 125L491 715"/><path d="M133 125L467 715"/><path d="M157 125L443 715"/><path d="M181 125L419 715"/><path d="M205 125L395 715"/><path d="M229 125L371 715"/><path d="M253 125L347 715"/><path d="M277 125L323 715"/><path d="M301 125L299 715"/><path d="M325 125L275 715"/><path d="M349 125L251 715"/><path d="M373 125L227 715"/><path d="M397 125L203 715"/><path d="M421 125L179 715"/><path d="M445 125L155 715"/><path d="M469 125L131 715"/><path d="M493 125L107 715"/>
- </g>
-
- <path d="M82 28H518Q528 28 536 45L566 108V696Q566 720 548 736L300 808L52 736Q34 720 34 696V108L64 45Q72 28 82 28Z" fill="none" stroke="url(#edge)" stroke-width="8"/>
- <path d="M88 43H512Q520 43 526 56L550 112V690Q550 710 535 722L300 790L65 722Q50 710 50 690V112L74 56Q80 43 88 43Z" fill="none" stroke="#f7e9c8" stroke-opacity=".58" stroke-width="2"/>
+ <rect width="600" height="840" fill="url(#tex)"/>
+ <rect width="600" height="840" fill="url(#portraitGlow)"/>
+ <g fill="none" stroke="#f4d78c" stroke-opacity=".3"><path d="M65 190L300 70L535 190L300 315Z M65 650L300 525L535 650L300 775Z" stroke-width="3"/><path d="M105 215L300 115L495 215L300 315Z" stroke-width="1.5"/></g>
+ <path d="M54 106L92 48H508L546 106V690L300 788L54 690Z" fill="none" stroke="#f4d78c" stroke-opacity=".2" stroke-width="2"/>
+ <path d="M76 125H524V508H76Z" fill="none" stroke="#f4d78c" stroke-opacity=".18" stroke-width="1.5"/>
+ <path d="M76 520L300 546L524 520V575L300 600L76 575Z" fill="url(#plate)" opacity=".44"/>
+ <path d="M76 520L300 546L524 520M76 575L300 600L524 575" fill="none" stroke="#f4d78c" stroke-opacity=".72" stroke-width="2"/>
+ <path d="M82 592H518V770L300 798L82 770Z" fill="#000" opacity=".08"/>
+ <path d="M92 610H508M92 690H508" stroke="#f4d78c" stroke-opacity=".22" stroke-width="1.5"/>
+ <path d="M300 610V770" stroke="#f4d78c" stroke-opacity=".2" stroke-width="1.2"/>
+ <path d="M88 48L300 28L512 48M58 700L300 810L542 700" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+ <path d="M50 105L68 72H532L550 105V688L300 798L50 688Z" fill="none" stroke="url(#rim)" stroke-width="10"/>
+ <path d="M63 109L79 84H521L537 109V680L300 784L63 680Z" fill="none" stroke="#f4d78c" stroke-opacity=".9" stroke-width="2.5"/>
+ <path d="M73 115L87 96H513L527 115V672L300 772L73 672Z" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
+ <path d="M44 108L65 65M556 108L535 65M52 687L300 798L548 687" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+ <path d="M80 130H520M80 505H520M80 585H520" stroke="#000" stroke-opacity=".14" stroke-width="1"/>
 </g>
 </svg>
