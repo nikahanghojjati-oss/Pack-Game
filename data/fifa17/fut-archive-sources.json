@@ -78,6 +78,16 @@
       "sourceType": "mixed FUT item list (regular/base plus special versions)",
       "status": "list-count-and-pagination-observed",
       "notes": "Not a special-only total and not proven complete. Player detail pages expose source-specific futid values and Other FUT 17 Versions chains. See fifarosters-discovery-sample.json."
+    },
+    {
+      "key": "fifarosters-fut-search",
+      "name": "FifaRosters FIFA 17 FUT Player Search",
+      "url": "https://fifarosters.com/fut-search.php?v=17",
+      "rows": null,
+      "pagination": "versioned search/filter interface; FIFA 17 result pagination and request parameters not yet captured",
+      "sourceType": "filterable FUT item search interface",
+      "status": "discovery-route-observed",
+      "notes": "Indexed page identifies itself as FUT Player Search FIFA 17 and exposes name, nation, league, club, position, rating, and color filters. Other-version indexed results show paginated rows with overall, position, and six face stats; FIFA 17 result rows and exact item links still require direct capture. Not a bulk export."
     }
   ],
   "categoryFilters": [
