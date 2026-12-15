@@ -34,7 +34,7 @@ These sources are historical visual references, not permission to copy or redist
 
 ## Current Pack Game template inventory
 
-The current `visual-assets/fifa17-card-templates/` manifest contains 25 player-free SVG templates:
+The current `visual-assets/fifa17-card-templates/` manifest contains 27 player-free SVG templates:
 
 - Base: Common Gold, Rare Gold.
 - Special/reward: TOTW, TOTY, TOTS, Hero, MOTM, FUTTIES, Record Breaker, Pro Player, OTW, Halloween/Ultimate Scream, Movember, St Patrick's/Green Team, FUT Birthday, TOGS, Legend, Storymode/Journey, FUT Champions, SBC Reward, International MOTM, TOTT, FUTTIES Winner, POTM and POTY.
@@ -65,3 +65,23 @@ This is a design-template inventory, not a claim that all 24 labels represent se
 - Do not merge FUTTIES nominee and Winner treatments; Winner has a distinct gold-trim award treatment.
 - Do not use generic gradients as a substitute for campaign-specific geometry.
 - Do not claim the artwork is an official EA template or use EA marks as Pack Game branding.
+
+
+## Additional source-label mapping pass
+
+The complete 75+ candidate pool has three source labels that needed explicit artwork mapping beyond the first template pass:
+
+| Exact source campaign label | Candidate count | Pack Game template mapping | Evidence / status |
+|---|---:|---|---|
+| Award Winner | 18 | `poty.svg` (manifest label: Award Winner / Player of the Year) | FIFA 17 WeFUT Award Winner archive plus historical purple POTY item reference. Family mapping supported; visual approval pending. |
+| Confederation MOTM | 42 | `confederation-motm.svg` | Exact FIFA 17 card type is present in the FifaRosters selector and item pages. A dedicated original tournament-medallion treatment was added, but an exact clean visual reference remains pending. |
+| Squad Builder Premium | 4 | `sbc-premium.svg` | Exact FIFA 17 card type is present in the FifaRosters selector. Dedicated original premium SBC treatment added; exact clean historical face reference remains pending. |
+| Squad Builder Reward | 53 | `sbc-reward.svg` | Separate selector family; the standard SBC face has been revised from green to blue-purple based on historical FIFA 17 reward-card references. |
+
+References:
+- FIFA 17 Award Winner items: https://wefut.com/player/type/17/28
+- FIFA 17 selector lists Confederation MOTM, Squad Builder Reward, Squad Builder Premium and Award Winner separately: https://www.fifarosters.com/create-card?example_card=67292762&v=17
+- FIFA 17 Confederation MOTM item example: https://fifarosters.com/players?futid=251825904&player=167664&v=17
+- Historical FIFA 17 SBC reward colour lead: https://www.79percentclock.com/2015/03/game-fifa-15-ultimate-card-guide.html (older guide; corroboration for the blue-purple reward concept is secondary and must not be treated as a clean template reference).
+
+The added Confederation MOTM and Squad Builder Premium faces are explicitly provisional original interpretations. Their existence as FIFA 17 item types is supported; their exact historical visual treatment is not yet confirmed. Do not present them as exact replicas until a reliable single-card reference is reviewed.
