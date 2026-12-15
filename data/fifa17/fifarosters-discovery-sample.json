@@ -24,7 +24,20 @@
         "physical": 94
       },
       "captureStatus": "detail-page-fields-captured",
-      "sourceUrl": "https://www.fifarosters.com/players?futid=117461313&player=20801&v=17"
+      "sourceUrl": "https://www.fifarosters.com/players?futid=117461313&player=20801&v=17",
+      "playerId": 20801,
+      "playerName": "Cristiano Ronaldo",
+      "pinnedRoster": {
+        "playerId": 20801,
+        "name": "Cristiano Ronaldo",
+        "age": 31,
+        "positions": "LW,LM,ST",
+        "clubId": 460,
+        "nationId": 121
+      },
+      "reconciliationNotes": [
+        "Pinned roster 170002 resolves player ID 20801 as Cristiano Ronaldo. Use pinned roster age/club/nation for clue fields."
+      ]
     },
     {
       "futid": "201347393",
