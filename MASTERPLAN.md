@@ -26,8 +26,8 @@ Build a polished two-player game for Nik and Daniel in which players open specia
 
 ### Player data and tiers
 - Use the full FIFA 17 roster (Stage 1 snapshot: 17,597 players), not a top-potential shortlist.
-- Bronze: overall rating 45–63.
-- Silver: overall rating 64–74.
+- Bronze: overall rating 45–64.
+- Silver: overall rating 65–74.
 - Gold: overall rating 75+.
 - Special FUT items are distinct card records. One player can have multiple separate special cards; never collapse different versions into one generic record.
 
@@ -315,3 +315,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - Revalidated 14 discovery files against pinned roster 170002: 49 unique source IDs, 37 full detail captures, 7 archive-row-only, 5 title/item-ID-only; 44 with six valid 0–99 face stats; all 49 player IDs resolve; 44 have both stats and roster links; no duplicate IDs.
 - Sample campaigns: TOTY 3, TOTS 27, Record Breaker 1, CMOTM 1, TOTW 11, Regular 1, iMOTM 5. Rating sample: 35 Gold, 14 Silver, no Pack Game Bronze. Do not confuse source card-color labels with Pack Game rating tiers.
 - Production catalogue remains 22 records (7 cross-checked, 15 source-transcribed); no discovery promotions. Node audit and repository tests were not run. Stage 2 remains open.
+
+
+### 2026-12-15 — Owner-confirmed tier correction and Stage 2 continuation
+- Nik clarified that **64 is Bronze**. Canonical bands: Bronze 45–64, Silver 65–74, Gold 75+.
+- Recounted pinned roster 170002: Bronze 7,040; Silver 8,470; Gold 2,087 (17,597 total). The roster data itself was not changed.
+- Updated Stage 2 branch normalizer (`js/fifa17PlayerDatabase.js`), audit tier counts (`scripts/audit-fifa17-data.mjs`), boundary tests, Stage 1 audit documents, and all 49 discovery records with derived `packGameTier` values.
+- Recalculated current discovery sample: 6 Bronze, 8 Silver, 35 Gold. The source's original card label/color is retained separately from Pack Game's rating tier.
+- Stage 2 remains open. Node test/audit execution is still pending.
