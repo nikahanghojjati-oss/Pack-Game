@@ -616,3 +616,12 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The validator requires exact equality between pool campaign labels and map labels, verifies item counts against the pool, checks every mapped template exists, and protects key distinctions: domestic MOTM vs Int'l MOTM vs Confederation MOTM; standard vs Premium SBC; FUTTIES vs FUTTIES Winner.
 - Important taxonomy decision: exact source label `Team of the Tournaments` maps to the `tott` (Team of the Tournament) template. It does **not** map to `togs` (Team of the Group Stage); TOGS remains a separate supplemental template not used by the current 75+ pool.
 - The map preserves source labels and does not claim every design is historically exact or visually approved. The CI result must be checked after push.
+
+
+### 2026-12-15 — Stage 2 continuation: Kagafy unmatched-row deep triage
+- Joined all 405 Kagafy-unmatched rows against their EA candidate resource IDs and the complete 18,780-row FifaRosters detail archive.
+- **232/405** rows with exactly one EA resource candidate also match a FifaRosters item on exact OVR and position after resolving the player resource. These are cross-source row pairings that the original surname-normalized multiset failed to pair; they do not create new items.
+- **19** rows resolve to a single EA resource and same OVR, but position differs. **9** resolve to same resource and position, but OVR differs. Neither group is treated as an exact item match.
+- **76** single-candidate rows have no exact OVR+position item match (73 have no corresponding playerId record in the FifaRosters archive; 3 have records but neither attribute matches).
+- **44** rows have multiple EA resource candidates and remain ambiguous. **25** have no EA resource candidate and remain unresolved.
+- Added per-row evidence and a summary in `data/fifa17/fifa17-cross-source-discrepancy-review.json`. No item was added, removed, merged, or deduplicated as a result of this comparison.
