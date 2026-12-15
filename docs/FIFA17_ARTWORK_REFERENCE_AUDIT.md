@@ -145,3 +145,25 @@ This search did **not** locate a verified, commercially reusable set of clean, p
 2. Inspect FifaRosters' FIFA 17 card creator and FUTWIZ generator in a real browser to determine whether the underlying blank layer/background can be exported without player data; if not, treat them as visual references only.
 3. For each eligible visual family, record a direct source image, dimensions, transparent/opaque background, whether player data is baked in, source owner, and explicit reuse permission.
 4. If no lawful blank source is available, build original Pack Game card frames from scratch, clearly labelled as inspired/original rather than FIFA 17 originals. Keep the user's requested FIFA17 visual direction as the reference target, not a claim of exact EA asset reuse.
+
+
+## Owner-confirmed production artwork scope — 2026-12-15
+
+Nik has narrowed the normal/base template requirement for the game:
+- **Keep Common Gold (Non-Rare Gold).**
+- **Keep Rare Gold.**
+- Omit normal Bronze and Silver templates from production artwork; Pack Game's draw pool is 75+.
+- Include **all relevant FIFA 17 special-card design families** represented by released FUT items, including the full special taxonomy already catalogued above. Do not assume every archive label means a unique frame; compare and alias identical designs.
+- Every production template must be a plain/player-free card face suitable for dynamic rendering and pack-opening animation. No player portrait, rating, name, position, nation, club, badge or face stats should be baked into the source image.
+- Template assets belong in this repository under a dedicated production artwork directory (proposed: visual-assets/fifa17-card-templates/) with a manifest recording family, source URL, dimensions, transparency, source owner, license/permission, hash and verification status.
+
+### Additional technical lead checked
+
+- **thomasrye/fut-cards:** https://github.com/thomasrye/fut-cards
+- Repository README describes a collection of FUT card types and sizes in HTML/CSS. Its current tree contains assets/cards/fifa15/ and assets/cards/fifa16/, including common/rare gold and numerous special-style PNGs, plus CSS and PHP templates. It contains **no FIFA 17 asset directory** in the inspected tree. The README does not state a license. Therefore this is a technical/reference lead only; do not copy its binary artwork into Pack Game or treat it as cleared for redistribution.
+- **Fuji 2016 PSD giveaway:** https://www.youtube.com/watch?v=tnmkJE1tgEs. Its description confirms that a full FIFA 17 PSD pack was offered, including Non-Rare Gold, Rare Gold, IF/TOTW tiers, TOTS tiers, TOTY, Record Breaker, FUTTIES, iMOTM, St Patrick's Day, Euro iMOTM, MOTM, Pro Player and Legend. No current downloadable archive or license has been verified.
+- **PNGKey generic blank:** https://www.pngkey.com/png/detail/835-8352479_blank-fifa-17-card.png. Its page explicitly states “not for commercial use”; do not bundle it in production.
+
+### Current acquisition status
+
+The narrower Common Gold + Rare Gold requirement is now confirmed. However, the exact FIFA 17 blank PNG/PSD sources for those two designs and the special families have **not** yet been acquired or rights-cleared. No new image files were added in this checkpoint. Do not mark the artwork task complete until the actual clean files are present, visually checked, and have an acceptable reuse basis (or are original Pack Game artwork).
