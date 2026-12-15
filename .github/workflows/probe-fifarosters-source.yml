@@ -1,5 +1,5 @@
 name: Reconcile captured FIFA 17 FUT archive
-run-name: Reconcile source archive, supplement missing 75+ players and build draw pool
+run-name: Finalize roster extensions, item clues and exact 75+ draw pool
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
           path: fifarosters-extraction-input
       - name: Parse and deduplicate all 753 captured pages
         run: node scripts/parse-fifa17-fifarosters-raw-pages.mjs fifarosters-extraction-input fifarosters-extraction-output
-      - name: Download previously completed item-specific lookup pass
+      - name: Download verified club/league lookup capture
         uses: actions/download-artifact@v4
         with:
           name: fifarosters-fifa17-reconciled-output
@@ -43,19 +43,26 @@ jobs:
           path: fifarosters-lookup-input
       - name: Apply independently verified club-name overrides
         run: node scripts/patch-fifa17-fut-lookup-overrides.mjs fifarosters-lookup-input/fifa17-source-lookups.json fifarosters-extraction-output/fifa17-source-lookups-patched.json
-      - name: Reconcile against the pinned roster to identify missing 75+ players
-        run: node scripts/reconcile-fifa17-fut-sources.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv data/fifa17/players-170002.0aeb6a8d.json fifarosters-extraction-output/fifa17-fut-catalogue-base.json fifarosters-extraction-output/fifa17-reconciliation-base-report.json fifarosters-extraction-output/fifa17-source-lookups-patched.json fifarosters-extraction-output/extraction-summary.json
-      - name: Build sourced extension for eligible players absent from the base roster
-        run: node scripts/build-fifa17-fut-roster-extensions.mjs fifarosters-extraction-output/fifa17-fut-catalogue-base.json fifarosters-extraction-output/fifa17-source-lookups-patched.json fifarosters-extraction-output/fifa17-fut-roster-extensions.json
-      - name: Reconcile the full catalogue with supplemental FUT player records
-        run: node scripts/reconcile-fifa17-fut-sources.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv data/fifa17/players-170002.0aeb6a8d.json fifarosters-extraction-output/fifa17-fut-catalogue-candidate.json fifarosters-extraction-output/fifa17-reconciliation-report.json fifarosters-extraction-output/fifa17-source-lookups-patched.json fifarosters-extraction-output/extraction-summary.json fifarosters-extraction-output/fifa17-fut-roster-extensions.json
-      - name: Build exact 75+ draw pool if all gates pass
+      - name: Download 69-player supplemental roster capture
+        uses: actions/download-artifact@v4
+        with:
+          name: fifarosters-fifa17-final-candidate-output
+          run-id: 49636320886
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: fifarosters-extension-input
+      - name: Recover the two missing Legends nationality clues
+        run: node scripts/patch-fifa17-fut-roster-extension-nations.mjs fifarosters-extension-input/fifa17-fut-roster-extensions.json fifarosters-extraction-output/fifa17-fut-roster-extensions-patched.json
+      - name: Resolve remaining 75+ item-specific league and nationality names
+        run: node scripts/patch-fifa17-fut-missing-item-clues.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl fifarosters-extraction-output/fifa17-source-lookups-patched.json fifarosters-extraction-output/fifa17-source-lookups-final.json
+      - name: Reconcile all exact FUT items with base and supplemental roster records
+        run: node scripts/reconcile-fifa17-fut-sources.mjs fifarosters-extraction-output/fifarosters-fifa17-items.jsonl data/fifa17/source-archives/kafagy-fifa-FUT-Data-FIFA17.csv data/fifa17/players-170002.0aeb6a8d.json fifarosters-extraction-output/fifa17-fut-catalogue-candidate.json fifarosters-extraction-output/fifa17-reconciliation-report.json fifarosters-extraction-output/fifa17-source-lookups-final.json fifarosters-extraction-output/extraction-summary.json fifarosters-extraction-output/fifa17-fut-roster-extensions-patched.json
+      - name: Build exact 75+ draw pool with all progressive clues
         run: node scripts/build-fifa17-draw-pool.mjs fifarosters-extraction-output/fifa17-fut-catalogue-candidate.json fifarosters-extraction-output/fifa17-draw-pool.json
-      - name: Upload reconciled catalogue, roster extension and draw pool
+      - name: Upload reconciled catalogue, extensions, lookups and draw pool
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fifarosters-fifa17-final-candidate-output
+          name: fifarosters-fifa17-final-reconciled-output
           path: fifarosters-extraction-output/
           if-no-files-found: warn
           retention-days: 30
