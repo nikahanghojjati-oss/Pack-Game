@@ -1,6 +1,6 @@
 # Stage 2 — FIFA 17 FUT special-card archive research
 
-**Status: IN PROGRESS — source taxonomy established; 4 of 18 initial records are cross-checked against WeFUT, and 14 remain source-transcribed.**  
+**Status: IN PROGRESS — source taxonomy established; 7 of 22 current records are cross-checked against WeFUT and FUTBIN, and 15 remain source-transcribed.**  
 **Branch:** `stage2/fut-card-catalogue`  
 **Research snapshot date:** 2026-12-15
 
@@ -35,7 +35,7 @@ Important distinctions:
 
 ## Initial tranche status correction and first cross-checks
 
-`data/fifa17/fut-cards.initial.json` contains 18 records. Their face stats and version labels were initially transcribed from FUTBIN. Because the repository does not yet contain item-level independent corroboration for all 18 records, all 18 have been reclassified as `source-transcribed`. They are not approved as `verified` yet. Four exact items now have independent item-page cross-checks in WeFUT: Cristiano Ronaldo TOTY (99 LW), Cristiano Ronaldo TOTS (99 LW), Lionel Messi TOTS (99 RW), and Francesco Totti Premium SBC Reward (96 CF). Their exact WeFUT URLs and supported fields are stored in each card's `dataSources`. These four are now `cross-checked`; the other 14 remain `source-transcribed`. Existing FUTBIN source links and raw values are preserved.
+`data/fifa17/fut-cards.initial.json` contains 18 records. Their face stats and version labels were initially transcribed from FUTBIN. Because the repository does not yet contain item-level independent corroboration for all 18 records, all 18 have been reclassified as `source-transcribed`. They are not approved as `verified` yet. Seven exact items now have independent item-page cross-checks in WeFUT/FUTBIN: Cristiano Ronaldo TOTY (99 LW), Cristiano Ronaldo TOTS (99 LW), Lionel Messi TOTS (99 RW), and Francesco Totti Premium SBC Reward (96 CF). Their exact WeFUT URLs and supported fields are stored in each card's `dataSources`. These seven are now `cross-checked`; the other 15 remain `source-transcribed`. Existing FUTBIN source links and raw values are preserved.
 
 ## Remaining Stage 2 work
 
@@ -49,4 +49,11 @@ Important distinctions:
 
 ## Current honest completion statement
 
-Stage 2 has a researched taxonomy, a source register, and an initial 18-item tranche. Four records are independently cross-checked against WeFUT, while 14 remain source-transcribed. It is **not complete**: no exhaustive card count or full campaign-by-campaign archive has yet been established. Do not use this initial tranche as a claim of a complete FIFA 17 special-card pool.
+Stage 2 has a researched taxonomy, a source register, and a 22-item starter tranche. Seven records are independently cross-checked against WeFUT/FUTBIN, while 15 remain source-transcribed. It is **not complete**: no exhaustive card count or full campaign-by-campaign archive has yet been established. Do not use this initial tranche as a claim of a complete FIFA 17 special-card pool.
+
+## Newly added distinct items and discrepancy log
+
+- Lionel Messi Hero — 96 CAM, cross-checked against WeFUT and the FUTBIN FIFA 17 version listing.
+- Lionel Messi TOTY — 98 RW, cross-checked against WeFUT and FUTBIN.
+- Cristiano Ronaldo Record Breaker — 98 LW, cross-checked against WeFUT and FUTBIN.
+- Cristiano Ronaldo MOTM — 98 ST, stats cross-match, but WeFUT labels the version MOTM while FUTBIN labels the matching 98 ST version CMOTM. This record remains source-transcribed until the exact historical label is resolved. Do not silently normalize away this discrepancy.
