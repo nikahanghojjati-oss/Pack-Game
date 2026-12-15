@@ -99,8 +99,8 @@
       "rows": 11,
       "pagination": "11 item links displayed; no pagination controls observed",
       "sourceType": "historical campaign archive",
-      "status": "listing-and-nine-outfield-detail-items-captured",
-      "notes": "FIFA 17 TOTY archive displays 11 item links. Nine outfield item details now captured across fifarosters-toty-tots-discovery-batch2.json (Suárez 98, Messi 98) and fifarosters-toty-discovery-batch2.json (Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, Dani Alves). Neuer is GK and has a different six-stat schema; Cristiano Ronaldo detail was inaccessible. Listing count is not independently reconciled against an archive export."
+      "status": "listing-and-ten-outfield-detail-items-captured",
+      "notes": "FIFA 17 TOTY archive displays 11 item links. Ten outfield items have detail summaries: Ronaldo 99 LW (futid 117461313) in fifarosters-discovery-sample.json; Suárez 98 ST and Messi 98 RW in fifarosters-toty-tots-discovery-batch2.json; Ramos, Modrić, Piqué, Kroos, Iniesta, Marcelo, Dani Alves in fifarosters-toty-discovery-batch2.json. Neuer is GK and uses DIV/HAN/KIC/REF/SPD/POS rather than the outfield six-stat schema. Ronaldo item is now linked to pinned roster 170002. The visible listing count is not independently reconciled to a separate export."
     }
   ],
   "categoryFilters": [
