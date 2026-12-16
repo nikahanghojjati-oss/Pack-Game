@@ -227,11 +227,21 @@ try {
       assert.equal((await page.locator("#result-area .card-name").textContent()).trim(), goldItems[cardIndex].playerName);
       assert.equal(await page.locator("#result-area .card-stat").count(), 6);
       await page.waitForFunction(() =>
-        [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
-      );
+        [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0),
+        null,
+        { timeout: 15000 }
+      ).catch(async () => {
+        const broken = await page.locator("#result-area .reveal-card img").evaluateAll(images =>
+          images.filter(img => !img.complete || img.naturalWidth === 0)
+            .map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth }))
+        );
+        throw new Error("Card art failed to load: " + JSON.stringify(broken));
+      });
       if (cardIndex === 0) {
         assert.equal((await page.locator("#scoreboard .score-player").count()), 2);
-        await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: false, timeout: 60000 });
+        if (process.env.BROWSER === "chromium") {
+          await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: false, timeout: 60000 });
+        }
       }
     }
     if (setIndex < 2) {
@@ -243,7 +253,7 @@ try {
   assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins the match/);
   assert.match(await page.locator("#result-area").textContent(), /3 sets/);
   assert.match(await page.locator("#scoreboard").textContent(), /SETS 3\/3/);
-  await page.screenshot({ path: path.join(process.cwd(), "pack-game-match-result.png"), fullPage: false, timeout: 60000 });
+  if (process.env.BROWSER === "chromium") await page.screenshot({ path: path.join(process.cwd(), "pack-game-match-result.png"), fullPage: false, timeout: 60000 });
 
   assert.deepEqual(identity404s, [], "all flags and club crests used in the browser run must load locally");
   console.log(`PASS: ${process.env.BROWSER || "chromium"} completed a full first-to-three match, verified WebGL context, stadium stage transitions, timed six-stage reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
