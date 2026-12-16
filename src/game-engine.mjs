@@ -158,7 +158,6 @@ export function startRound(match, items) {
     item,
     clueStages: makeRoundClueStages(match.random),
     clueIndex: -1,
-    attemptsAtClue: [],
     chipsUsed: [0, 0],
     stageStartedAt: null,
     guesses: [],
@@ -200,7 +199,6 @@ export function advanceStage(round) {
   }
   round.clueIndex += 1;
   round.stageStartedAt = Date.now();
-  round.attemptsAtClue = [];
   return { complete: false, clue: getVisibleClue(round) };
 }
 
