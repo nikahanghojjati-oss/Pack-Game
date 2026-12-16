@@ -1,122 +1,154 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  CLUE_STAGES, createMatch, startRound, revealNextClue,
-  submitGuess, finishMatchIfReady, publicRoundState
+  CLUE_STAGES, createMatch, startRound, revealNextClue, submitGuess,
+  finishMatchIfReady, advanceToNextSet
 } from "../src/game-engine.mjs";
 
-const player = {
-  drawId: "fifa17-futid-123",
-  playerName: "Zlatan Ibrahimović",
-  fullName: "Zlatan Ibrahimović",
-  overall: 92,
-  position: "ST",
-  nation: "Sweden",
-  league: "Premier League",
-  club: "Manchester United",
-  age: 35,
-  faceStats: { PAC: 75, SHO: 90, PAS: 80, DRI: 85, DEF: 40, PHY: 90 }
-};
+function makePool(count = 40) {
+  return Array.from({ length: count }, (_, index) => ({
+    drawId: `item-${index}`,
+    playerName: `Player ${index}`,
+    fullName: `Player ${index}`,
+    overall: 80 + (index % 15),
+    position: "ST",
+    nation: "Sweden",
+    club: `Club ${index}`,
+    league: "Premier League",
+    age: 25,
+    faceStats: { PAC: 90, SHO: 80, PAS: 75, DRI: 85, DEF: 40, PHY: 88 }
+  }));
+}
 
-test("defines the agreed ten clues and 10-to-1 scoring", () => {
-  assert.equal(CLUE_STAGES.length, 10);
+test("defines the ten agreed reveal categories and 10-to-1 scoring", () => {
   assert.deepEqual(CLUE_STAGES.map(x => x.points), [10,9,8,7,6,5,4,3,2,1]);
-  assert.equal(CLUE_STAGES[0].label, "Position + first stat");
-  assert.equal(CLUE_STAGES[9].label, "Club");
+  assert.deepEqual(CLUE_STAGES.map(x => x.label), [
+    "Overall rating", "Position", "Nationality", "Pace", "Shooting",
+    "Passing", "Dribbling", "Defending", "Physical", "Club badge"
+  ]);
+  assert.equal(CLUE_STAGES.length, 10);
 });
 
-test("creates a two-player match and selects unique eligible item versions", () => {
-  const match = createMatch({ items: [player], rounds: 2, random: () => 0 });
-  const round = startRound(match, [player]);
-  assert.equal(round.item.drawId, player.drawId);
-  assert.deepEqual(match.players.map(x => x.name), ["Nik", "Daniel"]);
-  assert.throws(() => startRound(match, [player]), /No unused eligible items/);
+test("requires exactly two named players, ten cards per set and first to three sets", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool });
+  assert.equal(match.cardsPerSet, 10);
+  assert.equal(match.setsToWin, 3);
+  assert.throws(() => createMatch({ players: ["Nik"], items: pool }), /exactly two/);
+  assert.throws(() => createMatch({ cardsPerSet: 9, items: pool }), /exactly 10/);
+  assert.throws(() => createMatch({ setsToWin: 2, items: pool }), /first to three/);
 });
 
-test("reveals clues in order and awards the correct points for a correct answer", () => {
-  const match = createMatch({ items: [player], rounds: 1, random: () => 0 });
-  const round = startRound(match, [player]);
-  assert.equal(revealNextClue(round).stage, 1);
-  assert.deepEqual(revealNextClue(round).values, { nation: "Sweden" });
-  const result = submitGuess(match, round, "Zlatan Ibrahimovic", 0);
+test("both players can guess on the same clue; the first correct guess takes the points", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
+  assert.equal(revealNextClue(round).points, 10);
+  assert.equal(submitGuess(match, round, "wrong", 0).waitingForOtherPlayer, true);
+  const result = submitGuess(match, round, "Player 0", 1);
   assert.equal(result.correct, true);
-  assert.equal(result.points, 9);
-  assert.equal(match.players[0].score, 9);
-  assert.equal(round.status, "complete");
-  assert.equal(publicRoundState(round).answer, "Zlatan Ibrahimović");
+  assert.equal(result.points, 10);
+  assert.equal(match.players[1].score, 10);
+  assert.equal(match.players[0].score, 0);
+  assert.equal(round.winnerIndex, 1);
 });
 
-test("two incorrect attempts advance the clue and alternate its opening player", () => {
-  const match = createMatch({ items: [player, { ...player, drawId: "other", playerName: "Other" }], rounds: 2, random: () => 0 });
-  const round = startRound(match, [player, { ...player, drawId: "other", playerName: "Other" }]);
+test("two misses reveal the next clue and reset both players' attempts", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
   revealNextClue(round);
-  assert.equal(submitGuess(match, round, "wrong", 0).nextPlayerIndex, 1);
-  const result = submitGuess(match, round, "still wrong", 1);
+  submitGuess(match, round, "wrong", 0);
+  const result = submitGuess(match, round, "wrong", 1);
   assert.equal(result.nextClue.stage, 2);
-  assert.equal(round.activePlayerIndex, 1);
-  const next = startRound(match, [player, { ...player, drawId: "other", playerName: "Other" }]);
-  assert.equal(next.activePlayerIndex, 1);
+  assert.equal(result.nextClue.points, 9);
+  assert.equal(round.attemptsAtClue.length, 0);
+  assert.throws(() => submitGuess(match, round, "again", 0), /Reveal the first clue/ === false ? /never/ : /already guessed/);
 });
 
-test("rejects a second guess from the same player at the same clue", () => {
-  const match = createMatch({ items: [player], rounds: 1 });
-  const round = startRound(match, [player]);
+test("only one guess per player is allowed at each clue", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
   revealNextClue(round);
   submitGuess(match, round, "wrong", 0);
   assert.throws(() => submitGuess(match, round, "again", 0), /already guessed/);
 });
 
-test("a final missed clue reveals the answer without awarding points", () => {
-  const match = createMatch({ items: [player], rounds: 1 });
-  const round = startRound(match, [player]);
-  for (let i = 0; i < 10; i++) revealNextClue(round);
+test("the sixth stat is followed by the club badge for one point", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
+  for (let stage = 0; stage < 9; stage++) {
+    revealNextClue(round);
+    submitGuess(match, round, "wrong", 0);
+    submitGuess(match, round, "wrong", 1);
+  }
+  const finalClue = revealNextClue(round);
+  assert.equal(finalClue.label, "Club badge");
+  assert.equal(finalClue.points, 1);
+  assert.equal(finalClue.values.club, "Club 0");
   submitGuess(match, round, "wrong", 0);
-  const result = submitGuess(match, round, "wrong", 1);
-  assert.equal(result.roundComplete, true);
-  assert.equal(result.answer, "Zlatan Ibrahimović");
+  const missed = submitGuess(match, round, "wrong", 1);
+  assert.equal(missed.roundComplete, true);
   assert.equal(match.players[0].score + match.players[1].score, 0);
 });
 
-test("finish summary calculates winner and tie", () => {
-  const match = createMatch({ items: [player], rounds: 1 });
-  match.players[0].score = 5;
-  assert.equal(finishMatchIfReady(match).winner, "Nik");
-  match.players[1].score = 5;
-  assert.equal(finishMatchIfReady(match).winner, "Tie");
+test("a set contains ten cards and is awarded by its total clue points", () => {
+  const pool = makePool(40);
+  const match = createMatch({ items: pool, random: () => 0 });
+  for (let card = 0; card < 10; card++) {
+    const round = startRound(match, pool);
+    revealNextClue(round);
+    submitGuess(match, round, "wrong", 0);
+    submitGuess(match, round, round.item.playerName, 1);
+  }
+  const summary = finishMatchIfReady(match);
+  assert.equal(summary.setComplete, true);
+  assert.equal(summary.setResult.winnerIndex, 1);
+  assert.deepEqual(summary.setScores, [0, 100]);
+  assert.equal(match.players[1].setsWon, 1);
+  assert.equal(match.status, "set-complete");
+  advanceToNextSet(match);
+  assert.equal(match.setNumber, 2);
+  assert.equal(match.currentSetRounds.length, 0);
 });
 
-test("keeps the owner-approved tier boundaries exact", () => {
-  const bronze = { drawId: "b", overall: 64, playerName: "Bronze" };
-  const silver = { drawId: "s", overall: 65, playerName: "Silver" };
-  const gold = { drawId: "g", overall: 75, playerName: "Gold" };
-  const pool = [bronze, silver, gold];
-  assert.equal(createMatch({ tier: "Bronze", items: pool, rounds: 1 }).tier, "Bronze");
-  assert.equal(createMatch({ tier: "Silver", items: pool, rounds: 1 }).tier, "Silver");
-  assert.equal(createMatch({ tier: "Gold", items: pool, rounds: 1 }).tier, "Gold");
-  assert.throws(() => createMatch({ tier: "Bronze", items: [silver, gold] }), /No eligible Bronze/);
+test("the match ends immediately when a player wins three sets", () => {
+  const pool = makePool(40);
+  const match = createMatch({ items: pool, random: () => 0 });
+  for (let set = 0; set < 3; set++) {
+    for (let card = 0; card < 10; card++) {
+      const round = startRound(match, pool);
+      revealNextClue(round);
+      submitGuess(match, round, "wrong", 0);
+      submitGuess(match, round, round.item.playerName, 1);
+    }
+    const summary = finishMatchIfReady(match);
+    if (set < 2) advanceToNextSet(match);
+    else {
+      assert.equal(summary.complete, true);
+      assert.equal(summary.winner, "Daniel");
+      assert.equal(match.players[1].setsWon, 3);
+      assert.equal(match.status, "complete");
+    }
+  }
 });
 
-test("maps the six goalkeeper clue positions to goalkeeper face stats", () => {
-  const keeper = {
-    drawId: "gk",
-    playerName: "Keeper",
-    overall: 80,
-    position: "GK",
-    nation: "England",
-    league: "Premier League",
-    club: "Club",
-    age: 30,
-    faceStats: null,
-    goalkeeperStats: { DIV: 80, HAN: 79, KIC: 75, REF: 82, SPD: 55, POS: 81 }
-  };
-  const match = createMatch({ items: [keeper], rounds: 1 });
-  const round = startRound(match, [keeper]);
-  assert.equal(revealNextClue(round).values.PAC, 80);
-  assert.equal(revealNextClue(round).values.nation, "England");
-  assert.equal(revealNextClue(round).values.SHO, 79);
-  assert.equal(revealNextClue(round).values.PAS, 75);
-  assert.equal(revealNextClue(round).values.league, "Premier League");
-  assert.equal(revealNextClue(round).values.DRI, 82);
-  assert.equal(revealNextClue(round).values.DEF, 55);
-  assert.equal(revealNextClue(round).values.PHY, 81);
+test("a tied set is recorded without awarding either player a set win", () => {
+  const pool = makePool(10);
+  const match = createMatch({ items: pool, random: () => 0 });
+  for (let card = 0; card < 10; card++) {
+    const round = startRound(match, pool);
+    for (let clue = 0; clue < 10; clue++) {
+      revealNextClue(round);
+      submitGuess(match, round, "wrong", 0);
+      submitGuess(match, round, "wrong", 1);
+    }
+  }
+  const summary = finishMatchIfReady(match);
+  assert.equal(summary.setComplete, true);
+  assert.equal(summary.setResult.tied, true);
+  assert.deepEqual(match.players.map(player => player.setsWon), [0, 0]);
+  assert.equal(match.status, "set-complete");
 });
