@@ -46,6 +46,17 @@ const browser = await browserType.launch({ headless: true, ...(browserName === "
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
   const identity404s = [];
+  async function clickGuessButton(playerIndex) {
+    const button = page.locator(`#guess-button-${playerIndex}`);
+    const box = await button.boundingBox();
+    assert.ok(box, `Guess button ${playerIndex} must have a visible box`);
+    const hit = await page.evaluate(({ x, y }) => {
+      const target = document.elementFromPoint(x, y);
+      return target?.closest("button")?.id || target?.id || target?.className || target?.tagName;
+    }, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+    assert.equal(hit, `guess-button-${playerIndex}`, `autocomplete or the 3D layer must not cover Guess button ${playerIndex}`);
+    await button.click();
+  }
   page.on("pageerror", error => { throw error; });
   page.on("console", message => {
     if (message.type() === "error" || message.type() === "warning") {
@@ -182,7 +193,7 @@ try {
       // A miss from one player must not erase the other player's in-progress draft.
       await nikGuess.fill("pending draft");
       await danielGuess.fill("not the player");
-      await page.locator("#guess-button-1").click();
+      await clickGuessButton(1);
       assert.equal(await nikGuess.inputValue(), "pending draft");
       await nikGuess.fill("");
 
@@ -208,20 +219,20 @@ try {
         assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6/);
         for (let attempt = 1; attempt <= 3; attempt++) {
           await page.locator("#guess-input-0").fill("wrong at stage six " + attempt);
-          await page.locator("#guess-button-0").click();
+          await clickGuessButton(0);
         }
         assert.equal(await page.locator("#guess-input-0").isDisabled(), true);
         assert.equal(await page.locator("#guess-input-1").isDisabled(), false);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
-        await page.locator("#guess-button-1").click();
+        await clickGuessButton(1);
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else if (cardIndex === 1) {
         await advanceToStage(2);
         await page.locator("#guess-input-0").fill("not the player");
-        await page.locator("#guess-button-0").click();
+        await clickGuessButton(0);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
-        await page.locator("#guess-button-1").click();
+        await clickGuessButton(1);
         assert.match(await page.locator("#result-area").textContent(), /5 points/);
       } else if (cardIndex === 2) {
         for (let stage = 2; stage <= 6; stage++) {
@@ -236,9 +247,9 @@ try {
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else {
         await page.locator("#guess-input-0").fill("not the player");
-        await page.locator("#guess-button-0").click();
+        await clickGuessButton(0);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
-        await page.locator("#guess-button-1").click();
+        await clickGuessButton(1);
         assert.match(await page.locator("#result-area").textContent(), /6 points/);
       }
 
