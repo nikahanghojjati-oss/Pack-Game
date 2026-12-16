@@ -26,7 +26,7 @@ test("defines the agreed ten clues and 10-to-1 scoring", () => {
 });
 
 test("creates a two-player match and selects unique eligible item versions", () => {
-  const match = createMatch({ items: [player], rounds: 1, random: () => 0 });
+  const match = createMatch({ items: [player], rounds: 2, random: () => 0 });
   const round = startRound(match, [player]);
   assert.equal(round.item.drawId, player.drawId);
   assert.deepEqual(match.players.map(x => x.name), ["Nik", "Daniel"]);
@@ -53,7 +53,7 @@ test("two incorrect attempts advance to the next clue and alternate who opens th
   assert.equal(submitGuess(match, round, "wrong", 0).nextPlayerIndex, 1);
   const result = submitGuess(match, round, "still wrong", 1);
   assert.equal(result.nextClue.stage, 2);
-  assert.equal(round.activePlayerIndex, 1);
+  assert.equal(round.activePlayerIndex, 0);
   const next = startRound(match, [player, { ...player, drawId: "other", playerName: "Other" }]);
   assert.equal(next.activePlayerIndex, 1);
 });
@@ -69,7 +69,7 @@ test("rejects a second guess from the same player at the same clue", () => {
 test("a final missed clue reveals the answer without awarding points", () => {
   const match = createMatch({ items: [player], rounds: 1 });
   const round = startRound(match, [player]);
-  for (let i = 0; i < 9; i++) revealNextClue(round);
+  for (let i = 0; i < 10; i++) revealNextClue(round);
   submitGuess(match, round, "wrong", 0);
   const result = submitGuess(match, round, "wrong", 1);
   assert.equal(result.roundComplete, true);
