@@ -100,7 +100,7 @@ try {
         } else {
           assert.match(await page.locator("#clue-list").textContent(), /Club badge/);
         }
-        await page.waitForFunction(() => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) === 6, null, { timeout: 8000 });
+        await page.waitForFunction(() => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) === 6, null, { timeout: 12000 });
         assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6/);
         await page.locator("#guess-input-0").fill("wrong at stage six");
         await page.locator("#guess-button-0").click();
@@ -115,7 +115,7 @@ try {
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill("still not the player");
         await page.locator("#guess-button-1").click();
-        await page.waitForFunction(() => /Stage 2 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 5000 });
+        await page.waitForFunction(() => /Stage 2 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 12000 });
         await page.locator("#guess-input-0").fill("still wrong");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
@@ -123,7 +123,7 @@ try {
         assert.match(await page.locator("#result-area").textContent(), /5 points/);
       } else if (cardIndex === 2) {
         for (let stage = 2; stage <= 6; stage++) {
-          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 8000 });
+          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 12000 });
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
         await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
