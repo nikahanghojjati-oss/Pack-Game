@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   CLUE_STAGES, STAT_KEYS, createMatch, startRound, revealNextClue,
-  getVisibleClue, submitGuess, finishMatchIfReady, advanceToNextSet
+  getVisibleClue, submitGuess, finishMatchIfReady, advanceToNextSet, filterPlayableItems
 } from "../src/game-engine.mjs";
 
 function makePool(count = 40) {
@@ -203,8 +203,8 @@ test("a tied set is recorded without awarding either player a set win", () => {
 
 
 test("rejects every item rated 74 or below even if supplied in the source array", () => {
-  const mixed = [...makePool(10), { drawId: "low-74", playerName: "Below Threshold", overall: 74, position: "ST", faceStats: { PAC: 1, SHO: 1, PAS: 1, DRI: 1, DEF: 1, PHY: 1 } }];
-  const match = createMatch({ tier: "Gold", items: mixed, random: () => 0.999999 });
-  assert.throws(() => startRound(match, mixed), /No unused eligible items remain/);
-  assert.equal(match.tier, "Gold");
+  const mixed = [...makePool(9), { drawId: "low-74", playerName: "Below Threshold", overall: 74, position: "ST", faceStats: { PAC: 1, SHO: 1, PAS: 1, DRI: 1, DEF: 1, PHY: 1 } }];
+  assert.equal(filterPlayableItems(mixed).length, 9);
+  assert.ok(filterPlayableItems(mixed).every(item => item.overall >= 75));
+  assert.throws(() => createMatch({ tier: "Gold", items: mixed }), /At least 10 eligible Gold items/);
 });
