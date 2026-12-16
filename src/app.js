@@ -35,7 +35,13 @@ function beginMatch() {
   const players = [$("player-one").value.trim(), $("player-two").value.trim()];
   const tier = $("tier").value;
   const rounds = Number($("round-count").value);
-  state.match = createMatch({ players, tier, items: state.items, rounds });
+  try {
+    state.match = createMatch({ players, tier, items: state.items, rounds });
+    $("setup-error").textContent = "";
+  } catch (error) {
+    $("setup-error").textContent = error.message;
+    return;
+  }
   state.round = null;
   $("setup-panel").classList.add("hidden");
   $("game-panel").classList.remove("hidden");
@@ -193,6 +199,8 @@ function showMatchResult() {
 }
 
 $("start-match").addEventListener("click", beginMatch);
+$("player-one").addEventListener("input", () => { $("setup-error").textContent = ""; });
+$("player-two").addEventListener("input", () => { $("setup-error").textContent = ""; });
 $("open-pack").addEventListener("click", openPack);
 $("guess-form").addEventListener("submit", submitCurrentGuess);
 
