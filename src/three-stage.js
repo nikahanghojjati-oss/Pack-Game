@@ -195,7 +195,14 @@ export class StadiumStage {
     const T = this.T;
     this.cardData = { item, clueStages: clueStages || [], stage: 0, final: false };
     this.templateImage = new Image();
-    this.templateImage.onload = () => this.renderCardFace(this.cardData?.stage || 0, Boolean(this.cardData?.final));
+    if (this.container) {
+      this.container.dataset.cardTemplate = templateUrl;
+      this.container.dataset.cardTextureReady = "false";
+    }
+    this.templateImage.onload = () => {
+      if (this.container) this.container.dataset.cardTextureReady = "true";
+      this.renderCardFace(this.cardData?.stage || 0, Boolean(this.cardData?.final));
+    };
     this.templateImage.src = templateUrl;
     const nationSlug = String(item.nation || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     this.flagImage = new Image();
@@ -304,6 +311,10 @@ export class StadiumStage {
     });
     this.cardData.stage = stage;
     this.cardData.final = Boolean(finalReveal);
+    if (this.container) {
+      this.container.dataset.cardStage = String(stage);
+      this.container.dataset.cardFinal = String(Boolean(finalReveal));
+    }
     if (this.cardCanvasTexture) this.cardCanvasTexture.needsUpdate = true;
   }
 
