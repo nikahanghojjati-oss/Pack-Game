@@ -16,7 +16,11 @@ const mime = {
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
-  ".png": "image/png"
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".woff2": "font/woff2"
 };
 const server = http.createServer((req, res) => {
   const rawPath = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -35,11 +39,20 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 
-const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist"] });
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
   page.on("pageerror", error => { throw error; });
-  await page.addInitScript(() => { Math.random = () => 0; });
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+    let fakeNow = Date.now();
+    Date.now = () => fakeNow;
+    const nativeInterval = window.setInterval.bind(window);
+    window.setInterval = (callback, delay, ...args) => nativeInterval(() => {
+      fakeNow += Math.max(1, Number(delay) || 100) * 10;
+      callback(...args);
+    }, delay, ...args);
+  });
   await page.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() =>
     document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
@@ -54,6 +67,9 @@ try {
   await page.locator("#start-match").click();
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
+  await page.waitForSelector("#stadium-scene canvas", { timeout: 30000 });
+  assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
+  assert.equal(await page.locator("#guess-chips-1 img").count(), 2);
 
   let cardIndex = 0;
   for (let setIndex = 0; setIndex < 3; setIndex++) {
@@ -71,35 +87,28 @@ try {
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
 
       if (cardIndex === 0) {
-        for (let missedStage = 0; missedStage < 4; missedStage++) {
-          await page.locator("#guess-input-0").fill("not the player");
-          await page.locator("#guess-button-0").click();
-          if (missedStage === 0) assert.ok(await page.locator("#guess-input-0").isDisabled());
-          await page.locator("#guess-input-1").fill("still not the player");
-          await page.locator("#guess-button-1").click();
-        }
+        assert.equal(await page.locator("#stage-timer").textContent(), "15");
+        await page.waitForFunction(() => /Stage 5 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 15000 });
         assert.match(await page.locator("#clue-title").textContent(), /Stage 5 of 6 · Fifth random stat \+ club badge/);
         if (goldItems[cardIndex].sourceClubId) {
           assert.equal(await page.locator("#clue-list .clue-club-badge").count(), 1);
         } else {
           assert.match(await page.locator("#clue-list").textContent(), /Club badge/);
         }
-        await page.locator("#guess-input-0").fill("wrong at stage five");
-        await page.locator("#guess-button-0").click();
-        await page.locator("#guess-input-1").fill("also wrong at stage five");
-        await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6 · Final random stat/);
+        await page.waitForFunction(() => /Stage 6 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 5000 });
         await page.locator("#guess-input-0").fill("wrong at stage six");
         await page.locator("#guess-button-0").click();
-        await page.locator("#guess-input-1").fill("also wrong at stage six");
+        assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
+        assert.match(await page.locator("#guess-chips-0 img").nth(1).getAttribute("src"), /token_spent\.webp/);
+        await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#result-area").textContent(), /0 points/);
+        assert.match(await page.locator("#result-area").textContent(), /1 points/);
       } else if (cardIndex === 1) {
         await page.locator("#guess-input-0").fill("not the player");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill("still not the player");
         await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#clue-title").textContent(), /Stage 2 of 6 · Nationality \+ random stat/);
+        await page.waitForFunction(() => /Stage 2 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 5000 });
         await page.locator("#guess-input-0").fill("still wrong");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
