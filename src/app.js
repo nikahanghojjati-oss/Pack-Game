@@ -1,10 +1,10 @@
 import {
   createMatch, startRound, revealNextClue, submitGuess,
-  finishMatchIfReady, advanceToNextSet, clueValue, CLUE_STAGES
+  finishMatchIfReady, advanceToNextSet, advanceStage, clueValue, CLUE_STAGES, STAGE_TIME_MS, GUESS_CHIPS
 } from "./game-engine.mjs";
 
 const $ = id => document.getElementById(id);
-const state = { items: [], match: null, round: null, mapping: new Map() };
+const state = { items: [], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0 };
 
 async function loadArchive() {
   const [pool, mapping] = await Promise.all([
@@ -52,7 +52,14 @@ function beginMatch() {
   prepareRound();
 }
 
+function clearStageTimer() {
+  if (state.timer) window.clearInterval(state.timer);
+  state.timer = null;
+  state.timerStage = -1;
+}
+
 function prepareRound() {
+  clearStageTimer();
   state.round = startRound(state.match, state.items);
   document.querySelector(".pack-visual").classList.remove("opening");
   $("open-pack").disabled = false;
@@ -128,17 +135,55 @@ function renderClues() {
   const currentStage = state.round.clueStages[state.round.clueIndex];
   $("clue-title").textContent = `Stage ${stage} of 6 · ${currentStage.label}`;
   $("points-pill").textContent = `${currentStage.points} PTS`;
-  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS";
+  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · TWO GUESS CHIPS EACH";
   for (let i = 0; i < 2; i++) {
-    const attempted = state.round.attemptsAtClue.includes(i);
+    const remaining = Math.max(0, GUESS_CHIPS - state.round.chipsUsed[i]);
+    const exhausted = remaining === 0;
+    $(`guess-chips-${i}`).textContent = `${remaining} / ${GUESS_CHIPS} GUESS CHIPS`;
+    $(`guess-chips-${i}`).classList.toggle("empty", exhausted);
     const input = $(`guess-input-${i}`);
     const button = $(`guess-button-${i}`);
-    input.disabled = attempted;
-    button.disabled = attempted;
+    input.disabled = exhausted;
+    button.disabled = exhausted;
     input.value = "";
-    input.placeholder = attempted ? "Guess submitted for this clue" : `Guess for ${state.match.players[i].name}…`;
+    input.placeholder = exhausted ? "No guess chips remaining" : `Guess for ${state.match.players[i].name}…`;
   }
   scoreBoard();
+  startStageTimer();
+}
+
+function startStageTimer() {
+  if (state.timerStage === state.round.clueIndex) {
+    updateStageTimer();
+    return;
+  }
+  if (state.timer) window.clearInterval(state.timer);
+  state.timerStage = state.round.clueIndex;
+  state.stageDeadline = Date.now() + STAGE_TIME_MS;
+  updateStageTimer();
+  state.timer = window.setInterval(() => {
+    if (!state.round || state.round.status !== "active") return clearStageTimer();
+    const remaining = state.stageDeadline - Date.now();
+    updateStageTimer();
+    if (remaining <= 0) {
+      clearStageTimer();
+      const result = advanceStage(state.round);
+      if (result.complete) showRoundResult("Time expired. The full player card is revealed.");
+      else {
+        $("feedback").textContent = "Time is up. The next clue is being revealed.";
+        renderClues();
+      }
+    }
+  }, 100);
+}
+
+function updateStageTimer() {
+  const seconds = Math.max(0, Math.ceil((state.stageDeadline - Date.now()) / 1000));
+  const node = $("stage-timer");
+  if (node) {
+    node.textContent = String(seconds);
+    node.classList.toggle("urgent", seconds <= 5);
+  }
 }
 
 function submitCurrentGuess(event) {
@@ -156,23 +201,26 @@ function submitCurrentGuess(event) {
     return;
   }
   if (result.correct) {
+    clearStageTimer();
     scoreBoard();
     showRoundResult(`${state.match.players[result.winnerIndex].name} guessed correctly first and earned ${result.points} points.`);
     return;
   }
   if (result.roundComplete) {
-    showRoundResult("Neither player identified the footballer. The full card is revealed.");
+    clearStageTimer();
+    showRoundResult("Both players have used their two guess chips. The full card is revealed.");
     return;
   }
   if (result.nextClue) {
     $("feedback").textContent = "Both players missed. The next clue is now available.";
   } else {
-    $("feedback").textContent = `${state.match.players[playerIndex].name} has used their guess. The other player can still answer.`;
+    $("feedback").textContent = `${state.match.players[playerIndex].name} used a guess chip. ${result.chipsRemaining} remain for this player.`;
   }
   renderClues();
 }
 
 function showRoundResult(message) {
+  clearStageTimer();
   $("clue-area").classList.add("hidden");
   $("result-area").classList.remove("hidden");
   const summary = finishMatchIfReady(state.match);
@@ -246,6 +294,7 @@ function showMatchResult() {
     <button class="primary-button" id="new-match">NEW MATCH</button>`;
   $("new-match").focus();
   $("new-match").addEventListener("click", () => {
+    clearStageTimer();
     $("game-panel").classList.add("hidden");
     $("setup-panel").classList.remove("hidden");
     state.match = null;
