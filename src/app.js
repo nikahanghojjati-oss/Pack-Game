@@ -104,9 +104,16 @@ function clubBadgeMarkup(item) {
 
 function renderClues() {
   const rows = [];
+  const keeper = Boolean(state.round.item.goalkeeperStats && !state.round.item.faceStats);
   const labels = {
     overall: "Overall", position: "Position", nation: "Nationality",
-    PAC: "PAC", SHO: "SHO", PAS: "PAS", DRI: "DRI", DEF: "DEF", PHY: "PHY", club: "Club badge"
+    PAC: keeper ? "Diving" : "Pace",
+    SHO: keeper ? "Handling" : "Shooting",
+    PAS: keeper ? "Kicking" : "Passing",
+    DRI: keeper ? "Reflexes" : "Dribbling",
+    DEF: keeper ? "Speed" : "Defending",
+    PHY: keeper ? "Positioning" : "Physical",
+    club: "Club badge"
   };
   for (let i = 0; i <= state.round.clueIndex; i++) {
     const stage = CLUE_STAGES[i];
@@ -118,7 +125,9 @@ function renderClues() {
   }
   $("clue-list").innerHTML = rows.join("");
   const stage = state.round.clueIndex + 1;
-  $("clue-title").textContent = `Clue ${stage} of 10 · ${CLUE_STAGES[state.round.clueIndex].label}`;
+  const currentStage = CLUE_STAGES[state.round.clueIndex];
+  const stageLabel = currentStage.fields[0] === "club" ? "Club badge" : labels[currentStage.fields[0]] || currentStage.label;
+  $("clue-title").textContent = `Clue ${stage} of 10 · ${stageLabel}`;
   $("points-pill").textContent = `${CLUE_STAGES[state.round.clueIndex].points} PTS`;
   $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS";
   for (let i = 0; i < 2; i++) {
