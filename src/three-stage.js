@@ -21,7 +21,11 @@ export class StadiumStage {
 
   async init() {
     const T = this.T;
-    if (!T || !this.container) { this.failed = true; return false; }
+    if (!T || !this.container) {
+      this.failed = true;
+      if (this.container) this.container.dataset.sceneError = "THREE global or scene container unavailable";
+      return false;
+    }
     try {
       this.clock = new T.Clock();
       this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
@@ -203,6 +207,7 @@ export class StadiumStage {
       this.animate();
       return true;
     } catch (error) {
+      if (this.container) this.container.dataset.sceneError = String(error?.stack || error);
       console.warn("3D stadium unavailable; using the accessible game layout.", error);
       this.failed = true;
       if (this.renderer) this.renderer.dispose();
