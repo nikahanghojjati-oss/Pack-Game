@@ -830,24 +830,37 @@ This section supersedes earlier 2026-12-15 statements that Stage 2 visual approv
 - The 102 unresolved Kagafy secondary-source rows and the 69 Gold item players absent from the pinned standard roster remain explicit, documented source limitations. They do not alter the exact FifaRosters catalogue or delete item versions.
 - **Stage 2 is accepted for the first playable release, with the clue-data caveats above.**
 
-### Stage 3 — actively started on main
+### Stage 3 — two-player local game (release candidate; owner playtest pending)
 
-Files committed on `main`:
-- `src/game-engine.mjs`: local match creation, exact tier filtering, unique item-version draws, ten clue stages, two-player guess attempts, 10-to-1 scoring, answer reveal and match scoring.
-- `src/app.js`, `index.html`, `styles.css`: initial browser UI with Nik/Daniel defaults, tier/round setup, pack opening, progressive clues, guessing, scoreboard and populated card reveal.
-- `tests/game-engine.test.mjs`: engine tests for clue order, scoring, turn rotation, unique item draws, tier boundaries and goalkeeper clue stats.
-- `scripts/build-fifa17-game-pool.mjs`: reproducible compact all-tier data build and audit.
-- `.github/workflows/test-game-engine.yml` and `.github/workflows/build-fifa17-game-pool.yml`: repeatable CI checks and game-pool generation.
+The active candidate is PR #30, branch `stage3/final-guess-flow`. It preserves the current 3D stadium/card presentation, six-stage reveal, roster autocomplete, four-option main menu and three-column leaderboard. The exact leaderboard order remains **Two Player Online**, **One Player Game**, **Two Player Offline**.
 
-Latest completed engine test run: [49688626390](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688626390), 29 tests passed, 0 failed, including JS syntax checks and all-tier data-pool integrity checks. The clue-opening advantage now alternates between players at each clue stage as well as each new round. A real-browser full-match smoke test also passed: [run 49688626279](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688626279) loaded the full pool, completed five Gold rounds, verified alternating guesses, a 9-point clue-2 award, 10-point clue-1 awards, the final 20–29 score, loaded the populated card's SVG/flag/crest assets, and successfully started Bronze and Silver matches.
+#### Locked two-player local rules
 
-### Stage 3 next work order
+- Two players share one local screen.
+- Each card reveals six clues worth 6, 5, 4, 3, 2 and 1 points.
+- Six outfield stats are shuffled once per card; goalkeeper cards use their six goalkeeper attributes.
+- Each player has **three guess chips per card**. Multiple guesses on the same clue are allowed. A player may spend all three chips on one clue or distribute them across clues. Every incorrect guess spends one chip. A player who runs out is locked out, but the opponent can continue guessing. If both players run out, the next clue opens. The 15-second timer also advances clues independently.
+- The first correct answer wins the current clue's points and ends that card.
+- Ten cards form a set. A tied set awards neither player a set win. The match is first to three set wins.
+- The draw pool contains every distinct Gold/Special FIFA 17 item version rated 75+; Bronze, Silver and items rated 74 or below are excluded.
 
-1. **Completed:** Node CI passed 29/29 tests, including syntax and all-tier pool integrity.
-2. **Completed:** Real-browser smoke test passed against the generated 18,780-item pool; Bronze, Silver and Gold all start correctly.
-3. **Completed:** Automated five-round Gold match verified alternating clue openers, the 10-to-1 scoring path (including 9 points at clue 2), unique item draws, populated card image loading and final match winner.
-4. **In progress:** A basic animated pack opening and card reveal are implemented, with reduced-motion support, keyboard focus management, setup validation and responsive layouts. Next polish the reveal timing/card layout and run a manual two-person match checklist.
-5. Deploy a local-playable alpha to static hosting after the polish and manual checklist pass.
-6. Only after local play is stable, design the two-player Firebase online room and secure scoring flow.
+#### Implementation and verification
 
-All Pack Game changes remain in this repository. The separate FIFA17 Career Mode Showdown repository remains read-only and untouched.
+- The active candidate includes the 3D stadium bowl, lighting, pack opening and progressive card reveal, approved Stage 2 card layout, responsive HUD, accessible fallback, roster-backed autocomplete, and the required leaderboard ordering.
+- The engine and UI have been aligned to the three-chip/multiple-guesses-per-clue rule. Regression tests explicitly cover spending all three chips on one clue, distributing chips across clues, chip exhaustion, opponent continuation, and clue progression.
+- Latest Node regression checks passed on the candidate commit. Chromium, Firefox and WebKit browser checks are running against that code; do not treat earlier cancelled browser jobs as acceptance evidence.
+- Manual two-person checklist: `docs/STAGE3_MANUAL_ACCEPTANCE.md`. It covers 3D clarity/transitions, autocomplete, three-chip behavior, six clue stages, scoring, ten-card sets, ties and first-to-three.
+
+#### Remaining acceptance gates
+
+1. **CI:** complete the latest Chromium, Firefox and WebKit browser matrix successfully.
+2. **Nik + Daniel:** perform the manual two-person local playtest and record any blocking visual/gameplay issues. Automated tests do not replace this owner acceptance.
+3. **Stage 3 closeout:** only after CI and the manual playtest pass, mark the two-player local game accepted and deploy/verify the local-playable GitHub Pages build.
+
+#### Next project order
+
+1. Finish and accept **Two Player Local**.
+2. Then implement **One Player Game**.
+3. After the local modes are stable, proceed to **Two Player Online** with Firebase and persistent leaderboard storage.
+
+The separate FIFA17 Career Mode Showdown repository remains read-only and must not be modified.
