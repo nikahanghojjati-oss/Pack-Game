@@ -10,7 +10,7 @@ export class StadiumStage {
     this.lastStage = 0;
     this.anim = null;
     this.textures = {};
-    this.clock = new this.T.Clock();
+    this.clock = null;
   }
 
   loadTexture(url) {
@@ -23,6 +23,7 @@ export class StadiumStage {
     const T = this.T;
     if (!T || !this.container) { this.failed = true; return false; }
     try {
+      this.clock = new T.Clock();
       this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
