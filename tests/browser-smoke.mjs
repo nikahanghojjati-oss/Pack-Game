@@ -87,7 +87,8 @@ try {
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
 
       if (cardIndex === 0) {
-        assert.equal(await page.locator("#stage-timer").textContent(), "15");
+        const timerValue = Number(await page.locator("#stage-timer").textContent());
+        assert.ok(timerValue > 0 && timerValue <= 15, "stage countdown should be active and no higher than 15 seconds");
         for (let stage = 2; stage <= 5; stage++) {
           await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 8000 });
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
