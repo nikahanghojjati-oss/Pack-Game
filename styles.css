@@ -55,3 +55,39 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .scene-fallback #stadium-scene{display:none}
 .scene-fallback .pack-visual{opacity:1;visibility:visible;animation:none!important}
 .scene-fallback .pack-stage{background:linear-gradient(180deg,transparent,#05080d55)}
+
+/* Cinematic match layout: keep the 3D card unobstructed and anchor the clue HUD low. */
+.cinematic-match .app-shell{max-width:1500px;padding:14px 22px 20px}
+.cinematic-match .topbar{margin-bottom:12px}
+.cinematic-match .scoreboard{margin-bottom:10px;background:rgba(5,10,18,.68);border:1px solid #d6b35c55;backdrop-filter:blur(8px)}
+.cinematic-match .play-layout{display:block}
+.cinematic-match .side-panel{display:none}
+.cinematic-match .round-panel{position:relative;min-height:calc(100vh - 190px);padding:0;background:transparent;border:0;box-shadow:none}
+.cinematic-match .round-topline{position:absolute;z-index:4;top:0;left:0;right:0;padding:8px 12px;background:rgba(5,10,18,.62);border:1px solid #9c844d66;border-radius:9px;backdrop-filter:blur(7px)}
+.cinematic-match .pack-stage{position:absolute;inset:0;min-height:0;z-index:3;justify-content:flex-end;padding-bottom:70px;pointer-events:none}
+.cinematic-match .pack-stage h2{font:900 30px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-shadow:0 3px 20px #000}
+.cinematic-match .pack-stage p{font-size:13px;text-shadow:0 2px 10px #000}
+.cinematic-match .pack-stage .primary-button{pointer-events:auto;min-width:210px;box-shadow:0 0 28px #d7b35b55}
+.cinematic-match .clue-area{position:absolute;z-index:4;left:0;right:0;bottom:8px;max-height:44vh;overflow:auto;padding:12px 14px;background:linear-gradient(145deg,rgba(5,10,18,.88),rgba(7,13,22,.86));border:1px solid #b99b5b88;border-radius:14px;backdrop-filter:blur(10px);box-shadow:0 14px 50px #0009}
+.cinematic-match .clue-heading{gap:10px}
+.cinematic-match .clue-heading h2{margin:0;font-size:20px}
+.cinematic-match .clue-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.cinematic-match .clue-row{padding:8px 10px;font-size:11px;background:rgba(11,21,34,.82)}
+.cinematic-match .turn-banner{padding:8px 10px;margin:8px 0;font-size:11px}
+.cinematic-match .player-guess-grid{gap:8px}
+.cinematic-match .player-guess-grid .guess-form{padding:8px;background:rgba(8,16,27,.92)}
+.cinematic-match .player-guess-grid .guess-form input{padding:10px}
+.cinematic-match .player-guess-grid .guess-form .primary-button{padding:10px 12px;min-width:70px}
+.cinematic-match .feedback{min-height:16px;margin:5px 0 0}
+.cinematic-match .result-area{position:absolute;z-index:5;left:0;right:0;bottom:8px;padding:16px;background:rgba(5,10,18,.9);border:1px solid #b99b5b88;border-radius:14px;backdrop-filter:blur(10px);box-shadow:0 14px 50px #0009}
+.cinematic-match .result-area .reveal-card{display:none}
+.cinematic-match .result-area h2{margin:4px 0;font-size:24px}
+.cinematic-match .result-area p{margin:4px 0 10px}
+@media(max-width:760px){
+  .cinematic-match .app-shell{padding:10px}
+  .cinematic-match .round-panel{min-height:calc(100vh - 170px)}
+  .cinematic-match .clue-area{max-height:54vh}
+  .cinematic-match .clue-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cinematic-match .player-guess-grid{grid-template-columns:1fr}
+  .cinematic-match .scoreboard{padding:10px}
+}
