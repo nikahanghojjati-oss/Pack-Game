@@ -27,6 +27,6 @@ jobs:
       - name: Install Playwright
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Run real-browser local match smoke test
         run: node tests/browser-smoke.mjs
