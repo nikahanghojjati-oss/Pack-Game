@@ -7,7 +7,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POOL = ROOT / "data/fifa17/fifa17-game-pool.json"
+POOL = ROOT / "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
 CLUB_DIR = ROOT / "visual-assets/fifa17-identity/clubs"
 NATION_DIR = ROOT / "visual-assets/fifa17-identity/nations"
 ICON_MARK = ROOT / "visual-assets/fifa17-identity/icons/icon-legend.png"

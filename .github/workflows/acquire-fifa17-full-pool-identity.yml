@@ -1,20 +1,20 @@
-name: Acquire full FIFA 17 identity artwork
+name: Acquire Gold 75+ identity artwork
 
 on:
   push:
-    branches: [feature/timed-stages-guess-chips]
+    branches: [fix/gold-75plus-identity-acceptance]
     paths:
       - "scripts/build-fifa17-identity-artwork-manifest.py"
       - "scripts/acquire-fifa17-identity-artwork.py"
       - ".github/workflows/acquire-fifa17-full-pool-identity.yml"
-      - "data/fifa17/fifa17-game-pool.json"
+      - "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: fifa17-full-pool-identity-${{ github.ref }}
+  group: fifa17-gold-75plus-identity-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
