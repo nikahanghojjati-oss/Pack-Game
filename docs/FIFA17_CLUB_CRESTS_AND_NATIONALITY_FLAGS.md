@@ -14,7 +14,7 @@ The dedicated FUT Icon/Legend identity is handled separately with an Icon mark. 
 
 ## Sources and acquisition
 
-- **Club crests:** SoFIFA FIFA 17 team-image CDN for the complete FIFA 17 club-ID catalogue; JoseArroyave/football-logos SVG collection and documented historical-logo fallbacks are preferred when a suitable higher-resolution crest exists.
+- **Club crests:** JoseArroyave/football-logos SVG collection and documented historical-logo fallbacks are preferred. SoFIFA FIFA 17 team-image CDN is tried next, followed by TheSportsDB’s public team-badge API for clubs still missing.
 - **Nationality flags:** FlagCDN / Flagpedia, using ISO country codes plus explicit FIFA-name aliases for federations and special territories.
 - **Identity mapping:** `data/fifa17/fifa17-identity-artwork-manifest.json`.
 - **Acquisition report:** `artifacts/fifa17-identity-acquisition-report.json`.
