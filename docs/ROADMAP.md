@@ -14,7 +14,7 @@ The first playable release is a FIFA 17 Gold + Special player-pack guessing game
 |---|---|---|
 | 1. Foundation and source data | Complete | FIFA 17 roster, item archive, loaders and validation foundation. |
 | 2. Card artwork and identity assets | Accepted for first playable release | Nik approved the current 27 original campaign designs. Visual redesign is deferred until after gameplay. |
-| 3. Two Player Local | Release candidate; automated browser acceptance in progress | Six clue stages, three flexible guess chips per player per card, 10-card sets, first-to-three match, 3D stadium/card presentation, autocomplete and ordered leaderboard sections. Final human Nik/Daniel playtest remains mandatory. |
+| 3. Two Player Local | Automated CI passed; playtest build ready; owner acceptance pending | Node regression suite and Chromium full first-to-three match passed; Firefox and WebKit browser checks passed. Six clue stages, three flexible guess chips per player per card, 10-card sets, 3D stadium/card presentation, autocomplete and ordered leaderboard sections. Final human Nik/Daniel playtest remains mandatory. |
 | 4. One Player Game | Not started | Begin only after Two Player Local is accepted. Reuse the shared gameplay engine. |
 | 5. Two Player Online | Not started | Firebase private sessions, synchronization, reconnect/recovery and two-device testing. |
 | 6. Persistent leaderboards | Not started | Required order: Two Player Online, One Player Game, Two Player Offline. |
@@ -45,13 +45,13 @@ The first playable release is a FIFA 17 Gold + Special player-pack guessing game
 - Both guess fields use roster-backed player autocomplete. Choosing a suggestion fills the field without submitting a guess or spending a chip.
 - The 3D presentation uses a stadium bowl, stadium lighting/reflections, pack opening and progressive card reveal. An accessible fallback is available where WebGL is unavailable.
 - Node regression tests cover three chips, repeated guesses on one clue, distributing guesses across clues, chip exhaustion, opponent continuation, timers, scoring, goalkeeper attributes, set ties and first-to-three.
-- Browser CI covers Chromium's full first-to-three local match plus the six-clue flow, autocomplete, card rendering and fallback in Firefox and WebKit. Safari-engine CI is not the same as testing on a physical Apple device.
+- **Automated browser CI passed** on the current candidate: Chromium completed the full first-to-three local match; Firefox and WebKit completed the six-clue flow, autocomplete, card rendering and fallback checks. Headless/software-rendered Chromium uses the accessible fallback to keep the test responsive; hardware WebGL presentation still requires the manual device check. Safari-engine CI is not the same as testing on a physical Apple device.
 - Manual acceptance checklist: `docs/STAGE3_MANUAL_ACCEPTANCE.md`. Nik and Daniel must verify visuals, actual pointer/keyboard autocomplete, three-chip behavior, scoring, 10-card sets, ties, match completion and restart. Do not mark Stage 3 accepted before that session.
 
 ## Next execution order
 
-1. Finish the latest Chromium, Firefox and WebKit browser CI matrix and resolve any failures.
-2. Prepare and publish the Two Player Local playtest build.
+1. **Automated CI complete:** Node regression suite, Chromium full match, Firefox and WebKit browser checks all passed.
+2. Publish the Two Player Local playtest build and verify the GitHub Pages URL.
 3. Nik and Daniel complete the manual acceptance checklist; resolve blocking issues.
 4. Mark Stage 3 accepted only after both players approve the local match.
 5. Start One Player Game.
