@@ -62,12 +62,30 @@ try {
     const input = page.locator(`#guess-input-${playerIndex}`);
     const guess = await input.inputValue();
     assert.ok(guess.trim(), `Player ${playerIndex} must have a non-empty guess before submission`);
+    const formInfo = await button.evaluate(el => ({
+      formId: el.form?.id,
+      playerIndex: el.form?.dataset.playerIndex,
+      submitterId: el.id
+    }));
+    assert.equal(formInfo.formId, `guess-form-${playerIndex}`, "Each Guess button must submit its own player's form");
+    assert.equal(formInfo.playerIndex, String(playerIndex), "Each form must retain its own player index");
     await button.evaluate(el => {
-      window.__packGameGuessSubmitSeen = false;
-      el.form.addEventListener("submit", () => { window.__packGameGuessSubmitSeen = true; }, { once: true, capture: true });
+      window.__packGameGuessSubmitSeen = null;
+      el.form.addEventListener("submit", event => {
+        window.__packGameGuessSubmitSeen = {
+          formId: event.currentTarget.id,
+          playerIndex: event.currentTarget.dataset.playerIndex,
+          submitterId: event.submitter?.id
+        };
+      }, { once: true, capture: true });
       el.form.requestSubmit(el);
     });
-    assert.equal(await page.evaluate(() => window.__packGameGuessSubmitSeen), true, "Guess form must receive its native submit event");
+    const submitted = await page.evaluate(() => window.__packGameGuessSubmitSeen);
+    assert.deepEqual(submitted, {
+      formId: `guess-form-${playerIndex}`,
+      playerIndex: String(playerIndex),
+      submitterId: `guess-button-${playerIndex}`
+    }, "Guess submission must preserve the submitting player's identity");
     await page.waitForFunction(id => document.querySelector(id)?.value === "", `#guess-input-${playerIndex}`, { timeout: 3000 });
   }
   page.on("pageerror", error => { throw error; });
