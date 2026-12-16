@@ -6,7 +6,7 @@ A local two-player FIFA 17 player-pack guessing game for Nik and Daniel.
 
 - Stage 1: pinned FIFA 17 roster foundation.
 - Stage 2: complete FUT item catalogue and card artwork. Nik approved the existing 27 original SVG campaign designs for the first playable release; visual redesign is deferred.
-- Stage 3: local two-player game engine and first browser interface are now under development.
+- Stage 3: local two-player game engine and browser interface are in active implementation. The current gameplay branch implements the first-to-three set format; full browser acceptance is pending.
 - Online Firebase multiplayer is a later phase, after the local game is stable.
 
 ## Run locally
@@ -27,9 +27,12 @@ The game loads the exact item archive, the pinned FIFA 17 roster-derived clue fi
 
 - Bronze: 45–64 OVR; Silver: 65–74; Gold: 75+.
 - Every exact FUT item version is a separate possible draw; no deduplication by footballer.
-- Ten progressive clues score 10 down to 1.
-- Clue order: position + first face stat, nationality, second stat, third stat, league, fourth stat, fifth stat, sixth stat, age, club.
-- Goalkeepers use their six goalkeeper stats in the same clue positions.
+- Each set contains 10 player cards; each card has 10 progressive clues worth 10 down to 1.
+- Clue order: overall, position, nationality, six player stats (PAC/SHO/PAS/DRI/DEF/PHY), then the club badge.
+- Both players can submit one guess per clue. The first correct answer wins that card's points; if both miss, the next clue is revealed.
+- Set winner is the player with the most points across its 10 cards (maximum 100). A tied set awards neither player a set win.
+- The match ends as soon as one player wins three sets.
+- Goalkeepers use their six goalkeeper stats in the six stat clue positions.
 - Player portraits are out of scope. Revealed cards use a neutral silhouette, actual flags/club marks where available, and exact item data.
 
 ## Project boundaries
