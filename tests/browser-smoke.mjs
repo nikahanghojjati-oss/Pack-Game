@@ -131,6 +131,25 @@ try {
         await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
       }
       await page.locator("#clue-area").waitFor({ state: "visible" });
+
+      // Both players get the same playable-player autocomplete. A pick fills the field but never spends a guess chip.
+      const nikGuess = page.locator("#guess-input-0");
+      await nikGuess.fill("pique");
+      await page.locator("#guess-suggestions-0").waitFor({ state: "visible" });
+      assert.match(await page.locator("#guess-suggestions-0").textContent(), /Piqué/);
+      await page.locator("#guess-suggestions-0 [role='option']").first().click();
+      assert.equal(await nikGuess.inputValue(), "Piqué");
+      assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 2);
+      await nikGuess.fill("");
+
+      const danielGuess = page.locator("#guess-input-1");
+      await danielGuess.fill("crist");
+      await page.locator("#guess-suggestions-1").waitFor({ state: "visible" });
+      await danielGuess.press("ArrowDown");
+      await danielGuess.press("Enter");
+      assert.ok((await danielGuess.inputValue()).length > 0, "keyboard Enter selects the active suggestion");
+      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 2);
+      await danielGuess.fill("");
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
       assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 2);
       assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 2);
