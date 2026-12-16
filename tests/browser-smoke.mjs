@@ -280,7 +280,14 @@ try {
         clue: document.querySelector("#clue-title")?.textContent,
         input0: document.querySelector("#guess-input-0")?.value,
         input1: document.querySelector("#guess-input-1")?.value,
-        resultVisible: !document.querySelector("#result-area")?.classList.contains("hidden")
+        resultVisible: !document.querySelector("#result-area")?.classList.contains("hidden"),
+        gameState: {
+          chipsUsed0: document.querySelector("#stadium-scene")?.dataset.chipsUsed0,
+          chipsUsed1: document.querySelector("#stadium-scene")?.dataset.chipsUsed1,
+          roundNumber: document.querySelector("#stadium-scene")?.dataset.roundNumber,
+          player0: document.querySelector("#stadium-scene")?.dataset.player0,
+          player1: document.querySelector("#stadium-scene")?.dataset.player1
+        }
       }));
       assert.equal(afterClearState.fullChips, 2, "Clearing the input must not restore a spent chip: " + JSON.stringify(afterClearState));
 
