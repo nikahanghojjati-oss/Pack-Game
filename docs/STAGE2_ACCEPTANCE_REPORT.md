@@ -3,7 +3,7 @@
 **Report date:** 2026-12-15  
 **Repository:** `nikahanghojjati-oss/Pack-Game`  
 **Branch:** `main`  
-**Status:** **Data extraction and automated validation complete; artwork owner acceptance pending.**  
+**Status:** **Data extraction complete; historical visual/mapping revisions prepared on `stage2/fifa17-visual-acceptance`; corrected preview rendering and final acceptance checks pending.**  
 **Production draw-pool approval:** `false` (intentionally not approved before visual sign-off).
 
 ## Executive result
@@ -202,3 +202,16 @@ These are original Pack Game interpretations informed by historical references, 
 **Stage 2 data work is complete. Stage 2 as a whole is not yet owner-accepted.**
 
 Do not set `productionApproved: true`, mark templates approved, or start Stage 3 until Nik has reviewed the preview sheets and accepted or requested changes to the visual families and provisional aliases. The 102 unresolved Kagafy rows remain transparently documented; absent stronger exact-item evidence, they must not be converted into invented FUT items or used to discard verified FifaRosters items.
+
+
+## 9. Follow-up visual acceptance work — 2026-12-15
+
+A separate working branch, `stage2/fifa17-visual-acceptance`, contains:
+- A populated-preview renderer correction replacing the pointed dark jersey geometry with a rounded lower bust and replacing the tapered stat tray with a flat rounded rectangle. This removes the unwanted bottom triangular points from regenerated populated samples.
+- A historical review matrix for all 27 templates in `docs/STAGE2_HISTORICAL_VISUAL_REVIEW.md`.
+- A campaign taxonomy correction: Confederation MOTM now uses the standard MOTM design family; the standalone `confederation-motm` template is retained as an unassigned concept. The map validator has been updated to enforce this historical classification.
+- Clarified manifest notes for the unassigned Confederation MOTM concept and distinct Premium SBC Reward category.
+
+Historical references include EA's FIFA 17 TOTY, TOTS, Ones to Watch, Ultimate Scream, Green Team and TOTW announcements, plus FIFAUTeam MOTM and WeFUT Award Winner/card-type archives. These establish campaign taxonomy and period identity; they do not certify pixel-perfect reproduction.
+
+**Not yet verified:** no corrected preview artifact has been generated from this branch in this session, and no final acceptance test run has been observed. The repository connection available here can edit and inspect GitHub files but does not expose a workflow-dispatch action; a local clone attempt was blocked by unavailable network resolution. Do not mark artwork accepted or production approved on the strength of these edits alone.
