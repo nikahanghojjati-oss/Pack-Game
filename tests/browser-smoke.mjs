@@ -173,7 +173,7 @@ try {
 
       // Both players get the same playable-player autocomplete. A pick fills the field but never spends a guess chip.
       const nikGuess = page.locator("#guess-input-0");
-      await nikGuess.fill("pique");
+      await nikGuess.fill("piq");
       await page.locator("#guess-suggestions-0").waitFor({ state: "visible" });
       assert.match(await page.locator("#guess-suggestions-0").textContent(), /Piqué/);
       await page.locator("#guess-suggestions-0 [role='option']").first().click();
