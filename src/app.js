@@ -81,11 +81,9 @@ function prepareRound() {
 }
 
 function openPack() {
-  state.sceneReady?.then(() => state.scene?.openPack(state.match?.tier || "Gold"));
   const pack = document.querySelector(".pack-visual");
   const button = $("open-pack");
   button.disabled = true;
-  pack.classList.add("opening");
   let revealed = false;
   const revealClue = () => {
     if (revealed) return;
@@ -96,8 +94,18 @@ function openPack() {
     renderClues();
     $("guess-input-0").focus();
   };
-  pack.addEventListener("animationend", revealClue, { once: true });
-  window.setTimeout(revealClue, 700);
+  const begin = ready => {
+    if (ready) {
+      state.scene?.openPack(state.match?.tier || "Gold");
+      window.setTimeout(revealClue, 2500);
+    } else {
+      pack.classList.add("opening");
+      pack.addEventListener("animationend", revealClue, { once: true });
+      window.setTimeout(revealClue, 700);
+    }
+  };
+  if (state.sceneReady) state.sceneReady.then(begin);
+  else begin(false);
 }
 
 function displayClueValue(item, key) {
