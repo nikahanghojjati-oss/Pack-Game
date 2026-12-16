@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  CLUE_STAGES, STAT_KEYS, createMatch, startRound, revealNextClue,
+  CLUE_STAGES, STAT_KEYS, GUESS_CHIPS, STAGE_TIME_MS, createMatch, startRound, revealNextClue, advanceStage,
   getVisibleClue, submitGuess, finishMatchIfReady, advanceToNextSet
 } from "../src/game-engine.mjs";
 
@@ -19,8 +19,7 @@ function makePool(count = 40) {
 }
 
 function missStage(match, round) {
-  submitGuess(match, round, "wrong", 0);
-  return submitGuess(match, round, "wrong", 1);
+  return advanceStage(round);
 }
 
 test("defines six stages with 6-to-1 scoring and the agreed clue grouping", () => {
@@ -76,24 +75,32 @@ test("both players can guess on the same stage; the first correct guess takes it
   assert.equal(round.winnerIndex, 1);
 });
 
-test("two misses reveal the next stage and reset both players' attempts", () => {
+test("the stage timer advances clues without resetting either player's two card-wide guess chips", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   revealNextClue(round);
-  const result = missStage(match, round);
-  assert.equal(result.nextClue.stage, 2);
-  assert.equal(result.nextClue.points, 5);
-  assert.equal(round.attemptsAtClue.length, 0);
+  const result = advanceStage(round);
+  assert.equal(STAGE_TIME_MS, 15000);
+  assert.equal(GUESS_CHIPS, 2);
+  assert.equal(result.clue.stage, 2);
+  assert.equal(result.clue.points, 5);
+  assert.deepEqual(round.chipsUsed, [0, 0]);
 });
 
-test("only one guess per player is allowed at each stage", () => {
+test("each player can spend two guess chips across stages, but a third guess is rejected", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   revealNextClue(round);
-  submitGuess(match, round, "wrong", 0);
-  assert.throws(() => submitGuess(match, round, "again", 0), /already guessed/);
+  const first = submitGuess(match, round, "wrong one", 0);
+  assert.equal(first.chipsRemaining, 1);
+  const second = submitGuess(match, round, "wrong two", 0);
+  assert.equal(second.chipsRemaining, 0);
+  assert.throws(() => submitGuess(match, round, "third guess", 0), /both guess chips/);
+  advanceStage(round);
+  assert.throws(() => submitGuess(match, round, "still no chip", 0), /both guess chips/);
+  assert.equal(submitGuess(match, round, "Player 0", 1).correct, true);
 });
 
 test("the club badge appears with the fifth stat at stage five; the sixth stat is last", () => {
