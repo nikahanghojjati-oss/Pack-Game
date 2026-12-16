@@ -171,11 +171,6 @@ function renderClues() {
   if (clueChanged) state.sceneReady?.then(() => state.scene?.revealStage(stage));
   $("points-pill").textContent = `${currentStage.points} PTS`;
   $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · THREE GUESS CHIPS EACH";
-  $("stadium-scene").dataset.chipsUsed0 = String(state.round.chipsUsed[0]);
-  $("stadium-scene").dataset.chipsUsed1 = String(state.round.chipsUsed[1]);
-  $("stadium-scene").dataset.roundNumber = String(state.round.number);
-  $("stadium-scene").dataset.player0 = state.match.players[0].name;
-  $("stadium-scene").dataset.player1 = state.match.players[1].name;
   for (let i = 0; i < 2; i++) {
     const remaining = Math.max(0, GUESS_CHIPS - state.round.chipsUsed[i]);
     const exhausted = remaining === 0;
