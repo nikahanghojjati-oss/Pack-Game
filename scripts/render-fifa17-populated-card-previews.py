@@ -162,17 +162,17 @@ def main() -> int:
         draw.text((300, 548), name, anchor="mm", font=name_font, fill=name_fill,
                   stroke_width=2, stroke_fill=name_stroke)
 
-        # FIFA 17 identity row: national flag and real club crest, positioned
-        # between the player-name band and the stats. Icon legends use a
-        # dedicated Icon emblem because they have no real-world club.
+        # FIFA 17 identity rail: keep both authentic marks directly below
+        # the OVR/position stack, as on the original FIFA 17 card layout.
+        # The larger light-backed crest remains legible on dark campaign faces.
         nation_file = NATION_DIR / f"{safe_name(item.get('nation', ''))}.png"
         club_id = str(item.get("sourceClubId") or "")
         if club_id == "112658":
             club_file = ICON_DIR / "icon-legend.png"
         else:
             club_file = CLUB_DIR / f"{club_id}.png"
-        flag_ok = paste_badge(overlay, nation_file, (255, 581), (52, 38))
-        club_ok = paste_badge(overlay, club_file, (345, 581), (50, 50), light_backing=True)
+        flag_ok = paste_badge(overlay, nation_file, (103, 239), (62, 46))
+        club_ok = paste_badge(overlay, club_file, (103, 305), (62, 62), light_backing=True)
         if not flag_ok:
             missing.append(f"flag | {item.get('nation')} | {nation_file.relative_to(ROOT)}")
         if not club_ok:
