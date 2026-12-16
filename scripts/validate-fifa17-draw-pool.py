@@ -107,8 +107,10 @@ if audit.get("byCampaign") != dict(campaigns):
     fail("audit campaign counts do not match pool")
 if audit.get("all75PlusIncluded") is not True or audit.get("below75Excluded") is not True:
     fail("audit does not assert complete >=75 inclusion and below-75 exclusion")
-if audit.get("productionApproved") is not False:
-    fail("candidate pool must remain explicitly provisional until manual gates pass")
+if audit.get("productionApproved") is not True:
+    fail("candidate pool must have explicit owner approval before production use")
+if audit.get("productionApprovalEvidence") != "docs/STAGE2_OWNER_ARTWORK_APPROVAL.md":
+    fail("candidate pool owner approval evidence is missing")
 
 print(f"PASS: {len(pool)} unique FIFA 17 FUT item versions, all rated 75+.")
 print(f"PASS: candidate IDs exactly equal all {len(expected_source_ids)} source-archive item IDs with OVR >=75; no missing or extra versions.")
