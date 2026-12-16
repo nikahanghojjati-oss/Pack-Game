@@ -209,11 +209,15 @@ export function submitGuess(match, round, guess, playerIndex) {
   if (round.clueIndex < 0) throw new Error("Reveal the first clue before guessing.");
   if (![0, 1].includes(playerIndex)) throw new Error("Invalid player.");
   if (round.chipsUsed[playerIndex] >= GUESS_CHIPS) throw new Error("This player has used both guess chips.");
+  if (round.attemptsAtClue.includes(playerIndex)) {
+    throw new Error("This player has already guessed on this clue.");
+  }
   const cleanGuess = clean(guess);
   if (!cleanGuess) throw new Error("Enter a player name before spending a guess chip.");
   const accepted = getAnswerAliases(round.item);
   const correct = accepted.includes(cleanGuess);
   round.chipsUsed[playerIndex] += 1;
+  round.attemptsAtClue.push(playerIndex);
   round.guesses.push({ playerIndex, clueIndex: round.clueIndex, guess: String(guess ?? ""), correct });
   if (correct) {
     const points = round.clueStages[round.clueIndex].points;
@@ -225,11 +229,14 @@ export function submitGuess(match, round, guess, playerIndex) {
     return { correct: true, points, winnerIndex: playerIndex, roundComplete: true, chipsRemaining: GUESS_CHIPS - round.chipsUsed[playerIndex] };
   }
   const chipsRemaining = GUESS_CHIPS - round.chipsUsed[playerIndex];
-  if (round.chipsUsed[0] >= GUESS_CHIPS && round.chipsUsed[1] >= GUESS_CHIPS) {
-    round.status = "complete";
-    return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName, chipsRemaining: 0 };
+  if (round.attemptsAtClue.length === 2) {
+    const next = advanceStage(round);
+    if (next.complete) {
+      return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName, chipsRemaining, nextClue: null };
+    }
+    return { correct: false, points: 0, roundComplete: false, nextClue: next.clue, chipsRemaining };
   }
-  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: false, chipsRemaining };
+  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: true, chipsRemaining };
 }
 
 export function finishMatchIfReady(match) {
