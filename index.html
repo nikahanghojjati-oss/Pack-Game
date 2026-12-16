@@ -41,17 +41,17 @@
             <button class="primary-button" id="open-pack">OPEN PACK</button>
           </div>
           <div class="clue-area hidden" id="clue-area">
-            <div class="clue-heading"><div><span class="section-kicker">PLAYER CLUES</span><h2 id="clue-title">Stage 1 of 6</h2></div><div class="points-pill" id="points-pill">6 PTS</div></div>
+            <div class="clue-heading"><div><span class="section-kicker">PLAYER CLUES</span><h2 id="clue-title">Stage 1 of 6</h2></div><div class="stage-clock"><span class="clock-value" id="stage-timer">15</span><span class="clock-caption">SECONDS LEFT</span></div><div class="points-pill" id="points-pill">6 PTS</div></div>
             <div class="clue-list" id="clue-list" aria-live="polite"></div>
             <div class="turn-banner" id="turn-banner" role="status" aria-live="polite"></div>
             <div class="player-guess-grid">
               <form id="guess-form-0" class="guess-form" data-player-index="0">
-                <label for="guess-input-0">NIK</label>
+                <label for="guess-input-0">NIK <span class="guess-chip-count" id="guess-chips-0">2 / 2 GUESS CHIPS</span></label>
                 <input id="guess-input-0" autocomplete="off" placeholder="Nik’s guess…" required>
                 <button class="primary-button" id="guess-button-0" type="submit">GUESS</button>
               </form>
               <form id="guess-form-1" class="guess-form" data-player-index="1">
-                <label for="guess-input-1">DANIEL</label>
+                <label for="guess-input-1">DANIEL <span class="guess-chip-count" id="guess-chips-1">2 / 2 GUESS CHIPS</span></label>
                 <input id="guess-input-1" autocomplete="off" placeholder="Daniel’s guess…" required>
                 <button class="primary-button" id="guess-button-1" type="submit">GUESS</button>
               </form>
@@ -61,7 +61,7 @@
           <div class="result-area hidden" id="result-area" aria-live="polite"></div>
         </section>
         <aside class="side-panel">
-          <section class="panel rules-panel"><span class="section-kicker">HOW TO PLAY</span><h3>Six stages. Six points at stake.</h3><ol><li>Overall + position + random stat — 6 points</li><li>Nationality + random stat — 5 points</li><li>Third random stat — 4 points</li><li>Fourth random stat — 3 points</li><li>Fifth random stat + club badge — 2 points</li><li>Final random stat — 1 point</li></ol><p class="muted small">Both players may submit one guess per clue. The first correct guess wins all points for that card. If both miss, the next clue appears.</p><p class="muted small">Each set has 10 player cards. The player with the most points wins the set. First to 3 set wins takes the match.</p></section>
+          <section class="panel rules-panel"><span class="section-kicker">HOW TO PLAY</span><h3>Six stages. Six points at stake.</h3><ol><li>Overall + position + random stat — 6 points</li><li>Nationality + random stat — 5 points</li><li>Third random stat — 4 points</li><li>Fourth random stat — 3 points</li><li>Fifth random stat + club badge — 2 points</li><li>Final random stat — 1 point</li></ol><p class="muted small">Each player has two guess chips for the whole card. A wrong guess spends one chip. The first correct guess wins the current stage points. The stage advances after 15 seconds, and the full card is revealed when all six stages finish or both players run out of chips.</p><p class="muted small">Each set has 10 player cards. The player with the most points wins the set. First to 3 set wins takes the match.</p></section>
           <section class="panel history-panel"><span class="section-kicker">MATCH STATUS</span><div id="match-status">Waiting to start</div></section>
         </aside>
       </div>
