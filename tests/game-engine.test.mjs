@@ -46,14 +46,14 @@ test("reveals clues in order and awards the correct points for a correct answer"
   assert.equal(publicRoundState(round).answer, "Zlatan Ibrahimović");
 });
 
-test("two incorrect attempts advance to the next clue and alternate who opens the next round", () => {
+test("two incorrect attempts advance the clue and alternate its opening player", () => {
   const match = createMatch({ items: [player, { ...player, drawId: "other", playerName: "Other" }], rounds: 2, random: () => 0 });
   const round = startRound(match, [player, { ...player, drawId: "other", playerName: "Other" }]);
   revealNextClue(round);
   assert.equal(submitGuess(match, round, "wrong", 0).nextPlayerIndex, 1);
   const result = submitGuess(match, round, "still wrong", 1);
   assert.equal(result.nextClue.stage, 2);
-  assert.equal(round.activePlayerIndex, 0);
+  assert.equal(round.activePlayerIndex, 1);
   const next = startRound(match, [player, { ...player, drawId: "other", playerName: "Other" }]);
   assert.equal(next.activePlayerIndex, 1);
 });
