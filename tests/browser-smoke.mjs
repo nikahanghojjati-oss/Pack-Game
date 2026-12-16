@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 
 const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
 const pool = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fifa17/fifa17-game-pool.json"), "utf8"));
-const goldItems = pool.filter(item => item.tier === "Gold");
+const goldItems = pool.filter(item => Number.isInteger(item.overall) && item.overall >= 75);
 if (goldItems.length < 30) throw new Error("Gold pool does not contain 30 test items.");
 
 const mime = {
@@ -39,7 +39,9 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 
-const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] });
+const browserType = ({ chromium, firefox, webkit })[process.env.BROWSER || "chromium"];
+if (!browserType) throw new Error(`Unsupported BROWSER=${process.env.BROWSER}`);
+const browser = await browserType.launch({ headless: true, ...(process.env.BROWSER === "chromium" ? { args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] } : {}) });
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
   const identity404s = [];
@@ -79,6 +81,8 @@ try {
   await page.locator("#player-one").fill("Nik");
   await page.locator("#start-match").click();
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
+  assert.equal(await page.locator("#tier").count(), 0);
+  assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\\+/);
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
   await page.waitForFunction(() => document.querySelector("#stadium-scene canvas") || document.querySelector("#stadium-scene")?.dataset.sceneError, null, { timeout: 30000 });
   if (!await page.locator("#stadium-scene canvas").count()) {
@@ -192,7 +196,7 @@ try {
   }
 
   assert.deepEqual(identity404s, [], "all flags and club crests used in the browser run must load locally");
-  console.log("PASS: browser completed a first-to-three match (three ten-card sets), verified simultaneous guesses, six-stage 6-to-1 clues, card rendering, and Bronze/Silver startup.");
+  console.log(`PASS: ${process.env.BROWSER || "chromium"} completed a full first-to-three match, verified the WebGL stadium, timed six-stage reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
