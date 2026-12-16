@@ -27,6 +27,20 @@
       </div>
       <p class="menu-note" id="menu-note">Choose Two Player Offline to start a local match. The other modes will be activated in later releases.</p>
     </section>
+    <section class="leaderboard-panel panel hidden" id="leaderboard-panel" aria-labelledby="leaderboard-title">
+      <div class="section-kicker">PACK GAME · RECORDS</div>
+      <h2 id="leaderboard-title">Leaderboard</h2>
+      <div class="leaderboard-tabs" role="tablist" aria-label="Leaderboard game modes">
+        <button class="leaderboard-tab active" id="leaderboard-tab-solo" type="button" role="tab" aria-selected="true" aria-controls="leaderboard-content" data-leaderboard-mode="solo">ONE PLAYER GAME</button>
+        <button class="leaderboard-tab" id="leaderboard-tab-offline" type="button" role="tab" aria-selected="false" aria-controls="leaderboard-content" data-leaderboard-mode="offline">TWO PLAYER OFFLINE</button>
+        <button class="leaderboard-tab" id="leaderboard-tab-online" type="button" role="tab" aria-selected="false" aria-controls="leaderboard-content" data-leaderboard-mode="online">TWO PLAYER ONLINE</button>
+      </div>
+      <div class="leaderboard-content" id="leaderboard-content" role="tabpanel" aria-live="polite">
+        <h3 id="leaderboard-mode-title">One Player Game</h3>
+        <p class="leaderboard-empty" id="leaderboard-empty">No ranked results yet. Scores will appear here when this mode is available and results can be saved.</p>
+      </div>
+      <button class="secondary-button" id="leaderboard-back" type="button">BACK TO MAIN MENU</button>
+    </section>
     <section class="setup-panel panel hidden" id="setup-panel">
       <div class="section-kicker">MATCH SETUP</div>
       <h2>Who’s opening packs?</h2>
