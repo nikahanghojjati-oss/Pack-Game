@@ -149,7 +149,7 @@ try {
       assert.match(await page.locator("#guess-suggestions-0").textContent(), /Piqué/);
       await page.locator("#guess-suggestions-0 [role='option']").first().click();
       assert.equal(await nikGuess.inputValue(), "Piqué");
-      assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 2);
+      assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
       await nikGuess.fill("");
 
       const danielGuess = page.locator("#guess-input-1");
@@ -158,11 +158,11 @@ try {
       await danielGuess.press("ArrowDown");
       await danielGuess.press("Enter");
       assert.ok((await danielGuess.inputValue()).length > 0, "keyboard Enter selects the active suggestion");
-      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 2);
+      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 3);
       await danielGuess.fill("");
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
-      assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 2);
-      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 2);
+      assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
+      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 3);
 
       if (cardIndex === 0) {
         const timerValue = Number(await page.locator("#stage-timer").textContent());
