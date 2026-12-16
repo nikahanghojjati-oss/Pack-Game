@@ -137,11 +137,13 @@ def main() -> int:
         draw.rounded_rectangle((222, 292, 378, 463), radius=66,
                                fill=(225, 234, 246, 205),
                                outline=(255, 255, 255, 190), width=3)
-        draw.polygon([(260, 420), (300, 452), (340, 420), (355, 478), (245, 478)],
-                     fill=(20, 38, 66, 190))
-        draw.polygon([(276, 420), (300, 440), (324, 420), (315, 464), (285, 464)],
-                     fill=(238, 242, 248, 225))
-        draw.line((300, 458, 300, 478), fill=(255, 255, 255, 110), width=2)
+        # Keep the lower bust clean and rounded. The previous angular jersey
+        # polygons created two unwanted dark triangular points at the base.
+        draw.rounded_rectangle((238, 338, 362, 478), radius=28,
+                               fill=(225, 234, 246, 205),
+                               outline=(255, 255, 255, 170), width=3)
+        draw.rounded_rectangle((278, 326, 322, 362), radius=12,
+                               fill=(225, 234, 246, 205))
         draw.arc((228, 178, 372, 322), 205, 335, fill=(255, 255, 255, 130), width=2)
 
         # Overall and position: left-side rating stack.
@@ -178,10 +180,11 @@ def main() -> int:
         if not club_ok:
             missing.append(f"club | {item.get('club') or 'FUT Icon'} | {club_id} | {club_file.relative_to(ROOT)}")
 
-        # Lifted tapered stat tray leaves the identity row clear and retains all six stats.
-        tray = [(91, 615), (509, 615), (509, 726), (300, 790), (91, 726)]
-        draw.polygon(tray, fill=(4, 17, 34, 142),
-                     outline=(255, 255, 255, 112), width=2)
+        # Flat rectangular stat tray: no pointed lower corners or triangular
+        # black wedges. Keep the lower edge visually clean on every campaign.
+        draw.rounded_rectangle((91, 615, 509, 770), radius=10,
+                               fill=(4, 17, 34, 142),
+                               outline=(255, 255, 255, 112), width=2)
         draw.line((300, 628, 300, 719), fill=(255, 255, 255, 74), width=2)
         draw.line((108, 670, 492, 670), fill=(255, 255, 255, 45), width=1)
         draw.line((108, 711, 492, 711), fill=(255, 255, 255, 45), width=1)
