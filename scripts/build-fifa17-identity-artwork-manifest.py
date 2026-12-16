@@ -73,7 +73,7 @@ def main() -> None:
             "note": "FIFA 17 Icon items have no real-world club assignment in this source pool; use a dedicated Icon mark rather than inventing a club crest."
         },
         "sources": {
-            "clubCrests": "SoFIFA FIFA 17 team image CDN, with JoseArroyave/football-logos SVGs and documented SportsLogos fallbacks for higher-resolution or historic marks.",
+            "clubCrests": "JoseArroyave/football-logos SVGs and documented historical fallbacks; SoFIFA FIFA 17 team-image CDN and TheSportsDB public badge API are acquisition fallbacks.",
             "nationalityFlags": "FlagCDN (Flagpedia), public-domain flag artwork based on Wikimedia Commons.",
             "playerPool": "data/fifa17/fifa17-game-pool.json"
         },
