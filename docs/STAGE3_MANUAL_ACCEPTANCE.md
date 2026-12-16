@@ -1,12 +1,12 @@
 # Stage 3 manual acceptance — Nik + Daniel
 
-**Purpose:** final human check of the local two-player release candidate after automated CI passes.
+**Purpose:** final human check of the local two-player playtest build.
 
-**Status:** Not yet performed. Automated browser tests do not replace this session.
+**Status:** Ready for Nik + Daniel. Automated Node regression tests, Chromium full-match CI, Firefox and WebKit browser checks have passed. Automated tests do not replace this session.
 
 ## Before starting
 
-- [ ] Open the candidate build in a current desktop browser with WebGL enabled.
+- [ ] Open the published playtest build in a current desktop browser with hardware WebGL enabled. (Headless Chromium CI intentionally uses the accessible fallback; it does not validate hardware 3D performance.)
 - [ ] Confirm the stadium bowl loads and the scene is sharp, correctly lit, and not blurred behind the HUD.
 - [ ] Confirm the pack opening, card lift/reveal, clue transitions, and final card reveal animate without jumps.
 - [ ] Confirm the main menu opens the local two-player setup.
