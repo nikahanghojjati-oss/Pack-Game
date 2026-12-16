@@ -1,4 +1,5 @@
 import { StadiumStage } from "./three-stage.js";
+import { buildPlayablePlayerIndex, suggestPlayablePlayers, foldPlayerName } from "./player-autocomplete.mjs";
 import {
   createMatch, startRound, revealNextClue, submitGuess,
   finishMatchIfReady, advanceToNextSet, advanceStage, clueValue, filterPlayableItems, CLUE_STAGES, STAGE_TIME_MS, GUESS_CHIPS
@@ -6,14 +7,16 @@ import {
 
 const $ = id => document.getElementById(id);
 const STAGE_REVEAL_MS = 1150;
-const state = { items: [], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null };
+const state = { items: [], autocomplete: null, suggestions: [{ players: [], activeIndex: -1 }, { players: [], activeIndex: -1 }], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null };
 
 async function loadArchive() {
-  const [pool, mapping] = await Promise.all([
+  const [pool, mapping, roster] = await Promise.all([
     fetch("./data/fifa17/fifa17-game-pool.json").then(r => { if (!r.ok) throw new Error("FIFA 17 game pool is still being built"); return r.json(); }),
-    fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); })
+    fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); }),
+    fetch("./data/fifa17/players-170002.0aeb6a8d.json").then(r => { if (!r.ok) throw new Error("FIFA 17 player-name database could not be loaded"); return r.json(); })
   ]);
   state.items = filterPlayableItems(pool).map(item => ({ ...item, tier: "Gold" }));
+  state.autocomplete = buildPlayablePlayerIndex(roster, state.items);
   if (state.items.length === 0 || state.items.some(item => item.overall < 75)) {
     throw new Error("The playable pool must contain only FIFA 17 Gold and Special items rated 75+.");
   }
@@ -180,6 +183,7 @@ function renderClues() {
     input.disabled = exhausted;
     button.disabled = exhausted;
     input.value = "";
+    closePlayerSuggestions(i);
     input.placeholder = exhausted ? "No guess chips remaining" : `Guess for ${state.match.players[i].name}…`;
   }
   scoreBoard();
@@ -226,11 +230,102 @@ function updateStageTimer() {
   }
 }
 
+function closePlayerSuggestions(playerIndex) {
+  const input = $(`guess-input-${playerIndex}`);
+  const list = $(`guess-suggestions-${playerIndex}`);
+  if (!input || !list) return;
+  list.classList.add("hidden");
+  input.setAttribute("aria-expanded", "false");
+  input.removeAttribute("aria-activedescendant");
+  state.suggestions[playerIndex] = { players: [], activeIndex: -1 };
+}
+
+function updatePlayerSuggestionSelection(playerIndex) {
+  const input = $(`guess-input-${playerIndex}`);
+  const list = $(`guess-suggestions-${playerIndex}`);
+  const current = state.suggestions[playerIndex];
+  if (!input || !list || !current) return;
+  const options = [...list.querySelectorAll("[role='option']")];
+  options.forEach((option, index) => {
+    const active = index === current.activeIndex;
+    option.classList.toggle("active", active);
+    option.setAttribute("aria-selected", String(active));
+  });
+  const active = options[current.activeIndex];
+  if (active) {
+    input.setAttribute("aria-activedescendant", active.id);
+    active.scrollIntoView({ block: "nearest" });
+  } else {
+    input.removeAttribute("aria-activedescendant");
+  }
+}
+
+function choosePlayerSuggestion(playerIndex, player) {
+  if (!player) return;
+  const input = $(`guess-input-${playerIndex}`);
+  input.value = player.name;
+  closePlayerSuggestions(playerIndex);
+  input.focus();
+}
+
+function renderPlayerSuggestions(playerIndex) {
+  const input = $(`guess-input-${playerIndex}`);
+  const list = $(`guess-suggestions-${playerIndex}`);
+  if (!input || !list || input.disabled || !state.autocomplete ||
+      foldPlayerName(input.value).length < 2) {
+    closePlayerSuggestions(playerIndex);
+    return;
+  }
+  const players = suggestPlayablePlayers(state.autocomplete, input.value, { limit: 6 });
+  state.suggestions[playerIndex] = { players, activeIndex: -1 };
+  list.replaceChildren();
+  players.forEach((player, index) => {
+    const option = document.createElement("div");
+    option.id = `guess-suggestions-${playerIndex}-option-${index}`;
+    option.className = "guess-suggestion";
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", "false");
+    const name = document.createElement("strong");
+    name.textContent = player.name;
+    const detail = document.createElement("span");
+    detail.textContent = [`${player.overall} OVR`, player.position, player.club].filter(Boolean).join(" · ");
+    option.append(name, detail);
+    option.addEventListener("pointerdown", event => event.preventDefault());
+    option.addEventListener("click", () => choosePlayerSuggestion(playerIndex, player));
+    list.appendChild(option);
+  });
+  list.classList.toggle("hidden", players.length === 0);
+  input.setAttribute("aria-expanded", String(players.length > 0));
+  input.removeAttribute("aria-activedescendant");
+}
+
+function handlePlayerSuggestionKeydown(playerIndex, event) {
+  const current = state.suggestions[playerIndex];
+  if (!current?.players.length) {
+    if (event.key === "Escape") closePlayerSuggestions(playerIndex);
+    return;
+  }
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    const count = current.players.length;
+    current.activeIndex = event.key === "ArrowDown"
+      ? (current.activeIndex + 1) % count
+      : (current.activeIndex - 1 + count) % count;
+    updatePlayerSuggestionSelection(playerIndex);
+  } else if (event.key === "Enter" && current.activeIndex >= 0) {
+    event.preventDefault();
+    choosePlayerSuggestion(playerIndex, current.players[current.activeIndex]);
+  } else if (event.key === "Escape") {
+    closePlayerSuggestions(playerIndex);
+  }
+}
+
 function submitCurrentGuess(event) {
   event.preventDefault();
   const form = event.currentTarget;
   const playerIndex = Number(form.dataset.playerIndex);
   const input = $(`guess-input-${playerIndex}`);
+  closePlayerSuggestions(playerIndex);
   const guess = input.value.trim();
   if (!guess) return;
   let result;
@@ -394,8 +489,19 @@ $("start-match").addEventListener("click", beginMatch);
 $("player-one").addEventListener("input", () => { $("setup-error").textContent = ""; });
 $("player-two").addEventListener("input", () => { $("setup-error").textContent = ""; });
 $("open-pack").addEventListener("click", openPack);
-$("guess-form-0").addEventListener("submit", submitCurrentGuess);
-$("guess-form-1").addEventListener("submit", submitCurrentGuess);
+for (let i = 0; i < 2; i++) {
+  const input = $(`guess-input-${i}`);
+  input.addEventListener("input", () => renderPlayerSuggestions(i));
+  input.addEventListener("keydown", event => handlePlayerSuggestionKeydown(i, event));
+  input.addEventListener("focus", () => {
+    closePlayerSuggestions(1 - i);
+    renderPlayerSuggestions(i);
+  });
+  input.addEventListener("blur", () => window.setTimeout(() => {
+    if (document.activeElement !== input) closePlayerSuggestions(i);
+  }, 120));
+  $(`guess-form-${i}`).addEventListener("submit", submitCurrentGuess);
+}
 
 loadArchive().catch(error => {
   $("load-status").textContent = "Archive load failed";
