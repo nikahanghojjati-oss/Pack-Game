@@ -28,7 +28,7 @@ export class StadiumStage {
     }
     try {
       this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.outputColorSpace = T.SRGBColorSpace;
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -50,7 +50,7 @@ export class StadiumStage {
       this.sun.position.set(-22, 35, 25);
       this.sun.target.position.set(0, 0, -8);
       this.sun.castShadow = true;
-      this.sun.shadow.mapSize.set(512, 512);
+      this.sun.shadow.mapSize.set(1536, 1536);
       Object.assign(this.sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 90 });
       this.sun.shadow.bias = -0.0004;
       this.sun.shadow.normalBias = 0.04;
@@ -69,8 +69,10 @@ export class StadiumStage {
       ]);
       stadium.colorSpace = T.SRGBColorSpace;
       stadium.mapping = T.EquirectangularReflectionMapping;
-      stadium.generateMipmaps = false;
-      stadium.minFilter = T.LinearFilter;
+      stadium.generateMipmaps = true;
+      stadium.minFilter = T.LinearMipmapLinearFilter;
+      stadium.magFilter = T.LinearFilter;
+      stadium.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
       this.scene.background = stadium;
       const pmrem = new T.PMREMGenerator(this.renderer);
       const env = pmrem.fromEquirectangular(stadium);
@@ -80,7 +82,7 @@ export class StadiumStage {
       grass.colorSpace = T.SRGBColorSpace;
       grass.wrapS = grass.wrapT = T.RepeatWrapping;
       grass.repeat.set(28, 28);
-      grass.anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy());
+      grass.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
       this.textures = { pack, Gold: gold, Silver: silver, Bronze: bronze };
 
       const ground = new T.Mesh(
@@ -223,7 +225,7 @@ export class StadiumStage {
     if (!this.ready) return;
     this.camera.aspect = window.innerWidth / window.innerHeight;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
   }
 
@@ -264,8 +266,8 @@ export class StadiumStage {
       ? "./visual-assets/fifa17-identity/icons/icon-legend.png"
       : clubId ? "./visual-assets/fifa17-identity/clubs/" + encodeURIComponent(clubId) + ".png" : "";
     this.cardCanvas = document.createElement("canvas");
-    this.cardCanvas.width = 600;
-    this.cardCanvas.height = 840;
+    this.cardCanvas.width = 1200;
+    this.cardCanvas.height = 1680;
     this.cardContext = this.cardCanvas.getContext("2d");
     if (this.cardCanvasTexture) this.cardCanvasTexture.dispose();
     this.cardCanvasTexture = new T.CanvasTexture(this.cardCanvas);
@@ -280,7 +282,7 @@ export class StadiumStage {
   renderCardFace(stage, finalReveal) {
     if (!this.ready || !this.cardData || !this.cardContext) return;
     const ctx = this.cardContext, item = this.cardData.item, T = this.T;
-    const width = 600, height = 840;
+    const width = 1200, height = 1680;
     ctx.clearRect(0, 0, width, height);
     if (this.templateImage?.complete && this.templateImage.naturalWidth) {
       ctx.drawImage(this.templateImage, 0, 0, width, height);
@@ -301,53 +303,53 @@ export class StadiumStage {
 
     ctx.fillStyle = "#f6f2e8";
     ctx.textAlign = "left";
-    ctx.font = "900 76px Arial, sans-serif";
-    if (stage >= 1 || finalReveal) ctx.fillText(String(item.overall ?? "—"), 82, 140);
-    ctx.font = "800 36px Arial, sans-serif";
-    if (stage >= 1 || finalReveal) ctx.fillText(String(item.position || ""), 86, 188);
+    ctx.font = "900 152px Arial, sans-serif";
+    if (stage >= 1 || finalReveal) ctx.fillText(String(item.overall ?? "—"), 164, 280);
+    ctx.font = "800 72px Arial, sans-serif";
+    if (stage >= 1 || finalReveal) ctx.fillText(String(item.position || ""), 172, 376);
 
     if ((stage >= 2 || finalReveal) && this.flagImage?.complete && this.flagImage.naturalWidth) {
-      ctx.drawImage(this.flagImage, 82, 210, 72, 48);
+      ctx.drawImage(this.flagImage, 164, 420, 144, 96);
     }
     if ((stage >= 5 || finalReveal) && this.clubImage?.complete && this.clubImage.naturalWidth) {
       ctx.save();
       ctx.fillStyle = "#f4f2e9";
-      ctx.fillRect(80, 282, 78, 78);
-      ctx.drawImage(this.clubImage, 84, 286, 70, 70);
+      ctx.fillRect(160, 564, 156, 156);
+      ctx.drawImage(this.clubImage, 168, 572, 140, 140);
       ctx.restore();
     }
 
     // Keep the no-portrait silhouette used by the approved Pack Game card designs.
     ctx.fillStyle = "rgba(231,237,244,.9)";
     ctx.beginPath();
-    ctx.arc(322, 252, 60, 0, Math.PI * 2);
+    ctx.arc(644, 504, 120, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(204, 582);
-    ctx.bezierCurveTo(210, 414, 240, 344, 322, 344);
-    ctx.bezierCurveTo(404, 344, 434, 414, 440, 582);
+    ctx.moveTo(408, 1164);
+    ctx.bezierCurveTo(420, 828, 480, 688, 644, 688);
+    ctx.bezierCurveTo(808, 688, 868, 828, 880, 1164);
     ctx.closePath();
     ctx.fill();
 
     if (finalReveal) {
       ctx.fillStyle = "#ffffff";
       ctx.textAlign = "center";
-      ctx.font = "900 42px Arial, sans-serif";
+      ctx.font = "900 84px Arial, sans-serif";
       ctx.shadowColor = "#000";
       ctx.shadowBlur = 8;
-      ctx.fillText(String(item.playerName || ""), 300, 625, 470);
+      ctx.fillText(String(item.playerName || ""), 600, 1250, 940);
     }
 
-    const startY = 674, rowGap = 48;
+    const startY = 1348, rowGap = 96;
     ctx.fillStyle = "rgba(3,10,19,.9)";
-    ctx.fillRect(82, 638, 436, 170);
-    ctx.font = "800 25px Arial, sans-serif";
+    ctx.fillRect(164, 1276, 872, 340);
+    ctx.font = "800 50px Arial, sans-serif";
     ctx.textAlign = "left";
     ctx.fillStyle = "#f2d58a";
     order.forEach((key, index) => {
       const col = index < 3 ? 0 : 1;
       const row = index % 3;
-      const x = col === 0 ? 110 : 330;
+      const x = col === 0 ? 220 : 660;
       const y = startY + row * rowGap;
       const value = sourceStats[key] ?? sourceStats[key.toLowerCase()] ?? "—";
       const shown = visible.has(key);
@@ -355,7 +357,7 @@ export class StadiumStage {
       ctx.fillText(key, x, y);
       ctx.textAlign = "right";
       ctx.fillStyle = shown ? "#ffffff" : "rgba(226,232,240,.58)";
-      ctx.fillText(shown ? String(value) : "??", x + 170, y);
+      ctx.fillText(shown ? String(value) : "??", x + 340, y);
       ctx.textAlign = "left";
     });
     this.cardData.stage = stage;
