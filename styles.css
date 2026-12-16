@@ -14,3 +14,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* Stage 3: simultaneous local guesses and set format */
 .format-note{border:1px solid #354962;background:#0b1421;border-radius:8px;padding:12px;display:grid;gap:4px;align-content:center}.format-note span{font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:800}.format-note strong{font:800 19px 'Barlow Condensed',sans-serif}.format-note small{font-size:11px;color:var(--muted)}.player-guess-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.player-guess-grid .guess-form{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1725}.player-guess-grid .guess-form label{grid-column:1/-1;font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:800}.player-guess-grid .guess-form input{min-width:0}.player-guess-grid .guess-form .primary-button{min-width:82px;padding:12px 14px}.player-guess-grid .guess-form .primary-button:disabled,.player-guess-grid .guess-form input:disabled{opacity:.42;cursor:not-allowed}.clue-badge-value{display:flex;align-items:center;gap:10px}.clue-club-badge{width:38px;height:38px;object-fit:contain;background:#f5f5ef;border-radius:7px;padding:4px}.clue-row:has(.clue-badge-value){align-items:center}.clue-row:has(.clue-badge-value)>span{align-self:flex-start}
 @media(max-width:620px){.player-guess-grid{grid-template-columns:1fr}.player-guess-grid .guess-form{grid-template-columns:1fr}.player-guess-grid .guess-form label{grid-column:auto}.player-guess-grid .guess-form .primary-button{width:100%}}
+
+/* Timed clue stages and Prime Pack-style guess chips */
+.clue-heading{gap:12px;flex-wrap:wrap}
+.stage-clock{display:grid;grid-template-columns:auto auto;align-items:center;gap:8px;padding:6px 12px;border:1px solid #6b5831;border-radius:8px;background:linear-gradient(145deg,#1b2636,#0b1320)}
+.clock-value{font:900 25px 'Barlow Condensed',sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;min-width:25px;text-align:center}
+.clock-caption{font-size:9px;letter-spacing:1.2px;color:var(--muted);font-weight:800}
+.clock-value.urgent{color:#ff8c75;text-shadow:0 0 14px #ff654d88}
+.guess-chip-count{float:right;color:var(--gold);font-size:9px;letter-spacing:1px;font-weight:800}
+.guess-chip-count.empty{color:#8792a2;text-decoration:line-through}
+.player-guess-grid .guess-form label{display:flex;justify-content:space-between;align-items:center;gap:8px}
