@@ -191,15 +191,13 @@ try {
   const webgl = await page.locator("#stadium-scene canvas").count()
     ? await page.locator("#stadium-scene canvas").evaluate(canvas => Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")))
     : false;
-  const browserFallback = browserName !== "chromium" && !webgl;
-  assert.ok(webgl || browserFallback, "Chromium must initialize the 3D stadium; Firefox and WebKit may use the accessible fallback when their CI runners disable WebGL");
+  const rendererMode = await page.locator("#stadium-scene").getAttribute("data-renderer-mode");
+  const browserFallback = (browserName !== "chromium" && !webgl) ||
+    (browserName === "chromium" && rendererMode === "software-fallback");
+  assert.ok(webgl || browserFallback, "Hardware WebGL must initialize the 3D stadium; software-rendered/headless browsers use the accessible fallback to keep gameplay responsive");
   if (webgl) {
     if (browserName === "chromium") {
-      assert.equal(
-        await page.locator("#stadium-scene").getAttribute("data-software-renderer"),
-        "true",
-        "Chromium's SwiftShader runner must use the responsive software-rendering profile"
-      );
+      assert.equal(rendererMode, "hardware-accelerated-3d");
     }
     await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.stadiumModelReady === "true", null, { timeout: 30000 });
     assert.equal(await page.locator("#stadium-scene").getAttribute("data-stadium-model-ready"), "true", "the detailed 3D stadium bowl must load before the match is considered ready");
