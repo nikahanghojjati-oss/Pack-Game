@@ -144,13 +144,13 @@ Automated preview pipeline:
 - `scripts/render-fifa17-populated-card-previews.py`
 - `.github/workflows/render-fifa17-card-contact-sheet.yml`
 
-Latest successful preview workflow: [run 49666396041](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396041). Its artifact contains:
+Latest successful preview workflow: [run 49679760170](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49679760170). Artifact [16944049513](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49679760170/artifacts/16944049513) contains:
 - 27 individual blank-template PNGs.
 - One blank-template contact sheet.
 - 22 populated campaign samples (one representative item per exact Gold-pool campaign label).
 - One populated sample contact sheet.
 
-Populated samples use actual item OVR, position, player name, face/GK stats, nation and club, with a neutral generic silhouette. They do not include player likenesses, EA artwork, club crests or flags. They are QA previews, not production game assets.
+Populated samples use actual item OVR, position, player name, face/GK stats, nation flag and club crest, with a neutral generic silhouette. The latest run acquired 296/296 club crests and 91/91 nationality flags, then rendered 22 campaign samples with **zero missing identity marks**. Flags and enlarged crests are positioned vertically beneath the OVR/position rail; dark crests receive a light backing. They are QA previews, not production game assets.
 
 Visual source review findings:
 - TOTY uses a darker midnight/royal-blue field, symmetrical angular geometry and gold edgework.
@@ -185,7 +185,7 @@ These are original Pack Game interpretations informed by historical references, 
 | 13 EA rating-field differences dispositioned | Complete |
 | 405 Kagafy unmatched rows triaged; 102 unresolved retained explicitly | Complete as a documented reconciliation outcome |
 | All 27 templates rendered at 600×840 | Complete |
-| 22 populated campaign samples rendered | Complete |
+| 22 populated campaign samples rendered with 296 club crests / 91 flags available and zero missing identity marks | Complete |
 | Historical visual comparison for every family | Pending |
 | Nik's visual approval and final family/alias decisions | Pending |
 | Production approval of draw pool | Pending |
