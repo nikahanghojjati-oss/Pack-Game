@@ -787,3 +787,11 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The report distinguishes completed data work from pending owner visual acceptance. It explicitly preserves the 102 unresolved Kagafy secondary-source rows and does not promote them into invented FUT item versions.
 - **Current decision:** Stage 2 data work is complete; Stage 2 is not yet owner-accepted. The only remaining closure gate is historical family review and Nik's approval or requested artwork changes. Production pool approval remains false.
 - Next action: have Nik review the two generated preview sheets; record decisions and make only requested, evidence-backed refinements. Do not start Stage 3 until the acceptance gate is closed.
+
+
+### 2026-12-15 — FIFA 17 identity rail correction
+- Updated `scripts/render-fifa17-populated-card-previews.py` in commit [387bd31](https://github.com/nikahanghojjati-oss/Pack-Game/commit/387bd31d5f9abb372157daa539ac4d4fb4caeda0).
+- Moved the national flag and club crest from the player-name/stat divider into a vertical left identity rail directly beneath OVR and position, matching Nik's requested FIFA 17 placement.
+- Increased the flag render box from 52×38 to 62×46 and the crest from 50×50 to 62×62. The crest retains its pale/white backing to protect dark marks such as Juventus on dark campaign faces.
+- This is a renderer change only; it does not alter the 18,780-item catalogue or 4,044-entry candidate pool.
+- The updated renderer still needs a fresh successful populated-preview workflow and card-size visual inspection. The previous preview artifact is not evidence for this new layout. Visual approval and production pool approval remain pending.
