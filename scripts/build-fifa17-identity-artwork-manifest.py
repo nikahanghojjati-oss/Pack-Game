@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an identity-artwork manifest for every card in the all-tier FIFA 17 game pool."""
+"""Build identity artwork inventory for the approved Gold 75+ playable FIFA 17 pool."""
 from __future__ import annotations
 import json
 import re
@@ -31,7 +31,7 @@ def inventory(players):
             "name": name,
             "playerVersions": sum(names.values()),
             "asset": f"visual-assets/fifa17-identity/clubs/{cid}.png",
-            "source": "SoFIFA FIFA 17 team image CDN; JoseArroyave/football-logos SVG collection as primary-quality fallback"
+            "source": "JoseArroyave/football-logos SVG collection; SoFIFA FIFA 17 and TheSportsDB as fallbacks"
         })
     nation_versions = Counter(player.get("nation") for player in players if player.get("nation"))
     nationalities = [
