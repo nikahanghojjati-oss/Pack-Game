@@ -89,8 +89,13 @@ export function tierMaximum(tier) {
   return maximums[tier];
 }
 
+export function filterPlayableItems(items) {
+  if (!Array.isArray(items)) throw new Error("The FIFA 17 item archive must be an array.");
+  return items.filter(item => item && Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99);
+}
+
 function isInTier(item, tier) {
-  return Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99;
+  return tier === "Gold" && Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99;
 }
 
 export function createMatch({
