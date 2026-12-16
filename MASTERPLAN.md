@@ -843,11 +843,11 @@ Latest completed engine test run: [49688120941](https://github.com/nikahanghojja
 
 ### Stage 3 next work order
 
-1. Confirm CI for the latest app/card-layout commits.
-2. Run a browser smoke test against the generated 18,780-item pool and verify Bronze, Silver and Gold selection.
-3. Verify a complete match from start to final result, including correct guesses, two misses per clue, scoring, round rotation, duplicate-item prevention and all ten clue stages.
-4. Refine the pack-opening and reveal interaction, card layout, mobile responsiveness and accessibility.
-5. Deploy a local-playable alpha to static hosting after the full match checklist passes.
+1. **Completed:** Node CI passed 29/29 tests, including syntax and all-tier pool integrity.
+2. **Completed:** Real-browser smoke test passed against the generated 18,780-item pool; Bronze, Silver and Gold all start correctly.
+3. **Completed:** Automated five-round Gold match verified alternating clue openers, the 10-to-1 scoring path (including 9 points at clue 2), unique item draws, populated card image loading and final match winner.
+4. **Next:** Refine the pack-opening/reveal animation, card layout, mobile responsiveness and accessibility; run a manual two-person match checklist.
+5. Deploy a local-playable alpha to static hosting after the polish and manual checklist pass.
 6. Only after local play is stable, design the two-player Firebase online room and secure scoring flow.
 
 All Pack Game changes remain in this repository. The separate FIFA17 Career Mode Showdown repository remains read-only and untouched.
