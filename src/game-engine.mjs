@@ -1,6 +1,3 @@
-const OUTFIELD = ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
-const GOALKEEPER = ["DIV", "HAN", "KIC", "REF", "SPD", "POS"];
-
 export const CLUE_STAGES = Object.freeze([
   { label: "Position + first stat", points: 10, fields: ["position", "PAC"] },
   { label: "Nationality", points: 9, fields: ["nation"] },
@@ -22,6 +19,9 @@ const clean = value => String(value ?? "")
   .trim();
 
 function statValue(item, key) {
+  const keeper = item.goalkeeperStats && !item.faceStats;
+  const keeperAlias = { PAC: "DIV", SHO: "HAN", PAS: "KIC", DRI: "REF", DEF: "SPD", PHY: "POS" };
+  if (keeper && keeperAlias[key]) key = keeperAlias[key];
   const source = item.goalkeeperStats || item.faceStats || {};
   const aliases = {
     PAC: ["PAC", "pace"], SHO: ["SHO", "shooting"],
@@ -63,7 +63,7 @@ export function createMatch({ players = ["Nik", "Daniel"], tier = "Gold", items,
   }
   if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty item pool is required.");
   if (!Number.isInteger(rounds) || rounds < 1) throw new Error("Rounds must be a positive integer.");
-  const eligible = items.filter(item => item && Number.isInteger(item.overall) && item.overall >= tierMinimum(tier));
+  const eligible = items.filter(item => item && isInTier(item, tier));
   if (!eligible.length) throw new Error(`No eligible ${tier} items are available.`);
   return {
     players: players.map((name, id) => ({ id, name: String(name).trim(), score: 0 })),
@@ -83,15 +83,25 @@ export function tierMinimum(tier) {
   return minimums[tier];
 }
 
+export function tierMaximum(tier) {
+  const maximums = { Bronze: 64, Silver: 74, Gold: 99 };
+  if (!(tier in maximums)) throw new Error("Tier must be Bronze, Silver or Gold.");
+  return maximums[tier];
+}
+
+function isInTier(item, tier) {
+  return Number.isInteger(item.overall) &&
+    item.overall >= tierMinimum(tier) && item.overall <= tierMaximum(tier);
+}
+
 export function startRound(match, items) {
   if (match.status === "complete") throw new Error("The match is complete.");
   if (match.roundNumber >= match.targetRounds) {
     match.status = "complete";
     throw new Error("All scheduled rounds have been played.");
   }
-  const minimum = tierMinimum(match.tier);
   const pool = items.filter(item =>
-    Number.isInteger(item.overall) && item.overall >= minimum &&
+    isInTier(item, match.tier) &&
     !match.usedDrawIds.includes(String(item.drawId ?? item.sourceItemId))
   );
   if (!pool.length) throw new Error("No unused eligible items remain in this match.");
