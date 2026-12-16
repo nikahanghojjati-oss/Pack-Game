@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Acquire verified FIFA 17 identity artwork for every club and nationality in the 75+ pool.
+"""Acquire verified FIFA 17 identity artwork for every club and nationality in the full playable pool.
 
-Club source: JoseArroyave/football-logos SVG collection, with an explicit ID-to-file
-alias table for historic FIFA 17 naming differences. Flags: FlagCDN / Flagpedia.
+Club sources: JoseArroyave/football-logos SVG collection, explicit historical aliases,
+verified fallbacks, and the SoFIFA FIFA 17 team-image CDN. Flags: FlagCDN / Flagpedia.
 """
 from __future__ import annotations
 import json
@@ -32,7 +32,12 @@ SPECIAL_CODES = {
     "Republic of Ireland": "ie", "England": "gb-eng", "Scotland": "gb-sct",
     "Wales": "gb-wls", "Northern Ireland": "gb-nir", "Ivory Coast": "ci",
     "Côte d'Ivoire": "ci", "Russia": "ru", "Syria": "sy", "Moldova": "md",
-    "Georgia": "ge", "Macedonia": "mk", "Bosnia and Herzegovina": "ba",
+    "Georgia": "ge", "Macedonia": "mk", "FYR Macedonia": "mk",
+    "Bosnia and Herzegovina": "ba", "China PR": "cn", "Chinese Taipei": "tw",
+    "Korea DPR": "kp", "Kosovo": "xk", "Palestine": "ps", "Congo": "cg",
+    "St. Kitts and Nevis": "kn", "St Kitts and Nevis": "kn",
+    "St. Lucia": "lc", "St Lucia": "lc",
+    "St. Vincent and the Grenadines": "vc", "St Vincent and the Grenadines": "vc",
 }
 
 # Explicit historical-name mapping, keyed by FIFA 17 club ID.
@@ -213,6 +218,23 @@ def convert_svg(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     cairosvg.svg2png(url=str(source), write_to=str(target), output_width=160)
 
+def sofifa_team_image(club_id: str, target: Path) -> str:
+    """Fetch a FIFA 17 team crest from SoFIFA when the SVG collection has no match."""
+    urls = [
+        f"https://cdn.sofifa.com/teams/{club_id}/light_30.png",
+        f"https://cdn.sofifa.com/teams/{club_id}/60.png",
+        f"https://cdn.sofifa.com/teams/{club_id}/light_60.png",
+    ]
+    errors = []
+    for url in urls:
+        try:
+            data = fetch(url)
+            save_raster(data, target)
+            return url
+        except Exception as exc:
+            errors.append(f"{url}: {exc}")
+    raise RuntimeError("SoFIFA team-image fallback failed: " + " | ".join(errors))
+
 def create_icon_mark(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     im = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
@@ -263,7 +285,8 @@ def main() -> int:
                     sportslogos_image(url,target,"anzhi" if cid == "100766" else "terek")
                 results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url})
             else:
-                raise FileNotFoundError("No verified source SVG or fallback")
+                url=sofifa_team_image(cid,target)
+                results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url})
         except Exception as exc:
             results["clubFailed"].append({"id":cid,"name":club["name"],"error":str(exc)})
     for nation in manifest["nationalities"]:
