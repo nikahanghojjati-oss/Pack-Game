@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Representative portrait-source coverage test; not a bulk download.",
+  "generatedFrom": "data/fifa17/fifa17-75plus-draw-pool-candidate.json",
+  "selection": {
+    "multiVersionPlayers": 8,
+    "maxVersionsPerPlayer": 3,
+    "oneAdditionalItemPerUnrepresentedCampaign": true,
+    "selectedItemCount": 40
+  },
+  "policy": "Keep every FUT item version as its own row. Test whether portrait sources return a genuine headshot and whether the source differentiates versions. Never infer version-specific portrait uniqueness from player ID alone.",
+  "items": [
+    {
+      "sourceItemId": "235048688",
+      "playerId": "167664",
+      "playerName": "Higuaín",
+      "overall": 94,
+      "position": "ST",
+      "campaign": "Man of the Match",
+      "detailUrl": "https://www.fifarosters.com/players?player=167664&futid=235048688&v=17"
+    },
+    {
+      "sourceItemId": "84053744",
+      "playerId": "167664",
+      "playerName": "Higuaín",
+      "overall": 98,
+      "position": "ST",
+      "campaign": "Team of the Season Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=167664&futid=84053744&v=17"
+    },
+    {
+      "sourceItemId": "285380336",
+      "playerId": "167664",
+      "playerName": "Higuaín",
+      "overall": 98,
+      "position": "ST",
+      "campaign": "Team of the Season Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=167664&futid=285380336&v=17"
+    },
+    {
+      "sourceItemId": "251860366",
+      "playerId": "202126",
+      "playerName": "Kane",
+      "overall": 94,
+      "position": "ST",
+      "campaign": "Team of the Season Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=202126&futid=251860366&v=17"
+    },
+    {
+      "sourceItemId": "218305934",
+      "playerId": "202126",
+      "playerName": "Kane",
+      "overall": 91,
+      "position": "ST",
+      "campaign": "Award Winner",
+      "detailUrl": "https://www.fifarosters.com/players?player=202126&futid=218305934&v=17"
+    },
+    {
+      "sourceItemId": "201528718",
+      "playerId": "202126",
+      "playerName": "Kane",
+      "overall": 90,
+      "position": "ST",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=202126&futid=201528718&v=17"
+    },
+    {
+      "sourceItemId": "251838053",
+      "playerId": "179813",
+      "playerName": "Cavani",
+      "overall": 95,
+      "position": "ST",
+      "campaign": "Team of the Season Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=179813&futid=251838053&v=17"
+    },
+    {
+      "sourceItemId": "218283621",
+      "playerId": "179813",
+      "playerName": "Cavani",
+      "overall": 95,
+      "position": "ST",
+      "campaign": "Award Winner",
+      "detailUrl": "https://www.fifarosters.com/players?player=179813&futid=218283621&v=17"
+    },
+    {
+      "sourceItemId": "184729189",
+      "playerId": "179813",
+      "playerName": "Cavani",
+      "overall": 91,
+      "position": "ST",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=179813&futid=184729189&v=17"
+    },
+    {
+      "sourceItemId": "134406273",
+      "playerId": "188545",
+      "playerName": "Lewandowski",
+      "overall": 94,
+      "position": "ST",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=188545&futid=134406273&v=17"
+    },
+    {
+      "sourceItemId": "218292353",
+      "playerId": "188545",
+      "playerName": "Lewandowski",
+      "overall": 98,
+      "position": "ST",
+      "campaign": "Team of the Season Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=188545&futid=218292353&v=17"
+    },
+    {
+      "sourceItemId": "251846785",
+      "playerId": "188545",
+      "playerName": "Lewandowski",
+      "overall": 96,
+      "position": "ST",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=188545&futid=251846785&v=17"
+    },
+    {
+      "sourceItemId": "251856021",
+      "playerId": "197781",
+      "playerName": "Isco",
+      "overall": 96,
+      "position": "CM",
+      "campaign": "Team of the Season Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=197781&futid=251856021&v=17"
+    },
+    {
+      "sourceItemId": "235078805",
+      "playerId": "197781",
+      "playerName": "Isco",
+      "overall": 91,
+      "position": "CAM",
+      "campaign": "Confederation MOTM",
+      "detailUrl": "https://www.fifarosters.com/players?player=197781&futid=235078805&v=17"
+    },
+    {
+      "sourceItemId": "201524373",
+      "playerId": "197781",
+      "playerName": "Isco",
+      "overall": 90,
+      "position": "CM",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=197781&futid=201524373&v=17"
+    },
+    {
+      "sourceItemId": "235092134",
+      "playerId": "211110",
+      "playerName": "Dybala",
+      "overall": 95,
+      "position": "ST",
+      "campaign": "Team of the Season Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=211110&futid=235092134&v=17"
+    },
+    {
+      "sourceItemId": "218314918",
+      "playerId": "211110",
+      "playerName": "Dybala",
+      "overall": 91,
+      "position": "ST",
+      "campaign": "Team of the Tournaments",
+      "detailUrl": "https://www.fifarosters.com/players?player=211110&futid=218314918&v=17"
+    },
+    {
+      "sourceItemId": "184760486",
+      "playerId": "211110",
+      "playerName": "Dybala",
+      "overall": 90,
+      "position": "CAM",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=211110&futid=184760486&v=17"
+    },
+    {
+      "sourceItemId": "184742677",
+      "playerId": "193301",
+      "playerName": "Lacazette",
+      "overall": 95,
+      "position": "ST",
+      "campaign": "Team of the Season Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=193301&futid=184742677&v=17"
+    },
+    {
+      "sourceItemId": "201519893",
+      "playerId": "193301",
+      "playerName": "Lacazette",
+      "overall": 90,
+      "position": "ST",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=193301&futid=201519893&v=17"
+    },
+    {
+      "sourceItemId": "167965461",
+      "playerId": "193301",
+      "playerName": "Lacazette",
+      "overall": 89,
+      "position": "ST",
+      "campaign": "Team of the Tournaments",
+      "detailUrl": "https://www.fifarosters.com/players?player=193301&futid=167965461&v=17"
+    },
+    {
+      "sourceItemId": "184749480",
+      "playerId": "200104",
+      "playerName": "Son",
+      "overall": 90,
+      "position": "CAM",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=200104&futid=184749480&v=17"
+    },
+    {
+      "sourceItemId": "167972264",
+      "playerId": "200104",
+      "playerName": "Son",
+      "overall": 89,
+      "position": "LM",
+      "campaign": "Award Winner",
+      "detailUrl": "https://www.fifarosters.com/players?player=200104&futid=167972264&v=17"
+    },
+    {
+      "sourceItemId": "134417832",
+      "playerId": "200104",
+      "playerName": "Son",
+      "overall": 88,
+      "position": "LM",
+      "campaign": "Team of the Week Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=200104&futid=134417832&v=17"
+    },
+    {
+      "sourceItemId": "50484377",
+      "playerId": "152729",
+      "playerName": "Piqué",
+      "overall": 95,
+      "position": "CB",
+      "campaign": "Team of the Year",
+      "detailUrl": "https://www.fifarosters.com/players?player=152729&futid=50484377&v=17"
+    },
+    {
+      "sourceItemId": "190043",
+      "playerId": "190043",
+      "playerName": "Pelé",
+      "overall": 95,
+      "position": "CF",
+      "campaign": "Icon / Legend",
+      "detailUrl": "https://www.fifarosters.com/players?player=190043&futid=190043&v=17"
+    },
+    {
+      "sourceItemId": "100839876",
+      "playerId": "176580",
+      "playerName": "Suárez",
+      "overall": 94,
+      "position": "ST",
+      "campaign": "Squad Builder Reward",
+      "detailUrl": "https://www.fifarosters.com/players?player=176580&futid=100839876&v=17"
+    },
+    {
+      "sourceItemId": "167792961",
+      "playerId": "20801",
+      "playerName": "Cristiano Ronaldo",
+      "overall": 98,
+      "position": "LW",
+      "campaign": "Record Breaker",
+      "detailUrl": "https://www.fifarosters.com/players?player=20801&futid=167792961&v=17"
+    },
+    {
+      "sourceItemId": "67110102",
+      "playerId": "1238",
+      "playerName": "Totti",
+      "overall": 96,
+      "position": "CF",
+      "campaign": "Squad Builder Premium",
+      "detailUrl": "https://www.fifarosters.com/players?player=1238&futid=67110102&v=17"
+    },
+    {
+      "sourceItemId": "117598535",
+      "playerId": "158023",
+      "playerName": "Messi",
+      "overall": 96,
+      "position": "CAM",
+      "campaign": "Hero",
+      "detailUrl": "https://www.fifarosters.com/players?player=158023&futid=117598535&v=17"
+    },
+    {
+      "sourceItemId": "20801",
+      "playerId": "20801",
+      "playerName": "Cristiano Ronaldo",
+      "overall": 94,
+      "position": "LW",
+      "campaign": "Rare Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=20801&futid=20801&v=17"
+    },
+    {
+      "sourceItemId": "50499312",
+      "playerId": "167664",
+      "playerName": "Higuaín",
+      "overall": 93,
+      "position": "ST",
+      "campaign": "Ones to Watch",
+      "detailUrl": "https://www.fifarosters.com/players?player=167664&futid=50499312&v=17"
+    },
+    {
+      "sourceItemId": "117622384",
+      "playerId": "181872",
+      "playerName": "Vidal",
+      "overall": 91,
+      "position": "CM",
+      "campaign": "Int'l Man of the Match",
+      "detailUrl": "https://www.fifarosters.com/players?player=181872&futid=117622384&v=17"
+    },
+    {
+      "sourceItemId": "50372884",
+      "playerId": "41236",
+      "playerName": "Ibrahimović",
+      "overall": 91,
+      "position": "ST",
+      "campaign": "Movember",
+      "detailUrl": "https://www.fifarosters.com/players?player=41236&futid=50372884&v=17"
+    },
+    {
+      "sourceItemId": "100672972",
+      "playerId": "9676",
+      "playerName": "Eto'o",
+      "overall": 90,
+      "position": "ST",
+      "campaign": "FUT Birthday",
+      "detailUrl": "https://www.fifarosters.com/players?player=9676&futid=100672972&v=17"
+    },
+    {
+      "sourceItemId": "67298460",
+      "playerId": "189596",
+      "playerName": "Müller",
+      "overall": 88,
+      "position": "CF",
+      "campaign": "Ultimate Scream",
+      "detailUrl": "https://www.fifarosters.com/players?player=189596&futid=67298460&v=17"
+    },
+    {
+      "sourceItemId": "67298745",
+      "playerId": "189881",
+      "playerName": "Smalling",
+      "overall": 87,
+      "position": "CB",
+      "campaign": "Futties Winner",
+      "detailUrl": "https://www.fifarosters.com/players?player=189881&futid=67298745&v=17"
+    },
+    {
+      "sourceItemId": "50521529",
+      "playerId": "189881",
+      "playerName": "Smalling",
+      "overall": 84,
+      "position": "CB",
+      "campaign": "Futties",
+      "detailUrl": "https://www.fifarosters.com/players?player=189881&futid=50521529&v=17"
+    },
+    {
+      "sourceItemId": "50535925",
+      "playerId": "204277",
+      "playerName": "Roque Mesa",
+      "overall": 82,
+      "position": "CDM",
+      "campaign": "Non Rare Gold",
+      "detailUrl": "https://www.fifarosters.com/players?player=204277&futid=50535925&v=17"
+    },
+    {
+      "sourceItemId": "117620728",
+      "playerId": "180216",
+      "playerName": "Coleman",
+      "overall": 82,
+      "position": "RB",
+      "campaign": "Green Team",
+      "detailUrl": "https://www.fifarosters.com/players?player=180216&futid=117620728&v=17"
+    }
+  ]
+}
