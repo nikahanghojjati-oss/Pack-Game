@@ -319,6 +319,75 @@ def sofifa_team_image(club_id: str, target: Path) -> str:
             errors.append(f"{url}: {exc}")
     raise RuntimeError("SoFIFA team-image fallback failed: " + " | ".join(errors))
 
+SPORTSDB_NAMES = {
+    "80": "Heart of Midlothian",
+    "226": "Sochaux",
+    "272": "Odense BK",
+    "286": "FC Vaduz",
+    "518": "GD Chaves",
+    "1456": "Odds BK",
+    "1823": "AS Nancy Lorraine",
+    "1910": "NEC Nijmegen",
+    "1971": "Excelsior Rotterdam",
+    "2007": "KSC Lokeren",
+    "2055": "Sangju Sangmu",
+    "110233": "Tom Tomsk",
+    "110316": "Gazélec Ajaccio",
+    "110326": "Tours FC",
+    "110398": "Olimpo",
+    "110406": "Colon de Santa Fe",
+    "110554": "Quilmes",
+    "110913": "Waasland-Beveren",
+    "111022": "Belgrano de Cordoba",
+    "111560": "Royal Excel Mouscron",
+    "111716": "Union Santa Fe",
+    "111821": "Admira Wacker",
+    "112487": "Latina Calcio",
+    "112527": "Patriotas Boyaca",
+    "112578": "Aguilas Doradas",
+    "112579": "Alianza Petrolera",
+    "112670": "Talleres de Cordoba",
+    "112679": "Jaguares de Chiapas",
+    "112904": "Temperley",
+    "112934": "Cortulua",
+    "112992": "Atletico Bucaramanga",
+    "1478": "Jeju United",
+}
+
+def thesportsdb_badge(club: dict, target: Path) -> str:
+    """Use the public TheSportsDB v1 team search as a last-resort real club-badge source."""
+    cid = str(club["id"])
+    queries = [SPORTSDB_NAMES.get(cid), club.get("name")]
+    errors = []
+    for query in dict.fromkeys(q for q in queries if q):
+        time.sleep(2.1)  # Public API free-tier rate limit: 30 requests/minute.
+        endpoint = "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?" + urllib.parse.urlencode({"t": query})
+        try:
+            payload = json.loads(fetch(endpoint).decode("utf-8"))
+            teams = payload.get("teams") or []
+            if not teams:
+                errors.append(f"{query}: no team result")
+                continue
+            wanted = norm(query)
+            teams.sort(key=lambda team: (
+                0 if norm(team.get("strTeam") or "") == wanted else
+                1 if wanted in norm(team.get("strTeam") or "") or norm(team.get("strTeamAlternate") or "") == wanted else 2
+            ))
+            team = teams[0]
+            badge_url = team.get("strBadge") or team.get("strLogo")
+            if not badge_url:
+                errors.append(f"{query}: no badge URL for {team.get('strTeam')}")
+                continue
+            data = fetch(badge_url)
+            if b"<svg" in data[:1200]:
+                cairosvg.svg2png(bytestring=data, write_to=str(target), output_width=160)
+            else:
+                save_raster(data, target)
+            return badge_url
+        except Exception as exc:
+            errors.append(f"{query}: {exc}")
+    raise RuntimeError("TheSportsDB badge fallback failed: " + " | ".join(errors))
+
 def create_icon_mark(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     im = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
@@ -369,8 +438,16 @@ def main() -> int:
                     sportslogos_image(url,target,"anzhi" if cid == "100766" else "terek")
                 results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url})
             else:
-                url=sofifa_team_image(cid,target)
-                results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url})
+                try:
+                    url=sofifa_team_image(cid,target)
+                    source_name="SoFIFA"
+                except Exception as sofifa_error:
+                    try:
+                        url=thesportsdb_badge(club,target)
+                        source_name="TheSportsDB"
+                    except Exception as sportsdb_error:
+                        raise RuntimeError(f"SoFIFA failed ({sofifa_error}); TheSportsDB failed ({sportsdb_error})")
+                results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url,"sourceName":source_name})
         except Exception as exc:
             results["clubFailed"].append({"id":cid,"name":club["name"],"error":str(exc)})
     for nation in manifest["nationalities"]:
