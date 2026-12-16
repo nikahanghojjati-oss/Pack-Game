@@ -42,15 +42,15 @@
           </div>
           <div class="clue-area hidden" id="clue-area">
             <div class="clue-heading"><div><span class="section-kicker">PLAYER CLUES</span><h2 id="clue-title">Clue 1 of 10</h2></div><div class="points-pill" id="points-pill">10 PTS</div></div>
-            <div class="clue-list" id="clue-list"></div>
-            <div class="turn-banner" id="turn-banner"></div>
+            <div class="clue-list" id="clue-list" aria-live="polite"></div>
+            <div class="turn-banner" id="turn-banner" role="status" aria-live="polite"></div>
             <form id="guess-form" class="guess-form">
               <input id="guess-input" autocomplete="off" placeholder="Enter player name…" required>
               <button class="primary-button" type="submit">GUESS</button>
             </form>
             <p class="feedback" id="feedback" aria-live="polite"></p>
           </div>
-          <div class="result-area hidden" id="result-area"></div>
+          <div class="result-area hidden" id="result-area" aria-live="polite"></div>
         </section>
         <aside class="side-panel">
           <section class="panel rules-panel"><span class="section-kicker">HOW TO PLAY</span><h3>Ten clues. Ten chances to score.</h3><ol><li>Position + first stat</li><li>Nationality</li><li>Second and third stats</li><li>League</li><li>Fourth, fifth and sixth stats</li><li>Age</li><li>Club</li></ol><p class="muted small">Both players get one guess at each clue. A correct answer wins the round; two misses reveal the next clue.</p></section>
