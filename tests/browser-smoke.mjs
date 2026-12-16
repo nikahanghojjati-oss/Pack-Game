@@ -233,6 +233,20 @@ try {
         await clickGuessButton(0);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await clickGuessButton(1);
+        if (!(await page.locator("#result-area").isVisible())) {
+          const diagnostic = await page.evaluate(() => ({
+            clue: document.querySelector("#clue-title")?.textContent,
+            feedback: document.querySelector("#feedback")?.textContent,
+            playerOneInput: document.querySelector("#guess-input-0")?.value,
+            playerTwoInput: document.querySelector("#guess-input-1")?.value,
+            playerOneDisabled: document.querySelector("#guess-button-0")?.disabled,
+            playerTwoDisabled: document.querySelector("#guess-button-1")?.disabled,
+            playerOneChips: document.querySelectorAll("#guess-chips-0 img[src$='token_full.webp']").length,
+            playerTwoChips: document.querySelectorAll("#guess-chips-1 img[src$='token_full.webp']").length,
+            roundLabel: document.querySelector("#round-label")?.textContent
+          }));
+          throw new Error("Stage 2 correct guess did not complete the round: " + JSON.stringify(diagnostic));
+        }
         assert.match(await page.locator("#result-area").textContent(), /5 points/);
       } else if (cardIndex === 2) {
         for (let stage = 2; stage <= 6; stage++) {
