@@ -307,10 +307,19 @@ try {
           await advanceToStage(stage);
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
-        // Expire the sixth clue explicitly; the deterministic test clock does not
-        // advance on its own while the browser is rendering.
-        await page.evaluate(() => window.__advancePackGameClock(16000));
-        await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
+        // Let the real 15-second clue timer expire. This verifies the user-facing
+        // timer path instead of relying on a synthetic clock tick during WebGL rendering.
+        await page.waitForTimeout(16000);
+        if (!(await page.locator("#result-area").isVisible())) {
+          const diagnostic = await page.evaluate(() => ({
+            clue: document.querySelector("#clue-title")?.textContent,
+            timer: document.querySelector("#stage-timer")?.textContent,
+            feedback: document.querySelector("#feedback")?.textContent,
+            cardStage: document.querySelector("#stadium-scene")?.dataset.cardStage,
+            resultHidden: document.querySelector("#result-area")?.classList.contains("hidden")
+          }));
+          throw new Error("The real 15-second sixth-clue timer did not reveal the result: " + JSON.stringify(diagnostic));
+        }
         assert.match(await page.locator("#result-area").textContent(), /0 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else {
