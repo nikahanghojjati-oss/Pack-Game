@@ -354,7 +354,34 @@ $("offline-option").addEventListener("click", () => {
   $("main-menu").classList.add("hidden");
   $("setup-panel").classList.remove("hidden");
 });
-for (const id of ["one-player-option", "online-option", "leaderboard-option"]) {
+$("leaderboard-option").addEventListener("click", () => {
+  $("main-menu").classList.add("hidden");
+  $("leaderboard-panel").classList.remove("hidden");
+  setLeaderboardMode("solo");
+});
+$("leaderboard-back").addEventListener("click", () => {
+  $("leaderboard-panel").classList.add("hidden");
+  $("main-menu").classList.remove("hidden");
+});
+function setLeaderboardMode(mode) {
+  const modes = {
+    solo: { title: "One Player Game", empty: "No ranked results yet. Solo rankings will appear here when One Player Game and score saving are available." },
+    offline: { title: "Two Player Offline", empty: "No ranked results yet. Offline match rankings will appear here when match results can be saved." },
+    online: { title: "Two Player Online", empty: "No ranked results yet. Online rankings will appear here when Firebase multiplayer and score saving are available." }
+  };
+  const selected = modes[mode] || modes.solo;
+  $("leaderboard-mode-title").textContent = selected.title;
+  $("leaderboard-empty").textContent = selected.empty;
+  document.querySelectorAll(".leaderboard-tab").forEach(tab => {
+    const active = tab.dataset.leaderboardMode === mode;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
+}
+document.querySelectorAll(".leaderboard-tab").forEach(tab => {
+  tab.addEventListener("click", () => setLeaderboardMode(tab.dataset.leaderboardMode));
+});
+for (const id of ["one-player-option", "online-option"]) {
   $(id).addEventListener("click", () => {
     $("menu-note").textContent = id === "one-player-option"
       ? "One Player Game is planned for a future release. The current game engine is built for local two-player matches."
