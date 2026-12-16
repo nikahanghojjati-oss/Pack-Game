@@ -52,7 +52,8 @@ function beginMatch() {
   }
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
   for (let i = 0; i < 2; i++) {
-    document.querySelector(`#guess-form-${i} label`).textContent = players[i].toUpperCase();
+    const label = document.querySelector(`#guess-form-${i} label`);
+    if (label.firstChild) label.firstChild.textContent = players[i].toUpperCase() + " ";
   }
   scoreBoard();
   prepareRound();
