@@ -43,7 +43,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cinematic-match .app-shell{position:relative;z-index:1}
 .cinematic-match .topbar{background:linear-gradient(90deg,#05080de8,#101b2bd9);padding:12px 16px;border:1px solid #d6b35c55;border-radius:12px}
 .cinematic-match .panel{background:linear-gradient(145deg,rgba(8,15,25,.72),rgba(5,10,18,.76));backdrop-filter:blur(7px);border-color:#9c844d77}
-.cinematic-match .round-panel{min-height:640px}
+.cinematic-match .round-panel{min-height:640px;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
 .cinematic-match .pack-stage,.cinematic-match .clue-area{position:relative}
 .cinematic-match .pack-stage{background:linear-gradient(180deg,transparent,#05080d33);border-radius:12px}
 .cinematic-match .pack-visual{box-shadow:0 0 70px #d5aa4a44,0 22px 70px #000b}
