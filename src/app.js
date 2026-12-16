@@ -116,7 +116,7 @@ function renderClues() {
     club: "Club badge"
   };
   for (let i = 0; i <= state.round.clueIndex; i++) {
-    const stage = CLUE_STAGES[i];
+    const stage = state.round.clueStages[i];
     const values = stage.fields.map(key => {
       if (key === "club") return `<span>CLUB BADGE</span><div class="clue-badge-value">${clubBadgeMarkup(state.round.item)}</div>`;
       return `<span>${labels[key] || key}</span><strong>${escapeHtml(displayClueValue(state.round.item, key))}</strong>`;
@@ -125,10 +125,9 @@ function renderClues() {
   }
   $("clue-list").innerHTML = rows.join("");
   const stage = state.round.clueIndex + 1;
-  const currentStage = CLUE_STAGES[state.round.clueIndex];
-  const stageLabel = currentStage.fields[0] === "club" ? "Club badge" : labels[currentStage.fields[0]] || currentStage.label;
-  $("clue-title").textContent = `Clue ${stage} of 10 · ${stageLabel}`;
-  $("points-pill").textContent = `${CLUE_STAGES[state.round.clueIndex].points} PTS`;
+  const currentStage = state.round.clueStages[state.round.clueIndex];
+  $("clue-title").textContent = `Stage ${stage} of 6 · ${currentStage.label}`;
+  $("points-pill").textContent = `${currentStage.points} PTS`;
   $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS";
   for (let i = 0; i < 2; i++) {
     const attempted = state.round.attemptsAtClue.includes(i);
