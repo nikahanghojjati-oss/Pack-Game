@@ -344,7 +344,7 @@ function submitCurrentGuess(event) {
   }
   if (result.roundComplete) {
     clearStageTimer();
-    showRoundResult("Both players have used their two guess chips. The full card is revealed.");
+    showRoundResult("Both players missed the final clue. The full card is revealed.");
     return;
   }
   if (result.nextClue) {
