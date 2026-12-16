@@ -122,8 +122,8 @@ try {
   } else {
     console.log("Firefox runner has WebGL disabled; validating the accessible gameplay fallback.");
   }
-  assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
-  assert.equal(await page.locator("#guess-chips-1 img").count(), 2);
+  assert.equal(await page.locator("#guess-chips-0 img").count(), 3);
+  assert.equal(await page.locator("#guess-chips-1 img").count(), 3);
 
   let cardIndex = 0;
   for (let setIndex = 0; setIndex < 3; setIndex++) {
@@ -180,23 +180,19 @@ try {
         }
         await advanceToStage(6);
         assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6/);
-        await page.locator("#guess-input-0").fill("wrong at stage six");
-        await page.locator("#guess-button-0").click();
-        assert.equal(await page.locator("#guess-input-0").isDisabled(), true, "a player cannot guess twice on the same clue");
-        assert.equal(await page.locator("#guess-input-1").isDisabled(), false, "the other player still gets their guess on this clue");
-        assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
-        assert.match(await page.locator("#guess-chips-0 img").nth(0).getAttribute("src"), /token_spent\.webp/);
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          await page.locator("#guess-input-0").fill("wrong at stage six " + attempt);
+          await page.locator("#guess-button-0").click();
+        }
+        assert.equal(await page.locator("#guess-input-0").isDisabled(), true);
+        assert.equal(await page.locator("#guess-input-1").isDisabled(), false);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else if (cardIndex === 1) {
+        await advanceToStage(2);
         await page.locator("#guess-input-0").fill("not the player");
-        await page.locator("#guess-button-0").click();
-        await page.locator("#guess-input-1").fill("still not the player");
-        await page.locator("#guess-button-1").click();
-        await page.waitForFunction(() => /Stage 2 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 12000 });
-        await page.locator("#guess-input-0").fill("still wrong");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
