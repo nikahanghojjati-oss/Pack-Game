@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "data/fifa17/fifa17-75plus-draw-pool-candidate.json",
   "generatedAt": "2026-12-15",
-  "status": "provisional-artwork-taxonomy-mapped-not-visually-approved",
+  "status": "owner-approved-current-artwork",
   "eligibleItemCount": 4044,
   "distinctCampaignLabels": 22,
   "policy": "Exact FifaRosters campaignLabel strings are preserved. A template mapping is a rendering assignment, not a claim that every visual design has been verified as an exact EA original. No item versions are merged.",
@@ -13,7 +13,7 @@
       "itemCount": 11,
       "mappingStatus": "mapped",
       "templateLabel": "Team of the Year",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Team of the Week Gold",
@@ -21,7 +21,7 @@
       "itemCount": 758,
       "mappingStatus": "mapped",
       "templateLabel": "Team of the Week",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Icon / Legend",
@@ -29,7 +29,7 @@
       "itemCount": 66,
       "mappingStatus": "mapped",
       "templateLabel": "Legend",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Team of the Season Gold",
@@ -37,7 +37,7 @@
       "itemCount": 278,
       "mappingStatus": "mapped",
       "templateLabel": "Team of the Season",
-      "visualApproval": "refined-version-3-awaiting-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Man of the Match",
@@ -45,7 +45,7 @@
       "itemCount": 43,
       "mappingStatus": "mapped",
       "templateLabel": "Man of the Match",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Squad Builder Reward",
@@ -53,7 +53,7 @@
       "itemCount": 53,
       "mappingStatus": "mapped",
       "templateLabel": "Squad Building Challenge Reward",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Team of the Tournaments",
@@ -61,7 +61,7 @@
       "itemCount": 43,
       "mappingStatus": "mapped",
       "templateLabel": "Team of the Tournament",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Confederation MOTM",
@@ -69,7 +69,7 @@
       "itemCount": 42,
       "mappingStatus": "mapped",
       "templateLabel": "Confederation MOTM",
-      "visualApproval": "provisional-reference-needed-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Record Breaker",
@@ -77,7 +77,7 @@
       "itemCount": 3,
       "mappingStatus": "mapped",
       "templateLabel": "Record Breaker",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Squad Builder Premium",
@@ -85,7 +85,7 @@
       "itemCount": 4,
       "mappingStatus": "mapped",
       "templateLabel": "Squad Builder Premium",
-      "visualApproval": "provisional-reference-needed-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Hero",
@@ -93,7 +93,7 @@
       "itemCount": 13,
       "mappingStatus": "mapped",
       "templateLabel": "Hero",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Award Winner",
@@ -101,7 +101,7 @@
       "itemCount": 18,
       "mappingStatus": "mapped",
       "templateLabel": "Award Winner / Player of the Year",
-      "visualApproval": "mapped-to-award-winner-awaiting-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Rare Gold",
@@ -109,7 +109,7 @@
       "itemCount": 1036,
       "mappingStatus": "mapped",
       "templateLabel": "Rare Gold",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Ones to Watch",
@@ -117,7 +117,7 @@
       "itemCount": 46,
       "mappingStatus": "mapped",
       "templateLabel": "Ones to Watch",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Int'l Man of the Match",
@@ -125,7 +125,7 @@
       "itemCount": 42,
       "mappingStatus": "mapped",
       "templateLabel": "International Man of the Match",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Movember",
@@ -133,7 +133,7 @@
       "itemCount": 16,
       "mappingStatus": "mapped",
       "templateLabel": "Movember",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "FUT Birthday",
@@ -141,7 +141,7 @@
       "itemCount": 23,
       "mappingStatus": "mapped",
       "templateLabel": "FUT Birthday",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Ultimate Scream",
@@ -149,7 +149,7 @@
       "itemCount": 20,
       "mappingStatus": "mapped",
       "templateLabel": "Halloween / Ultimate Scream",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Futties Winner",
@@ -157,7 +157,7 @@
       "itemCount": 10,
       "mappingStatus": "mapped",
       "templateLabel": "FUTTIES Winner",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Futties",
@@ -165,7 +165,7 @@
       "itemCount": 30,
       "mappingStatus": "mapped",
       "templateLabel": "FUTTIES",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Non Rare Gold",
@@ -173,7 +173,7 @@
       "itemCount": 1476,
       "mappingStatus": "mapped",
       "templateLabel": "Common Gold",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     },
     {
       "campaign": "Green Team",
@@ -181,7 +181,7 @@
       "itemCount": 13,
       "mappingStatus": "mapped",
       "templateLabel": "St. Patrick's Day / Green Team",
-      "visualApproval": "needs-card-size-render-and-Nik-approval"
+      "visualApproval": "owner-approved-current-design"
     }
   ],
   "unusedTemplates": [
