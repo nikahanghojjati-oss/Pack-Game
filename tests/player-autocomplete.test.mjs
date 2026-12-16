@@ -15,7 +15,7 @@ test("name folding matches the Prime Pack and Transfer Bar accent handling", () 
   assert.equal(foldPlayerName("Petr Čech"), "petrcech");
   assert.equal(foldPlayerName("Ødegaard"), "odegaard");
   assert.equal(foldPlayerName("Łukasz Piszczek"), "lukaszpiszczek");
-  assert.deepEqual(playerNameWords("N'Golo Kanté"), ["n", "golo", "kante"]);
+  assert.deepEqual(playerNameWords("N'Golo Kanté"), ["ngolo", "kante"]);
 });
 
 test("index contains unique players with eligible Gold/Special 75+ items only", () => {
