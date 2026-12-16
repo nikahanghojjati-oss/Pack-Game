@@ -1,0 +1,32 @@
+name: Pack Game browser smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "src/**"
+      - "data/fifa17/fifa17-game-pool.json"
+      - "data/fifa17/fifa17-75plus-campaign-template-map.json"
+      - "visual-assets/fifa17-card-templates/**"
+      - "visual-assets/fifa17-identity/**"
+      - "tests/browser-smoke.mjs"
+      - ".github/workflows/browser-smoke.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run real-browser local match smoke test
+        run: node tests/browser-smoke.mjs
