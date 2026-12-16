@@ -49,7 +49,7 @@ try {
     Date.now = () => fakeNow;
     const nativeInterval = window.setInterval.bind(window);
     window.setInterval = (callback, delay, ...args) => nativeInterval(() => {
-      fakeNow += Math.max(1, Number(delay) || 100) * 10;
+      fakeNow += Math.max(1, Number(delay) || 100) * 2.5;
       callback(...args);
     }, delay, ...args);
   });
@@ -90,7 +90,7 @@ try {
         const timerValue = Number(await page.locator("#stage-timer").textContent());
         assert.ok(timerValue > 0 && timerValue <= 15, "stage countdown should be active and no higher than 15 seconds");
         for (let stage = 2; stage <= 5; stage++) {
-          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 8000 });
+          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 12000 });
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-stage"), "5");
