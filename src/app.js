@@ -158,6 +158,7 @@ function renderClues() {
   const stage = state.round.clueIndex + 1;
   const currentStage = state.round.clueStages[state.round.clueIndex];
   $("clue-title").textContent = "Stage " + stage + " of 6 · " + currentStage.label;
+  $("stadium-scene").dataset.cardStage = String(stage);
   state.sceneReady?.then(() => state.scene?.revealStage(stage));
   $("points-pill").textContent = `${currentStage.points} PTS`;
   $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · TWO GUESS CHIPS EACH";
@@ -257,6 +258,7 @@ function submitCurrentGuess(event) {
 
 function showRoundResult(message) {
   clearStageTimer();
+  $("stadium-scene").dataset.cardFinal = "true";
   state.sceneReady?.then(() => state.scene?.finishReveal());
   $("clue-area").classList.add("hidden");
   $("result-area").classList.remove("hidden");
