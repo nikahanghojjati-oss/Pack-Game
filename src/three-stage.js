@@ -55,7 +55,7 @@ export class StadiumStage {
       this.renderer.outputColorSpace = T.SRGBColorSpace;
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = 1.08;
-      this.renderer.shadowMap.enabled = true;
+      this.renderer.shadowMap.enabled = !this.softwareRenderer;
       // Cache static stadium shadows; refresh once when a reveal animation starts.
       // Rebuilding shadow maps continuously can stall software-rendered browsers.
       this.renderer.shadowMap.autoUpdate = false;
@@ -75,7 +75,7 @@ export class StadiumStage {
       this.sun = new T.DirectionalLight(0xfff0d8, 2.5);
       this.sun.position.set(-22, 35, 25);
       this.sun.target.position.set(0, 0, -8);
-      this.sun.castShadow = true;
+      this.sun.castShadow = !this.softwareRenderer;
       const shadowResolution = this.softwareRenderer ? 512 : 1024;
       this.sun.shadow.mapSize.set(shadowResolution, shadowResolution);
       Object.assign(this.sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 90 });
@@ -274,7 +274,7 @@ export class StadiumStage {
     if (!this.ready) return;
     this.camera.aspect = window.innerWidth / window.innerHeight;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.softwareRenderer ? 1 : 1.5));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
   }
 
