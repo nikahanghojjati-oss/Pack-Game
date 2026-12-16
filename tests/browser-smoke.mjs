@@ -48,6 +48,11 @@ try {
   );
 
   await page.locator("#round-count").selectOption("5");
+  await page.locator("#player-one").fill("");
+  await page.locator("#start-match").click();
+  assert.match(await page.locator("#setup-error").textContent(), /exactly two named players/);
+  assert.ok(await page.locator("#game-panel").evaluate(el => el.classList.contains("hidden")));
+  await page.locator("#player-one").fill("Nik");
   await page.locator("#start-match").click();
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
   await page.locator("#open-pack").click();
