@@ -95,6 +95,30 @@ test("the sixth stat is followed by the club badge for one point", () => {
   assert.equal(match.players[0].score + match.players[1].score, 0);
 });
 
+
+test("maps the six goalkeeper stats into the six stat reveal positions", () => {
+  const keeper = {
+    drawId: "keeper-item",
+    playerName: "Keeper One",
+    overall: 84,
+    position: "GK",
+    nation: "England",
+    club: "Keeper FC",
+    faceStats: null,
+    goalkeeperStats: { DIV: 91, HAN: 82, KIC: 76, REF: 90, SPD: 55, POS: 87 }
+  };
+  const pool = [keeper, ...makePool(9)];
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
+  const clues = Array.from({ length: 10 }, () => revealNextClue(round));
+  assert.equal(clues[3].values.PAC, 91);
+  assert.equal(clues[4].values.SHO, 82);
+  assert.equal(clues[5].values.PAS, 76);
+  assert.equal(clues[6].values.DRI, 90);
+  assert.equal(clues[7].values.DEF, 55);
+  assert.equal(clues[8].values.PHY, 87);
+});
+
 test("a set contains ten cards and is awarded by its total clue points", () => {
   const pool = makePool(40);
   const match = createMatch({ items: pool, random: () => 0 });
