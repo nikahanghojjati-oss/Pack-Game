@@ -5,6 +5,7 @@ import {
 } from "./game-engine.mjs";
 
 const $ = id => document.getElementById(id);
+const STAGE_REVEAL_MS = 1150;
 const state = { items: [], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null };
 
 async function loadArchive() {
@@ -189,11 +190,11 @@ function startStageTimer() {
   }
   if (state.timer) window.clearInterval(state.timer);
   state.timerStage = state.round.clueIndex;
-  state.stageDeadline = Date.now() + STAGE_TIME_MS;
+  state.stageDeadline = Date.now() + STAGE_TIME_MS + STAGE_REVEAL_MS;
   updateStageTimer();
   state.timer = window.setInterval(() => {
     if (!state.round || state.round.status !== "active") return clearStageTimer();
-    const remaining = state.stageDeadline - Date.now();
+    const remaining = state.stageDeadline - Date.now() - STAGE_REVEAL_MS;
     updateStageTimer();
     if (remaining <= 0) {
       clearStageTimer();
@@ -208,7 +209,8 @@ function startStageTimer() {
 }
 
 function updateStageTimer() {
-  const seconds = Math.max(0, Math.ceil((state.stageDeadline - Date.now()) / 1000));
+  const remaining = Math.max(0, state.stageDeadline - Date.now() - STAGE_REVEAL_MS);
+  const seconds = Math.ceil(remaining / 1000);
   const node = $("stage-timer");
   if (node) {
     node.textContent = String(seconds);
@@ -216,7 +218,7 @@ function updateStageTimer() {
   }
   const ring = $("stage-ring-progress");
   if (ring) {
-    const fraction = Math.max(0, Math.min(1, (state.stageDeadline - Date.now()) / STAGE_TIME_MS));
+    const fraction = Math.max(0, Math.min(1, remaining / STAGE_TIME_MS));
     ring.style.strokeDashoffset = String(100.53 * (1 - fraction));
   }
 }
