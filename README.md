@@ -1,40 +1,43 @@
 # Pack Game
 
-A local two-player FIFA 17 player-pack guessing game for Nik and Daniel.
+A local two-player FIFA 17 player-pack guessing game for Nik and Daniel, with planned solo and online modes.
 
 ## Current development status
 
-- Stage 1: pinned FIFA 17 roster foundation.
-- Stage 2: complete FUT item catalogue and card artwork. Nik approved the existing 27 original SVG campaign designs for the first playable release; visual redesign is deferred.
-- Stage 3: the six-stage local two-player game and first-to-three set format pass the automated Node and real-browser smoke tests on the Stage 3 branch. Manual two-person acceptance and the online Firebase phase remain outstanding.
-- Online Firebase multiplayer is a later phase, after the local game is stable.
+- Stage 1: FIFA 17 roster and source-data foundation complete.
+- Stage 2: card artwork and identity assets technically accepted; Nik approved the current 27 original SVG campaign designs for the first playable release. Visual redesign is deferred.
+- Stage 3: six-stage local two-player gameplay, first-to-three set format, and FIFA 17-inspired 3D stadium/card reveal are implemented on `main`. Final visual refinement, active pull-request review, and manual two-person acceptance remain.
+- Stage 4: One Player Game — pending.
+- Stage 5: Firebase Two Player Online — pending.
+- Stage 6: persistent leaderboards — pending. Required tab order: Two Player Online, One Player Game, Two Player Offline.
+- Stage 7: final device/browser acceptance and release — pending.
+
+See the [current project roadmap](docs/ROADMAP.md) for detailed status, active pull requests, acceptance boundaries and next execution order.
 
 ## Run locally
 
-Requires Node.js 22+ and Python is not needed for the game itself.
+Requires Node.js 22+; Python is not needed for the game itself.
 
-1. Build the compact all-tier data file: `npm run build:game-pool`.
+1. Build the compact game data file: `npm run build:game-pool`.
 2. Start a static web server from the repository root, for example: `python -m http.server 8000`.
 3. Open `http://localhost:8000`.
 
-The game loads the exact item archive, the pinned FIFA 17 roster-derived clue fields, the campaign-to-template map, the current 27 card templates, and cached flag/crest artwork.
+The game loads the FIFA 17 item archive, roster-derived clue fields, campaign-to-template map, current card templates, and cached flag/crest artwork.
 
 ## Tests
 
-`npm test` runs JavaScript syntax checks and the Node test suite.
+`npm test` runs JavaScript syntax checks and the Node test suite. Browser smoke tests are part of the repository's CI workflows.
 
-## Locked gameplay rules
+## Locked first-release gameplay rules
 
-- Bronze: 45–64 OVR; Silver: 65–74; Gold: 75+.
-- Every exact FUT item version is a separate possible draw; no deduplication by footballer.
-- Each set contains 10 player cards; each card has six progressive reveal stages worth 6 down to 1.
-- Stage 1: overall + position + one random stat. Stage 2: nationality + a second random stat. Stages 3 and 4: one new stat each. Stage 5: fifth stat + club badge. Stage 6: final stat.
-- The six face stats (PAC/SHO/PAS/DRI/DEF/PHY) are shuffled independently for every card and each appears exactly once; values remain the actual FIFA 17 stats.
-- Both players can submit one guess per clue. The first correct answer wins that card's points; if both miss, the next clue is revealed.
-- Set winner is the player with the most points across its 10 cards (maximum 60). A tied set awards neither player a set win.
-- The match ends as soon as one player wins three sets.
-- Goalkeepers use their six goalkeeper stats in the six randomized stat positions.
-- Player portraits are out of scope. Revealed cards use a neutral silhouette, actual flags/club marks where available, and exact item data.
+- The playable draw pool contains Gold and Special FIFA 17 FUT item versions rated **75 OVR and above**. Items rated 74 and below remain in the full catalogue for provenance/audit but are not eligible for play in this release.
+- Every exact FUT item version is a separate possible draw; do not deduplicate by footballer.
+- Each set contains 10 player cards; each card has six progressive reveal stages worth 6, 5, 4, 3, 2 and 1 points.
+- Stage 1: overall rating + position + one random stat. Stage 2: nationality + a second random stat. Stages 3 and 4: one new stat each. Stage 5: fifth stat + club badge. Stage 6: final stat.
+- PAC, SHO, PAS, DRI, DEF and PHY are shuffled independently for every card and each appears exactly once; values remain the actual FIFA 17 stats. Goalkeepers use their six goalkeeper attributes in those randomized stat positions.
+- Both players can submit one guess per stage. The first correct answer wins that stage's points. A wrong guess locks only that player's input for the current stage; if both miss, the next stage is revealed.
+- A set is worth up to 60 points. A tied set awards neither player a set win. The match ends when one player wins three sets.
+- Player portraits are out of scope for the first release. Revealed cards use the approved campaign artwork, a neutral silhouette, actual flags/club marks where available, and exact item data.
 
 ## Project boundaries
 
