@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "generatedFrom": "data/fifa17/fifa17-75plus-draw-pool-candidate.json",
   "generatedAt": "2026-12-15",
-  "status": "provisional-artwork-taxonomy-mapped-not-visually-approved",
+  "status": "taxonomy-mapped-historical-cross-check-complete-artwork-owner-approval-pending",
   "eligibleItemCount": 4044,
   "distinctCampaignLabels": 22,
-  "policy": "Exact FifaRosters campaignLabel strings are preserved. A template mapping is a rendering assignment, not a claim that every visual design has been verified as an exact EA original. No item versions are merged.",
+  "policy": "Exact FifaRosters campaignLabel strings are preserved. A template mapping is a rendering assignment, not a claim that every visual design has been verified as an exact EA original. No item versions are merged. Confederation MOTM is mapped to the standard MOTM card family: historical FIFA 17 card archives classify the Confederations Cup items as MOTM, not as a separate card-type design. The standalone confederation-motm artwork remains unassigned and must not be used for production items.",
   "campaignMappings": [
     {
       "campaign": "Team of the Year",
@@ -65,11 +65,11 @@
     },
     {
       "campaign": "Confederation MOTM",
-      "templateKey": "confederation-motm",
+      "templateKey": "motm",
       "itemCount": 42,
       "mappingStatus": "mapped",
-      "templateLabel": "Confederation MOTM",
-      "visualApproval": "provisional-reference-needed-and-Nik-approval"
+      "templateLabel": "Man of the Match",
+      "visualApproval": "resolved-to-standard-MOTM-family; FIFA-17-archive-lists-these-as-MOTM-items; visual-owner-approval-pending"
     },
     {
       "campaign": "Record Breaker",
@@ -209,6 +209,11 @@
       "templateKey": "potm",
       "label": "Player of the Month",
       "visualApproval": "needs-card-size-render-and-Nik-approval"
+    },
+    {
+      "templateKey": "confederation-motm",
+      "label": "Confederation MOTM — standalone concept only",
+      "visualApproval": "not-used-for-FIFA-17-item-mapping; retain-as-unassigned-original-artwork"
     }
   ],
   "taxonomyNotes": [
@@ -219,6 +224,8 @@
     "Green Team maps to the St. Patrick's / Green Team template.",
     "Man of the Match and Int'l Man of the Match and Confederation MOTM remain separate.",
     "Squad Builder Reward and Squad Builder Premium remain separate.",
-    "Futties nominee and Futties Winner remain separate."
+    "Futties nominee and Futties Winner remain separate.",
+    "Confederation MOTM is an event/reason label for the standard FIFA 17 MOTM item family, not a separately evidenced FUT card design. Map it to motm; keep the unused confederation-motm original concept out of the draw-pool rendering path.",
+    "Squad Builder Premium is retained as a distinct source category because FIFA 17 database/archive taxonomy distinguishes Premium SBC Reward from SBC Reward; its artwork remains an original interpretation pending owner review."
   ]
 }
