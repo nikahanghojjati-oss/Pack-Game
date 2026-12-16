@@ -232,6 +232,7 @@ export class StadiumStage {
     const texture = this.textures[tier] || this.textures.Gold;
     this.cardFace.material.map = texture;
     this.cardFace.material.needsUpdate = true;
+    if (this.container) this.container.dataset.cardCanvasActive = "false";
     const tint = tier === "Bronze" ? 0xff9b43 : tier === "Silver" ? 0xdce8f5 : 0xffd36a;
     this.packLight.color.setHex(tint);
     if (this.burstParticles) this.burstParticles.material.color.setHex(tint);
