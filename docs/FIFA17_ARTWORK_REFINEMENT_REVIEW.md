@@ -113,3 +113,12 @@ A reproducible preview pipeline is now committed:
 3. Final confirmation that the visual family mappings and alias notes are acceptable.
 
 Do not mark any template `approved` or Stage 2 fully accepted until owner review is recorded.
+
+
+## Identity rail placement correction — 2026-12-16
+
+- Nik's explicit layout requirement: the national flag and club crest must be actual image assets, placed below the overall rating/position in the FIFA 17 left-side information area, not in the player-name/stat divider.
+- Updated the populated-card renderer to place the flag at the first identity position and the enlarged club crest directly beneath it. Render boxes increased to 62×46 and 62×62 respectively.
+- The crest is displayed on a pale/white backing so dark crests remain visible against dark campaign faces.
+- Successful verification: [workflow run 49679760170](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49679760170). It rendered 22 campaign samples from the 4,044-entry Gold candidate, with 296/296 club crests, 91/91 flags, and zero missing identity marks. Preview artifact: [16944049513](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49679760170/artifacts/16944049513).
+- The new contact sheet confirms the requested badge placement and visibility. It is still a QA fixture with a generic silhouette, not a final player-portrait renderer. The 27 campaign templates remain pending Nik's final visual approval; successful rendering does not establish historical fidelity or approval.
