@@ -357,7 +357,7 @@ $("offline-option").addEventListener("click", () => {
 $("leaderboard-option").addEventListener("click", () => {
   $("main-menu").classList.add("hidden");
   $("leaderboard-panel").classList.remove("hidden");
-  setLeaderboardMode("solo");
+  setLeaderboardMode("online");
 });
 $("leaderboard-back").addEventListener("click", () => {
   $("leaderboard-panel").classList.add("hidden");
@@ -369,7 +369,7 @@ function setLeaderboardMode(mode) {
     offline: { title: "Two Player Offline", empty: "No ranked results yet. Offline match rankings will appear here when match results can be saved." },
     online: { title: "Two Player Online", empty: "No ranked results yet. Online rankings will appear here when Firebase multiplayer and score saving are available." }
   };
-  const selected = modes[mode] || modes.solo;
+  const selected = modes[mode] || modes.online;
   $("leaderboard-mode-title").textContent = selected.title;
   $("leaderboard-empty").textContent = selected.empty;
   document.querySelectorAll(".leaderboard-tab").forEach(tab => {
