@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/render-fifa17-card-contact-sheet.py"
       - "scripts/render-fifa17-populated-card-previews.py"
+      - "scripts/build-fifa17-identity-assets.py"
       - "scripts/validate-card-artwork.py"
       - "scripts/validate-fifa17-campaign-template-map.py"
       - "scripts/validate-fifa17-discrepancy-review.py"
