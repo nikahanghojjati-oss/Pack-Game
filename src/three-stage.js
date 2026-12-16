@@ -33,7 +33,7 @@ export class StadiumStage {
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = 1.08;
       this.renderer.shadowMap.enabled = true;
-      this.renderer.shadowMap.type = T.PCFSoftShadowMap;
+      this.renderer.shadowMap.type = T.PCFShadowMap;
       this.container.replaceChildren(this.renderer.domElement);
 
       this.scene = new T.Scene();
