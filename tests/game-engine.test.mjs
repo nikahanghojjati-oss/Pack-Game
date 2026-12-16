@@ -60,6 +60,8 @@ test("requires exactly two named players, ten cards per set and first to three s
   assert.throws(() => createMatch({ players: ["Nik"], items: pool }), /exactly two/);
   assert.throws(() => createMatch({ cardsPerSet: 9, items: pool }), /exactly 10/);
   assert.throws(() => createMatch({ setsToWin: 2, items: pool }), /first to three/);
+  assert.throws(() => createMatch({ tier: "Silver", items: pool }), /Only Gold and Special/);
+  assert.throws(() => createMatch({ tier: "Bronze", items: pool }), /Only Gold and Special/);
 });
 
 test("both players can guess on the same stage; the first correct guess takes its points", () => {
@@ -197,4 +199,12 @@ test("a tied set is recorded without awarding either player a set win", () => {
   assert.equal(summary.setResult.tied, true);
   assert.deepEqual(match.players.map(player => player.setsWon), [0, 0]);
   assert.equal(match.status, "set-complete");
+});
+
+
+test("rejects every item rated 74 or below even if supplied in the source array", () => {
+  const mixed = [...makePool(10), { drawId: "low-74", playerName: "Below Threshold", overall: 74, position: "ST", faceStats: { PAC: 1, SHO: 1, PAS: 1, DRI: 1, DEF: 1, PHY: 1 } }];
+  const match = createMatch({ tier: "Gold", items: mixed, random: () => 0.999999 });
+  assert.throws(() => startRound(match, mixed), /No unused eligible items remain/);
+  assert.equal(match.tier, "Gold");
 });
