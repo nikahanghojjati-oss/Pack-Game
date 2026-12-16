@@ -77,6 +77,7 @@ try {
     [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
   );
   assert.equal(await page.locator("#result-area .card-stat-column").count(), 2);
+  await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: true });
 
   await page.locator("#continue-button").click();
   assert.equal(await page.locator("#round-label").textContent(), "ROUND 2 / 5");
@@ -98,6 +99,7 @@ try {
   await page.locator("#continue-button").click();
   assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins/);
   assert.equal((await page.locator("#scoreboard .score-value").allTextContents()).join(","), "20,29");
+  await page.screenshot({ path: path.join(process.cwd(), "pack-game-match-result.png"), fullPage: true });
 
   for (const tier of ["Bronze", "Silver"]) {
     await page.reload({ waitUntil: "domcontentloaded" });
