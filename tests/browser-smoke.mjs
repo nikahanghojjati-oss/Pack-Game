@@ -174,7 +174,29 @@ try {
       // Both players get the same playable-player autocomplete. A pick fills the field but never spends a guess chip.
       const nikGuess = page.locator("#guess-input-0");
       await nikGuess.fill("piq");
-      await page.locator("#guess-suggestions-0").waitFor({ state: "visible" });
+      const autocompleteDiagnostic = await page.evaluate(async () => {
+        const input = document.querySelector("#guess-input-0");
+        const [pool, roster] = await Promise.all([
+          fetch("./data/fifa17/fifa17-game-pool.json").then(response => response.json()),
+          fetch("./data/fifa17/players-170002.0aeb6a8d.json").then(response => response.json())
+        ]);
+        const { buildPlayablePlayerIndex, suggestPlayablePlayers } = await import("./src/player-autocomplete.mjs");
+        const playable = pool.filter(item => Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99);
+        const index = buildPlayablePlayerIndex(roster, playable);
+        return {
+          loadStatus: document.querySelector("#load-status")?.textContent,
+          clue: document.querySelector("#clue-title")?.textContent,
+          inputValue: input?.value,
+          inputDisabled: input?.disabled,
+          activeElement: document.activeElement?.id,
+          poolCount: playable.length,
+          autocompleteCount: index.count,
+          directMatches: suggestPlayablePlayers(index, "piq", { limit: 6 }).map(player => player.name),
+          listHidden: document.querySelector("#guess-suggestions-0")?.classList.contains("hidden")
+        };
+      });
+      console.log("AUTOCOMPLETE DIAGNOSTIC: " + JSON.stringify(autocompleteDiagnostic));
+      await page.locator("#guess-suggestions-0").waitFor({ state: "visible", timeout: 5000 });
       assert.match(await page.locator("#guess-suggestions-0").textContent(), /Piqué/);
       await page.locator("#guess-suggestions-0 [role='option']").first().click();
       assert.equal(await nikGuess.inputValue(), "Piqué");
