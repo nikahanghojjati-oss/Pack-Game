@@ -8,7 +8,7 @@ base portrait per player, not a guaranteed different portrait per FUT item versi
 from __future__ import annotations
 import hashlib, json, time, urllib.error, urllib.request
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[1]
 SAMPLE=ROOT/"data/fifa17/portrait-source-coverage-sample.json"
 OUT=ROOT/"artifacts/portrait-source-coverage-report.json"
 EA_BASE=("https://fifa17.content.easports.com/fifa/fltOnlineAssets/"
