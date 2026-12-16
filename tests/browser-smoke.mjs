@@ -41,7 +41,7 @@ await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 
 const browserType = ({ chromium, firefox, webkit })[process.env.BROWSER || "chromium"];
 if (!browserType) throw new Error(`Unsupported BROWSER=${process.env.BROWSER}`);
-const browser = await browserType.launch({ headless: process.env.BROWSER !== "firefox", ...(process.env.BROWSER === "chromium" ? { args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] } : {}), ...(process.env.BROWSER === "firefox" ? { firefoxUserPrefs: { "webgl.disabled": false, "webgl.force-enabled": true, "webgl.enable-webgl2": true, "webgl.disable-fail-if-major-performance-caveat": true, "layers.acceleration.force-enabled": true, "gfx.webrender.all": true } } : {}) });
+const browser = await browserType.launch({ headless: true, ...(process.env.BROWSER === "chromium" ? { args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] } : {}), ...(process.env.BROWSER === "firefox" ? { firefoxUserPrefs: { "webgl.disabled": false, "webgl.force-enabled": true, "webgl.enable-webgl2": true, "webgl.disable-fail-if-major-performance-caveat": true, "layers.acceleration.force-enabled": true, "gfx.webrender.all": true } } : {}) });
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
   const identity404s = [];
