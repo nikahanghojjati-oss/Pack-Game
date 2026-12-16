@@ -206,7 +206,10 @@ try {
           await advanceToStage(stage);
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
-        await page.locator("#result-area").waitFor({ state: "visible", timeout: 12000 });
+        // Expire the sixth clue explicitly; the deterministic test clock does not
+        // advance on its own while the browser is rendering.
+        await page.evaluate(() => window.__advancePackGameClock(16000));
+        await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
         assert.match(await page.locator("#result-area").textContent(), /0 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else {
