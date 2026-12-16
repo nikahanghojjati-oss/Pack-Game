@@ -3,14 +3,14 @@
 **Report date:** 2026-12-15  
 **Repository:** `nikahanghojjati-oss/Pack-Game`  
 **Branch:** `main`  
-**Status:** **Data extraction and automated validation complete; artwork owner acceptance pending.**  
-**Production draw-pool approval:** `false` (intentionally not approved before visual sign-off).
+**Status:** **Accepted for the first playable release on 2026-12-16.** Nik approved the current 27 SVG campaign designs and the populated samples. The existing artwork is locked for the first game release; new ImageGen artwork is deferred as a later upgrade.  
+**Production draw-pool approval:** `true` (owner-approved 2026-12-16; approval evidence: `docs/STAGE2_OWNER_ARTWORK_APPROVAL.md`).
 
 ## Executive result
 
 Stage 2 has produced a complete exact-item FIFA 17 FUT catalogue from the FifaRosters list/detail archive and a validated 75+ Gold candidate pool. The candidate contains every unique FIFA 17 item in the extracted source with its own OVR of at least 75. Multiple versions of the same footballer remain separate entries.
 
-The automated data gates pass. The remaining acceptance gate is visual: Nik must review the blank-template and populated-campaign preview sheets, confirm the campaign treatments and any remaining provisional aliases, and request any final refinements. This report does not describe the artwork as exact EA reproductions.
+The automated data gates pass. The visual gate is closed for the current artwork: Nik approved the current 27-design set and the fresh populated previews. These are original Pack Game interpretations informed by historical references, not exact EA reproductions. New generated artwork is explicitly deferred until after the game is playable.
 
 ## 1. Full-list and detail extraction
 
@@ -186,9 +186,10 @@ These are original Pack Game interpretations informed by historical references, 
 | 405 Kagafy unmatched rows triaged; 102 unresolved retained explicitly | Complete as a documented reconciliation outcome |
 | All 27 templates rendered at 600×840 | Complete |
 | 22 populated campaign samples rendered with 296 club crests / 91 flags available and zero missing identity marks | Complete |
-| Historical visual comparison for every family | Pending |
-| Nik's visual approval and final family/alias decisions | Pending |
-| Production approval of draw pool | Pending |
+| Historical visual comparison and current populated preview review | Complete; owner approved current artwork |
+| Nik's approval of the current 27-design set | Complete — 2026-12-16 |
+| Production approval of Gold draw pool | Complete — 2026-12-16 |
+| Exact-age availability for every item in all tiers | Documented limitation: 168 items have no age in the pinned roster; game shows “Not available” rather than inventing an age |
 
 ### Provisional artwork mappings requiring special attention
 
@@ -202,3 +203,27 @@ These are original Pack Game interpretations informed by historical references, 
 **Stage 2 data work is complete. Stage 2 as a whole is not yet owner-accepted.**
 
 Do not set `productionApproved: true`, mark templates approved, or start Stage 3 until Nik has reviewed the preview sheets and accepted or requested changes to the visual families and provisional aliases. The 102 unresolved Kagafy rows remain transparently documented; absent stronger exact-item evidence, they must not be converted into invented FUT items or used to discard verified FifaRosters items.
+
+
+## 8. Owner approval and all-tier game-pool build — 2026-12-16
+
+Nik explicitly approved the current 27 original SVG campaign designs for the first playable release. The 27 current designs remain the only active campaign artwork for this release. The proposed 27 individual ImageGen replacements are deferred until after the game is playable. Player portraits remain out of scope.
+
+Fresh main-branch populated render:
+- Workflow: https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49687409817
+- Artifact: `fifa17-card-identity-previews` (artifact ID `16949831734`).
+- All 27 blank templates and all 22 populated Gold campaign examples rendered.
+- The identity acquisition report and `missing-identity-assets.txt` show zero missing flag/crest assets for the rendered sample set.
+- Full-size TOTY, TOTS and Icon/Legend samples were inspected. The stat tray is inset, all six stats are visible, identity marks are in the left rail, and the generic silhouette is used instead of a player portrait.
+
+The compact all-tier runtime pool is generated from the reconciled 18,780-item catalogue and pinned roster:
+- `data/fifa17/fifa17-game-pool.json`
+- 18,780 distinct item versions: Bronze 5,806; Silver 8,930; Gold 4,044.
+- Every exact item version remains a separate draw entry.
+- No club clues are missing after roster enrichment; no nationality clues are missing.
+- Two items still have no league clue in either exact item detail or the pinned roster.
+- 168 items have no age in the pinned roster (the 168 include players not present in that roster). The game displays “Not available” for those age clues rather than fabricating values. These limitations are retained in `data/fifa17/fifa17-game-pool-audit.json`.
+
+The 102 unresolved Kagafy secondary-source rows remain explicitly unresolved. They are a documented source limitation, not a reason to invent item versions or remove the exact FifaRosters item IDs.
+
+**Stage 2 is accepted for the first playable release with the above clue-data caveats. Stage 3 local two-player implementation began on main on 2026-12-16.** Online Firebase multiplayer remains later work.
