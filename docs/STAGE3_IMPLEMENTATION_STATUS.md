@@ -8,7 +8,7 @@ Updated: 2026-12-16
 - Ten player cards per set.
 - Six progressive reveal stages per card, scored 6 down to 1.
 - Randomized stat order per card: Stage 1 overall + position + stat; Stage 2 nationality + stat; Stages 3 and 4 one stat each; Stage 5 one stat + club badge; Stage 6 final stat.
-- Reveal order: overall, position, nationality, six stats, club badge.
+- Stat order is randomized per player card. The fixed grouped categories are overall + position at Stage 1, nationality at Stage 2, and club badge alongside the fifth stat at Stage 5.
 - Separate simultaneous guess controls for both players.
 - One guess per player per clue; first correct answer wins the card's points.
 - Automatic clue progression after both players miss.
@@ -20,7 +20,7 @@ Updated: 2026-12-16
 
 ## Automated validation
 
-- Latest Node suite: **30/30 tests passed**, including clue order, goalkeeper stat mapping, simultaneous guesses, set scoring, tie handling and first-to-three completion.
+- The six-stage Node test suite passed on commit `2cd950f`; it covers the six-stage point schedule, stat permutation, goalkeeper mapping, simultaneous guesses, set scoring, tie handling and first-to-three completion. The latest browser-specific assertion fix is being validated separately.
 - A previous browser run passed the full three-set / 30-card match. The expanded browser test now also checks all six reveals and the final club-badge clue; its latest run is in progress.
 - An earlier browser-test harness duplicate-click at the set boundary was corrected.
 
