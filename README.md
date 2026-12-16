@@ -6,7 +6,7 @@ A FIFA 17-inspired player-pack guessing game. The first playable mode is local t
 
 - **Stage 1 — FIFA 17 roster foundation:** complete.
 - **Stage 2 — item catalogue and card artwork:** accepted for the first playable release. Nik approved the existing 27 original SVG campaign designs; visual redesign is deferred.
-- **Stage 3 — Two Player Local:** release candidate in [PR #30](https://github.com/nikahanghojjati-oss/Pack-Game/pull/30). Automated engine tests pass. Final Chromium/Firefox/WebKit browser acceptance and Nik/Daniel's manual playtest are the remaining gates.
+- **Stage 3 — Two Player Local:** automated Node regression tests and the Chromium full first-to-three browser match passed; Firefox and WebKit browser checks also passed in [PR #32](https://github.com/nikahanghojjati-oss/Pack-Game/pull/32). The playtest build is ready for Nik and Daniel. Their manual hardware-WebGL, pointer, keyboard, and full local-match acceptance is the remaining gate.
 - **Next:** One Player Game starts only after Two Player Local is accepted. Firebase Two Player Online and persistent leaderboard saving follow later.
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for the concise stage-by-stage roadmap, [MASTERPLAN.md](MASTERPLAN.md) for the detailed implementation record, and [the Stage 3 manual acceptance checklist](docs/STAGE3_MANUAL_ACCEPTANCE.md).
