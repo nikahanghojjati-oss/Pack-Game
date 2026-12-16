@@ -12,6 +12,8 @@ on:
       - "scripts/acquire-fifa17-identity-artwork.py"
       - "scripts/render-fifa17-card-contact-sheet.py"
       - "scripts/render-fifa17-populated-card-previews.py"
+      - "src/game-engine.mjs"
+      - "src/app.js"
       - ".github/workflows/render-fifa17-card-contact-sheet.yml"
   workflow_dispatch:
 
