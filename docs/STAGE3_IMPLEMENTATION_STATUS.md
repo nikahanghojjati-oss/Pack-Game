@@ -6,12 +6,13 @@ Updated: 2026-12-16
 
 - Local two-player match setup for two named players.
 - Ten player cards per set.
-- Ten progressive reveals per card, scored 10 down to 1.
+- Six progressive reveal stages per card, scored 6 down to 1.
+- Randomized stat order per card: Stage 1 overall + position + stat; Stage 2 nationality + stat; Stages 3 and 4 one stat each; Stage 5 one stat + club badge; Stage 6 final stat.
 - Reveal order: overall, position, nationality, six stats, club badge.
 - Separate simultaneous guess controls for both players.
 - One guess per player per clue; first correct answer wins the card's points.
 - Automatic clue progression after both players miss.
-- Set scoring across ten cards, with a maximum of 100 points.
+- Set scoring across ten cards, with a maximum of 60 points.
 - First-to-three-set match completion.
 - Tied sets award neither player a set win and are followed by another ten-card set.
 - Goalkeeper-specific attributes occupy the six stat reveals.
@@ -20,7 +21,7 @@ Updated: 2026-12-16
 ## Automated validation
 
 - Latest Node suite: **30/30 tests passed**, including clue order, goalkeeper stat mapping, simultaneous guesses, set scoring, tie handling and first-to-three completion.
-- A previous browser run passed the full three-set / 30-card match. The expanded browser test now also checks all ten reveals and the final club-badge clue; its latest run is in progress.
+- A previous browser run passed the full three-set / 30-card match. The expanded browser test now also checks all six reveals and the final club-badge clue; its latest run is in progress.
 - An earlier browser-test harness duplicate-click at the set boundary was corrected.
 
 ## Remaining Stage 3 work
