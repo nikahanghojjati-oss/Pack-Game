@@ -6,7 +6,7 @@ A local two-player FIFA 17 player-pack guessing game for Nik and Daniel.
 
 - Stage 1: pinned FIFA 17 roster foundation.
 - Stage 2: complete FUT item catalogue and card artwork. Nik approved the existing 27 original SVG campaign designs for the first playable release; visual redesign is deferred.
-- Stage 3: local two-player game engine and browser interface are in active implementation. The current gameplay branch implements the first-to-three set format; full browser acceptance is pending.
+- Stage 3: the six-stage local two-player game and first-to-three set format pass the automated Node and real-browser smoke tests on the Stage 3 branch. Manual two-person acceptance and the online Firebase phase remain outstanding.
 - Online Firebase multiplayer is a later phase, after the local game is stable.
 
 ## Run locally
