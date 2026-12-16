@@ -98,6 +98,21 @@ export class StadiumStage {
       pitch.receiveShadow = true;
       this.scene.add(pitch);
 
+      const lineMaterial = new T.LineBasicMaterial({ color: 0xd9e8d8, transparent: true, opacity: 0.58 });
+      const addPitchLine = (coords, loop = false) => {
+        const points = coords.map(point => new T.Vector3(point[0], -0.032, point[1]));
+        const geometry = new T.BufferGeometry().setFromPoints(points);
+        const line = loop ? new T.LineLoop(geometry, lineMaterial) : new T.Line(geometry, lineMaterial);
+        this.scene.add(line);
+      };
+      addPitchLine([[-15.8,-14.2],[15.8,-14.2],[15.8,5.2],[-15.8,5.2]], true);
+      addPitchLine([[0,-14.2],[0,5.2]]);
+      addPitchLine(Array.from({ length: 65 }, (_, i) => [Math.cos(i / 64 * Math.PI * 2) * 3.15, -4.5 + Math.sin(i / 64 * Math.PI * 2) * 3.15]), true);
+      addPitchLine([[-8.5,5.2],[8.5,5.2],[8.5,-0.8],[-8.5,-0.8]], true);
+      addPitchLine([[-3.5,5.2],[3.5,5.2],[3.5,2.4],[-3.5,2.4]], true);
+      addPitchLine([[-8.5,-14.2],[8.5,-14.2],[8.5,-8.2],[-8.5,-8.2]], true);
+      addPitchLine([[-3.5,-14.2],[3.5,-14.2],[3.5,-11.4],[-3.5,-11.4]], true);
+
       const goldMat = new T.MeshStandardMaterial({ color: 0xd4a744, metalness: 0.92, roughness: 0.24, envMapIntensity: 1.1 });
       const blackMat = new T.MeshStandardMaterial({ color: 0x111318, metalness: 0.72, roughness: 0.3 });
       this.pack = new T.Group();
@@ -144,6 +159,29 @@ export class StadiumStage {
       this.card.visible = false;
       this.scene.add(this.card);
 
+      const particleCount = 150;
+      const particlePositions = new Float32Array(particleCount * 3);
+      this.particleVelocities = [];
+      for (let i = 0; i < particleCount; i++) {
+        particlePositions[i * 3] = 0;
+        particlePositions[i * 3 + 1] = 1.45;
+        particlePositions[i * 3 + 2] = -1.6;
+        const angle = i * 2.399963229728653;
+        const elevation = ((i % 17) / 16) * 1.4 - 0.7;
+        const speed = 0.85 + (i % 9) * 0.14;
+        this.particleVelocities.push([Math.cos(angle) * speed, 0.35 + elevation * 1.15, Math.sin(angle) * speed]);
+      }
+      const particleGeometry = new T.BufferGeometry();
+      particleGeometry.setAttribute("position", new T.BufferAttribute(particlePositions, 3));
+      const particleMaterial = new T.PointsMaterial({
+        color: 0xffd36a, size: 0.085, transparent: true, opacity: 0,
+        blending: T.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+      });
+      this.burstParticles = new T.Points(particleGeometry, particleMaterial);
+      this.burstParticles.visible = false;
+      this.scene.add(this.burstParticles);
+      this.burstStarted = false;
+
       this.floorGlow = new T.Mesh(
         new T.CircleGeometry(1.6, 48),
         new T.MeshBasicMaterial({ color: 0xd8a83d, transparent: true, opacity: 0.18, depthWrite: false })
@@ -188,6 +226,7 @@ export class StadiumStage {
     this.cardFace.material.needsUpdate = true;
     const tint = tier === "Bronze" ? 0xff9b43 : tier === "Silver" ? 0xdce8f5 : 0xffd36a;
     this.packLight.color.setHex(tint);
+    if (this.burstParticles) this.burstParticles.material.color.setHex(tint);
   }
 
   setCardData(item, templateUrl, clueStages) {
@@ -330,6 +369,16 @@ export class StadiumStage {
     this.card.position.set(0, -3.8, -1.2);
     this.card.rotation.set(0, 0, 0);
     this.packLight.intensity = 0;
+    this.burstStarted = false;
+    if (this.burstParticles) {
+      this.burstParticles.visible = false;
+      this.burstParticles.material.opacity = 0;
+      const positions = this.burstParticles.geometry.attributes.position.array;
+      for (let i = 0; i < positions.length / 3; i++) {
+        positions[i * 3] = 0; positions[i * 3 + 1] = 1.45; positions[i * 3 + 2] = -1.6;
+      }
+      this.burstParticles.geometry.attributes.position.needsUpdate = true;
+    }
     this.anim = null;
   }
 
@@ -373,6 +422,20 @@ export class StadiumStage {
           this.packLight.intensity = 0.6 + p * 2.4;
         } else {
           const p = (t - 0.42) / 0.58;
+          if (!this.burstStarted) {
+            this.burstStarted = true;
+            this.burstParticles.visible = true;
+          }
+          const burstProgress = Math.min(1, p * 1.7);
+          const positions = this.burstParticles.geometry.attributes.position.array;
+          for (let i = 0; i < this.particleVelocities.length; i++) {
+            const velocity = this.particleVelocities[i], offset = i * 3;
+            positions[offset] = velocity[0] * burstProgress * 1.65;
+            positions[offset + 1] = 1.45 + velocity[1] * burstProgress * 1.65;
+            positions[offset + 2] = -1.6 + velocity[2] * burstProgress * 1.65;
+          }
+          this.burstParticles.geometry.attributes.position.needsUpdate = true;
+          this.burstParticles.material.opacity = Math.max(0, 0.92 * (1 - burstProgress));
           this.pack.scale.setScalar(1 - p * 0.92);
           this.pack.rotation.y = p * 0.7;
           this.packLight.intensity = 3.2 * (1 - p) + 0.25;
@@ -383,6 +446,7 @@ export class StadiumStage {
         }
         if (t >= 1) {
           this.pack.visible = false;
+          this.burstParticles.visible = false;
           this.card.position.y = 2.5;
           this.card.rotation.y = 0;
           this.card.scale.setScalar(1);
