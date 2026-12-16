@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-15T22:14:31.437Z",
-  "status": "provisional",
-  "productionApproved": false,
+  "status": "owner-approved-for-first-playable-release",
+  "productionApproved": true,
   "pendingManualReview": {
     "eaIndexStatus": "available",
     "eligibleItemsMissingFromEA": 517,
@@ -9,7 +9,7 @@
     "eligibleFifaRostersItemsUnmatchedToKagafy": 448,
     "kagafyEligibleRowsUnmatched": 405,
     "pinnedRosterEligiblePlayerIdsMissing": 69,
-    "note": "Secondary-source gaps are retained for review and never used to delete FifaRosters item versions."
+    "note": "Owner approved the current 27-design artwork for the first playable release. Secondary-source gaps and the 69 eligible player IDs absent from the pinned standard roster remain documented limitations; they do not override or delete exact FifaRosters FUT item versions."
   },
   "rule": "fifaVersion === 17 && overall >= 75",
   "crossSourceAuditStatus": "completed-with-review-items",
@@ -5852,5 +5852,7 @@
     "st_patricks": 13
   },
   "below75Excluded": true,
-  "all75PlusIncluded": true
+  "all75PlusIncluded": true,
+  "productionApprovalDate": "2026-12-16",
+  "productionApprovalEvidence": "docs/STAGE2_OWNER_ARTWORK_APPROVAL.md"
 }
