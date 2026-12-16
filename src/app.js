@@ -7,7 +7,7 @@ import {
 
 const $ = id => document.getElementById(id);
 const STAGE_REVEAL_MS = 1150;
-const state = { items: [], autocomplete: null, suggestions: [{ players: [], activeIndex: -1 }, { players: [], activeIndex: -1 }], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null };
+const state = { items: [], autocomplete: null, suggestions: [{ players: [], activeIndex: -1 }, { players: [], activeIndex: -1 }], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null, renderedRound: null, renderedClueIndex: -1 };
 
 async function loadArchive() {
   const [pool, mapping, roster] = await Promise.all([
@@ -74,6 +74,8 @@ function clearStageTimer() {
 function prepareRound() {
   clearStageTimer();
   state.round = startRound(state.match, state.items);
+  state.renderedRound = null;
+  state.renderedClueIndex = -1;
   const currentRound = state.round;
   const currentTier = state.match.tier;
   const templateKey = cardTemplateKey(currentRound.item);
@@ -140,6 +142,7 @@ function clubBadgeMarkup(item) {
 }
 
 function renderClues() {
+  const clueChanged = state.renderedRound !== state.round || state.renderedClueIndex !== state.round.clueIndex;
   const rows = [];
   const keeper = Boolean(state.round.item.goalkeeperStats && !state.round.item.faceStats);
   const labels = {
@@ -182,10 +185,14 @@ function renderClues() {
     const button = $(`guess-button-${i}`);
     input.disabled = exhausted;
     button.disabled = exhausted;
-    input.value = "";
-    closePlayerSuggestions(i);
+    if (clueChanged) {
+      input.value = "";
+      closePlayerSuggestions(i);
+    }
     input.placeholder = exhausted ? "No guess chips remaining" : `Guess for ${state.match.players[i].name}…`;
   }
+  state.renderedRound = state.round;
+  state.renderedClueIndex = state.round.clueIndex;
   scoreBoard();
   startStageTimer();
 }
@@ -335,6 +342,7 @@ function submitCurrentGuess(event) {
     $("feedback").textContent = error.message;
     return;
   }
+  input.value = "";
   if (result.correct) {
     clearStageTimer();
     scoreBoard();
