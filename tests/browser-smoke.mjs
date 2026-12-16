@@ -68,7 +68,7 @@ try {
       }
       await page.locator("#open-pack").click();
       await page.locator("#clue-area").waitFor({ state: "visible" });
-      assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall + position + random stat/);
+      assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
 
       if (cardIndex === 0) {
         for (let missedStage = 0; missedStage < 4; missedStage++) {
