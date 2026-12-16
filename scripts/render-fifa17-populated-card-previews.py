@@ -178,13 +178,14 @@ def main() -> int:
         if not club_ok:
             missing.append(f"club | {item.get('club') or 'FUT Icon'} | {club_id} | {club_file.relative_to(ROOT)}")
 
-        # Lifted tapered stat tray leaves the identity row clear and retains all six stats.
-        tray = [(91, 615), (509, 615), (509, 726), (300, 790), (91, 726)]
+        # Inset tapered stat tray: keep a clear visible margin from every card edge,
+        # especially along the lower shoulders where the card silhouette narrows.
+        tray = [(120, 610), (480, 610), (480, 710), (300, 765), (120, 710)]
         draw.polygon(tray, fill=(4, 17, 34, 142),
                      outline=(255, 255, 255, 112), width=2)
-        draw.line((300, 628, 300, 719), fill=(255, 255, 255, 74), width=2)
-        draw.line((108, 670, 492, 670), fill=(255, 255, 255, 45), width=1)
-        draw.line((108, 711, 492, 711), fill=(255, 255, 255, 45), width=1)
+        draw.line((300, 623, 300, 704), fill=(255, 255, 255, 74), width=2)
+        draw.line((135, 660, 465, 660), fill=(255, 255, 255, 45), width=1)
+        draw.line((135, 696, 465, 696), fill=(255, 255, 255, 45), width=1)
 
         stats = item.get("goalkeeperStats") or item.get("faceStats") or {}
         order = ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] if item.get("goalkeeperStats") else ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]
