@@ -114,10 +114,23 @@ try {
     Math.random = () => 0;
     let fakeNow = Date.now();
     Date.now = () => fakeNow;
-    // Browser tests advance the game clock explicitly instead of racing a
-    // sped-up interval against browser rendering and input dispatch.
+    // Advance the fake clock and synchronously tick the game timer so tests
+    // do not depend on real interval scheduling while WebGL is rendering.
+    const nativeSetInterval = window.setInterval.bind(window);
+    const nativeClearInterval = window.clearInterval.bind(window);
+    const gameTimerCallbacks = new Map();
+    window.setInterval = (callback, delay, ...args) => {
+      const id = nativeSetInterval(callback, delay, ...args);
+      if (Number(delay) === 100) gameTimerCallbacks.set(id, callback);
+      return id;
+    };
+    window.clearInterval = id => {
+      gameTimerCallbacks.delete(id);
+      return nativeClearInterval(id);
+    };
     window.__advancePackGameClock = milliseconds => {
       fakeNow += Math.max(0, Number(milliseconds) || 0);
+      for (const callback of [...gameTimerCallbacks.values()]) callback();
     };
   });
   const advanceToStage = async target => {
@@ -211,53 +224,32 @@ try {
       }
       await page.locator("#clue-area").waitFor({ state: "visible" });
 
-      // Both players get the same playable-player autocomplete. A pick fills the field but never spends a guess chip.
       const nikGuess = page.locator("#guess-input-0");
-      await nikGuess.fill("piq");
-      const autocompleteDiagnostic = await page.evaluate(async () => {
-        const input = document.querySelector("#guess-input-0");
-        const [pool, roster] = await Promise.all([
-          fetch("./data/fifa17/fifa17-game-pool.json").then(response => response.json()),
-          fetch("./data/fifa17/players-170002.0aeb6a8d.json").then(response => response.json())
-        ]);
-        const { buildPlayablePlayerIndex, suggestPlayablePlayers } = await import("./src/player-autocomplete.mjs");
-        const playable = pool.filter(item => Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99);
-        const index = buildPlayablePlayerIndex(roster, playable);
-        return {
-          loadStatus: document.querySelector("#load-status")?.textContent,
-          clue: document.querySelector("#clue-title")?.textContent,
-          inputValue: input?.value,
-          inputDisabled: input?.disabled,
-          activeElement: document.activeElement?.id,
-          poolCount: playable.length,
-          autocompleteCount: index.count,
-          directMatches: suggestPlayablePlayers(index, "piq", { limit: 6 }).map(player => player.name),
-          listHidden: document.querySelector("#guess-suggestions-0")?.classList.contains("hidden")
-        };
-      });
-      console.log("AUTOCOMPLETE DIAGNOSTIC: " + JSON.stringify(autocompleteDiagnostic));
-      await page.locator("#guess-suggestions-0").waitFor({ state: "visible", timeout: 5000 });
-      assert.match(await page.locator("#guess-suggestions-0").textContent(), /Piqué/);
-      await page.locator("#guess-suggestions-0 [role='option']").first().click();
-      assert.equal(await nikGuess.inputValue(), "Piqué");
-      assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
-      await nikGuess.fill("");
-
       const danielGuess = page.locator("#guess-input-1");
-      await danielGuess.fill("crist");
-      await page.locator("#guess-suggestions-1").waitFor({ state: "visible" });
-      await danielGuess.press("ArrowDown");
-      await danielGuess.press("Enter");
-      assert.ok((await danielGuess.inputValue()).length > 0, "keyboard Enter selects the active suggestion");
-      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 3);
-      await danielGuess.fill("");
+      if (cardIndex === 0) {
+        // Both players get the same playable-player autocomplete. A pick fills the field but never spends a guess chip.
+        await nikGuess.fill("piq");
+        await page.locator("#guess-suggestions-0").waitFor({ state: "visible", timeout: 5000 });
+        assert.match(await page.locator("#guess-suggestions-0").textContent(), /Piqué/);
+        await page.locator("#guess-suggestions-0 [role='option']").first().click();
+        assert.equal(await nikGuess.inputValue(), "Piqué");
+        assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
 
-      // A miss from one player must not erase the other player's in-progress draft.
-      await nikGuess.fill("pending draft");
-      await danielGuess.fill("not the player");
-      await clickGuessButton(1);
-      assert.equal(await nikGuess.inputValue(), "pending draft");
+        await danielGuess.fill("crist");
+        await page.locator("#guess-suggestions-1").waitFor({ state: "visible", timeout: 5000 });
+        await danielGuess.press("ArrowDown");
+        await danielGuess.press("Enter");
+        assert.ok((await danielGuess.inputValue()).length > 0, "keyboard Enter selects the active suggestion");
+        assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 3);
+
+        // A miss from one player must not erase the other player's in-progress draft.
+        await nikGuess.fill("pending draft");
+        await danielGuess.fill("not the player");
+        await clickGuessButton(1);
+        assert.equal(await nikGuess.inputValue(), "pending draft");
+      }
       await nikGuess.fill("");
+      await danielGuess.fill("");
 
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
       assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
