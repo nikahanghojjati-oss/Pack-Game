@@ -167,11 +167,10 @@ function renderClues() {
   $("stadium-scene").dataset.cardStage = String(stage);
   state.sceneReady?.then(() => state.scene?.revealStage(stage));
   $("points-pill").textContent = `${currentStage.points} PTS`;
-  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · TWO GUESS CHIPS EACH";
+  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · THREE GUESS CHIPS EACH";
   for (let i = 0; i < 2; i++) {
     const remaining = Math.max(0, GUESS_CHIPS - state.round.chipsUsed[i]);
     const exhausted = remaining === 0;
-    const alreadyGuessed = state.round.attemptsAtClue.includes(i);
     const used = state.round.chipsUsed[i];
     $("guess-chips-" + i).innerHTML = Array.from({ length: GUESS_CHIPS }, (_, chip) =>
       '<img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/' +
@@ -181,11 +180,11 @@ function renderClues() {
     $("guess-chips-" + i).classList.toggle("empty", exhausted);
     const input = $(`guess-input-${i}`);
     const button = $(`guess-button-${i}`);
-    input.disabled = exhausted || alreadyGuessed;
-    button.disabled = exhausted || alreadyGuessed;
+    input.disabled = exhausted;
+    button.disabled = exhausted;
     input.value = "";
     closePlayerSuggestions(i);
-    input.placeholder = exhausted ? "No guess chips remaining" : alreadyGuessed ? "Already guessed this clue" : `Guess for ${state.match.players[i].name}…`;
+    input.placeholder = exhausted ? "No guess chips remaining" : `Guess for ${state.match.players[i].name}…`;
   }
   scoreBoard();
   startStageTimer();
