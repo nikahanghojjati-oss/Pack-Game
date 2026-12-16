@@ -49,7 +49,7 @@ The first playable release is a **Gold + Special FIFA 17 item guessing game**. T
 1. Reconcile PR #19 with the latest `main` documentation without losing its stadium asset or gameplay changes; then complete the fresh Node and browser verification, especially stadium loading, visual sharpness, menu navigation, the three-column leaderboard layout, and autocomplete keyboard/pointer behavior.
 2. Finish PR #11 blur regression verification and PR #10 identity-art acceptance; resolve or explicitly defer the stat-tray visual check in PR #5.
 3. Run the full local two-player acceptance checklist: all six clues, randomized stat uniqueness, goalkeeper stats, three flexible guess chips, scoring, 10 cards per set, tied sets, first-to-three, restart/replay and invalid setup recovery.
-4. Conduct a manual two-person Nik/Daniel playtest and record findings before calling local multiplayer release-ready.
+4. Conduct the manual two-person Nik/Daniel playtest using `docs/STAGE3_MANUAL_ACCEPTANCE.md`; record findings and resolve blocking issues before calling local multiplayer release-ready.
 5. Build One Player Game on the shared engine.
 6. Implement Firebase Two Player Online with private room creation/join, synchronized state, reconnect/recovery and server-authoritative results; test on two separate devices/networks.
 7. Implement persistent leaderboards in the required order: online two-player, one-player, offline two-player.
