@@ -332,64 +332,168 @@ export class StadiumStage {
     }));
     if (finalReveal) order.forEach(key => visible.add(key));
 
-    ctx.fillStyle = "#f6f2e8";
+    // Match the approved populated-card layout at 2× the 600×840 source artwork.
+    // This keeps the OVR stack, identity rail, placeholder medallion, name band
+    // and inset stat tray in the same positions as the Stage 2 card previews.
     ctx.textAlign = "left";
-    ctx.font = "900 152px Arial, sans-serif";
-    if (stage >= 1 || finalReveal) ctx.fillText(String(item.overall ?? "—"), 164, 280);
-    ctx.font = "800 72px Arial, sans-serif";
-    if (stage >= 1 || finalReveal) ctx.fillText(String(item.position || ""), 172, 376);
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "#f6f2e8";
+    ctx.font = "900 136px Arial, sans-serif";
+    if (stage >= 1 || finalReveal) ctx.fillText(String(item.overall ?? "—"), 140, 224);
+    ctx.font = "800 50px Arial, sans-serif";
+    if (stage >= 1 || finalReveal) ctx.fillText(String(item.position || ""), 164, 368);
 
     if ((stage >= 2 || finalReveal) && this.flagImage?.complete && this.flagImage.naturalWidth) {
-      ctx.drawImage(this.flagImage, 164, 420, 144, 96);
+      ctx.drawImage(this.flagImage, 206, 478, 124, 92);
     }
     if ((stage >= 5 || finalReveal) && this.clubImage?.complete && this.clubImage.naturalWidth) {
       ctx.save();
       ctx.fillStyle = "#f4f2e9";
-      ctx.fillRect(160, 564, 156, 156);
-      ctx.drawImage(this.clubImage, 168, 572, 140, 140);
+      ctx.fillRect(200, 604, 136, 136);
+      ctx.drawImage(this.clubImage, 206, 610, 124, 124);
       ctx.restore();
     }
 
-    // Keep the no-portrait silhouette used by the approved Pack Game card designs.
-    ctx.fillStyle = "rgba(231,237,244,.9)";
+    // Premium neutral medallion and bust, matching the approved player-free preview.
+    ctx.save();
+    ctx.fillStyle = "rgba(5,20,42,.212)";
+    ctx.strokeStyle = "rgba(255,255,255,.306)";
+    ctx.lineWidth = 6;
     ctx.beginPath();
-    ctx.arc(644, 504, 120, 0, Math.PI * 2);
+    ctx.ellipse(600, 630, 246, 346, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255,255,255,.188)";
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(408, 1164);
-    ctx.bezierCurveTo(420, 828, 480, 688, 644, 688);
-    ctx.bezierCurveTo(808, 688, 868, 828, 880, 1164);
+    ctx.ellipse(600, 630, 220, 320, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(255,255,255,.086)";
+    ctx.beginPath();
+    ctx.ellipse(600, 526, 178, 178, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(235,242,250,.855)";
+    ctx.strokeStyle = "rgba(255,255,255,.863)";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(600, 498, 88, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(225,234,246,.804)";
+    ctx.strokeStyle = "rgba(255,255,255,.745)";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(576, 584);
+    ctx.lineTo(624, 584);
+    ctx.quadraticCurveTo(756, 584, 756, 716);
+    ctx.lineTo(756, 794);
+    ctx.quadraticCurveTo(756, 926, 624, 926);
+    ctx.lineTo(576, 926);
+    ctx.quadraticCurveTo(444, 926, 444, 794);
+    ctx.lineTo(444, 716);
+    ctx.quadraticCurveTo(444, 584, 576, 584);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(20,38,66,.745)";
+    ctx.beginPath();
+    ctx.moveTo(520, 840);
+    ctx.lineTo(600, 904);
+    ctx.lineTo(680, 840);
+    ctx.lineTo(710, 956);
+    ctx.lineTo(490, 956);
     ctx.closePath();
     ctx.fill();
 
+    ctx.fillStyle = "rgba(238,242,248,.882)";
+    ctx.beginPath();
+    ctx.moveTo(552, 840);
+    ctx.lineTo(600, 880);
+    ctx.lineTo(648, 840);
+    ctx.lineTo(630, 928);
+    ctx.lineTo(570, 928);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(255,255,255,.431)";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(600, 916);
+    ctx.lineTo(600, 956);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(600, 500, 144, 144, 0, 205 * Math.PI / 180, 335 * Math.PI / 180);
+    ctx.stroke();
+    ctx.restore();
+
     if (finalReveal) {
-      ctx.fillStyle = "#ffffff";
+      const name = String(item.playerName || "");
+      const band = ctx.getImageData(600, 1096, 1, 1).data;
+      const luma = 0.2126 * band[0] + 0.7152 * band[1] + 0.0722 * band[2];
       ctx.textAlign = "center";
-      ctx.font = "900 84px Arial, sans-serif";
-      ctx.shadowColor = "#000";
-      ctx.shadowBlur = 8;
-      ctx.fillText(String(item.playerName || ""), 600, 1250, 940);
+      ctx.textBaseline = "middle";
+      ctx.font = "900 60px Arial, sans-serif";
+      const measured = ctx.measureText(name).width;
+      if (measured > 840) ctx.font = `900 ${Math.max(28, 60 * 840 / measured)}px Arial, sans-serif`;
+      ctx.fillStyle = luma >= 145 ? "rgba(17,31,54,.98)" : "rgba(255,250,235,.98)";
+      ctx.strokeStyle = luma >= 145 ? "rgba(255,248,226,.82)" : "rgba(8,18,35,.86)";
+      ctx.lineWidth = 4;
+      ctx.strokeText(name, 600, 1096, 840);
+      ctx.fillText(name, 600, 1096, 840);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
     }
 
-    const startY = 1348, rowGap = 96;
-    ctx.fillStyle = "rgba(3,10,19,.9)";
-    ctx.fillRect(164, 1276, 872, 340);
-    ctx.font = "800 50px Arial, sans-serif";
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#f2d58a";
+    // Stage 2's approved inset tapered tray, scaled to the 1200×1680 canvas.
+    ctx.beginPath();
+    ctx.moveTo(240, 1220);
+    ctx.lineTo(960, 1220);
+    ctx.lineTo(960, 1420);
+    ctx.lineTo(600, 1530);
+    ctx.lineTo(240, 1420);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(4,17,34,.557)";
+    ctx.strokeStyle = "rgba(255,255,255,.439)";
+    ctx.lineWidth = 4;
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255,255,255,.29)";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(600, 1246);
+    ctx.lineTo(600, 1408);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.176)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(270, 1320);
+    ctx.lineTo(930, 1320);
+    ctx.moveTo(270, 1392);
+    ctx.lineTo(930, 1392);
+    ctx.stroke();
+
+    ctx.textBaseline = "top";
     order.forEach((key, index) => {
       const col = index < 3 ? 0 : 1;
       const row = index % 3;
-      const x = col === 0 ? 220 : 660;
-      const y = startY + row * rowGap;
+      const x = col === 0 ? 232 : 652;
+      const y = 1248 + row * 70;
       const value = sourceStats[key] ?? sourceStats[key.toLowerCase()] ?? "—";
       const shown = visible.has(key);
-      ctx.fillStyle = "#e5eaf0";
-      ctx.fillText(key, x, y);
-      ctx.textAlign = "right";
-      ctx.fillStyle = shown ? "#ffffff" : "rgba(226,232,240,.58)";
-      ctx.fillText(shown ? String(value) : "??", x + 340, y);
       ctx.textAlign = "left";
+      ctx.font = "800 34px Arial, sans-serif";
+      ctx.fillStyle = "rgba(224,235,248,.933)";
+      ctx.fillText(key, x, y);
+      ctx.font = "900 42px Arial, sans-serif";
+      ctx.fillStyle = shown ? "rgba(255,255,255,.98)" : "rgba(226,232,240,.58)";
+      ctx.fillText(shown ? String(value) : "??", x + 134, y - 2);
     });
     this.cardData.stage = stage;
     this.cardData.final = Boolean(finalReveal);
