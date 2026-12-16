@@ -80,20 +80,24 @@ export function getAnswerAliases(item) {
 }
 
 export function tierMinimum(tier) {
-  const minimums = { Bronze: 45, Silver: 65, Gold: 75 };
-  if (!(tier in minimums)) throw new Error("Tier must be Bronze, Silver or Gold.");
+  const minimums = { Gold: 75 };
+  if (!(tier in minimums)) throw new Error("Pack Game only supports Gold and Special items rated 75+.");
   return minimums[tier];
 }
 
 export function tierMaximum(tier) {
-  const maximums = { Bronze: 64, Silver: 74, Gold: 99 };
+  const maximums = { Gold: 99 };
   if (!(tier in maximums)) throw new Error("Tier must be Bronze, Silver or Gold.");
   return maximums[tier];
 }
 
+export function filterPlayableItems(items) {
+  if (!Array.isArray(items)) throw new Error("The FIFA 17 item archive must be an array.");
+  return items.filter(item => item && Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99);
+}
+
 function isInTier(item, tier) {
-  return Number.isInteger(item.overall) &&
-    item.overall >= tierMinimum(tier) && item.overall <= tierMaximum(tier);
+  return tier === "Gold" && Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99;
 }
 
 export function createMatch({
@@ -103,7 +107,8 @@ export function createMatch({
   if (!Array.isArray(players) || players.length !== 2 || players.some(p => !String(p).trim())) {
     throw new Error("A local match requires exactly two named players.");
   }
-  if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty item pool is required.");
+  if (tier !== "Gold") throw new Error("Only Gold and Special player items rated 75+ are playable.");
+  if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty 75+ item pool is required.");
   if (!Number.isInteger(cardsPerSet) || cardsPerSet !== CARDS_PER_SET) {
     throw new Error("Each set must contain exactly 10 player cards.");
   }
