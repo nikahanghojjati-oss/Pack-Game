@@ -103,6 +103,22 @@ test("each player can spend two guess chips across stages, but a third guess is 
   assert.equal(submitGuess(match, round, "Player 0", 1).correct, true);
 });
 
+test("both players exhausting two chips each ends the card and reveals the answer", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
+  revealNextClue(round);
+  submitGuess(match, round, "wrong one", 0);
+  submitGuess(match, round, "wrong one", 1);
+  assert.deepEqual(round.chipsUsed, [1, 1]);
+  advanceStage(round);
+  submitGuess(match, round, "wrong two", 0);
+  const final = submitGuess(match, round, "wrong two", 1);
+  assert.equal(final.roundComplete, true);
+  assert.equal(final.answer, round.item.playerName);
+  assert.equal(round.status, "complete");
+});
+
 test("the club badge appears with the fifth stat at stage five; the sixth stat is last", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
