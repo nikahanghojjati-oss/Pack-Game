@@ -153,8 +153,14 @@ export class StadiumStage {
       this.floorGlow.scale.set(1.3, 0.65, 1);
       this.scene.add(this.floorGlow);
 
+      this.pointer = { x: 0, y: 0 };
+      this.onPointerMove = event => {
+        this.pointer.x = (event.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        this.pointer.y = (event.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      };
       this.onResize = () => this.resize();
       window.addEventListener("resize", this.onResize);
+      window.addEventListener("pointermove", this.onPointerMove, { passive: true });
       this.ready = true;
       this.animate();
       return true;
@@ -236,13 +242,6 @@ export class StadiumStage {
       if (["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"].includes(key)) visible.add(alias[key] || key);
     }));
     if (finalReveal) order.forEach(key => visible.add(key));
-
-    ctx.save();
-    ctx.fillStyle = "rgba(4,9,16,.78)";
-    ctx.shadowColor = "rgba(0,0,0,.55)";
-    ctx.shadowBlur = 18;
-    ctx.fillRect(54, 52, 492, 735);
-    ctx.restore();
 
     ctx.fillStyle = "#f6f2e8";
     ctx.textAlign = "left";
@@ -400,7 +399,8 @@ export class StadiumStage {
       }
     }
     if (this.card.visible && !this.anim) {
-      this.card.rotation.y = Math.sin(now * 0.00055) * 0.045;
+      this.card.rotation.y = Math.sin(now * 0.00055) * 0.045 + (this.pointer?.x || 0) * 0.11;
+      this.card.rotation.x = (this.pointer?.y || 0) * 0.055;
       this.card.position.y = 1.4 + Math.sin(now * 0.0011) * 0.035;
     }
     this.floorGlow.material.opacity = 0.15 + Math.sin(now * 0.0015) * 0.035;
@@ -411,6 +411,7 @@ export class StadiumStage {
     this.ready = false;
     cancelAnimationFrame(this.frame);
     window.removeEventListener("resize", this.onResize);
+    window.removeEventListener("pointermove", this.onPointerMove);
     if (this.renderer) this.renderer.dispose();
     if (this.container) this.container.replaceChildren();
   }
