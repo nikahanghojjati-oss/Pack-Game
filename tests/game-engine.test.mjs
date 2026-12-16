@@ -15,9 +15,8 @@ const player = {
   league: "Premier League",
   club: "Manchester United",
   age: 35,
-  faceStats: { PAC: 75, SHO: 90, PAS: 80, DRI: 85, DEF:  וכ, PHY: 90 }
+  faceStats: { PAC: 75, SHO: 90, PAS: 80, DRI: 85, DEF: 40, PHY: 90 }
 };
-player.faceStats.DEF = 40;
 
 test("defines the agreed ten clues and 10-to-1 scoring", () => {
   assert.equal(CLUE_STAGES.length, 10);
