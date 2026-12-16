@@ -20,14 +20,16 @@ Updated: 2026-12-16
 
 ## Automated validation
 
-- The six-stage Node test suite passed on commit `2cd950f`; it covers the six-stage point schedule, stat permutation, goalkeeper mapping, simultaneous guesses, set scoring, tie handling and first-to-three completion. The latest browser-specific assertion fix is being validated separately.
-- A previous browser run passed the full three-set / 30-card match. The expanded browser test now also checks all six reveals and the final club-badge clue; its latest run is in progress.
+- The Node test workflow passed on commit `29aa948fe5bc9b1735eff5bcd64aed9c0a5c1b43`.
+- The real-browser Playwright workflow also passed on that commit: it completed a full three-set / 30-card match, verified six-stage reveals, the stage-five club badge, stage-six final stat, point awards, populated-card asset loading, and Bronze/Silver startup. [Browser run 49693938007](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49693938007).
+- Browser screenshots were uploaded successfully as artifact `16951083775` in that run.
+- A follow-up interface correction aligns the setup and rules-panel copy with the approved six-stage 6-to-1 rules; that UI-only change is awaiting its own CI run.
 - An earlier browser-test harness duplicate-click at the set boundary was corrected.
 
 ## Remaining Stage 3 work
 
-1. Get the updated browser smoke test green.
-2. Inspect the browser screenshots and correct any actual UI issues.
+1. Re-run CI after the six-stage interface-copy correction.
+2. Inspect the browser screenshots and correct any remaining actual UI issues.
 3. Run a manual two-person match with Nik and Daniel, including simultaneous guesses, wrong guesses, set boundaries and a complete match.
 4. Add robust online multiplayer with Firebase only after the local game is accepted: authoritative scoring/timing, private guesses, reconnect recovery and two-device synchronization.
 5. Run final regression tests and publish the Stage 3 acceptance report.
