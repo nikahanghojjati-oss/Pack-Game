@@ -23,6 +23,8 @@ The game loads the FIFA 17 item archive, roster-derived clue fields, campaign-to
 
 ## Tests
 
+Latest browser acceptance also checks that the Guess buttons remain unobstructed by autocomplete and the 3D canvas during a real click.
+
 - `npm test` runs JavaScript syntax checks and the Node regression suite.
 - `node tests/browser-smoke.mjs` runs the Chromium browser match smoke test when Playwright and its browser are installed.
 - CI runs the browser smoke test in Chromium, Firefox and WebKit.
