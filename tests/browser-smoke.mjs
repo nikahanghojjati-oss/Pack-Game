@@ -44,6 +44,18 @@ if (!browserType) throw new Error(`Unsupported BROWSER=${process.env.BROWSER}`);
 const browser = await browserType.launch({ headless: process.env.BROWSER !== "firefox", ...(process.env.BROWSER === "chromium" ? { args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] } : {}), ...(process.env.BROWSER === "firefox" ? { firefoxUserPrefs: { "webgl.disabled": false, "webgl.force-enabled": true, "webgl.enable-webgl2": true, "webgl.disable-fail-if-major-performance-caveat": true, "layers.acceleration.force-enabled": true, "gfx.webrender.all": true } } : {}) });
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
+  async function clickGuessButton(playerIndex) {
+    const button = page.locator(`#guess-button-${playerIndex}`);
+    await button.scrollIntoViewIfNeeded();
+    const box = await button.boundingBox();
+    assert.ok(box, `Guess button ${playerIndex} must have a visible box`);
+    const hit = await button.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      return document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)?.id || "";
+    });
+    assert.equal(hit, `guess-button-${playerIndex}`, "autocomplete must not cover the Guess button");
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  }
   const identity404s = [];
   page.on("pageerror", error => { throw error; });
   page.on("console", message => {
@@ -184,24 +196,13 @@ try {
         await advanceToStage(6);
         assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6/);
         await page.locator("#guess-input-0").fill("wrong at stage six");
-        await page.locator("#guess-button-0").click();
+        await clickGuessButton(0);
         assert.equal(await page.locator("#guess-input-0").isDisabled(), true, "a player cannot guess twice on the same clue");
         assert.equal(await page.locator("#guess-input-1").isDisabled(), false, "the other player still gets their guess on this clue");
         assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
         assert.match(await page.locator("#guess-chips-0 img").nth(0).getAttribute("src"), /token_spent\.webp/);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
-        const guessButtonHit = await page.locator("#guess-button-1").evaluate(button => {
-          const rect = button.getBoundingClientRect();
-          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-          return hit?.id || "";
-        });
-        assert.equal(guessButtonHit, "guess-button-1", "autocomplete must not cover the Guess button");
-        const guessButtonBox = await page.locator("#guess-button-1").boundingBox();
-        assert.ok(guessButtonBox, "Guess button must have a clickable box");
-        await page.mouse.click(
-          guessButtonBox.x + guessButtonBox.width / 2,
-          guessButtonBox.y + guessButtonBox.height / 2
-        );
+        await clickGuessButton(1);
         await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
@@ -209,7 +210,7 @@ try {
         await page.locator("#guess-input-0").fill("not the player");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill("still not the player");
-        await page.locator("#guess-button-1").click();
+        await clickGuessButton(1);
         await page.waitForFunction(() => /Stage 2 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 12000 });
         await page.locator("#guess-input-0").fill("still wrong");
         await page.locator("#guess-button-0").click();
