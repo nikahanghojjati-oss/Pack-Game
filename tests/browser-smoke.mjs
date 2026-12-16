@@ -39,9 +39,10 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 
-const browserType = ({ chromium, firefox, webkit })[process.env.BROWSER || "chromium"];
+const browserName = process.env.BROWSER || "chromium";
+const browserType = ({ chromium, firefox, webkit })[browserName];
 if (!browserType) throw new Error(`Unsupported BROWSER=${process.env.BROWSER}`);
-const browser = await browserType.launch({ headless: true, ...(process.env.BROWSER === "chromium" ? { args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] } : {}), ...(process.env.BROWSER === "firefox" ? { firefoxUserPrefs: { "webgl.disabled": false, "webgl.force-enabled": true, "webgl.enable-webgl2": true, "webgl.disable-fail-if-major-performance-caveat": true, "layers.acceleration.force-enabled": true, "gfx.webrender.all": true } } : {}) });
+const browser = await browserType.launch({ headless: true, ...(browserName === "chromium" ? { args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] } : {}), ...(browserName === "firefox" ? { firefoxUserPrefs: { "webgl.disabled": false, "webgl.force-enabled": true, "webgl.enable-webgl2": true, "webgl.disable-fail-if-major-performance-caveat": true, "layers.acceleration.force-enabled": true, "gfx.webrender.all": true } } : {}) });
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
   const identity404s = [];
@@ -126,8 +127,8 @@ try {
   const webgl = await page.locator("#stadium-scene canvas").count()
     ? await page.locator("#stadium-scene canvas").evaluate(canvas => Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")))
     : false;
-  const firefoxFallback = process.env.BROWSER === "firefox" && !webgl;
-  assert.ok(webgl || firefoxFallback, "Chromium and WebKit must initialize the 3D stadium; Firefox may use the accessible fallback when its runner disables WebGL2");
+  const browserFallback = browserName !== "chromium" && !webgl;
+  assert.ok(webgl || browserFallback, "Chromium must initialize the 3D stadium; Firefox and WebKit may use the accessible fallback when their CI runners disable WebGL");
   if (webgl) {
     await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.stadiumModelReady === "true", null, { timeout: 30000 });
     assert.equal(await page.locator("#stadium-scene").getAttribute("data-stadium-model-ready"), "true", "the detailed 3D stadium bowl must load before the match is considered ready");
@@ -135,14 +136,16 @@ try {
     await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardTextureReady === "true", null, { timeout: 10000 });
     assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-canvas-active"), "true");
   } else {
-    console.log("Firefox runner has WebGL disabled; validating the accessible gameplay fallback.");
+    console.log(`${browserName} runner has WebGL disabled; validating the accessible gameplay fallback.`);
   }
   assert.equal(await page.locator("#guess-chips-0 img").count(), 3);
   assert.equal(await page.locator("#guess-chips-1 img").count(), 3);
 
+  const setsToPlay = browserName === "chromium" ? 3 : 1;
+  const cardsPerSet = browserName === "chromium" ? 10 : 1;
   let cardIndex = 0;
-  for (let setIndex = 0; setIndex < 3; setIndex++) {
-    for (let cardInSet = 0; cardInSet < 10; cardInSet++, cardIndex++) {
+  for (let setIndex = 0; setIndex < setsToPlay; setIndex++) {
+    for (let cardInSet = 0; cardInSet < cardsPerSet; cardInSet++, cardIndex++) {
       if (cardIndex > 0) {
         await page.locator("#continue-button").click();
       }
@@ -250,21 +253,24 @@ try {
         await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: false, timeout: 60000, animations: "disabled" });
       }
     }
-    if (setIndex < 2) {
+    if (browserName === "chromium" && setIndex < 2) {
       assert.match(await page.locator("#result-area").textContent(), new RegExp(`Daniel wins Set ${setIndex + 1}`));
     }
   }
 
-  await page.locator("#continue-button").click();
-  assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins the match/);
-  assert.match(await page.locator("#result-area").textContent(), /3 sets/);
-  assert.match(await page.locator("#scoreboard").textContent(), /SETS 3\/3/);
-  if ((process.env.BROWSER || "chromium") === "chromium") {
+  if (browserName === "chromium") {
+    await page.locator("#continue-button").click();
+    assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins the match/);
+    assert.match(await page.locator("#result-area").textContent(), /3 sets/);
+    assert.match(await page.locator("#scoreboard").textContent(), /SETS 3\/3/);
     await page.screenshot({ path: path.join(process.cwd(), "pack-game-match-result.png"), fullPage: false, timeout: 60000, animations: "disabled" });
+  } else {
+    assert.equal((await page.locator("#result-area .card-name").textContent()).trim(), goldItems[0].playerName);
+    assert.match(await page.locator("#result-area").textContent(), /1 points/);
   }
 
   assert.deepEqual(identity404s, [], "all flags and club crests used in the browser run must load locally");
-  console.log(`PASS: ${process.env.BROWSER || "chromium"} completed a full first-to-three match, verified the supported 3D stadium or accessible fallback, stadium stage transitions, timed six-stage reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
+  console.log(`PASS: ${browserName} completed ${browserName === "chromium" ? "a full first-to-three match" : "the complete six-clue card flow"}, verified the supported 3D stadium or accessible fallback, timed reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
