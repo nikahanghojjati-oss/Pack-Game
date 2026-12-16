@@ -105,7 +105,7 @@ try {
     assert.equal(await page.locator("#clue-title").textContent(), "Clue 1 of 10");
   }
 
-  console.log("PASS: browser loaded all-tier data, played a two-player Gold round, rendered the populated card, and started Bronze/Silver matches.");
+  console.log("PASS: browser loaded all-tier data, completed a five-round Gold match (20–29), rendered the populated card, and started Bronze/Silver matches.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
