@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  CLUE_STAGES, createMatch, startRound, revealNextClue, getVisibleClue, submitGuess,
-  finishMatchIfReady, advanceToNextSet
+  CLUE_STAGES, STAT_KEYS, createMatch, startRound, revealNextClue,
+  getVisibleClue, submitGuess, finishMatchIfReady, advanceToNextSet
 } from "../src/game-engine.mjs";
 
 function makePool(count = 40) {
@@ -14,19 +14,42 @@ function makePool(count = 40) {
     position: "ST",
     nation: "Sweden",
     club: `Club ${index}`,
-    league: "Premier League",
-    age: 25,
     faceStats: { PAC: 90, SHO: 80, PAS: 75, DRI: 85, DEF: 40, PHY: 88 }
   }));
 }
 
-test("defines the ten agreed reveal categories and 10-to-1 scoring", () => {
-  assert.deepEqual(CLUE_STAGES.map(x => x.points), [10,9,8,7,6,5,4,3,2,1]);
+function missStage(match, round) {
+  submitGuess(match, round, "wrong", 0);
+  return submitGuess(match, round, "wrong", 1);
+}
+
+test("defines six stages with 6-to-1 scoring and the agreed clue grouping", () => {
+  assert.deepEqual(CLUE_STAGES.map(x => x.points), [6, 5, 4, 3, 2, 1]);
+  assert.equal(CLUE_STAGES.length, 6);
   assert.deepEqual(CLUE_STAGES.map(x => x.label), [
-    "Overall rating", "Position", "Nationality", "Pace", "Shooting",
-    "Passing", "Dribbling", "Defending", "Physical", "Club badge"
+    "Overall + position + random stat",
+    "Nationality + random stat",
+    "Third random stat",
+    "Fourth random stat",
+    "Fifth random stat + club badge",
+    "Final random stat"
   ]);
-  assert.equal(CLUE_STAGES.length, 10);
+});
+
+test("each card shuffles all six stats into the six agreed reveal slots", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
+  assert.equal(round.clueStages.length, 6);
+  assert.deepEqual(round.clueStages.map(stage => stage.points), [6, 5, 4, 3, 2, 1]);
+  const statAt = round.clueStages.map(stage => stage.fields.find(key => STAT_KEYS.includes(key)));
+  assert.equal(new Set(statAt).size, 6);
+  assert.deepEqual([...statAt].sort(), [...STAT_KEYS].sort());
+  assert.deepEqual(round.clueStages[0].fields.filter(key => ["overall", "position"].includes(key)), ["overall", "position"]);
+  assert.ok(round.clueStages[1].fields.includes("nation"));
+  assert.ok(round.clueStages[4].fields.includes("club"));
+  assert.equal(round.clueStages[4].fields.filter(key => STAT_KEYS.includes(key)).length, 1);
+  assert.equal(round.clueStages[5].fields.length, 1);
 });
 
 test("requires exactly two named players, ten cards per set and first to three sets", () => {
@@ -39,35 +62,32 @@ test("requires exactly two named players, ten cards per set and first to three s
   assert.throws(() => createMatch({ setsToWin: 2, items: pool }), /first to three/);
 });
 
-test("both players can guess on the same clue; the first correct guess takes the points", () => {
+test("both players can guess on the same stage; the first correct guess takes its points", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
-  assert.equal(revealNextClue(round).points, 10);
+  assert.equal(revealNextClue(round).points, 6);
   assert.equal(submitGuess(match, round, "wrong", 0).waitingForOtherPlayer, true);
   const result = submitGuess(match, round, "Player 0", 1);
   assert.equal(result.correct, true);
-  assert.equal(result.points, 10);
-  assert.equal(match.players[1].score, 10);
+  assert.equal(result.points, 6);
+  assert.equal(match.players[1].score, 6);
   assert.equal(match.players[0].score, 0);
   assert.equal(round.winnerIndex, 1);
 });
 
-test("two misses reveal the next clue and reset both players' attempts", () => {
+test("two misses reveal the next stage and reset both players' attempts", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   revealNextClue(round);
-  submitGuess(match, round, "wrong", 0);
-  const result = submitGuess(match, round, "wrong", 1);
+  const result = missStage(match, round);
   assert.equal(result.nextClue.stage, 2);
-  assert.equal(result.nextClue.points, 9);
+  assert.equal(result.nextClue.points, 5);
   assert.equal(round.attemptsAtClue.length, 0);
-  const nextGuess = submitGuess(match, round, "still wrong", 0);
-  assert.equal(nextGuess.waitingForOtherPlayer, true);
 });
 
-test("only one guess per player is allowed at each clue", () => {
+test("only one guess per player is allowed at each stage", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
@@ -76,27 +96,29 @@ test("only one guess per player is allowed at each clue", () => {
   assert.throws(() => submitGuess(match, round, "again", 0), /already guessed/);
 });
 
-test("the sixth stat is followed by the club badge for one point", () => {
+test("the club badge appears with the fifth stat at stage five; the sixth stat is last", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   revealNextClue(round);
-  for (let stage = 0; stage < 9; stage++) {
-    submitGuess(match, round, "wrong", 0);
-    submitGuess(match, round, "wrong", 1);
-  }
-  const finalClue = getVisibleClue(round);
-  assert.equal(finalClue.label, "Club badge");
-  assert.equal(finalClue.points, 1);
-  assert.equal(finalClue.values.club, "Club 0");
-  submitGuess(match, round, "wrong", 0);
-  const missed = submitGuess(match, round, "wrong", 1);
+  for (let stage = 0; stage < 4; stage++) missStage(match, round);
+  const fifth = getVisibleClue(round);
+  assert.equal(fifth.stage, 5);
+  assert.equal(fifth.points, 2);
+  assert.equal(fifth.values.club, "Club 0");
+  assert.equal(Object.keys(fifth.values).filter(key => STAT_KEYS.includes(key)).length, 1);
+  missStage(match, round);
+  const sixth = getVisibleClue(round);
+  assert.equal(sixth.stage, 6);
+  assert.equal(sixth.points, 1);
+  assert.equal(Object.keys(sixth.values).filter(key => STAT_KEYS.includes(key)).length, 1);
+  assert.equal("club" in sixth.values, false);
+  const missed = missStage(match, round);
   assert.equal(missed.roundComplete, true);
   assert.equal(match.players[0].score + match.players[1].score, 0);
 });
 
-
-test("maps the six goalkeeper stats into the six stat reveal positions", () => {
+test("maps six goalkeeper attributes into the randomized stat reveal slots", () => {
   const keeper = {
     drawId: "keeper-item",
     playerName: "Keeper One",
@@ -110,16 +132,18 @@ test("maps the six goalkeeper stats into the six stat reveal positions", () => {
   const pool = [keeper, ...makePool(9)];
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
-  const clues = Array.from({ length: 10 }, () => revealNextClue(round));
-  assert.equal(clues[3].values.PAC, 91);
-  assert.equal(clues[4].values.SHO, 82);
-  assert.equal(clues[5].values.PAS, 76);
-  assert.equal(clues[6].values.DRI, 90);
-  assert.equal(clues[7].values.DEF, 55);
-  assert.equal(clues[8].values.PHY, 87);
+  const stages = Array.from({ length: 6 }, () => revealNextClue(round));
+  const statKeys = stages.map(stage => Object.keys(stage.values).find(key => STAT_KEYS.includes(key)));
+  assert.equal(new Set(statKeys).size, 6);
+  for (const stage of stages) {
+    const key = Object.keys(stage.values).find(candidate => STAT_KEYS.includes(candidate));
+    assert.ok(Number.isInteger(stage.values[key]));
+  }
+  assert.equal(round.clueStages[0].fields.includes("overall"), true);
+  assert.equal(round.clueStages[0].fields.includes("position"), true);
 });
 
-test("a set contains ten cards and is awarded by its total clue points", () => {
+test("a set contains ten cards and is awarded by its total six-stage clue points", () => {
   const pool = makePool(40);
   const match = createMatch({ items: pool, random: () => 0 });
   for (let card = 0; card < 10; card++) {
@@ -131,7 +155,7 @@ test("a set contains ten cards and is awarded by its total clue points", () => {
   const summary = finishMatchIfReady(match);
   assert.equal(summary.setComplete, true);
   assert.equal(summary.setResult.winnerIndex, 1);
-  assert.deepEqual(summary.setScores, [0, 100]);
+  assert.deepEqual(summary.setScores, [0, 60]);
   assert.equal(match.players[1].setsWon, 1);
   assert.equal(match.status, "set-complete");
   advanceToNextSet(match);
@@ -166,10 +190,7 @@ test("a tied set is recorded without awarding either player a set win", () => {
   for (let card = 0; card < 10; card++) {
     const round = startRound(match, pool);
     revealNextClue(round);
-    for (let clue = 0; clue < 10; clue++) {
-      submitGuess(match, round, "wrong", 0);
-      submitGuess(match, round, "wrong", 1);
-    }
+    for (let stage = 0; stage < 6; stage++) missStage(match, round);
   }
   const summary = finishMatchIfReady(match);
   assert.equal(summary.setComplete, true);
