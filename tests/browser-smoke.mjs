@@ -74,7 +74,7 @@ try {
         for (let missedStage = 0; missedStage < 4; missedStage++) {
           await page.locator("#guess-input-0").fill("not the player");
           await page.locator("#guess-button-0").click();
-          if (missedClue === 0) assert.ok(await page.locator("#guess-input-0").isDisabled());
+          if (missedStage === 0) assert.ok(await page.locator("#guess-input-0").isDisabled());
           await page.locator("#guess-input-1").fill("still not the player");
           await page.locator("#guess-button-1").click();
         }
