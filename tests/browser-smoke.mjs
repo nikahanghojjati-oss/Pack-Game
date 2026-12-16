@@ -19,7 +19,8 @@ const mime = {
   ".png": "image/png"
 };
 const server = http.createServer((req, res) => {
-  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  const rawPath = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  const pathname = rawPath === "/" ? "/index.html" : rawPath;
   const file = path.resolve(ROOT, "." + pathname);
   if (!file.startsWith(ROOT + path.sep) && file !== path.join(ROOT, "index.html")) {
     res.writeHead(403).end("Forbidden"); return;
@@ -77,7 +78,7 @@ try {
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() =>
       document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
-      { timeout: 120000 }
+      null, { timeout: 120000 }
     );
     await page.locator("#tier").selectOption(tier);
     await page.locator("#start-match").click();
