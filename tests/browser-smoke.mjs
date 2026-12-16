@@ -42,6 +42,7 @@ await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] });
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
+  const identity404s = [];
   page.on("pageerror", error => { throw error; });
   page.on("console", message => {
     if (message.type() === "error" || message.type() === "warning") {
@@ -51,6 +52,9 @@ try {
   page.on("requestfailed", request => console.log("REQUEST FAILED: " + request.url() + " " + request.failure()?.errorText));
   page.on("response", response => {
     if (response.status() >= 400) console.log("HTTP " + response.status() + ": " + response.url());
+    if (response.status() === 404 && response.url().includes("/visual-assets/fifa17-identity/")) {
+      identity404s.push(response.url());
+    }
   });
   await page.addInitScript(() => {
     Math.random = () => 0;
@@ -187,6 +191,7 @@ try {
     assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
   }
 
+  assert.deepEqual(identity404s, [], "all flags and club crests used in the browser run must load locally");
   console.log("PASS: browser completed a first-to-three match (three ten-card sets), verified simultaneous guesses, six-stage 6-to-1 clues, card rendering, and Bronze/Silver startup.");
 } finally {
   await browser.close();
