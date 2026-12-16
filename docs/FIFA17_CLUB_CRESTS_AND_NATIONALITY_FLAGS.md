@@ -7,7 +7,7 @@ Pack Game draws cards from the complete FIFA 17 FUT item catalogue, not only the
 | Inventory | Full playable pool | Gold 75+ subset |
 |---|---:|---:|
 | FUT item versions | 18,780 | 4,044 |
-| Real club crests | 612 | 296 |
+| Real club crests | 611 | 296 |
 | Nationality flags | 162 | 91 |
 
 The dedicated FUT Icon/Legend identity is handled separately with an Icon mark. It is not assigned an invented real-world club crest.
