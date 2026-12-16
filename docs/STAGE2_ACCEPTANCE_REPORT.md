@@ -172,7 +172,7 @@ These are original Pack Game interpretations informed by historical references, 
 | SVG artwork inventory/structure | [49666396056](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396056) |
 | Blank and populated card preview rendering | [49666396041](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396041) |
 
-## 7. Remaining Stage 2 acceptance items
+## 7. Stage 2 sign-off status
 
 | Item | Status |
 |---|---|
@@ -194,7 +194,7 @@ These are original Pack Game interpretations informed by historical references, 
 
 - Award Winner → POTY is a provisional visual alias.
 - Ultimate Scream → Halloween and Green Team → St Patrick's are source-label aliases; original source labels remain preserved.
-- Confederation MOTM and Squad Builder Premium are original interpretations; exact clean FIFA 17 frame references remain incomplete.
+- Squad Builder Premium remains a distinct source category with original Pack Game artwork; exact clean FIFA 17 frame references remain incomplete.
 - Icon / Legend is one combined source label in the extracted item detail data; do not infer a split without exact item evidence.
 
 ## 8. Stage 2 exit decision
@@ -215,7 +215,7 @@ A separate follow-up branch stacked on the existing Stage 2 text-layout/identity
 
 Historical references include EA's FIFA 17 TOTY, TOTS, Ones to Watch, Ultimate Scream, Green Team and TOTW announcements, plus FIFAUTeam MOTM and WeFUT Award Winner/card-type archives. These establish campaign taxonomy and period identity; they do not certify pixel-perfect reproduction.
 
-**Not yet verified:** no corrected preview artifact has been generated from this branch in this session, and no final acceptance test run has been observed. GitHub reported no workflow run for the earlier branch commit; a local clone attempt was blocked by unavailable network resolution. Do not mark artwork accepted or production approved until the new stacked branch workflow passes and the resulting contact sheets are reviewed.
+**Superseded status note:** the earlier pending-verification statement above was written before the final run. It is superseded by Section 9: the corrected contact sheets were generated and visually inspected, all 13 workflow steps passed on the stacked branch, and the final evidence artifact was downloaded and reviewed.
 
 
 ## 9. Final Stage 2 acceptance — 2026-12-16
