@@ -1,6 +1,6 @@
 import {
   createMatch, startRound, revealNextClue, submitGuess,
-  finishMatchIfReady, advanceToNextSet, clueValue, CLUE_STAGES
+  finishMatchIfReady, advanceToNextSet, clueValue, filterPlayableItems, CLUE_STAGES
 } from "./game-engine.mjs";
 
 const $ = id => document.getElementById(id);
@@ -11,8 +11,7 @@ async function loadArchive() {
     fetch("./data/fifa17/fifa17-game-pool.json").then(r => { if (!r.ok) throw new Error("FIFA 17 game pool is still being built"); return r.json(); }),
     fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); })
   ]);
-  state.items = pool.filter(item => Number.isInteger(item.overall) && item.overall >= 75)
-    .map(item => ({ ...item, tier: "Gold" }));
+  state.items = filterPlayableItems(pool).map(item => ({ ...item, tier: "Gold" }));
   if (state.items.some(item => item.overall < 75) || state.items.length === 0) {
     throw new Error("The playable pool must contain only FIFA 17 Gold and Special items rated 75+.");
   }
