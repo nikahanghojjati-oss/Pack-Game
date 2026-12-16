@@ -127,3 +127,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .leaderboard-empty{max-width:620px;color:var(--muted);font-size:13px;line-height:1.7}
 #leaderboard-back{margin-top:8px}
 @media(max-width:680px){.leaderboard-panel{padding:22px;margin:4vh auto}.leaderboard-tabs{grid-template-columns:1fr}.leaderboard-tab{min-height:46px}}
+
+
+/* Pack Game name autocomplete: transfer-bar keyboard behavior with Prime Pack's compact six-name list. */
+.player-guess-grid .guess-form .guess-field{position:relative;min-width:0;grid-column:1}
+.player-guess-grid .guess-form .guess-field input{width:100%}
+.guess-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:40;max-height:190px;overflow-y:auto;border:1px solid #a78e51;border-radius:8px;background:#081321;box-shadow:0 14px 30px #000b;padding:4px}
+.guess-suggestion{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:5px;background:transparent;color:var(--white);text-align:left;cursor:pointer}
+.guess-suggestion strong{font-size:13px;font-weight:800}
+.guess-suggestion span{font-size:10px;color:var(--muted);text-align:right}
+.guess-suggestion.active,.guess-suggestion:hover{background:#d6b35c22;outline:1px solid #d6b35c66}
+.guess-field input[aria-expanded="true"]{border-color:var(--gold)}
+@media(max-width:620px){.player-guess-grid .guess-form .guess-field{grid-column:1}.guess-suggestions{max-height:160px}.guess-suggestion{align-items:flex-start;flex-direction:column;gap:3px}.guess-suggestion span{text-align:left}}
