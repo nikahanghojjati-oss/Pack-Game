@@ -68,6 +68,8 @@ jobs:
           git add artifacts/fifa17-identity-acquisition-report.json artifacts/fifa17-identity-validation-report.json
           if ! git diff --cached --quiet; then
             git commit -m "assets: complete FIFA 17 identity artwork for all tiers"
+            git fetch origin "${BRANCH_NAME}"
+            git rebase "origin/${BRANCH_NAME}"
             git push origin "HEAD:${BRANCH_NAME}"
           fi
 
