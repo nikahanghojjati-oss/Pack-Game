@@ -7,6 +7,7 @@ const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
 const SOURCE = path.join(ROOT, "data/fifa17/fifa17-fut-items-reconciled.json");
 const ROSTER = path.join(ROOT, "data/fifa17/players-170002.0aeb6a8d.json");
 const OUTPUT = path.join(ROOT, "data/fifa17/fifa17-game-pool.json");
+const AUDIT = path.join(ROOT, "data/fifa17/fifa17-game-pool-audit.json");
 const STAT_KEYS = {
   GK: ["DIV", "HAN", "KIC", "REF", "SPD", "POS"],
   outfield: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]
@@ -90,11 +91,29 @@ async function main() {
   ]);
   const built = buildGamePool(JSON.parse(sourceText), JSON.parse(rosterText));
   await fs.writeFile(OUTPUT, JSON.stringify(built.items) + "\n");
+  const audit = {
+    generatedAt: new Date().toISOString(),
+    sourceCatalogue: "data/fifa17/fifa17-fut-items-reconciled.json",
+    rosterSource: "data/fifa17/players-170002.0aeb6a8d.json",
+    exactItemVersions: built.items.length,
+    tierCounts: built.counts,
+    missingAgeCount: built.items.filter(item => item.age === null).length,
+    missingAgeByTier: Object.fromEntries(["Bronze", "Silver", "Gold"].map(tier => [
+      tier, built.items.filter(item => item.tier === tier && item.age === null).length
+    ])),
+    missingClubClueCount: built.items.filter(item => !item.club).length,
+    missingLeagueClueCount: built.items.filter(item => !item.league).length,
+    missingNationClueCount: built.items.filter(item => !item.nation).length,
+    missingAgeItemIds: built.items.filter(item => item.age === null).map(item => item.sourceItemId),
+    missingLeagueItemIds: built.items.filter(item => !item.league).map(item => item.sourceItemId)
+  };
+  await fs.writeFile(AUDIT, JSON.stringify(audit, null, 2) + "\n");
   console.log(JSON.stringify({
     output: path.relative(ROOT, OUTPUT),
     exactItemVersions: built.items.length,
     tierCounts: built.counts,
-    missingAgeCount: built.items.filter(item => item.age === null).length,
+    missingAgeCount: audit.missingAgeCount,
+    missingAgeByTier: audit.missingAgeByTier,
     missingClubClueCount: built.items.filter(item => !item.club).length,
     missingLeagueClueCount: built.items.filter(item => !item.league).length,
     missingNationClueCount: built.items.filter(item => !item.nation).length,
