@@ -90,35 +90,45 @@ test("the stage timer advances clues without resetting either player's two card-
   assert.deepEqual(round.chipsUsed, [0, 0]);
 });
 
-test("each player can spend two guess chips across stages, but a third guess is rejected", () => {
+test("each player gets at most one guess per clue and two guess chips across the whole card", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   revealNextClue(round);
   const first = submitGuess(match, round, "wrong one", 0);
   assert.equal(first.chipsRemaining, 1);
+  assert.equal(first.waitingForOtherPlayer, true);
+  assert.throws(() => submitGuess(match, round, "second guess on same clue", 0), /already guessed on this clue/);
+  const other = submitGuess(match, round, "wrong one", 1);
+  assert.equal(other.nextClue.stage, 2);
+  assert.deepEqual(round.attemptsAtClue, []);
   const second = submitGuess(match, round, "wrong two", 0);
   assert.equal(second.chipsRemaining, 0);
   assert.throws(() => submitGuess(match, round, "third guess", 0), /both guess chips/);
-  advanceStage(round);
-  assert.throws(() => submitGuess(match, round, "still no chip", 0), /both guess chips/);
   assert.equal(submitGuess(match, round, "Player 0", 1).correct, true);
 });
 
-test("both players exhausting two chips each ends the card and reveals the answer", () => {
+test("both players get one guess per clue; two misses advance and exhausted chips lead to final reveal", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   revealNextClue(round);
   submitGuess(match, round, "wrong one", 0);
-  submitGuess(match, round, "wrong one", 1);
+  const secondMiss = submitGuess(match, round, "wrong one", 1);
+  assert.equal(secondMiss.nextClue.stage, 2);
   assert.deepEqual(round.chipsUsed, [1, 1]);
-  advanceStage(round);
   submitGuess(match, round, "wrong two", 0);
-  const final = submitGuess(match, round, "wrong two", 1);
-  assert.equal(final.roundComplete, true);
-  assert.equal(final.answer, round.item.playerName);
+  const fourthMiss = submitGuess(match, round, "wrong two", 1);
+  assert.equal(fourthMiss.nextClue.stage, 3);
+  assert.deepEqual(round.chipsUsed, [2, 2]);
+  assert.throws(() => submitGuess(match, round, "no chips", 0), /both guess chips/);
+  for (let stage = 3; stage <= 6; stage++) {
+    const result = advanceStage(round);
+    if (stage < 6) assert.equal(result.clue.stage, stage + 1);
+    else assert.equal(result.complete, true);
+  }
   assert.equal(round.status, "complete");
+  assert.equal(round.item.playerName, "Player 0");
 });
 
 test("the club badge appears with the fifth stat at stage five; the sixth stat is last", () => {
