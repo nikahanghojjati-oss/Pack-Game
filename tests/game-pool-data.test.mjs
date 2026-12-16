@@ -2,19 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { filterPlayableItems } from "../src/game-engine.mjs";
 
 const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
 const pool = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fifa17/fifa17-game-pool.json"), "utf8"));
 const gold = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fifa17/fifa17-75plus-draw-pool-candidate.json"), "utf8"));
 const audit = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fifa17/fifa17-game-pool-audit.json"), "utf8"));
 
-test("runtime pool contains every exact FIFA 17 item version across all tiers", () => {
+test("source archive remains auditable while the playable pool is Gold and Special 75+ only", () => {
   assert.equal(pool.length, 18780);
   assert.equal(new Set(pool.map(item => item.sourceItemId)).size, 18780);
-  assert.deepEqual(
-    Object.fromEntries(["Bronze", "Silver", "Gold"].map(tier => [tier, pool.filter(item => item.tier === tier).length])),
-    { Bronze: 5806, Silver: 8930, Gold: 4044 }
-  );
+  const playable = filterPlayableItems(pool);
+  assert.equal(playable.length, 4044);
+  assert.ok(playable.every(item => item.overall >= 75 && item.tier === "Gold"));
+  assert.equal(playable.some(item => item.overall <= 74), false);
 });
 
 test("tier labels follow exact owner-approved rating boundaries", () => {

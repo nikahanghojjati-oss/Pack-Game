@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Acquire verified FIFA 17 identity artwork for every club and nationality in the 75+ pool.
+"""Acquire verified FIFA 17 identity artwork for every club and nationality in the full playable pool.
 
-Club source: JoseArroyave/football-logos SVG collection, with an explicit ID-to-file
-alias table for historic FIFA 17 naming differences. Flags: FlagCDN / Flagpedia.
+Club sources: JoseArroyave/football-logos SVG collection, explicit historical aliases,
+verified fallbacks, and the SoFIFA FIFA 17 team-image CDN. Flags: FlagCDN / Flagpedia.
 """
 from __future__ import annotations
 import json
@@ -32,7 +32,12 @@ SPECIAL_CODES = {
     "Republic of Ireland": "ie", "England": "gb-eng", "Scotland": "gb-sct",
     "Wales": "gb-wls", "Northern Ireland": "gb-nir", "Ivory Coast": "ci",
     "Côte d'Ivoire": "ci", "Russia": "ru", "Syria": "sy", "Moldova": "md",
-    "Georgia": "ge", "Macedonia": "mk", "Bosnia and Herzegovina": "ba",
+    "Georgia": "ge", "Macedonia": "mk", "FYR Macedonia": "mk",
+    "Bosnia and Herzegovina": "ba", "China PR": "cn", "Chinese Taipei": "tw",
+    "Korea DPR": "kp", "Kosovo": "xk", "Palestine": "ps", "Congo": "cg",
+    "St. Kitts and Nevis": "kn", "St Kitts and Nevis": "kn",
+    "St. Lucia": "lc", "St Lucia": "lc",
+    "St. Vincent and the Grenadines": "vc", "St Vincent and the Grenadines": "vc",
 }
 
 # Explicit historical-name mapping, keyed by FIFA 17 club ID.
@@ -135,6 +140,90 @@ ALIASES = {
     "112606":"logos/usa/Orlando_City.svg",
 }
 
+EXTRA_ALIASES = {
+    "76": "logos/france/RC_Strasbourg_Alsace.svg",
+    "94": "logos/england/Ipswich.svg",
+    "171": "logos/germany/FC_Nürnberg.svg",
+    "180": "logos/scotland/Dundee.svg",
+    "254": "logos/austria/Rapid_Vienna.svg",
+    "260": "logos/spain/Tenerife.svg",
+    "294": "logos/france/Troyes.svg",
+    "299": "logos/norway/Lillestrøm.svg",
+    "305": "logos/republic-of-ireland/Bohemian.svg",
+    "320": "logos/sweden/Malmö.svg",
+    "378": "logos/france/Brest.svg",
+    "417": "logos/norway/Molde.svg",
+    "418": "logos/norway/Tromsø.svg",
+    "432": "logos/sweden/Helsingborg.svg",
+    "468": "logos/spain/Elche.svg",
+    "477": "logos/spain/Numancia.svg",
+    "506": "logos/germany/Erzgebirge.svg",
+    "670": "logos/belgium/Royal_Charleroi_S.C..svg",
+    "680": "logos/belgium/Sint-Truidense_VV.svg",
+    "681": "logos/belgium/KVC_Westerlo.svg",
+    "698": "logos/usa/Houston_Dynamo_FC.svg",
+    "700": "logos/sweden/Elfsborg.svg",
+    "705": "logos/sweden/Örebro.svg",
+    "708": "logos/sweden/Hammarby.svg",
+    "711": "logos/sweden/Häcken.svg",
+    "780": "logos/austria/Ried.svg",
+    "917": "logos/norway/Stabæk.svg",
+    "918": "logos/norway/BodøGlimt.svg",
+    "919": "logos/norway/Brann.svg",
+    "922": "logos/norway/Strømsgodset.svg",
+    "1445": "logos/denmark/Esbjerg.svg",
+    "1446": "logos/denmark/Horsens.svg",
+    "1447": "logos/denmark/Sonderjyske.svg",
+    "1463": "logos/norway/Haugesund.svg",
+    "1473": "logos/south-korea/Ulsan_HD_FC.svg",
+    "1571": "logos/republic-of-ireland/Galway_United_FC.svg",
+    "1715": "logos/switzerland/Thun.svg",
+    "1755": "logos/norway/Aalesund.svg",
+    "1813": "logos/france/Chamois_Niortais.svg",
+    "1814": "logos/france/Stade_Lavallois.svg",
+    "1831": "logos/germany/Union_Berlin.svg",
+    "1867": "logos/spain/Córdoba.svg",
+    "1892": "logos/portugal/Paços_Ferreira.svg",
+    "1908": "logos/netherlands/Twente.svg",
+    "1928": "logos/england/Port_Vale_FC.svg",
+    "2013": "logos/belgium/KAS_Eupen.svg",
+    "2038": "logos/italy/US_Avellino_1912.svg",
+    "10032": "logos/switzerland/Lugano.svg",
+    "15001": "logos/denmark/Lyngby.svg",
+    "15005": "logos/belgium/Zulte_Waregem.svg",
+    "15009": "logos/austria/Altach.svg",
+    "15019": "logos/spain/Gimnàstic_de_Tarragona.svg",
+    "100764": "logos/russia/Krylya_Sovetov.svg",
+    "101084": "logos/argentina/Gimnasia_y_Esgrima.svg",
+    "101114": "logos/mexico/Atlas.svg",
+    "110069": "logos/spain/Mirandés.svg",
+    "110234": "logos/russia/Amkar.svg",
+    "110329": "logos/germany/St_Pauli.svg",
+    "110576": "logos/france/Bourg-en-Bresse_Péronnas_01.svg",
+    "110747": "logos/poland/Cracovia.svg",
+    "110831": "logos/spain/Lugo.svg",
+    "110839": "logos/spain/Huesca.svg",
+    "110915": "logos/italy/Cesena_FC.svg",
+    "111138": "logos/usa/Orlando_City.svg",
+    "111235": "logos/germany/FC_Heidenheim.svg",
+    "111277": "logos/sweden/Gefle.svg",
+    "111393": "logos/australia/Adelaide_United_FC.svg",
+    "111396": "logos/australia/Central_Coast_Mariners_FC.svg",
+    "111398": "logos/australia/Newcastle_Jets_FC.svg",
+    "111711": "logos/argentina/CA_Huracán.svg",
+    "111713": "logos/argentina/San_Martín_San_Juan.svg",
+    "111766": "logos/new-zealand/Wellington_Phoenix_FC.svg",
+    "111822": "logos/austria/Wolfsberg.svg",
+    "111968": "logos/republic-of-ireland/Wexford.svg",
+    "112075": "logos/austria/St_Pölten.svg",
+    "112169": "logos/sweden/Falkenberg.svg",
+    "112199": "logos/norway/Sarpsborg_08.svg",
+    "112345": "logos/japan/RB_Omiya_Ardija.svg",
+    "112391": "logos/saudi-arabia/Al_Qadsiah.svg",
+    "112409": "logos/italy/AC_Carpi.svg",
+    "112427": "logos/australia/Western_Sydney_Wanderers_FC.svg",
+}
+
 # These clubs have no suitable file in the primary collection. Use a documented
 # historical or page-image fallback rather than substituting another club.
 FALLBACKS = {
@@ -171,7 +260,7 @@ def source_index():
 
 def pick_source(club, entries):
     cid = str(club["id"])
-    alias = ALIASES.get(cid)
+    alias = ALIASES.get(cid) or EXTRA_ALIASES.get(cid)
     if alias:
         candidate = SOURCE_LOGOS.parent / alias
         if candidate.is_file():
@@ -212,6 +301,103 @@ def sportslogos_image(url: str, target: Path, keyword: str) -> None:
 def convert_svg(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     cairosvg.svg2png(url=str(source), write_to=str(target), output_width=160)
+
+def sofifa_team_image(club_id: str, target: Path) -> str:
+    """Fetch a FIFA 17 team crest from SoFIFA when the SVG collection has no match."""
+    urls = [
+        f"https://cdn.sofifa.com/teams/{club_id}/light_30.png",
+        f"https://cdn.sofifa.com/teams/{club_id}/60.png",
+        f"https://cdn.sofifa.com/teams/{club_id}/light_60.png",
+    ]
+    errors = []
+    for url in urls:
+        try:
+            data = fetch(url)
+            save_raster(data, target)
+            return url
+        except Exception as exc:
+            errors.append(f"{url}: {exc}")
+    raise RuntimeError("SoFIFA team-image fallback failed: " + " | ".join(errors))
+
+SPORTSDB_NAMES = {
+    "80": "Heart of Midlothian",
+    "226": "Sochaux",
+    "272": "Odense BK",
+    "286": "FC Vaduz",
+    "518": "GD Chaves",
+    "1456": "Odds BK",
+    "1823": "AS Nancy Lorraine",
+    "1910": "NEC Nijmegen",
+    "1971": "Excelsior Rotterdam",
+    "2007": "KSC Lokeren",
+    "2055": "Sangju Sangmu",
+    "110233": "Tom Tomsk",
+    "110316": "Gazélec Ajaccio",
+    "110326": "Tours FC",
+    "110398": "Olimpo",
+    "110406": "Colon de Santa Fe",
+    "110554": "Quilmes",
+    "110913": "Waasland-Beveren",
+    "111022": "Belgrano de Cordoba",
+    "111560": "Royal Excel Mouscron",
+    "111716": "Union Santa Fe",
+    "111821": "Admira Wacker",
+    "112487": "Latina Calcio",
+    "112527": "Patriotas Boyaca",
+    "112578": "Aguilas Doradas",
+    "112579": "Alianza Petrolera",
+    "112670": "Talleres de Cordoba",
+    "112679": "Jaguares de Chiapas",
+    "112904": "Temperley",
+    "112934": "Cortulua",
+    "112992": "Atletico Bucaramanga",
+    "1478": "Jeju United",
+}
+
+def thesportsdb_badge(club: dict, target: Path) -> str:
+    """Use the public TheSportsDB v1 team search as a last-resort real club-badge source."""
+    cid = str(club["id"])
+    queries = [SPORTSDB_NAMES.get(cid), club.get("name")]
+    errors = []
+    for query in dict.fromkeys(q for q in queries if q):
+        time.sleep(6.5)  # Conservative pacing for the shared public test key.
+        endpoint = "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?" + urllib.parse.urlencode({"t": query})
+        try:
+            payload = None
+            for attempt in range(2):
+                try:
+                    payload = json.loads(fetch(endpoint).decode("utf-8"))
+                    break
+                except Exception as exc:
+                    if getattr(exc, "code", None) == 429 and attempt == 0:
+                        time.sleep(65)
+                        continue
+                    raise
+            teams = (payload or {}).get("teams") or []
+            if not teams:
+                errors.append(f"{query}: no team result")
+                continue
+            wanted = norm(query)
+            teams.sort(key=lambda team: (
+                0 if norm(team.get("strTeam") or "") == wanted else
+                1 if wanted in norm(team.get("strTeam") or "") or norm(team.get("strTeamAlternate") or "") == wanted else 2
+            ))
+            team = teams[0]
+            badge_url = team.get("strBadge") or team.get("strLogo")
+            if not badge_url:
+                errors.append(f"{query}: no badge URL for {team.get('strTeam')}")
+                continue
+            data = fetch(badge_url)
+            if b"<svg" in data[:1200]:
+                cairosvg.svg2png(bytestring=data, write_to=str(target), output_width=160)
+            else:
+                save_raster(data, target)
+            return badge_url
+        except Exception as exc:
+            errors.append(f"{query}: {exc}")
+            if getattr(exc, "code", None) == 429:
+                break
+    raise RuntimeError("TheSportsDB badge fallback failed: " + " | ".join(errors))
 
 def create_icon_mark(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -263,7 +449,16 @@ def main() -> int:
                     sportslogos_image(url,target,"anzhi" if cid == "100766" else "terek")
                 results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url})
             else:
-                raise FileNotFoundError("No verified source SVG or fallback")
+                try:
+                    url=sofifa_team_image(cid,target)
+                    source_name="SoFIFA"
+                except Exception as sofifa_error:
+                    try:
+                        url=thesportsdb_badge(club,target)
+                        source_name="TheSportsDB"
+                    except Exception as sportsdb_error:
+                        raise RuntimeError(f"SoFIFA failed ({sofifa_error}); TheSportsDB failed ({sportsdb_error})")
+                results["clubDownloaded"].append({"id":cid,"name":club["name"],"source":url,"sourceName":source_name})
         except Exception as exc:
             results["clubFailed"].append({"id":cid,"name":club["name"],"error":str(exc)})
     for nation in manifest["nationalities"]:

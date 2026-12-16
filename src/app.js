@@ -1,20 +1,25 @@
+import { StadiumStage } from "./three-stage.js";
 import {
   createMatch, startRound, revealNextClue, submitGuess,
-  finishMatchIfReady, advanceToNextSet, clueValue, CLUE_STAGES
+  finishMatchIfReady, advanceToNextSet, advanceStage, clueValue, filterPlayableItems, CLUE_STAGES, STAGE_TIME_MS, GUESS_CHIPS
 } from "./game-engine.mjs";
 
 const $ = id => document.getElementById(id);
-const state = { items: [], match: null, round: null, mapping: new Map() };
+const STAGE_REVEAL_MS = 1150;
+const state = { items: [], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null };
 
 async function loadArchive() {
   const [pool, mapping] = await Promise.all([
     fetch("./data/fifa17/fifa17-game-pool.json").then(r => { if (!r.ok) throw new Error("FIFA 17 game pool is still being built"); return r.json(); }),
     fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); })
   ]);
-  state.items = pool;
+  state.items = filterPlayableItems(pool).map(item => ({ ...item, tier: "Gold" }));
+  if (state.items.length === 0 || state.items.some(item => item.overall < 75)) {
+    throw new Error("The playable pool must contain only FIFA 17 Gold and Special items rated 75+.");
+  }
   state.mapping = new Map(mapping.campaignMappings.map(x => [x.campaign, x.templateKey]));
   $("load-status").textContent = "FIFA 17 archive ready";
-  $("pool-summary").textContent = `${state.items.length.toLocaleString()} exact FIFA 17 item versions loaded across Bronze, Silver and Gold. Every card version remains a separate draw.`;
+  $("pool-summary").textContent = `${state.items.length.toLocaleString()} Gold and Special FIFA 17 item versions rated 75+ loaded. Players rated 74 or below are excluded; every eligible card version remains a separate draw.`;
   $("start-match").disabled = false;
 }
 
@@ -33,7 +38,7 @@ function scoreBoard() {
 
 function beginMatch() {
   const players = [$("player-one").value.trim(), $("player-two").value.trim()];
-  const tier = $("tier").value;
+  const tier = "Gold";
   try {
     state.match = createMatch({ players, tier, items: state.items });
     $("setup-error").textContent = "";
@@ -44,16 +49,36 @@ function beginMatch() {
   state.round = null;
   $("setup-panel").classList.add("hidden");
   $("game-panel").classList.remove("hidden");
+  document.body.classList.add("cinematic-match");
+  if (!state.scene) {
+    state.scene = new StadiumStage($("stadium-scene"));
+    state.sceneReady = state.scene.init().then(ready => { if (!ready) document.body.classList.add("scene-fallback"); return ready; });
+  }
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
   for (let i = 0; i < 2; i++) {
-    document.querySelector(`#guess-form-${i} label`).textContent = players[i].toUpperCase();
+    $("player-label-" + i).textContent = players[i].toUpperCase();
   }
   scoreBoard();
   prepareRound();
 }
 
+function clearStageTimer() {
+  if (state.timer) window.clearInterval(state.timer);
+  state.timer = null;
+  state.timerStage = -1;
+}
+
 function prepareRound() {
+  clearStageTimer();
   state.round = startRound(state.match, state.items);
+  const currentRound = state.round;
+  const currentTier = state.match.tier;
+  const templateKey = cardTemplateKey(currentRound.item);
+  state.sceneReady?.then(() => {
+    if (!state.scene) return;
+    state.scene.prepareRound(currentTier);
+    state.scene.setCardData(currentRound.item, "./visual-assets/fifa17-card-templates/" + templateKey + ".svg", currentRound.clueStages);
+  });
   document.querySelector(".pack-visual").classList.remove("opening");
   $("open-pack").disabled = false;
   $("round-label").textContent = `SET ${state.match.setNumber} · CARD ${state.round.number} / 10`;
@@ -70,7 +95,6 @@ function openPack() {
   const pack = document.querySelector(".pack-visual");
   const button = $("open-pack");
   button.disabled = true;
-  pack.classList.add("opening");
   let revealed = false;
   const revealClue = () => {
     if (revealed) return;
@@ -81,8 +105,18 @@ function openPack() {
     renderClues();
     $("guess-input-0").focus();
   };
-  pack.addEventListener("animationend", revealClue, { once: true });
-  window.setTimeout(revealClue, 700);
+  const begin = ready => {
+    if (ready) {
+      state.scene?.openPack(state.match?.tier || "Gold");
+      window.setTimeout(revealClue, 2500);
+    } else {
+      pack.classList.add("opening");
+      pack.addEventListener("animationend", revealClue, { once: true });
+      window.setTimeout(revealClue, 700);
+    }
+  };
+  if (state.sceneReady) state.sceneReady.then(begin);
+  else begin(false);
 }
 
 function displayClueValue(item, key) {
@@ -126,19 +160,70 @@ function renderClues() {
   $("clue-list").innerHTML = rows.join("");
   const stage = state.round.clueIndex + 1;
   const currentStage = state.round.clueStages[state.round.clueIndex];
-  $("clue-title").textContent = `Stage ${stage} of 6 · ${currentStage.label}`;
+  $("clue-title").textContent = "Stage " + stage + " of 6 · " + currentStage.label;
+  $("stadium-scene").dataset.cardStage = String(stage);
+  state.sceneReady?.then(() => state.scene?.revealStage(stage));
   $("points-pill").textContent = `${currentStage.points} PTS`;
-  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS";
+  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · TWO GUESS CHIPS EACH";
   for (let i = 0; i < 2; i++) {
-    const attempted = state.round.attemptsAtClue.includes(i);
+    const remaining = Math.max(0, GUESS_CHIPS - state.round.chipsUsed[i]);
+    const exhausted = remaining === 0;
+    const used = state.round.chipsUsed[i];
+    $("guess-chips-" + i).innerHTML = Array.from({ length: GUESS_CHIPS }, (_, chip) =>
+      '<img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/' +
+      (chip < used ? "token_spent.webp" : "token_full.webp") + '" alt="">'
+    ).join("");
+    $("guess-chips-" + i).setAttribute("aria-label", remaining + " of " + GUESS_CHIPS + " guess chips remaining");
+    $("guess-chips-" + i).classList.toggle("empty", exhausted);
     const input = $(`guess-input-${i}`);
     const button = $(`guess-button-${i}`);
-    input.disabled = attempted;
-    button.disabled = attempted;
+    input.disabled = exhausted;
+    button.disabled = exhausted;
     input.value = "";
-    input.placeholder = attempted ? "Guess submitted for this clue" : `Guess for ${state.match.players[i].name}…`;
+    input.placeholder = exhausted ? "No guess chips remaining" : `Guess for ${state.match.players[i].name}…`;
   }
   scoreBoard();
+  startStageTimer();
+}
+
+function startStageTimer() {
+  if (state.timerStage === state.round.clueIndex) {
+    updateStageTimer();
+    return;
+  }
+  if (state.timer) window.clearInterval(state.timer);
+  state.timerStage = state.round.clueIndex;
+  state.stageDeadline = Date.now() + STAGE_TIME_MS + STAGE_REVEAL_MS;
+  updateStageTimer();
+  state.timer = window.setInterval(() => {
+    if (!state.round || state.round.status !== "active") return clearStageTimer();
+    const remaining = state.stageDeadline - Date.now() - STAGE_REVEAL_MS;
+    updateStageTimer();
+    if (remaining <= 0) {
+      clearStageTimer();
+      const result = advanceStage(state.round);
+      if (result.complete) showRoundResult("Time expired. The full player card is revealed.");
+      else {
+        $("feedback").textContent = "Time is up. The next clue is being revealed.";
+        renderClues();
+      }
+    }
+  }, 100);
+}
+
+function updateStageTimer() {
+  const remaining = Math.max(0, state.stageDeadline - Date.now() - STAGE_REVEAL_MS);
+  const seconds = Math.ceil(remaining / 1000);
+  const node = $("stage-timer");
+  if (node) {
+    node.textContent = String(seconds);
+    node.classList.toggle("urgent", seconds <= 5);
+  }
+  const ring = $("stage-ring-progress");
+  if (ring) {
+    const fraction = Math.max(0, Math.min(1, remaining / STAGE_TIME_MS));
+    ring.style.strokeDashoffset = String(100.53 * (1 - fraction));
+  }
 }
 
 function submitCurrentGuess(event) {
@@ -156,23 +241,28 @@ function submitCurrentGuess(event) {
     return;
   }
   if (result.correct) {
+    clearStageTimer();
     scoreBoard();
     showRoundResult(`${state.match.players[result.winnerIndex].name} guessed correctly first and earned ${result.points} points.`);
     return;
   }
   if (result.roundComplete) {
-    showRoundResult("Neither player identified the footballer. The full card is revealed.");
+    clearStageTimer();
+    showRoundResult("Both players have used their two guess chips. The full card is revealed.");
     return;
   }
   if (result.nextClue) {
     $("feedback").textContent = "Both players missed. The next clue is now available.";
   } else {
-    $("feedback").textContent = `${state.match.players[playerIndex].name} has used their guess. The other player can still answer.`;
+    $("feedback").textContent = `${state.match.players[playerIndex].name} used a guess chip. ${result.chipsRemaining} remain for this player.`;
   }
   renderClues();
 }
 
 function showRoundResult(message) {
+  clearStageTimer();
+  $("stadium-scene").dataset.cardFinal = "true";
+  state.sceneReady?.then(() => state.scene?.finishReveal());
   $("clue-area").classList.add("hidden");
   $("result-area").classList.remove("hidden");
   const summary = finishMatchIfReady(state.match);
@@ -206,9 +296,13 @@ function showRoundResult(message) {
   scoreBoard();
 }
 
-function renderCard(item) {
+function cardTemplateKey(item) {
   const family = item.cardFamily || item.campaignLabel || "Rare Gold";
-  const key = state.mapping.get(family) || (item.tier === "Bronze" || item.tier === "Silver" ? "common-gold" : "rare-gold");
+  return state.mapping.get(family) || (item.tier === "Bronze" || item.tier === "Silver" ? "common-gold" : "rare-gold");
+}
+
+function renderCard(item) {
+  const key = cardTemplateKey(item);
   const flag = slug(item.nation);
   const clubId = String(item.sourceClubId || "");
   const clubSrc = clubId === "112658"
@@ -246,7 +340,9 @@ function showMatchResult() {
     <button class="primary-button" id="new-match">NEW MATCH</button>`;
   $("new-match").focus();
   $("new-match").addEventListener("click", () => {
+    clearStageTimer();
     $("game-panel").classList.add("hidden");
+    document.body.classList.remove("cinematic-match");
     $("setup-panel").classList.remove("hidden");
     state.match = null;
     state.round = null;

@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  CLUE_STAGES, STAT_KEYS, createMatch, startRound, revealNextClue,
-  getVisibleClue, submitGuess, finishMatchIfReady, advanceToNextSet
+  CLUE_STAGES, STAT_KEYS, GUESS_CHIPS, STAGE_TIME_MS, createMatch, startRound, revealNextClue, advanceStage,
+  getVisibleClue, submitGuess, finishMatchIfReady, advanceToNextSet, filterPlayableItems
 } from "../src/game-engine.mjs";
 
 function makePool(count = 40) {
@@ -19,8 +19,7 @@ function makePool(count = 40) {
 }
 
 function missStage(match, round) {
-  submitGuess(match, round, "wrong", 0);
-  return submitGuess(match, round, "wrong", 1);
+  return advanceStage(round);
 }
 
 test("defines six stages with 6-to-1 scoring and the agreed clue grouping", () => {
@@ -60,6 +59,8 @@ test("requires exactly two named players, ten cards per set and first to three s
   assert.throws(() => createMatch({ players: ["Nik"], items: pool }), /exactly two/);
   assert.throws(() => createMatch({ cardsPerSet: 9, items: pool }), /exactly 10/);
   assert.throws(() => createMatch({ setsToWin: 2, items: pool }), /first to three/);
+  assert.throws(() => createMatch({ tier: "Silver", items: pool }), /Only Gold and Special/);
+  assert.throws(() => createMatch({ tier: "Bronze", items: pool }), /Only Gold and Special/);
 });
 
 test("both players can guess on the same stage; the first correct guess takes its points", () => {
@@ -67,7 +68,7 @@ test("both players can guess on the same stage; the first correct guess takes it
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   assert.equal(revealNextClue(round).points, 6);
-  assert.equal(submitGuess(match, round, "wrong", 0).waitingForOtherPlayer, true);
+  assert.equal(submitGuess(match, round, "wrong", 0).chipsRemaining, 1);
   const result = submitGuess(match, round, "Player 0", 1);
   assert.equal(result.correct, true);
   assert.equal(result.points, 6);
@@ -76,24 +77,48 @@ test("both players can guess on the same stage; the first correct guess takes it
   assert.equal(round.winnerIndex, 1);
 });
 
-test("two misses reveal the next stage and reset both players' attempts", () => {
+test("the stage timer advances clues without resetting either player's two card-wide guess chips", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   revealNextClue(round);
-  const result = missStage(match, round);
-  assert.equal(result.nextClue.stage, 2);
-  assert.equal(result.nextClue.points, 5);
-  assert.equal(round.attemptsAtClue.length, 0);
+  const result = advanceStage(round);
+  assert.equal(STAGE_TIME_MS, 15000);
+  assert.equal(GUESS_CHIPS, 2);
+  assert.equal(result.clue.stage, 2);
+  assert.equal(result.clue.points, 5);
+  assert.deepEqual(round.chipsUsed, [0, 0]);
 });
 
-test("only one guess per player is allowed at each stage", () => {
+test("each player can spend two guess chips across stages, but a third guess is rejected", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   revealNextClue(round);
-  submitGuess(match, round, "wrong", 0);
-  assert.throws(() => submitGuess(match, round, "again", 0), /already guessed/);
+  const first = submitGuess(match, round, "wrong one", 0);
+  assert.equal(first.chipsRemaining, 1);
+  const second = submitGuess(match, round, "wrong two", 0);
+  assert.equal(second.chipsRemaining, 0);
+  assert.throws(() => submitGuess(match, round, "third guess", 0), /both guess chips/);
+  advanceStage(round);
+  assert.throws(() => submitGuess(match, round, "still no chip", 0), /both guess chips/);
+  assert.equal(submitGuess(match, round, "Player 0", 1).correct, true);
+});
+
+test("both players exhausting two chips each ends the card and reveals the answer", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
+  revealNextClue(round);
+  submitGuess(match, round, "wrong one", 0);
+  submitGuess(match, round, "wrong one", 1);
+  assert.deepEqual(round.chipsUsed, [1, 1]);
+  advanceStage(round);
+  submitGuess(match, round, "wrong two", 0);
+  const final = submitGuess(match, round, "wrong two", 1);
+  assert.equal(final.roundComplete, true);
+  assert.equal(final.answer, round.item.playerName);
+  assert.equal(round.status, "complete");
 });
 
 test("the club badge appears with the fifth stat at stage five; the sixth stat is last", () => {
@@ -114,7 +139,7 @@ test("the club badge appears with the fifth stat at stage five; the sixth stat i
   assert.equal(Object.keys(sixth.values).filter(key => STAT_KEYS.includes(key)).length, 1);
   assert.equal("club" in sixth.values, false);
   const missed = missStage(match, round);
-  assert.equal(missed.roundComplete, true);
+  assert.equal(missed.complete, true);
   assert.equal(match.players[0].score + match.players[1].score, 0);
 });
 
@@ -197,4 +222,13 @@ test("a tied set is recorded without awarding either player a set win", () => {
   assert.equal(summary.setResult.tied, true);
   assert.deepEqual(match.players.map(player => player.setsWon), [0, 0]);
   assert.equal(match.status, "set-complete");
+});
+
+
+test("filters every item rated 74 or below from the playable pool", () => {
+  const mixed = [...makePool(9), { drawId: "low-74", playerName: "Below Threshold", overall: 74, position: "ST", faceStats: { PAC: 1, SHO: 1, PAS: 1, DRI: 1, DEF: 1, PHY: 1 } }];
+  const playable = filterPlayableItems(mixed);
+  assert.equal(playable.length, 9);
+  assert.ok(playable.every(item => item.overall >= 75));
+  assert.throws(() => createMatch({ tier: "Gold", items: mixed }), /At least 10 eligible Gold items/);
 });

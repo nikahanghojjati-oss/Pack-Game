@@ -1,4 +1,6 @@
 export const STAT_KEYS = Object.freeze(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]);
+export const GUESS_CHIPS = 2;
+export const STAGE_TIME_MS = 15000;
 export const CLUE_STAGES = Object.freeze([
   { label: "Overall + position + random stat", points: 6, fields: ["overall", "position"] },
   { label: "Nationality + random stat", points: 5, fields: ["nation"] },
@@ -78,20 +80,24 @@ export function getAnswerAliases(item) {
 }
 
 export function tierMinimum(tier) {
-  const minimums = { Bronze: 45, Silver: 65, Gold: 75 };
-  if (!(tier in minimums)) throw new Error("Tier must be Bronze, Silver or Gold.");
+  const minimums = { Gold: 75 };
+  if (!(tier in minimums)) throw new Error("Pack Game only supports Gold and Special items rated 75+.");
   return minimums[tier];
 }
 
 export function tierMaximum(tier) {
-  const maximums = { Bronze: 64, Silver: 74, Gold: 99 };
-  if (!(tier in maximums)) throw new Error("Tier must be Bronze, Silver or Gold.");
+  const maximums = { Gold: 99 };
+  if (!(tier in maximums)) throw new Error("Pack Game only supports Gold and Special items rated 75+.");
   return maximums[tier];
 }
 
+export function filterPlayableItems(items) {
+  if (!Array.isArray(items)) throw new Error("The FIFA 17 item archive must be an array.");
+  return items.filter(item => item && Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99);
+}
+
 function isInTier(item, tier) {
-  return Number.isInteger(item.overall) &&
-    item.overall >= tierMinimum(tier) && item.overall <= tierMaximum(tier);
+  return tier === "Gold" && Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99;
 }
 
 export function createMatch({
@@ -101,7 +107,8 @@ export function createMatch({
   if (!Array.isArray(players) || players.length !== 2 || players.some(p => !String(p).trim())) {
     throw new Error("A local match requires exactly two named players.");
   }
-  if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty item pool is required.");
+  if (tier !== "Gold") throw new Error("Only Gold and Special player items rated 75+ are playable.");
+  if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty 75+ item pool is required.");
   if (!Number.isInteger(cardsPerSet) || cardsPerSet !== CARDS_PER_SET) {
     throw new Error("Each set must contain exactly 10 player cards.");
   }
@@ -152,6 +159,8 @@ export function startRound(match, items) {
     clueStages: makeRoundClueStages(match.random),
     clueIndex: -1,
     attemptsAtClue: [],
+    chipsUsed: [0, 0],
+    stageStartedAt: null,
     guesses: [],
     status: "active",
     winnerIndex: null,
@@ -167,7 +176,7 @@ export function revealNextClue(round) {
   if (round.status !== "active") throw new Error("This round is not active.");
   if (round.clueIndex >= CLUE_STAGES.length - 1) return null;
   round.clueIndex += 1;
-  round.attemptsAtClue = [];
+  round.stageStartedAt = Date.now();
   return getVisibleClue(round);
 }
 
@@ -182,15 +191,30 @@ export function getVisibleClue(round) {
   };
 }
 
+export function advanceStage(round) {
+  if (round.status !== "active") return { complete: true, clue: null };
+  if (round.clueIndex < 0) throw new Error("Reveal the first clue before advancing.");
+  if (round.clueIndex >= CLUE_STAGES.length - 1) {
+    round.status = "complete";
+    return { complete: true, clue: null };
+  }
+  round.clueIndex += 1;
+  round.stageStartedAt = Date.now();
+  round.attemptsAtClue = [];
+  return { complete: false, clue: getVisibleClue(round) };
+}
+
 export function submitGuess(match, round, guess, playerIndex) {
   if (round.status !== "active") throw new Error("This round is not active.");
   if (round.clueIndex < 0) throw new Error("Reveal the first clue before guessing.");
   if (![0, 1].includes(playerIndex)) throw new Error("Invalid player.");
-  if (round.attemptsAtClue.includes(playerIndex)) throw new Error("This player has already guessed at this clue.");
+  if (round.chipsUsed[playerIndex] >= GUESS_CHIPS) throw new Error("This player has used both guess chips.");
+  const cleanGuess = clean(guess);
+  if (!cleanGuess) throw new Error("Enter a player name before spending a guess chip.");
   const accepted = getAnswerAliases(round.item);
-  const correct = accepted.includes(clean(guess));
+  const correct = accepted.includes(cleanGuess);
+  round.chipsUsed[playerIndex] += 1;
   round.guesses.push({ playerIndex, clueIndex: round.clueIndex, guess: String(guess ?? ""), correct });
-  round.attemptsAtClue.push(playerIndex);
   if (correct) {
     const points = round.clueStages[round.clueIndex].points;
     match.players[playerIndex].score += points;
@@ -198,18 +222,14 @@ export function submitGuess(match, round, guess, playerIndex) {
     round.winnerIndex = playerIndex;
     round.pointsAwarded = points;
     round.status = "complete";
-    return { correct: true, points, winnerIndex: playerIndex, roundComplete: true };
+    return { correct: true, points, winnerIndex: playerIndex, roundComplete: true, chipsRemaining: GUESS_CHIPS - round.chipsUsed[playerIndex] };
   }
-  if (round.attemptsAtClue.length === 2) {
-    if (round.clueIndex === round.clueStages.length - 1) {
-      round.status = "complete";
-      return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName };
-    }
-    round.clueIndex += 1;
-    round.attemptsAtClue = [];
-    return { correct: false, points: 0, roundComplete: false, nextClue: getVisibleClue(round) };
+  const chipsRemaining = GUESS_CHIPS - round.chipsUsed[playerIndex];
+  if (round.chipsUsed[0] >= GUESS_CHIPS && round.chipsUsed[1] >= GUESS_CHIPS) {
+    round.status = "complete";
+    return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName, chipsRemaining: 0 };
   }
-  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: true };
+  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: false, chipsRemaining };
 }
 
 export function finishMatchIfReady(match) {
@@ -265,6 +285,7 @@ export function publicRoundState(round) {
     guesses: round.guesses.map(({ playerIndex, clueIndex, guess, correct }) => ({ playerIndex, clueIndex, guess, correct })),
     winnerIndex: round.winnerIndex,
     pointsAwarded: round.pointsAwarded,
+    chipsRemaining: round.chipsUsed.map(used => GUESS_CHIPS - used),
     answer: round.status === "complete" ? round.item.playerName : null
   };
 }

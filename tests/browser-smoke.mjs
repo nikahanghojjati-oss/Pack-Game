@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 
 const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
 const pool = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fifa17/fifa17-game-pool.json"), "utf8"));
-const goldItems = pool.filter(item => item.tier === "Gold");
+const goldItems = pool.filter(item => Number.isInteger(item.overall) && item.overall >= 75);
 if (goldItems.length < 30) throw new Error("Gold pool does not contain 30 test items.");
 
 const mime = {
@@ -16,7 +16,11 @@ const mime = {
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
-  ".png": "image/png"
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".woff2": "font/woff2"
 };
 const server = http.createServer((req, res) => {
   const rawPath = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -35,11 +39,35 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 
-const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+const browserType = ({ chromium, firefox, webkit })[process.env.BROWSER || "chromium"];
+if (!browserType) throw new Error(`Unsupported BROWSER=${process.env.BROWSER}`);
+const browser = await browserType.launch({ headless: process.env.BROWSER !== "firefox", ...(process.env.BROWSER === "chromium" ? { args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] } : {}), ...(process.env.BROWSER === "firefox" ? { firefoxUserPrefs: { "webgl.disabled": false, "webgl.force-enabled": true, "webgl.enable-webgl2": true, "webgl.disable-fail-if-major-performance-caveat": true, "layers.acceleration.force-enabled": true, "gfx.webrender.all": true } } : {}) });
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
+  const identity404s = [];
   page.on("pageerror", error => { throw error; });
-  await page.addInitScript(() => { Math.random = () => 0; });
+  page.on("console", message => {
+    if (message.type() === "error" || message.type() === "warning") {
+      console.log("BROWSER " + message.type() + ": " + message.text());
+    }
+  });
+  page.on("requestfailed", request => console.log("REQUEST FAILED: " + request.url() + " " + request.failure()?.errorText));
+  page.on("response", response => {
+    if (response.status() >= 400) console.log("HTTP " + response.status() + ": " + response.url());
+    if (response.status() === 404 && response.url().includes("/visual-assets/fifa17-identity/")) {
+      identity404s.push(response.url());
+    }
+  });
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+    let fakeNow = Date.now();
+    Date.now = () => fakeNow;
+    const nativeInterval = window.setInterval.bind(window);
+    window.setInterval = (callback, delay, ...args) => nativeInterval(() => {
+      fakeNow += Math.max(1, Number(delay) || 100) * 2.5;
+      callback(...args);
+    }, delay, ...args);
+  });
   await page.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() =>
     document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
@@ -53,7 +81,24 @@ try {
   await page.locator("#player-one").fill("Nik");
   await page.locator("#start-match").click();
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
+  assert.equal(await page.locator("#tier").count(), 0, "Bronze and Silver pack selector must not exist");
+  assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\+/);
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
+  await page.waitForFunction(() => document.querySelector("#stadium-scene canvas") || document.querySelector("#stadium-scene")?.dataset.sceneError, null, { timeout: 30000 });
+  const webgl = await page.locator("#stadium-scene canvas").count()
+    ? await page.locator("#stadium-scene canvas").evaluate(canvas => Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")))
+    : false;
+  const firefoxFallback = process.env.BROWSER === "firefox" && !webgl;
+  assert.ok(webgl || firefoxFallback, "Chromium and WebKit must initialize the 3D stadium; Firefox may use the accessible fallback when its runner disables WebGL2");
+  if (webgl) {
+    await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardTextureReady === "true", null, { timeout: 10000 });
+    assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-canvas-active"), "true");
+  } else {
+    console.log("Firefox runner has WebGL disabled; validating the accessible gameplay fallback.");
+  }
+  assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
+  assert.equal(await page.locator("#guess-chips-1 img").count(), 2);
 
   let cardIndex = 0;
   for (let setIndex = 0; setIndex < 3; setIndex++) {
@@ -67,44 +112,57 @@ try {
         assert.equal(await page.locator("#round-label").textContent(), `SET ${setIndex + 1} · CARD ${cardInSet + 1} / 10`);
       }
       await page.locator("#open-pack").click();
+      if (cardIndex === 0 && webgl) {
+        await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
+      }
       await page.locator("#clue-area").waitFor({ state: "visible" });
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
+      assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 2);
+      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 2);
 
       if (cardIndex === 0) {
-        for (let missedStage = 0; missedStage < 4; missedStage++) {
-          await page.locator("#guess-input-0").fill("not the player");
-          await page.locator("#guess-button-0").click();
-          if (missedStage === 0) assert.ok(await page.locator("#guess-input-0").isDisabled());
-          await page.locator("#guess-input-1").fill("still not the player");
-          await page.locator("#guess-button-1").click();
+        const timerValue = Number(await page.locator("#stage-timer").textContent());
+        assert.ok(timerValue > 0 && timerValue <= 15, "stage countdown should be active and no higher than 15 seconds");
+        for (let stage = 2; stage <= 5; stage++) {
+          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 12000 });
+          assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
+        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-stage"), "5");
         assert.match(await page.locator("#clue-title").textContent(), /Stage 5 of 6 · Fifth random stat \+ club badge/);
         if (goldItems[cardIndex].sourceClubId) {
           assert.equal(await page.locator("#clue-list .clue-club-badge").count(), 1);
         } else {
           assert.match(await page.locator("#clue-list").textContent(), /Club badge/);
         }
-        await page.locator("#guess-input-0").fill("wrong at stage five");
-        await page.locator("#guess-button-0").click();
-        await page.locator("#guess-input-1").fill("also wrong at stage five");
-        await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6 · Final random stat/);
+        await page.waitForFunction(() => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) === 6, null, { timeout: 12000 });
+        assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6/);
         await page.locator("#guess-input-0").fill("wrong at stage six");
         await page.locator("#guess-button-0").click();
-        await page.locator("#guess-input-1").fill("also wrong at stage six");
+        assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
+        assert.match(await page.locator("#guess-chips-0 img").nth(0).getAttribute("src"), /token_spent\.webp/);
+        await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#result-area").textContent(), /0 points/);
+        assert.match(await page.locator("#result-area").textContent(), /1 points/);
+        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else if (cardIndex === 1) {
         await page.locator("#guess-input-0").fill("not the player");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill("still not the player");
         await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#clue-title").textContent(), /Stage 2 of 6 · Nationality \+ random stat/);
+        await page.waitForFunction(() => /Stage 2 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 12000 });
         await page.locator("#guess-input-0").fill("still wrong");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
         assert.match(await page.locator("#result-area").textContent(), /5 points/);
+      } else if (cardIndex === 2) {
+        for (let stage = 2; stage <= 6; stage++) {
+          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 12000 });
+          assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
+        }
+        await page.locator("#result-area").waitFor({ state: "visible", timeout: 12000 });
+        assert.match(await page.locator("#result-area").textContent(), /0 points/);
+        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else {
         await page.locator("#guess-input-0").fill("not the player");
         await page.locator("#guess-button-0").click();
@@ -135,21 +193,8 @@ try {
   assert.match(await page.locator("#scoreboard").textContent(), /SETS 3\/3/);
   await page.screenshot({ path: path.join(process.cwd(), "pack-game-match-result.png"), fullPage: true });
 
-  for (const tier of ["Bronze", "Silver"]) {
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() =>
-      document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
-      null, { timeout: 120000 }
-    );
-    await page.locator("#tier").selectOption(tier);
-    await page.locator("#start-match").click();
-    assert.equal(await page.locator("#tier-label").textContent(), `${tier.toUpperCase()} PACK`);
-    await page.locator("#open-pack").click();
-    await page.locator("#clue-area").waitFor({ state: "visible" });
-    assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
-  }
-
-  console.log("PASS: browser completed a first-to-three match (three ten-card sets), verified simultaneous guesses, six-stage 6-to-1 clues, card rendering, and Bronze/Silver startup.");
+  assert.deepEqual(identity404s, [], "all flags and club crests used in the browser run must load locally");
+  console.log(`PASS: ${process.env.BROWSER || "chromium"} completed a full first-to-three match, verified WebGL context, stadium stage transitions, timed six-stage reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
