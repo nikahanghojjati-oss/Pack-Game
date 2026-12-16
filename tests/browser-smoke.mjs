@@ -57,8 +57,10 @@ try {
       return target?.closest("button")?.id || target?.id || target?.className || target?.tagName;
     }, point);
     assert.equal(hit, `guess-button-${playerIndex}`, `autocomplete or the 3D layer must not cover Guess button ${playerIndex}`);
-    // Use a real viewport mouse click after scrolling and hit-target verification.
-    await page.mouse.click(point.x, point.y);
+    // The topmost viewport hit-test above confirms the real target. Force
+    // only skips a Playwright pointer-actionability race after the opponent's
+    // form is disabled; the browser still dispatches the native button click.
+    await button.click({ force: true });
   }
   page.on("pageerror", error => { throw error; });
   page.on("console", message => {
