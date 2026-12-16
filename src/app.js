@@ -1,42 +1,41 @@
 import {
   createMatch, startRound, revealNextClue, submitGuess,
-  finishMatchIfReady, clueValue, CLUE_STAGES
+  finishMatchIfReady, advanceToNextSet, clueValue, CLUE_STAGES
 } from "./game-engine.mjs";
 
 const $ = id => document.getElementById(id);
-const state = { items: [], match: null, round: null, mapping: new Map(), roster: null };
+const state = { items: [], match: null, round: null, mapping: new Map() };
 
 async function loadArchive() {
   const [pool, mapping] = await Promise.all([
     fetch("./data/fifa17/fifa17-game-pool.json").then(r => { if (!r.ok) throw new Error("FIFA 17 game pool is still being built"); return r.json(); }),
     fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); })
   ]);
-  const map = new Map(mapping.campaignMappings.map(x => [x.campaign, x.templateKey]));
   state.items = pool;
-  state.mapping = map;
+  state.mapping = new Map(mapping.campaignMappings.map(x => [x.campaign, x.templateKey]));
   $("load-status").textContent = "FIFA 17 archive ready";
-  $("pool-summary").textContent = `${state.items.length.toLocaleString()} exact FIFA 17 item versions loaded across Bronze, Silver and Gold. Each version remains a separate draw entry.`;
+  $("pool-summary").textContent = `${state.items.length.toLocaleString()} exact FIFA 17 item versions loaded across Bronze, Silver and Gold. Every card version remains a separate draw.`;
   $("start-match").disabled = false;
-}
-
-function scoreBoard() {
-  if (!state.match) return;
-  $("scoreboard").innerHTML = state.match.players.map((p, i) =>
-    `<div class="score-player"><div><div class="score-name">${escapeHtml(p.name)}</div><div class="muted small">PLAYER ${i + 1}</div></div><div class="score-value">${p.score}</div></div>`
-  ).join('<div class="versus">VS</div>');
-  $("match-status").textContent = `Round ${state.match.roundNumber} of ${state.match.targetRounds} · ${state.match.tier} tier · ${state.match.usedDrawIds.length} unique cards used`;
 }
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
 
+function scoreBoard() {
+  if (!state.match) return;
+  $("scoreboard").innerHTML = state.match.players.map((p, i) =>
+    `<div class="score-player"><div><div class="score-name">${escapeHtml(p.name)}</div><div class="muted small">SETS ${p.setsWon}/3 · SET POINTS ${state.match.setScores[i]}</div></div><div class="score-value">${p.score}</div></div>`
+  ).join('<div class="versus">VS</div>');
+  $("match-status").textContent =
+    `Set ${state.match.setNumber} · Card ${state.match.currentSetRounds.length}/10 · Sets won: ${state.match.players.map(p => p.setsWon).join("–")}`;
+}
+
 function beginMatch() {
   const players = [$("player-one").value.trim(), $("player-two").value.trim()];
   const tier = $("tier").value;
-  const rounds = Number($("round-count").value);
   try {
-    state.match = createMatch({ players, tier, items: state.items, rounds });
+    state.match = createMatch({ players, tier, items: state.items });
     $("setup-error").textContent = "";
   } catch (error) {
     $("setup-error").textContent = error.message;
@@ -54,12 +53,12 @@ function prepareRound() {
   state.round = startRound(state.match, state.items);
   document.querySelector(".pack-visual").classList.remove("opening");
   $("open-pack").disabled = false;
-  $("round-label").textContent = `ROUND ${state.round.number} / ${state.match.targetRounds}`;
+  $("round-label").textContent = `SET ${state.match.setNumber} · CARD ${state.round.number} / 10`;
   $("pack-stage").classList.remove("hidden");
   $("clue-area").classList.add("hidden");
   $("result-area").classList.add("hidden");
   $("pack-title").textContent = "A new player is waiting";
-  $("pack-subtitle").textContent = `${state.match.players[state.round.activePlayerIndex].name} opens this round.`;
+  $("pack-subtitle").textContent = "Both players can guess as soon as each clue appears.";
   $("open-pack").textContent = "OPEN PACK";
   scoreBoard();
 }
@@ -77,7 +76,7 @@ function openPack() {
     $("clue-area").classList.remove("hidden");
     revealNextClue(state.round);
     renderClues();
-    $("guess-input").focus();
+    $("guess-input-0").focus();
   };
   pack.addEventListener("animationend", revealClue, { once: true });
   window.setTimeout(revealClue, 700);
@@ -89,46 +88,77 @@ function displayClueValue(item, key) {
   return String(value);
 }
 
+function clubBadgeMarkup(item) {
+  const clubId = String(item.sourceClubId || "");
+  const clubSrc = clubId === "112658"
+    ? "./visual-assets/fifa17-identity/icons/icon-legend.png"
+    : clubId ? `./visual-assets/fifa17-identity/clubs/${encodeURIComponent(clubId)}.png` : "";
+  const badge = clubSrc
+    ? `<img class="clue-club-badge" src="${clubSrc}" alt="${escapeHtml(item.club)} badge" onerror="this.style.display='none'">`
+    : "";
+  return `${badge}<strong>${escapeHtml(displayClueValue(item, "club"))}</strong>`;
+}
+
 function renderClues() {
   const rows = [];
+  const labels = {
+    overall: "Overall", position: "Position", nation: "Nationality",
+    PAC: "PAC", SHO: "SHO", PAS: "PAS", DRI: "DRI", DEF: "DEF", PHY: "PHY", club: "Club badge"
+  };
   for (let i = 0; i <= state.round.clueIndex; i++) {
     const stage = CLUE_STAGES[i];
     const values = stage.fields.map(key => {
-      const labels = { position: "Position", nation: "Nationality", league: "League", age: "Age", club: "Club", PAC: "PAC", SHO: "SHO", PAS: "PAS", DRI: "DRI", DEF: "DEF", PHY: "PHY" };
+      if (key === "club") return `<span>CLUB BADGE</span><div class="clue-badge-value">${clubBadgeMarkup(state.round.item)}</div>`;
       return `<span>${labels[key] || key}</span><strong>${escapeHtml(displayClueValue(state.round.item, key))}</strong>`;
     }).join("");
     rows.push(`<div class="clue-row">${values}</div>`);
   }
   $("clue-list").innerHTML = rows.join("");
   const stage = state.round.clueIndex + 1;
-  $("clue-title").textContent = `Clue ${stage} of 10`;
+  $("clue-title").textContent = `Clue ${stage} of 10 · ${CLUE_STAGES[state.round.clueIndex].label}`;
   $("points-pill").textContent = `${CLUE_STAGES[state.round.clueIndex].points} PTS`;
-  $("turn-banner").textContent = `${state.match.players[state.round.activePlayerIndex].name}’s turn to guess`;
-  $("guess-input").value = "";
-  $("guess-input").placeholder = `Enter player name for ${state.match.players[state.round.activePlayerIndex].name}…`;
+  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS";
+  for (let i = 0; i < 2; i++) {
+    const attempted = state.round.attemptsAtClue.includes(i);
+    const input = $(`guess-input-${i}`);
+    const button = $(`guess-button-${i}`);
+    input.disabled = attempted;
+    button.disabled = attempted;
+    input.value = "";
+    input.placeholder = attempted ? "Guess submitted for this clue" : `Guess for ${state.match.players[i].name}…`;
+  }
   scoreBoard();
 }
 
 function submitCurrentGuess(event) {
   event.preventDefault();
-  const guess = $("guess-input").value.trim();
+  const form = event.currentTarget;
+  const playerIndex = Number(form.dataset.playerIndex);
+  const input = $(`guess-input-${playerIndex}`);
+  const guess = input.value.trim();
   if (!guess) return;
-  const result = submitGuess(state.match, state.round, guess);
+  let result;
+  try {
+    result = submitGuess(state.match, state.round, guess, playerIndex);
+  } catch (error) {
+    $("feedback").textContent = error.message;
+    return;
+  }
   if (result.correct) {
     scoreBoard();
-    showRoundResult(`${state.match.players[result.winnerIndex].name} got it! +${result.points} points.`);
+    showRoundResult(`${state.match.players[result.winnerIndex].name} guessed correctly first and earned ${result.points} points.`);
     return;
   }
   if (result.roundComplete) {
-    showRoundResult("No correct guesses. The player is revealed.");
+    showRoundResult("Neither player identified the footballer. The full card is revealed.");
     return;
   }
-  $("feedback").textContent = "Not quite. The other player gets a guess at this clue.";
-  renderClues();
   if (result.nextClue) {
-    $("feedback").textContent = "Both players missed. A new clue is revealed.";
-    renderClues();
+    $("feedback").textContent = "Both players missed. The next clue is now available.";
+  } else {
+    $("feedback").textContent = `${state.match.players[playerIndex].name} has used their guess. The other player can still answer.`;
   }
+  renderClues();
 }
 
 function showRoundResult(message) {
@@ -136,17 +166,31 @@ function showRoundResult(message) {
   $("result-area").classList.remove("hidden");
   const summary = finishMatchIfReady(state.match);
   const item = state.round.item;
+  let setMessage = "";
+  if (summary.setComplete) {
+    if (summary.setResult.tied) {
+      setMessage = `<p><strong>Set ${summary.setNumber} is tied.</strong> No set win is awarded; a new ten-card set will begin.</p>`;
+    } else {
+      const winner = state.match.players[summary.setResult.winnerIndex].name;
+      setMessage = `<p><strong>${escapeHtml(winner)} wins Set ${summary.setNumber}!</strong> Set score: ${summary.setScores[0]}–${summary.setScores[1]}.</p>`;
+    }
+  }
+  const buttonLabel = summary.complete ? "VIEW MATCH RESULT" : summary.setComplete ? "NEXT SET" : "NEXT CARD";
   $("result-area").innerHTML = `
-    <div class="section-kicker">ROUND COMPLETE</div>
+    <div class="section-kicker">CARD COMPLETE</div>
     <h2>${escapeHtml(item.playerName)}</h2>
     <p>${escapeHtml(message)}</p>
     ${renderCard(item)}
     <p><strong>${state.round.pointsAwarded} points</strong> awarded · ${escapeHtml(item.cardFamily || "FIFA 17 item")}</p>
-    <button class="primary-button" id="continue-button">${summary.complete ? "VIEW MATCH RESULT" : "NEXT ROUND"}</button>`;
+    ${setMessage}
+    <button class="primary-button" id="continue-button">${buttonLabel}</button>`;
   $("continue-button").focus();
   $("continue-button").addEventListener("click", () => {
     if (summary.complete) showMatchResult();
-    else prepareRound();
+    else {
+      if (summary.setComplete) advanceToNextSet(state.match);
+      prepareRound();
+    }
   });
   scoreBoard();
 }
@@ -185,8 +229,9 @@ function showMatchResult() {
   const summary = finishMatchIfReady(state.match);
   $("result-area").innerHTML = `
     <div class="section-kicker">MATCH COMPLETE</div>
-    <h2>${summary.winner === "Tie" ? "It’s a tie!" : `${escapeHtml(summary.winner)} wins!`}</h2>
-    <p>${summary.scores.map(s => `${escapeHtml(s.name)}: ${s.score} points`).join(" · ")}</p>
+    <h2>${escapeHtml(summary.winner)} wins the match!</h2>
+    <p>${summary.scores.map(s => `${escapeHtml(s.name)}: ${s.setsWon} sets · ${s.score} total points`).join(" · ")}</p>
+    <p>Final set score: ${summary.scores.map(s => s.setsWon).join("–")}</p>
     <button class="primary-button" id="new-match">NEW MATCH</button>`;
   $("new-match").focus();
   $("new-match").addEventListener("click", () => {
@@ -202,7 +247,8 @@ $("start-match").addEventListener("click", beginMatch);
 $("player-one").addEventListener("input", () => { $("setup-error").textContent = ""; });
 $("player-two").addEventListener("input", () => { $("setup-error").textContent = ""; });
 $("open-pack").addEventListener("click", openPack);
-$("guess-form").addEventListener("submit", submitCurrentGuess);
+$("guess-form-0").addEventListener("submit", submitCurrentGuess);
+$("guess-form-1").addEventListener("submit", submitCurrentGuess);
 
 loadArchive().catch(error => {
   $("load-status").textContent = "Archive load failed";
