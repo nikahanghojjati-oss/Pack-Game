@@ -39,10 +39,16 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 
-const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] });
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
   page.on("pageerror", error => { throw error; });
+  page.on("console", message => {
+    if (message.type() === "error" || message.type() === "warning") {
+      console.log("BROWSER " + message.type() + ": " + message.text());
+    }
+  });
+  page.on("requestfailed", request => console.log("REQUEST FAILED: " + request.url() + " " + request.failure()?.errorText));
   await page.addInitScript(() => {
     Math.random = () => 0;
     let fakeNow = Date.now();
@@ -67,7 +73,10 @@ try {
   await page.locator("#start-match").click();
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
-  await page.waitForSelector("#stadium-scene canvas", { timeout: 30000 });
+  await page.waitForFunction(() => document.querySelector("#stadium-scene canvas") || document.querySelector("#stadium-scene")?.dataset.sceneError, null, { timeout: 30000 });
+  if (!await page.locator("#stadium-scene canvas").count()) {
+    throw new Error("3D scene did not initialize: " + await page.locator("#stadium-scene").getAttribute("data-scene-error"));
+  }
   assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
   assert.equal(await page.locator("#guess-chips-1 img").count(), 2);
 
