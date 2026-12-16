@@ -272,6 +272,7 @@ export class StadiumStage {
     this.cardCanvasTexture.anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy());
     this.cardFace.material.map = this.cardCanvasTexture;
     this.cardFace.material.needsUpdate = true;
+    if (this.container) this.container.dataset.cardCanvasActive = "true";
     this.renderCardFace(0, false);
   }
 
@@ -392,7 +393,10 @@ export class StadiumStage {
 
   openPack(tier) {
     if (!this.ready) return;
-    this.prepareRound(tier);
+    // prepareRound() and setCardData() already ran before the user opens the pack.
+    // Do not call prepareRound() here: it would replace the dynamic campaign-card
+    // CanvasTexture with the static tier texture immediately before the reveal.
+    this.setTier(tier);
     this.anim = { kind: "open", start: performance.now(), duration: 2500 };
   }
 
