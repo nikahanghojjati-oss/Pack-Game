@@ -839,7 +839,7 @@ Files committed on `main`:
 - `scripts/build-fifa17-game-pool.mjs`: reproducible compact all-tier data build and audit.
 - `.github/workflows/test-game-engine.yml` and `.github/workflows/build-fifa17-game-pool.yml`: repeatable CI checks and game-pool generation.
 
-Latest completed engine test run: [49688120941](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688120941), 29 tests passed, 0 failed, including JS syntax checks and all-tier data-pool integrity checks. The clue-opening advantage now alternates between players at each clue stage as well as each new round.
+Latest completed engine test run: [49688120941](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688120941), 29 tests passed, 0 failed, including JS syntax checks and all-tier data-pool integrity checks. The clue-opening advantage now alternates between players at each clue stage as well as each new round. A real-browser smoke test also passed: [run 49688286384](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688286384) loaded the full pool, played a Gold round, verified alternating guesses and a 9-point award, loaded the populated card's SVG/flag/crest assets, advanced to round two, and successfully started Bronze and Silver matches.
 
 ### Stage 3 next work order
 
