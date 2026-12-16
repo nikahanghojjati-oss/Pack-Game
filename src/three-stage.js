@@ -40,7 +40,7 @@ export class StadiumStage {
     }
     try {
       this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.outputColorSpace = T.SRGBColorSpace;
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -62,7 +62,7 @@ export class StadiumStage {
       this.sun.position.set(-22, 35, 25);
       this.sun.target.position.set(0, 0, -8);
       this.sun.castShadow = true;
-      this.sun.shadow.mapSize.set(1536, 1536);
+      this.sun.shadow.mapSize.set(1024, 1024);
       Object.assign(this.sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 90 });
       this.sun.shadow.bias = -0.0004;
       this.sun.shadow.normalBias = 0.04;
@@ -100,7 +100,9 @@ export class StadiumStage {
       stadiumBowl.traverse(object => {
         if (!object.isMesh) return;
         object.castShadow = false;
-        object.receiveShadow = true;
+        // The stadium bowl is architectural fill; keep shadows on the pitch and player props.
+        // Avoid rendering a second shadow receiver pass over the full high-poly bowl.
+        object.receiveShadow = false;
         const materials = Array.isArray(object.material) ? object.material : [object.material];
         materials.forEach(material => {
           if ("envMapIntensity" in material) material.envMapIntensity = 0.72;
@@ -256,7 +258,7 @@ export class StadiumStage {
     if (!this.ready) return;
     this.camera.aspect = window.innerWidth / window.innerHeight;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
   }
 
@@ -559,7 +561,7 @@ export class StadiumStage {
     if (!this.ready) return;
     this.frame = requestAnimationFrame(() => this.animate());
     const now = performance.now();
-    if (now - this.lastFrame < 33) return;
+    if (now - this.lastFrame < 42) return;
     this.lastFrame = now;
     if (this.anim) {
       const t = Math.min(1, (now - this.anim.start) / this.anim.duration);
