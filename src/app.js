@@ -284,6 +284,12 @@ function renderPlayerSuggestions(playerIndex) {
     return;
   }
   const players = suggestPlayablePlayers(state.autocomplete, input.value, { limit: 6 });
+  const exactName = foldPlayerName(input.value);
+  if (players.some(player => foldPlayerName(player.name) === exactName)) {
+    // A complete exact answer should leave the Guess control unobstructed.
+    closePlayerSuggestions(playerIndex);
+    return;
+  }
   state.suggestions[playerIndex] = { players, activeIndex: -1 };
   list.replaceChildren();
   players.forEach((player, index) => {
