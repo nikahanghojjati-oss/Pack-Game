@@ -1,4 +1,6 @@
 export const STAT_KEYS = Object.freeze(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]);
+export const GUESS_CHIPS = 2;
+export const STAGE_TIME_MS = 15000;
 export const CLUE_STAGES = Object.freeze([
   { label: "Overall + position + random stat", points: 6, fields: ["overall", "position"] },
   { label: "Nationality + random stat", points: 5, fields: ["nation"] },
@@ -152,6 +154,8 @@ export function startRound(match, items) {
     clueStages: makeRoundClueStages(match.random),
     clueIndex: -1,
     attemptsAtClue: [],
+    chipsUsed: [0, 0],
+    stageStartedAt: null,
     guesses: [],
     status: "active",
     winnerIndex: null,
@@ -167,7 +171,7 @@ export function revealNextClue(round) {
   if (round.status !== "active") throw new Error("This round is not active.");
   if (round.clueIndex >= CLUE_STAGES.length - 1) return null;
   round.clueIndex += 1;
-  round.attemptsAtClue = [];
+  round.stageStartedAt = Date.now();
   return getVisibleClue(round);
 }
 
@@ -182,15 +186,30 @@ export function getVisibleClue(round) {
   };
 }
 
+export function advanceStage(round) {
+  if (round.status !== "active") return { complete: true, clue: null };
+  if (round.clueIndex < 0) throw new Error("Reveal the first clue before advancing.");
+  if (round.clueIndex >= CLUE_STAGES.length - 1) {
+    round.status = "complete";
+    return { complete: true, clue: null };
+  }
+  round.clueIndex += 1;
+  round.stageStartedAt = Date.now();
+  round.attemptsAtClue = [];
+  return { complete: false, clue: getVisibleClue(round) };
+}
+
 export function submitGuess(match, round, guess, playerIndex) {
   if (round.status !== "active") throw new Error("This round is not active.");
   if (round.clueIndex < 0) throw new Error("Reveal the first clue before guessing.");
   if (![0, 1].includes(playerIndex)) throw new Error("Invalid player.");
-  if (round.attemptsAtClue.includes(playerIndex)) throw new Error("This player has already guessed at this clue.");
+  if (round.chipsUsed[playerIndex] >= GUESS_CHIPS) throw new Error("This player has used both guess chips.");
+  const cleanGuess = clean(guess);
+  if (!cleanGuess) throw new Error("Enter a player name before spending a guess chip.");
   const accepted = getAnswerAliases(round.item);
-  const correct = accepted.includes(clean(guess));
+  const correct = accepted.includes(cleanGuess);
+  round.chipsUsed[playerIndex] += 1;
   round.guesses.push({ playerIndex, clueIndex: round.clueIndex, guess: String(guess ?? ""), correct });
-  round.attemptsAtClue.push(playerIndex);
   if (correct) {
     const points = round.clueStages[round.clueIndex].points;
     match.players[playerIndex].score += points;
@@ -198,18 +217,14 @@ export function submitGuess(match, round, guess, playerIndex) {
     round.winnerIndex = playerIndex;
     round.pointsAwarded = points;
     round.status = "complete";
-    return { correct: true, points, winnerIndex: playerIndex, roundComplete: true };
+    return { correct: true, points, winnerIndex: playerIndex, roundComplete: true, chipsRemaining: GUESS_CHIPS - round.chipsUsed[playerIndex] };
   }
-  if (round.attemptsAtClue.length === 2) {
-    if (round.clueIndex === round.clueStages.length - 1) {
-      round.status = "complete";
-      return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName };
-    }
-    round.clueIndex += 1;
-    round.attemptsAtClue = [];
-    return { correct: false, points: 0, roundComplete: false, nextClue: getVisibleClue(round) };
+  const chipsRemaining = GUESS_CHIPS - round.chipsUsed[playerIndex];
+  if (round.chipsUsed[0] >= GUESS_CHIPS && round.chipsUsed[1] >= GUESS_CHIPS) {
+    round.status = "complete";
+    return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName, chipsRemaining: 0 };
   }
-  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: true };
+  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: false, chipsRemaining };
 }
 
 export function finishMatchIfReady(match) {
@@ -265,6 +280,7 @@ export function publicRoundState(round) {
     guesses: round.guesses.map(({ playerIndex, clueIndex, guess, correct }) => ({ playerIndex, clueIndex, guess, correct })),
     winnerIndex: round.winnerIndex,
     pointsAwarded: round.pointsAwarded,
+    chipsRemaining: round.chipsUsed.map(used => GUESS_CHIPS - used),
     answer: round.status === "complete" ? round.item.playerName : null
   };
 }
