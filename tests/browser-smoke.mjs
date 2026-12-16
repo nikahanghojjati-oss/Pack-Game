@@ -196,7 +196,13 @@ try {
           return hit?.id || "";
         });
         assert.equal(guessButtonHit, "guess-button-1", "autocomplete must not cover the Guess button");
-        await page.locator("#guess-button-1").click();
+        const guessButtonBox = await page.locator("#guess-button-1").boundingBox();
+        assert.ok(guessButtonBox, "Guess button must have a clickable box");
+        await page.mouse.click(
+          guessButtonBox.x + guessButtonBox.width / 2,
+          guessButtonBox.y + guessButtonBox.height / 2
+        );
+        await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else if (cardIndex === 1) {
