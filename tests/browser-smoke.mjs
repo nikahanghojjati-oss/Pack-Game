@@ -190,6 +190,12 @@ try {
         assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
         assert.match(await page.locator("#guess-chips-0 img").nth(0).getAttribute("src"), /token_spent\.webp/);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
+        const guessButtonHit = await page.locator("#guess-button-1").evaluate(button => {
+          const rect = button.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return hit?.id || "";
+        });
+        assert.equal(guessButtonHit, "guess-button-1", "autocomplete must not cover the Guess button");
         await page.locator("#guess-button-1").click();
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
