@@ -22,7 +22,7 @@
         <label>Player one<input id="player-one" value="Nik" maxlength="18" required></label>
         <label>Player two<input id="player-two" value="Daniel" maxlength="18" required></label>
         <label>Pack tier<select id="tier"><option>Bronze</option><option>Silver</option><option selected>Gold</option></select></label>
-        <div class="format-note"><span>MATCH FORMAT</span><strong>First to 3 sets</strong><small>10 player cards per set · 10 clues per card</small></div>
+        <div class="format-note"><span>MATCH FORMAT</span><strong>First to 3 sets</strong><small>10 player cards per set · 6 reveal stages per card</small></div>
       </div>
       <p class="feedback" id="setup-error" role="alert"></p>
       <button class="primary-button" id="start-match" disabled>START MATCH</button>
@@ -41,7 +41,7 @@
             <button class="primary-button" id="open-pack">OPEN PACK</button>
           </div>
           <div class="clue-area hidden" id="clue-area">
-            <div class="clue-heading"><div><span class="section-kicker">PLAYER CLUES</span><h2 id="clue-title">Clue 1 of 10</h2></div><div class="points-pill" id="points-pill">10 PTS</div></div>
+            <div class="clue-heading"><div><span class="section-kicker">PLAYER CLUES</span><h2 id="clue-title">Stage 1 of 6</h2></div><div class="points-pill" id="points-pill">6 PTS</div></div>
             <div class="clue-list" id="clue-list" aria-live="polite"></div>
             <div class="turn-banner" id="turn-banner" role="status" aria-live="polite"></div>
             <div class="player-guess-grid">
@@ -61,7 +61,7 @@
           <div class="result-area hidden" id="result-area" aria-live="polite"></div>
         </section>
         <aside class="side-panel">
-          <section class="panel rules-panel"><span class="section-kicker">HOW TO PLAY</span><h3>Ten clues. Ten points at stake.</h3><ol><li>Overall rating — 10 points</li><li>Position — 9 points</li><li>Nationality — 8 points</li><li>Six player stats — 7 to 2 points</li><li>Club badge — 1 point</li></ol><p class="muted small">Both players may submit one guess per clue. The first correct guess wins all points for that card. If both miss, the next clue appears.</p><p class="muted small">Each set has 10 player cards. The player with the most points wins the set. First to 3 set wins takes the match.</p></section>
+          <section class="panel rules-panel"><span class="section-kicker">HOW TO PLAY</span><h3>Six stages. Six points at stake.</h3><ol><li>Overall + position + random stat — 6 points</li><li>Nationality + random stat — 5 points</li><li>Third random stat — 4 points</li><li>Fourth random stat — 3 points</li><li>Fifth random stat + club badge — 2 points</li><li>Final random stat — 1 point</li></ol><p class="muted small">Both players may submit one guess per clue. The first correct guess wins all points for that card. If both miss, the next clue appears.</p><p class="muted small">Each set has 10 player cards. The player with the most points wins the set. First to 3 set wins takes the match.</p></section>
           <section class="panel history-panel"><span class="section-kicker">MATCH STATUS</span><div id="match-status">Waiting to start</div></section>
         </aside>
       </div>
