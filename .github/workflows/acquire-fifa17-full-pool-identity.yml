@@ -77,10 +77,13 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          report = json.loads(Path("artifacts/fifa17-identity-acquisition-report.json").read_text())
+          acquisition = json.loads(Path("artifacts/fifa17-identity-acquisition-report.json").read_text())
+          validation = json.loads(Path("artifacts/fifa17-identity-validation-report.json").read_text())
           print(json.dumps({
-            "clubFailed": report.get("clubFailed", []),
-            "flagFailed": report.get("flagFailed", [])
+            "clubFailed": acquisition.get("clubFailed", []),
+            "flagFailed": acquisition.get("flagFailed", []),
+            "missingClubIds": validation.get("missingClubIds", []),
+            "missingNationalities": validation.get("missingNationalities", [])
           }, indent=2))
           raise SystemExit(1)
           PY
