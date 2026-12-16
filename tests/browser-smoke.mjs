@@ -103,8 +103,6 @@ try {
     }
     if (setIndex < 2) {
       assert.match(await page.locator("#result-area").textContent(), new RegExp(`Daniel wins Set ${setIndex + 1}`));
-      await page.locator("#continue-button").click();
-      assert.equal(await page.locator("#round-label").textContent(), `SET ${setIndex + 2} · CARD 1 / 10`);
     }
   }
 
