@@ -256,7 +256,7 @@ try {
     await page.locator("#continue-button").click();
     assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins the match/);
     assert.match(await page.locator("#result-area").textContent(), /3 sets/);
-    assert.match(await page.locator("#scoreboard").textContent(), /SETS 3\\/3/);
+    assert.match(await page.locator("#scoreboard").textContent(), new RegExp("SETS 3/3"));
     await page.screenshot({ path: path.join(process.cwd(), "pack-game-match-result.png"), fullPage: false, timeout: 60000 });
   } else {
     assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 3 / 10");
