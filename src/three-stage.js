@@ -10,7 +10,6 @@ export class StadiumStage {
     this.lastStage = 0;
     this.anim = null;
     this.textures = {};
-    this.clock = null;
   }
 
   loadTexture(url) {
@@ -27,7 +26,6 @@ export class StadiumStage {
       return false;
     }
     try {
-      this.clock = new T.Clock();
       this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
@@ -104,9 +102,10 @@ export class StadiumStage {
 
       const lineMaterial = new T.LineBasicMaterial({ color: 0xd9e8d8, transparent: true, opacity: 0.58 });
       const addPitchLine = (coords, loop = false) => {
-        const points = coords.map(point => new T.Vector3(point[0], -0.032, point[1]));
+        const closedCoords = loop && coords.length ? coords.concat([coords[0]]) : coords;
+        const points = closedCoords.map(point => new T.Vector3(point[0], -0.032, point[1]));
         const geometry = new T.BufferGeometry().setFromPoints(points);
-        const line = loop ? new T.LineLoop(geometry, lineMaterial) : new T.Line(geometry, lineMaterial);
+        const line = new T.Line(geometry, lineMaterial);
         this.scene.add(line);
       };
       addPitchLine([[-15.8,-14.2],[15.8,-14.2],[15.8,5.2],[-15.8,5.2]], true);
@@ -415,7 +414,6 @@ export class StadiumStage {
     if (!this.ready) return;
     this.frame = requestAnimationFrame(() => this.animate());
     const now = performance.now();
-    const dt = Math.min(0.05, this.clock.getDelta());
     if (this.anim) {
       const t = Math.min(1, (now - this.anim.start) / this.anim.duration);
       const ease = t * t * (3 - 2 * t);
