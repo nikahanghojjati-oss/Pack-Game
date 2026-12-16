@@ -7,8 +7,7 @@ import { chromium } from "playwright";
 const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
 const pool = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fifa17/fifa17-game-pool.json"), "utf8"));
 const goldItems = pool.filter(item => item.tier === "Gold");
-const firstGold = goldItems[0];
-if (goldItems.length < 5) throw new Error("Gold pool does not contain five test items.");
+if (goldItems.length < 30) throw new Error("Gold pool does not contain 30 test items.");
 
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -47,7 +46,6 @@ try {
     null, { timeout: 120000 }
   );
 
-  await page.locator("#round-count").selectOption("5");
   await page.locator("#player-one").fill("");
   await page.locator("#start-match").click();
   assert.match(await page.locator("#setup-error").textContent(), /exactly two named players/);
@@ -55,50 +53,86 @@ try {
   await page.locator("#player-one").fill("Nik");
   await page.locator("#start-match").click();
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
-  await page.locator("#open-pack").click();
-  await page.locator("#clue-area").waitFor({ state: "visible" });
-  assert.equal(await page.locator("#clue-title").textContent(), "Clue 1 of 10");
+  assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
 
-  await page.locator("#guess-input").fill("not the player");
-  await page.locator("#guess-form").locator("button").click();
-  assert.match(await page.locator("#turn-banner").textContent(), /Daniel/);
-  await page.locator("#guess-input").fill("still not the player");
-  await page.locator("#guess-form").locator("button").click();
-  assert.equal(await page.locator("#clue-title").textContent(), "Clue 2 of 10");
-  assert.match(await page.locator("#turn-banner").textContent(), /Daniel/);
+  let cardIndex = 0;
+  for (let setIndex = 0; setIndex < 3; setIndex++) {
+    for (let cardInSet = 0; cardInSet < 10; cardInSet++, cardIndex++) {
+      if (cardIndex > 0) {
+        await page.locator("#continue-button").click();
+      }
+      if (cardInSet === 0 && setIndex === 0) {
+        assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
+      } else {
+        assert.equal(await page.locator("#round-label").textContent(), `SET ${setIndex + 1} · CARD ${cardInSet + 1} / 10`);
+      }
+      await page.locator("#open-pack").click();
+      await page.locator("#clue-area").waitFor({ state: "visible" });
+      assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
 
-  await page.locator("#guess-input").fill(firstGold.playerName);
-  await page.locator("#guess-form").locator("button").click();
-  await page.locator("#result-area").waitFor({ state: "visible" });
-  assert.equal((await page.locator("#result-area .card-name").textContent()).trim(), firstGold.playerName);
-  assert.equal((await page.locator("#scoreboard .score-value").allTextContents()).join(","), "0,9");
-  assert.equal(await page.locator("#result-area .card-stat").count(), 6);
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
-  );
-  assert.equal(await page.locator("#result-area .card-stat-column").count(), 2);
-  await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: true });
+      if (cardIndex === 0) {
+        for (let missedStage = 0; missedStage < 4; missedStage++) {
+          await page.locator("#guess-input-0").fill("not the player");
+          await page.locator("#guess-button-0").click();
+          if (missedStage === 0) assert.ok(await page.locator("#guess-input-0").isDisabled());
+          await page.locator("#guess-input-1").fill("still not the player");
+          await page.locator("#guess-button-1").click();
+        }
+        assert.match(await page.locator("#clue-title").textContent(), /Stage 5 of 6 · Fifth random stat \+ club badge/);
+        if (goldItems[cardIndex].sourceClubId) {
+          assert.equal(await page.locator("#clue-list .clue-club-badge").count(), 1);
+        } else {
+          assert.match(await page.locator("#clue-list").textContent(), /Club badge/);
+        }
+        await page.locator("#guess-input-0").fill("wrong at stage five");
+        await page.locator("#guess-button-0").click();
+        await page.locator("#guess-input-1").fill("also wrong at stage five");
+        await page.locator("#guess-button-1").click();
+        assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6 · Final random stat/);
+        await page.locator("#guess-input-0").fill("wrong at stage six");
+        await page.locator("#guess-button-0").click();
+        await page.locator("#guess-input-1").fill("also wrong at stage six");
+        await page.locator("#guess-button-1").click();
+        assert.match(await page.locator("#result-area").textContent(), /0 points/);
+      } else if (cardIndex === 1) {
+        await page.locator("#guess-input-0").fill("not the player");
+        await page.locator("#guess-button-0").click();
+        await page.locator("#guess-input-1").fill("still not the player");
+        await page.locator("#guess-button-1").click();
+        assert.match(await page.locator("#clue-title").textContent(), /Stage 2 of 6 · Nationality \+ random stat/);
+        await page.locator("#guess-input-0").fill("still wrong");
+        await page.locator("#guess-button-0").click();
+        await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
+        await page.locator("#guess-button-1").click();
+        assert.match(await page.locator("#result-area").textContent(), /5 points/);
+      } else {
+        await page.locator("#guess-input-0").fill("not the player");
+        await page.locator("#guess-button-0").click();
+        await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
+        await page.locator("#guess-button-1").click();
+        assert.match(await page.locator("#result-area").textContent(), /6 points/);
+      }
 
-  await page.locator("#continue-button").click();
-  assert.equal(await page.locator("#round-label").textContent(), "ROUND 2 / 5");
-
-  for (let roundIndex = 1; roundIndex < 5; roundIndex++) {
-    if (roundIndex > 1) {
-      await page.locator("#continue-button").click();
-      assert.equal(await page.locator("#round-label").textContent(), `ROUND ${roundIndex + 1} / 5`);
+      await page.locator("#result-area").waitFor({ state: "visible" });
+      assert.equal((await page.locator("#result-area .card-name").textContent()).trim(), goldItems[cardIndex].playerName);
+      assert.equal(await page.locator("#result-area .card-stat").count(), 6);
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
+      );
+      if (cardIndex === 0) {
+        assert.equal((await page.locator("#scoreboard .score-player").count()), 2);
+        await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: true });
+      }
     }
-    await page.locator("#open-pack").click();
-    await page.locator("#clue-area").waitFor({ state: "visible" });
-    assert.equal(await page.locator("#clue-title").textContent(), "Clue 1 of 10");
-    await page.locator("#guess-input").fill(goldItems[roundIndex].playerName);
-    await page.locator("#guess-form").locator("button").click();
-    await page.locator("#result-area").waitFor({ state: "visible" });
-    assert.equal((await page.locator("#result-area .card-name").textContent()).trim(), goldItems[roundIndex].playerName);
+    if (setIndex < 2) {
+      assert.match(await page.locator("#result-area").textContent(), new RegExp(`Daniel wins Set ${setIndex + 1}`));
+    }
   }
 
   await page.locator("#continue-button").click();
-  assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins/);
-  assert.equal((await page.locator("#scoreboard .score-value").allTextContents()).join(","), "20,29");
+  assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins the match/);
+  assert.match(await page.locator("#result-area").textContent(), /3 sets/);
+  assert.match(await page.locator("#scoreboard").textContent(), /SETS 3\/3/);
   await page.screenshot({ path: path.join(process.cwd(), "pack-game-match-result.png"), fullPage: true });
 
   for (const tier of ["Bronze", "Silver"]) {
@@ -111,10 +145,11 @@ try {
     await page.locator("#start-match").click();
     assert.equal(await page.locator("#tier-label").textContent(), `${tier.toUpperCase()} PACK`);
     await page.locator("#open-pack").click();
-    assert.equal(await page.locator("#clue-title").textContent(), "Clue 1 of 10");
+    await page.locator("#clue-area").waitFor({ state: "visible" });
+    assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
   }
 
-  console.log("PASS: browser loaded all-tier data, completed a five-round Gold match (20–29), rendered the populated card, and started Bronze/Silver matches.");
+  console.log("PASS: browser completed a first-to-three match (three ten-card sets), verified simultaneous guesses, six-stage 6-to-1 clues, card rendering, and Bronze/Silver startup.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
