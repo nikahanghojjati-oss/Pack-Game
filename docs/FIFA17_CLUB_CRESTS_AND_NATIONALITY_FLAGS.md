@@ -18,6 +18,7 @@ The dedicated FUT Icon/Legend identity is handled separately with an Icon mark. 
 - **Nationality flags:** FlagCDN / Flagpedia, using ISO country codes plus explicit FIFA-name aliases for federations and special territories.
 - **Identity mapping:** `data/fifa17/fifa17-identity-artwork-manifest.json`.
 - **Acquisition report:** `artifacts/fifa17-identity-acquisition-report.json`.
+- **Full-pool validation:** `artifacts/fifa17-identity-validation-report.json`.
 
 ## Required acceptance checks
 
