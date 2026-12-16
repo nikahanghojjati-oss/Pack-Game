@@ -68,7 +68,14 @@ function clearStageTimer() {
 function prepareRound() {
   clearStageTimer();
   state.round = startRound(state.match, state.items);
-  state.sceneReady?.then(() => state.scene?.prepareRound(state.match?.tier || "Gold"));
+  const currentRound = state.round;
+  const currentTier = state.match.tier;
+  const templateKey = cardTemplateKey(currentRound.item);
+  state.sceneReady?.then(() => {
+    if (!state.scene) return;
+    state.scene.prepareRound(currentTier);
+    state.scene.setCardData(currentRound.item, "./visual-assets/fifa17-card-templates/" + templateKey + ".svg", currentRound.clueStages);
+  });
   document.querySelector(".pack-visual").classList.remove("opening");
   $("open-pack").disabled = false;
   $("round-label").textContent = `SET ${state.match.setNumber} · CARD ${state.round.number} / 10`;
@@ -283,9 +290,13 @@ function showRoundResult(message) {
   scoreBoard();
 }
 
-function renderCard(item) {
+function cardTemplateKey(item) {
   const family = item.cardFamily || item.campaignLabel || "Rare Gold";
-  const key = state.mapping.get(family) || (item.tier === "Bronze" || item.tier === "Silver" ? "common-gold" : "rare-gold");
+  return state.mapping.get(family) || (item.tier === "Bronze" || item.tier === "Silver" ? "common-gold" : "rare-gold");
+}
+
+function renderCard(item) {
+  const key = cardTemplateKey(item);
   const flag = slug(item.nation);
   const clubId = String(item.sourceClubId || "");
   const clubSrc = clubId === "112658"
