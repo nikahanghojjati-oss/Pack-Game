@@ -208,14 +208,14 @@ try {
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else if (cardIndex === 1) {
         await page.locator("#guess-input-0").fill("not the player");
-        await page.locator("#guess-button-0").click();
+        await clickGuessButton(0);
         await page.locator("#guess-input-1").fill("still not the player");
         await clickGuessButton(1);
         await page.waitForFunction(() => /Stage 2 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 12000 });
         await page.locator("#guess-input-0").fill("still wrong");
-        await page.locator("#guess-button-0").click();
+        await clickGuessButton(0);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
-        await page.locator("#guess-button-1").click();
+        await clickGuessButton(1);
         assert.match(await page.locator("#result-area").textContent(), /5 points/);
       } else if (cardIndex === 2) {
         for (let stage = 2; stage <= 6; stage++) {
@@ -224,18 +224,18 @@ try {
         }
         // Both players miss the final clue: the game must reveal the answer and award no points.
         await page.locator("#guess-input-0").fill("wrong final guess one");
-        await page.locator("#guess-button-0").click();
+        await clickGuessButton(0);
         assert.equal(await page.locator("#guess-input-0").isDisabled(), true);
         await page.locator("#guess-input-1").fill("wrong final guess two");
-        await page.locator("#guess-button-1").click();
+        await clickGuessButton(1);
         await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
         assert.match(await page.locator("#result-area").textContent(), /0 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else {
         await page.locator("#guess-input-0").fill("not the player");
-        await page.locator("#guess-button-0").click();
+        await clickGuessButton(0);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
-        await page.locator("#guess-button-1").click();
+        await clickGuessButton(1);
         assert.match(await page.locator("#result-area").textContent(), /6 points/);
       }
 
