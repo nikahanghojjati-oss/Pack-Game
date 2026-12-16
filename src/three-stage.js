@@ -43,10 +43,13 @@ export class StadiumStage {
     try {
       this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
       const gl = this.renderer.getContext();
-      const rendererName = String(gl.getParameter(gl.RENDERER) || "");
+      const debugRenderer = gl.getExtension("WEBGL_debug_renderer_info");
+      const rendererName = String(gl.getParameter(debugRenderer?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) || "");
       this.softwareRenderer = /swiftshader|llvmpipe|software/i.test(rendererName);
-      // SwiftShader is CPU-rendered: keep the cinematic scene responsive to gameplay input.
-      this.frameInterval = this.softwareRenderer ? 67 : 42;
+      this.container.dataset.webglRenderer = rendererName;
+      this.container.dataset.softwareRenderer = String(this.softwareRenderer);
+      // SwiftShader is CPU-rendered: prioritize responsive input over frame rate.
+      this.frameInterval = this.softwareRenderer ? 83 : 42;
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.softwareRenderer ? 1 : 1.5));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.outputColorSpace = T.SRGBColorSpace;
