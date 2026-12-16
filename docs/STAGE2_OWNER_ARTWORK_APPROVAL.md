@@ -24,7 +24,7 @@ A fresh main-branch render was triggered after the owner decision:
 - Render steps completed for all blank templates and populated campaign samples; upload step completed successfully.
 - The artifact includes the current 27 blank card previews, 22 populated Gold campaign samples, contact sheets and identity acquisition report.
 
-The Stage 2 closeout still requires the fresh all-tier game data build and final CI confirmation. The 102 unresolved secondary-source Kagafy rows remain explicitly unresolved; they are not used to invent or delete exact item versions. Some exact source items (notably Icons) have no domestic club; the game data builder labels this truthfully rather than inventing a club.
+The Stage 2 closeout is complete. The all-tier game pool build and main-branch validation workflows passed. The 102 unresolved secondary-source Kagafy rows remain explicitly unresolved; they are not used to invent or delete exact item versions. Some exact source items (notably Icons) have no domestic club; the game data builder labels this truthfully rather than inventing a club.
 
 ## Stage 3 has started
 
@@ -35,4 +35,4 @@ The first Stage 3 implementation is committed on `main`:
 - `tests/game-engine.test.mjs`: engine tests for clue order, scoring, turns, duplicate draws, tier boundaries and goalkeeper stats.
 - `scripts/build-fifa17-game-pool.mjs`: compact all-tier game pool builder, preserving all 18,780 exact item versions and enriching age/name/club/league/nation from the pinned roster where available.
 
-The local game is not yet a release-ready playable alpha. Remaining Stage 3 work includes completing the all-tier data build, browser smoke tests, improving the pack-opening/reveal interaction, full match testing, responsive/accessibility polish and static deployment. Firebase online multiplayer remains a later phase.
+The all-tier data build is complete and verified. The local game is still an early Stage 3 implementation, not a release-ready playable alpha. Remaining work includes browser smoke tests, completing and polishing the pack-opening/reveal interaction, full match testing, responsive/accessibility polish and static deployment. Firebase online multiplayer remains a later phase.
