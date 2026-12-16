@@ -222,7 +222,7 @@ The compact all-tier runtime pool is generated from the reconciled 18,780-item c
 - Every exact item version remains a separate draw entry.
 - No club clues are missing after roster enrichment; no nationality clues are missing.
 - Two items still have no league clue in either exact item detail or the pinned roster.
-- 168 items have no age in the pinned roster (the 168 include players not present in that roster). The game displays “Not available” for those age clues rather than fabricating values. These limitations are retained in `data/fifa17/fifa17-game-pool-audit.json`.
+- 168 items have no age in the pinned roster (Bronze 72, Silver 23, Gold 73; the 168 include players not present in that roster). The game displays “Not available” for those age clues rather than fabricating values. Two items have no league clue; all club and nationality clues are present. These limitations are retained in `data/fifa17/fifa17-game-pool-audit.json`.
 
 The 102 unresolved Kagafy secondary-source rows remain explicitly unresolved. They are a documented source limitation, not a reason to invent item versions or remove the exact FifaRosters item IDs.
 
