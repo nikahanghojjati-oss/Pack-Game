@@ -1,3 +1,4 @@
+import * as THREE from "three";
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/meshopt_decoder.module.js";
 
@@ -7,7 +8,7 @@ const STADIUM_MODEL = "./visual-assets/v10_1/chamber-men/assets/stadium_bowl_V1_
 export class StadiumStage {
   constructor(container) {
     this.container = container;
-    this.T = window.THREE;
+    this.T = THREE;
     this.ready = false;
     this.failed = false;
     this.frame = 0;
