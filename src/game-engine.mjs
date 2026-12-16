@@ -1,15 +1,33 @@
+export const STAT_KEYS = Object.freeze(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]);
 export const CLUE_STAGES = Object.freeze([
-  { label: "Overall rating", points: 10, fields: ["overall"] },
-  { label: "Position", points: 9, fields: ["position"] },
-  { label: "Nationality", points: 8, fields: ["nation"] },
-  { label: "Pace", points: 7, fields: ["PAC"] },
-  { label: "Shooting", points: 6, fields: ["SHO"] },
-  { label: "Passing", points: 5, fields: ["PAS"] },
-  { label: "Dribbling", points: 4, fields: ["DRI"] },
-  { label: "Defending", points: 3, fields: ["DEF"] },
-  { label: "Physical", points: 2, fields: ["PHY"] },
-  { label: "Club badge", points: 1, fields: ["club"] }
+  { label: "Overall + position + random stat", points: 6, fields: ["overall", "position"] },
+  { label: "Nationality + random stat", points: 5, fields: ["nation"] },
+  { label: "Third random stat", points: 4, fields: [] },
+  { label: "Fourth random stat", points: 3, fields: [] },
+  { label: "Fifth random stat + club badge", points: 2, fields: ["club"] },
+  { label: "Final random stat", points: 1, fields: [] }
 ]);
+
+function makeRoundClueStages(random) {
+  const stats = [...STAT_KEYS];
+  for (let i = stats.length - 1; i > 0; i--) {
+    const j = Math.min(i, Math.floor(random() * (i + 1)));
+    [stats[i], stats[j]] = [stats[j], stats[i]];
+  }
+  return CLUE_STAGES.map((stage, index) => {
+    const fields = [...stage.fields];
+    if (index === 0 || index === 1 || index === 2 || index === 3 || index === 4 || index === 5) {
+      const statIndex = index;
+      if (index === 0) fields.push(stats[0]);
+      else if (index === 1) fields.push(stats[1]);
+      else if (index === 2) fields.push(stats[2]);
+      else if (index === 3) fields.push(stats[3]);
+      else if (index === 4) fields.unshift(stats[4]);
+      else fields.push(stats[5]);
+    }
+    return { ...stage, fields };
+  });
+}
 
 export const CARDS_PER_SET = 10;
 export const SETS_TO_WIN = 3;
@@ -131,6 +149,7 @@ export function startRound(match, items) {
     setNumber: match.setNumber,
     drawId,
     item,
+    clueStages: makeRoundClueStages(match.random),
     clueIndex: -1,
     attemptsAtClue: [],
     guesses: [],
@@ -154,7 +173,7 @@ export function revealNextClue(round) {
 
 export function getVisibleClue(round) {
   if (round.clueIndex < 0) return null;
-  const stage = CLUE_STAGES[round.clueIndex];
+  const stage = round.clueStages[round.clueIndex];
   return {
     stage: round.clueIndex + 1,
     label: stage.label,
@@ -173,7 +192,7 @@ export function submitGuess(match, round, guess, playerIndex) {
   round.guesses.push({ playerIndex, clueIndex: round.clueIndex, guess: String(guess ?? ""), correct });
   round.attemptsAtClue.push(playerIndex);
   if (correct) {
-    const points = CLUE_STAGES[round.clueIndex].points;
+    const points = round.clueStages[round.clueIndex].points;
     match.players[playerIndex].score += points;
     match.setScores[playerIndex] += points;
     round.winnerIndex = playerIndex;
@@ -182,7 +201,7 @@ export function submitGuess(match, round, guess, playerIndex) {
     return { correct: true, points, winnerIndex: playerIndex, roundComplete: true };
   }
   if (round.attemptsAtClue.length === 2) {
-    if (round.clueIndex === CLUE_STAGES.length - 1) {
+    if (round.clueIndex === round.clueStages.length - 1) {
       round.status = "complete";
       return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName };
     }
