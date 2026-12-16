@@ -63,7 +63,8 @@ test("two misses reveal the next clue and reset both players' attempts", () => {
   assert.equal(result.nextClue.stage, 2);
   assert.equal(result.nextClue.points, 9);
   assert.equal(round.attemptsAtClue.length, 0);
-  assert.throws(() => submitGuess(match, round, "again", 0), /Reveal the first clue/ === false ? /never/ : /already guessed/);
+  const nextGuess = submitGuess(match, round, "still wrong", 0);
+  assert.equal(nextGuess.waitingForOtherPlayer, true);
 });
 
 test("only one guess per player is allowed at each clue", () => {
