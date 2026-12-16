@@ -49,10 +49,20 @@ export class StadiumStage {
       this.softwareRenderer = headlessChromium || /swiftshader|llvmpipe|software/i.test(rendererName);
       this.container.dataset.webglRenderer = rendererName;
       this.container.dataset.softwareRenderer = String(this.softwareRenderer);
-      this.container.dataset.rendererMode = this.softwareRenderer ? "software-optimized-3d" : "hardware-accelerated-3d";
-      // SwiftShader is CPU-rendered: prioritize responsive input over frame rate.
-      this.frameInterval = this.softwareRenderer ? 83 : 42;
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.softwareRenderer ? 1 : 1.5));
+      if (this.softwareRenderer) {
+        // CPU-rendered WebGL can monopolize the main thread during a live match.
+        // Keep gameplay interactive with the accessible fallback; hardware GPUs retain full 3D.
+        this.container.dataset.rendererMode = "software-fallback";
+        this.container.dataset.sceneError = "Software WebGL detected; using the responsive accessible presentation.";
+        this.renderer.dispose();
+        this.renderer = null;
+        this.failed = true;
+        this.container.replaceChildren();
+        return false;
+      }
+      this.container.dataset.rendererMode = "hardware-accelerated-3d";
+      this.frameInterval = 42;
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.outputColorSpace = T.SRGBColorSpace;
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
