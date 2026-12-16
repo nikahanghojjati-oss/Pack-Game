@@ -114,3 +114,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cinematic-match .scoreboard{background:rgba(5,10,18,.86)}
 .cinematic-match .round-topline{background:rgba(5,10,18,.84)}
 .cinematic-match .clue-area,.cinematic-match .result-area{background:rgba(5,10,18,.94)}
+
+
+/* Leaderboard mode selector */
+.leaderboard-panel{max-width:980px;margin:8vh auto;padding:34px}
+.leaderboard-panel h2{font:900 36px 'Barlow Condensed',sans-serif;margin:8px 0 22px}
+.leaderboard-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-bottom:1px solid #526176;padding-bottom:12px}
+.leaderboard-tab{min-height:54px;padding:12px 14px;background:#101d2d;color:#d7dfeb;border:1px solid #53647a;border-radius:8px;font:800 13px 'Barlow Condensed',sans-serif;letter-spacing:.7px;cursor:pointer}
+.leaderboard-tab.active{background:linear-gradient(145deg,#554626,#182536);border-color:var(--gold);color:#ffe4a1}
+.leaderboard-content{min-height:210px;padding:24px 8px}
+.leaderboard-content h3{font:800 24px 'Barlow Condensed',sans-serif;margin:0 0 12px}
+.leaderboard-empty{max-width:620px;color:var(--muted);font-size:13px;line-height:1.7}
+#leaderboard-back{margin-top:8px}
+@media(max-width:680px){.leaderboard-panel{padding:22px;margin:4vh auto}.leaderboard-tabs{grid-template-columns:1fr}.leaderboard-tab{min-height:46px}}
