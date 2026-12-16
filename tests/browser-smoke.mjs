@@ -173,7 +173,7 @@ try {
 
       // Both players get the same playable-player autocomplete. A pick fills the field but never spends a guess chip.
       const nikGuess = page.locator("#guess-input-0");
-      await nikGuess.fill("pique");
+      await nikGuess.fill("piq");
       await page.locator("#guess-suggestions-0").waitFor({ state: "visible" });
       assert.match(await page.locator("#guess-suggestions-0").textContent(), /Piqué/);
       await page.locator("#guess-suggestions-0 [role='option']").first().click();
@@ -224,6 +224,7 @@ try {
         assert.equal(await page.locator("#guess-input-0").isDisabled(), true);
         assert.equal(await page.locator("#guess-input-1").isDisabled(), false);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
+        await page.locator("#guess-suggestions-1").waitFor({ state: "hidden" });
         await clickGuessButton(1);
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
