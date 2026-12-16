@@ -184,6 +184,130 @@ export class StadiumStage {
     this.packLight.color.setHex(tint);
   }
 
+  setCardData(item, templateUrl, clueStages) {
+    if (!this.ready || !item) return;
+    const T = this.T;
+    this.cardData = { item, clueStages: clueStages || [], stage: 0, final: false };
+    this.templateImage = new Image();
+    this.templateImage.onload = () => this.renderCardFace(this.cardData?.stage || 0, Boolean(this.cardData?.final));
+    this.templateImage.src = templateUrl;
+    const nationSlug = String(item.nation || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    this.flagImage = new Image();
+    this.flagImage.onload = () => this.renderCardFace(this.cardData?.stage || 0, Boolean(this.cardData?.final));
+    this.flagImage.src = "./visual-assets/fifa17-identity/nations/" + nationSlug + ".png";
+    const clubId = String(item.sourceClubId || "");
+    this.clubImage = new Image();
+    this.clubImage.onload = () => this.renderCardFace(this.cardData?.stage || 0, Boolean(this.cardData?.final));
+    this.clubImage.onerror = () => {};
+    this.clubImage.src = clubId === "112658"
+      ? "./visual-assets/fifa17-identity/icons/icon-legend.png"
+      : clubId ? "./visual-assets/fifa17-identity/clubs/" + encodeURIComponent(clubId) + ".png" : "";
+    this.cardCanvas = document.createElement("canvas");
+    this.cardCanvas.width = 600;
+    this.cardCanvas.height = 840;
+    this.cardContext = this.cardCanvas.getContext("2d");
+    if (this.cardCanvasTexture) this.cardCanvasTexture.dispose();
+    this.cardCanvasTexture = new T.CanvasTexture(this.cardCanvas);
+    this.cardCanvasTexture.colorSpace = T.SRGBColorSpace;
+    this.cardCanvasTexture.anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy());
+    this.cardFace.material.map = this.cardCanvasTexture;
+    this.cardFace.material.needsUpdate = true;
+    this.renderCardFace(0, false);
+  }
+
+  renderCardFace(stage, finalReveal) {
+    if (!this.ready || !this.cardData || !this.cardContext) return;
+    const ctx = this.cardContext, item = this.cardData.item, T = this.T;
+    const width = 600, height = 840;
+    ctx.clearRect(0, 0, width, height);
+    if (this.templateImage?.complete && this.templateImage.naturalWidth) {
+      ctx.drawImage(this.templateImage, 0, 0, width, height);
+    } else {
+      ctx.fillStyle = "#171c25";
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    const keeper = Boolean(item.goalkeeperStats && !item.faceStats);
+    const sourceStats = item.goalkeeperStats || item.faceStats || {};
+    const alias = keeper ? { PAC: "DIV", SHO: "HAN", PAS: "KIC", DRI: "REF", DEF: "SPD", PHY: "POS" } : {};
+    const order = keeper ? ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] : ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
+    const visible = new Set();
+    this.cardData.clueStages.slice(0, stage).forEach(clue => clue.fields.forEach(key => {
+      if (["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"].includes(key)) visible.add(alias[key] || key);
+    }));
+    if (finalReveal) order.forEach(key => visible.add(key));
+
+    ctx.save();
+    ctx.fillStyle = "rgba(4,9,16,.78)";
+    ctx.shadowColor = "rgba(0,0,0,.55)";
+    ctx.shadowBlur = 18;
+    ctx.fillRect(54, 52, 492, 735);
+    ctx.restore();
+
+    ctx.fillStyle = "#f6f2e8";
+    ctx.textAlign = "left";
+    ctx.font = "900 76px Arial, sans-serif";
+    if (stage >= 1 || finalReveal) ctx.fillText(String(item.overall ?? "—"), 82, 140);
+    ctx.font = "800 36px Arial, sans-serif";
+    if (stage >= 1 || finalReveal) ctx.fillText(String(item.position || ""), 86, 188);
+
+    if ((stage >= 2 || finalReveal) && this.flagImage?.complete && this.flagImage.naturalWidth) {
+      ctx.drawImage(this.flagImage, 82, 210, 72, 48);
+    }
+    if ((stage >= 5 || finalReveal) && this.clubImage?.complete && this.clubImage.naturalWidth) {
+      ctx.save();
+      ctx.fillStyle = "#f4f2e9";
+      ctx.fillRect(80, 282, 78, 78);
+      ctx.drawImage(this.clubImage, 84, 286, 70, 70);
+      ctx.restore();
+    }
+
+    // Keep the no-portrait silhouette used by the approved Pack Game card designs.
+    ctx.fillStyle = "rgba(231,237,244,.9)";
+    ctx.beginPath();
+    ctx.arc(322, 252, 60, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(204, 582);
+    ctx.bezierCurveTo(210, 414, 240, 344, 322, 344);
+    ctx.bezierCurveTo(404, 344, 434, 414, 440, 582);
+    ctx.closePath();
+    ctx.fill();
+
+    if (finalReveal) {
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.font = "900 42px Arial, sans-serif";
+      ctx.shadowColor = "#000";
+      ctx.shadowBlur = 8;
+      ctx.fillText(String(item.playerName || ""), 300, 625, 470);
+    }
+
+    const startY = 674, rowGap = 48;
+    ctx.fillStyle = "rgba(3,10,19,.9)";
+    ctx.fillRect(82, 638, 436, 170);
+    ctx.font = "800 25px Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f2d58a";
+    order.forEach((key, index) => {
+      const col = index < 3 ? 0 : 1;
+      const row = index % 3;
+      const x = col === 0 ? 110 : 330;
+      const y = startY + row * rowGap;
+      const value = sourceStats[key] ?? sourceStats[key.toLowerCase()] ?? "—";
+      const shown = visible.has(key);
+      ctx.fillStyle = "#e5eaf0";
+      ctx.fillText(key, x, y);
+      ctx.textAlign = "right";
+      ctx.fillStyle = shown ? "#ffffff" : "rgba(226,232,240,.58)";
+      ctx.fillText(shown ? String(value) : "??", x + 170, y);
+      ctx.textAlign = "left";
+    });
+    this.cardData.stage = stage;
+    this.cardData.final = Boolean(finalReveal);
+    if (this.cardCanvasTexture) this.cardCanvasTexture.needsUpdate = true;
+  }
+
   prepareRound(tier) {
     if (!this.ready) return;
     this.setTier(tier);
@@ -208,6 +332,7 @@ export class StadiumStage {
   revealStage(stage) {
     if (!this.ready || stage === this.lastStage) return;
     this.lastStage = stage;
+    this.renderCardFace(stage, false);
     this.anim = { kind: "stage", start: performance.now(), duration: 1150, stage };
     this.packLight.intensity = 2.6 + stage * 0.18;
     this.floorGlow.material.opacity = 0.24 + stage * 0.025;
@@ -217,6 +342,7 @@ export class StadiumStage {
 
   finishReveal() {
     if (!this.ready) return;
+    this.renderCardFace(6, true);
     this.anim = { kind: "finish", start: performance.now(), duration: 1200 };
     this.packLight.intensity = 4.2;
   }
