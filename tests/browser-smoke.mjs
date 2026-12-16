@@ -190,7 +190,7 @@ try {
       assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
       assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 2);
 
-      if (cardIndex === 0 && (process.env.BROWSER || "chromium") === "chromium") {
+      if (cardIndex === 0) {
         const timerValue = Number(await page.locator("#stage-timer").textContent());
         assert.ok(timerValue > 0 && timerValue <= 15, "stage countdown should be active and no higher than 15 seconds");
         for (let stage = 2; stage <= 5; stage++) {
