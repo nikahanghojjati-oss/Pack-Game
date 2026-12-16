@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   CLUE_STAGES, STAT_KEYS, GUESS_CHIPS, STAGE_TIME_MS, createMatch, startRound, revealNextClue, advanceStage,
-  getVisibleClue, submitGuess, finishMatchIfReady, advanceToNextSet
+  getVisibleClue, submitGuess, finishMatchIfReady, advanceToNextSet, filterPlayableItems
 } from "../src/game-engine.mjs";
 
 function makePool(count = 40) {
@@ -59,6 +59,8 @@ test("requires exactly two named players, ten cards per set and first to three s
   assert.throws(() => createMatch({ players: ["Nik"], items: pool }), /exactly two/);
   assert.throws(() => createMatch({ cardsPerSet: 9, items: pool }), /exactly 10/);
   assert.throws(() => createMatch({ setsToWin: 2, items: pool }), /first to three/);
+  assert.throws(() => createMatch({ tier: "Silver", items: pool }), /Only Gold and Special/);
+  assert.throws(() => createMatch({ tier: "Bronze", items: pool }), /Only Gold and Special/);
 });
 
 test("both players can guess on the same stage; the first correct guess takes its points", () => {
@@ -220,4 +222,13 @@ test("a tied set is recorded without awarding either player a set win", () => {
   assert.equal(summary.setResult.tied, true);
   assert.deepEqual(match.players.map(player => player.setsWon), [0, 0]);
   assert.equal(match.status, "set-complete");
+});
+
+
+test("filters every item rated 74 or below from the playable pool", () => {
+  const mixed = [...makePool(9), { drawId: "low-74", playerName: "Below Threshold", overall: 74, position: "ST", faceStats: { PAC: 1, SHO: 1, PAS: 1, DRI: 1, DEF: 1, PHY: 1 } }];
+  const playable = filterPlayableItems(mixed);
+  assert.equal(playable.length, 9);
+  assert.ok(playable.every(item => item.overall >= 75));
+  assert.throws(() => createMatch({ tier: "Gold", items: mixed }), /At least 10 eligible Gold items/);
 });
