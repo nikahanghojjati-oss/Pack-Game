@@ -13,6 +13,8 @@ export class StadiumStage {
     this.failed = false;
     this.frame = 0;
     this.lastFrame = 0;
+    this.frameInterval = 42;
+    this.softwareRenderer = false;
     this.lastStage = 0;
     this.anim = null;
     this.textures = {};
@@ -40,19 +42,21 @@ export class StadiumStage {
     }
     try {
       this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      const gl = this.renderer.getContext();
+      const rendererName = String(gl.getParameter(gl.RENDERER) || "");
+      this.softwareRenderer = /swiftshader|llvmpipe|software/i.test(rendererName);
+      // SwiftShader is CPU-rendered: keep the cinematic scene responsive to gameplay input.
+      this.frameInterval = this.softwareRenderer ? 67 : 42;
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.softwareRenderer ? 1 : 1.5));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.outputColorSpace = T.SRGBColorSpace;
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = 1.08;
       this.renderer.shadowMap.enabled = true;
       // Cache static stadium shadows; refresh once when a reveal animation starts.
-      // Rebuilding the 1536px shadow map every frame can stall Chromium/SwiftShader.
+      // Rebuilding shadow maps continuously can stall software-rendered browsers.
       this.renderer.shadowMap.autoUpdate = false;
       this.renderer.shadowMap.type = T.PCFShadowMap;
-      // The stadium and pitch are static. Recompute dynamic pack/card shadows
-      // only while a reveal animation is running, not on every idle render.
-      this.renderer.shadowMap.autoUpdate = false;
       this.renderer.shadowMap.needsUpdate = true;
       this.container.replaceChildren(this.renderer.domElement);
 
@@ -69,7 +73,8 @@ export class StadiumStage {
       this.sun.position.set(-22, 35, 25);
       this.sun.target.position.set(0, 0, -8);
       this.sun.castShadow = true;
-      this.sun.shadow.mapSize.set(1024, 1024);
+      const shadowResolution = this.softwareRenderer ? 512 : 1024;
+      this.sun.shadow.mapSize.set(shadowResolution, shadowResolution);
       Object.assign(this.sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 90 });
       this.sun.shadow.bias = -0.0004;
       this.sun.shadow.normalBias = 0.04;
@@ -573,7 +578,7 @@ export class StadiumStage {
     if (!this.ready) return;
     this.frame = requestAnimationFrame(() => this.animate());
     const now = performance.now();
-    if (now - this.lastFrame < 42) return;
+    if (now - this.lastFrame < this.frameInterval) return;
     this.lastFrame = now;
     if (this.anim) {
       const t = Math.min(1, (now - this.anim.start) / this.anim.duration);
