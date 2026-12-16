@@ -19,11 +19,12 @@
       <div class="section-kicker">MATCH SETUP</div>
       <h2>Who’s opening packs?</h2>
       <div class="setup-grid">
-        <label>Player one<input id="player-one" value="Nik" maxlength="18"></label>
-        <label>Player two<input id="player-two" value="Daniel" maxlength="18"></label>
+        <label>Player one<input id="player-one" value="Nik" maxlength="18" required></label>
+        <label>Player two<input id="player-two" value="Daniel" maxlength="18" required></label>
         <label>Pack tier<select id="tier"><option>Bronze</option><option>Silver</option><option selected>Gold</option></select></label>
         <label>Rounds<select id="round-count"><option value="5">5 rounds</option><option value="10" selected>10 rounds</option><option value="15">15 rounds</option></select></label>
       </div>
+      <p class="feedback" id="setup-error" role="alert"></p>
       <button class="primary-button" id="start-match" disabled>START MATCH</button>
       <p class="muted small" id="pool-summary">Preparing the FIFA 17 item archive.</p>
     </section>
