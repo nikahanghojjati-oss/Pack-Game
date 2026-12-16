@@ -170,7 +170,7 @@ These are original Pack Game interpretations informed by historical references, 
 | Cross-source discrepancy dispositions | [49664336331](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49664336331) |
 | Campaign-to-template mapping | [49666395962](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666395962) |
 | SVG artwork inventory/structure | [49666396056](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396056) |
-| Blank and populated card preview rendering | [49666396041](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396041) |
+| Blank and populated card preview rendering, 296 crests / 91 flags, zero missing marks | [49679760170](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49679760170) |
 
 ## 7. Remaining Stage 2 acceptance items
 
