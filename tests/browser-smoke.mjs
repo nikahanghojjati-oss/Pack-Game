@@ -82,6 +82,9 @@ try {
     null, { timeout: 120000 }
   );
 
+  assert.equal(await page.locator("#guess-chips-0 img").count(), 3, "Player 1 should see three guess chips before the first clue");
+  assert.equal(await page.locator("#guess-chips-1 img").count(), 3, "Player 2 should see three guess chips before the first clue");
+
   // Verify the leaderboard opens with the requested left-to-right priority.
   await page.locator("#leaderboard-option").click();
   assert.deepEqual(
