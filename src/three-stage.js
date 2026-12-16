@@ -251,7 +251,7 @@ export class StadiumStage {
       this.renderCardFace(this.cardData?.stage || 0, Boolean(this.cardData?.final));
     };
     this.templateImage.src = templateUrl;
-    const nationSlug = String(item.nation || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const nationSlug = String(item.nation || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     this.flagImage = new Image();
     this.flagImage.onload = () => this.renderCardFace(this.cardData?.stage || 0, Boolean(this.cardData?.final));
     this.flagImage.src = "./visual-assets/fifa17-identity/nations/" + nationSlug + ".png";
