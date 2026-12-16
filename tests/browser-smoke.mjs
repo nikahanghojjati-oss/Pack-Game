@@ -108,6 +108,9 @@ try {
         assert.equal(await page.locator("#round-label").textContent(), `SET ${setIndex + 1} · CARD ${cardInSet + 1} / 10`);
       }
       await page.locator("#open-pack").click();
+      if (cardIndex === 0) {
+        await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
+      }
       await page.locator("#clue-area").waitFor({ state: "visible" });
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
       assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 2);
