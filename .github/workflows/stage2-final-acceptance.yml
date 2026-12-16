@@ -1,0 +1,57 @@
+name: Stage 2 final FIFA 17 acceptance
+
+on:
+  push:
+    branches:
+      - stage2/fifa17-visual-acceptance
+    paths:
+      - "scripts/render-fifa17-card-contact-sheet.py"
+      - "scripts/render-fifa17-populated-card-previews.py"
+      - "scripts/validate-card-artwork.py"
+      - "scripts/validate-fifa17-campaign-template-map.py"
+      - "scripts/validate-fifa17-discrepancy-review.py"
+      - "scripts/validate-fifa17-draw-pool.py"
+      - "scripts/validate-fifa17-full-catalogue.py"
+      - "data/fifa17/**"
+      - "visual-assets/fifa17-card-templates/**"
+      - "visual-assets/fifa17-identity/**"
+      - ".github/workflows/stage2-final-acceptance.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  stage2-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install render dependencies
+        run: python -m pip install --disable-pip-version-check cairosvg pillow
+      - name: Validate all 27 player-free SVG templates
+        run: python scripts/validate-card-artwork.py
+      - name: Validate exact 75+ campaign mappings
+        run: python scripts/validate-fifa17-campaign-template-map.py
+      - name: Validate complete 18,780-item catalogue
+        run: python scripts/validate-fifa17-full-catalogue.py
+      - name: Validate 4,044-item 75+ draw pool
+        run: python scripts/validate-fifa17-draw-pool.py
+      - name: Validate cross-source discrepancy dispositions
+        run: python scripts/validate-fifa17-discrepancy-review.py
+      - name: Render all 27 blank card templates
+        run: python scripts/render-fifa17-card-contact-sheet.py
+      - name: Render populated campaign previews and verify identity assets
+        run: |
+          python scripts/render-fifa17-populated-card-previews.py
+          test ! -s artifacts/fifa17-card-previews/missing-identity-assets.txt
+      - name: Upload final Stage 2 visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage2-final-card-previews
+          path: artifacts/fifa17-card-previews/
+          if-no-files-found: error
+          retention-days: 30
