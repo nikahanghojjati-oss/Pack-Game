@@ -46,6 +46,9 @@ export class StadiumStage {
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = 1.08;
       this.renderer.shadowMap.enabled = true;
+      // Cache static stadium shadows; refresh once when a reveal animation starts.
+      // Rebuilding the 1536px shadow map every frame can stall Chromium/SwiftShader.
+      this.renderer.shadowMap.autoUpdate = false;
       this.renderer.shadowMap.type = T.PCFShadowMap;
       // The stadium and pitch are static. Recompute dynamic pack/card shadows
       // only while a reveal animation is running, not on every idle render.
@@ -245,6 +248,7 @@ export class StadiumStage {
       this.onResize = () => this.resize();
       window.addEventListener("resize", this.onResize);
       window.addEventListener("pointermove", this.onPointerMove, { passive: true });
+      this.renderer.shadowMap.needsUpdate = true;
       this.ready = true;
       this.animate();
       return true;
@@ -541,6 +545,7 @@ export class StadiumStage {
     // prepareRound() and setCardData() already ran before the user opens the pack.
     // Do not reset the tier or round here: that would replace the dynamic campaign-card
     // CanvasTexture with the static tier texture immediately before the reveal.
+    this.renderer.shadowMap.needsUpdate = true;
     this.anim = { kind: "open", start: performance.now(), duration: 2500 };
   }
 
@@ -548,6 +553,7 @@ export class StadiumStage {
     if (!this.ready || stage === this.lastStage) return;
     this.lastStage = stage;
     this.renderCardFace(stage, false);
+    this.renderer.shadowMap.needsUpdate = true;
     this.anim = { kind: "stage", start: performance.now(), duration: 1150, stage };
     this.packLight.intensity = 2.6 + stage * 0.18;
     this.floorGlow.material.opacity = 0.24 + stage * 0.025;
@@ -558,6 +564,7 @@ export class StadiumStage {
   finishReveal() {
     if (!this.ready) return;
     this.renderCardFace(6, true);
+    this.renderer.shadowMap.needsUpdate = true;
     this.anim = { kind: "finish", start: performance.now(), duration: 1200 };
     this.packLight.intensity = 4.2;
   }
@@ -569,7 +576,6 @@ export class StadiumStage {
     if (now - this.lastFrame < 42) return;
     this.lastFrame = now;
     if (this.anim) {
-      this.renderer.shadowMap.needsUpdate = true;
       const t = Math.min(1, (now - this.anim.start) / this.anim.duration);
       const ease = t * t * (3 - 2 * t);
       if (this.anim.kind === "open") {
