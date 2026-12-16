@@ -1,15 +1,18 @@
 export const CLUE_STAGES = Object.freeze([
-  { label: "Position + first stat", points: 10, fields: ["position", "PAC"] },
-  { label: "Nationality", points: 9, fields: ["nation"] },
-  { label: "Second stat", points: 8, fields: ["SHO"] },
-  { label: "Third stat", points: 7, fields: ["PAS"] },
-  { label: "League", points: 6, fields: ["league"] },
-  { label: "Fourth stat", points: 5, fields: ["DRI"] },
-  { label: "Fifth stat", points: 4, fields: ["DEF"] },
-  { label: "Sixth stat", points: 3, fields: ["PHY"] },
-  { label: "Age", points: 2, fields: ["age"] },
-  { label: "Club", points: 1, fields: ["club"] }
+  { label: "Overall rating", points: 10, fields: ["overall"] },
+  { label: "Position", points: 9, fields: ["position"] },
+  { label: "Nationality", points: 8, fields: ["nation"] },
+  { label: "Pace", points: 7, fields: ["PAC"] },
+  { label: "Shooting", points: 6, fields: ["SHO"] },
+  { label: "Passing", points: 5, fields: ["PAS"] },
+  { label: "Dribbling", points: 4, fields: ["DRI"] },
+  { label: "Defending", points: 3, fields: ["DEF"] },
+  { label: "Physical", points: 2, fields: ["PHY"] },
+  { label: "Club badge", points: 1, fields: ["club"] }
 ]);
+
+export const CARDS_PER_SET = 10;
+export const SETS_TO_WIN = 3;
 
 const clean = value => String(value ?? "")
   .normalize("NFKD")
@@ -42,7 +45,6 @@ function statValue(item, key) {
 export function clueValue(item, key) {
   if (key in item && item[key] !== undefined) return item[key];
   if (key === "nation") return item.nationName ?? item.nation ?? null;
-  if (key === "league") return item.leagueName ?? item.league ?? null;
   if (key === "club") return item.clubName ?? item.club ?? null;
   if (key === "PAC" || key === "SHO" || key === "PAS" || key === "DRI" || key === "DEF" || key === "PHY" ||
       key === "DIV" || key === "HAN" || key === "KIC" || key === "REF" || key === "SPD" || key === "POS") {
@@ -55,26 +57,6 @@ export function getAnswerAliases(item) {
   return [...new Set([item.playerName, item.fullName, item.playerDisplayName, item.rosterDisplayName]
     .filter(value => typeof value === "string" && value.trim())
     .map(clean))];
-}
-
-export function createMatch({ players = ["Nik", "Daniel"], tier = "Gold", items, rounds = 10, random = Math.random } = {}) {
-  if (!Array.isArray(players) || players.length !== 2 || players.some(p => !String(p).trim())) {
-    throw new Error("A local match requires exactly two named players.");
-  }
-  if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty item pool is required.");
-  if (!Number.isInteger(rounds) || rounds < 1) throw new Error("Rounds must be a positive integer.");
-  const eligible = items.filter(item => item && isInTier(item, tier));
-  if (!eligible.length) throw new Error(`No eligible ${tier} items are available.`);
-  return {
-    players: players.map((name, id) => ({ id, name: String(name).trim(), score: 0 })),
-    tier,
-    targetRounds: rounds,
-    roundNumber: 0,
-    usedDrawIds: [],
-    rounds: [],
-    status: "ready",
-    random
-  };
 }
 
 export function tierMinimum(tier) {
@@ -94,11 +76,44 @@ function isInTier(item, tier) {
     item.overall >= tierMinimum(tier) && item.overall <= tierMaximum(tier);
 }
 
+export function createMatch({
+  players = ["Nik", "Daniel"], tier = "Gold", items,
+  cardsPerSet = CARDS_PER_SET, setsToWin = SETS_TO_WIN, random = Math.random
+} = {}) {
+  if (!Array.isArray(players) || players.length !== 2 || players.some(p => !String(p).trim())) {
+    throw new Error("A local match requires exactly two named players.");
+  }
+  if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty item pool is required.");
+  if (!Number.isInteger(cardsPerSet) || cardsPerSet !== CARDS_PER_SET) {
+    throw new Error("Each set must contain exactly 10 player cards.");
+  }
+  if (!Number.isInteger(setsToWin) || setsToWin !== SETS_TO_WIN) {
+    throw new Error("A match is first to three set wins.");
+  }
+  const eligible = items.filter(item => item && isInTier(item, tier));
+  if (eligible.length < cardsPerSet) throw new Error(`At least 10 eligible ${tier} items are required.`);
+  return {
+    players: players.map((name, id) => ({ id, name: String(name).trim(), score: 0, setsWon: 0 })),
+    tier,
+    cardsPerSet,
+    setsToWin,
+    setNumber: 1,
+    roundNumber: 0,
+    usedDrawIds: [],
+    rounds: [],
+    currentSetRounds: [],
+    setScores: [0, 0],
+    setHistory: [],
+    status: "ready",
+    random
+  };
+}
+
 export function startRound(match, items) {
   if (match.status === "complete") throw new Error("The match is complete.");
-  if (match.roundNumber >= match.targetRounds) {
-    match.status = "complete";
-    throw new Error("All scheduled rounds have been played.");
+  if (match.status === "set-complete") throw new Error("Advance to the next set before starting another card.");
+  if (match.currentSetRounds.length >= match.cardsPerSet) {
+    throw new Error("All 10 cards in this set have been played.");
   }
   const pool = items.filter(item =>
     isInTier(item, match.tier) &&
@@ -110,13 +125,13 @@ export function startRound(match, items) {
   const drawId = String(item.drawId ?? item.sourceItemId);
   if (!drawId || drawId === "undefined") throw new Error("Every draw item needs a stable drawId or sourceItemId.");
   match.usedDrawIds.push(drawId);
-  match.roundNumber += 1;
+  match.roundNumber = match.currentSetRounds.length + 1;
   const round = {
     number: match.roundNumber,
+    setNumber: match.setNumber,
     drawId,
     item,
     clueIndex: -1,
-    activePlayerIndex: (match.roundNumber - 1) % 2,
     attemptsAtClue: [],
     guesses: [],
     status: "active",
@@ -124,6 +139,7 @@ export function startRound(match, items) {
     pointsAwarded: 0
   };
   match.rounds.push(round);
+  match.currentSetRounds.push(round);
   match.status = "playing";
   return round;
 }
@@ -147,7 +163,7 @@ export function getVisibleClue(round) {
   };
 }
 
-export function submitGuess(match, round, guess, playerIndex = round.activePlayerIndex) {
+export function submitGuess(match, round, guess, playerIndex) {
   if (round.status !== "active") throw new Error("This round is not active.");
   if (round.clueIndex < 0) throw new Error("Reveal the first clue before guessing.");
   if (![0, 1].includes(playerIndex)) throw new Error("Invalid player.");
@@ -159,6 +175,7 @@ export function submitGuess(match, round, guess, playerIndex = round.activePlaye
   if (correct) {
     const points = CLUE_STAGES[round.clueIndex].points;
     match.players[playerIndex].score += points;
+    match.setScores[playerIndex] += points;
     round.winnerIndex = playerIndex;
     round.pointsAwarded = points;
     round.status = "complete";
@@ -171,34 +188,61 @@ export function submitGuess(match, round, guess, playerIndex = round.activePlaye
     }
     round.clueIndex += 1;
     round.attemptsAtClue = [];
-    round.activePlayerIndex = playerIndex;
     return { correct: false, points: 0, roundComplete: false, nextClue: getVisibleClue(round) };
   }
-  round.activePlayerIndex = (playerIndex + 1) % 2;
-  return { correct: false, points: 0, roundComplete: false, nextPlayerIndex: round.activePlayerIndex };
+  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: true };
 }
 
 export function finishMatchIfReady(match) {
-  if (match.roundNumber >= match.targetRounds &&
-      match.rounds.length === match.targetRounds &&
-      match.rounds.every(round => round.status === "complete")) {
-    match.status = "complete";
+  const setComplete = match.currentSetRounds.length === match.cardsPerSet &&
+    match.currentSetRounds.every(round => round.status === "complete");
+  if (setComplete && match.status !== "set-complete" && match.status !== "complete") {
+    const [scoreOne, scoreTwo] = match.setScores;
+    const setWinnerIndex = scoreOne === scoreTwo ? null : scoreOne > scoreTwo ? 0 : 1;
+    const setRecord = {
+      setNumber: match.setNumber,
+      scores: [...match.setScores],
+      winnerIndex: setWinnerIndex,
+      tied: setWinnerIndex === null
+    };
+    match.setHistory.push(setRecord);
+    if (setWinnerIndex !== null) match.players[setWinnerIndex].setsWon += 1;
+    match.status = match.players.some(player => player.setsWon >= match.setsToWin)
+      ? "complete" : "set-complete";
+    match.lastSetResult = setRecord;
   }
+  const complete = match.status === "complete";
+  const winner = complete
+    ? match.players.find(player => player.setsWon >= match.setsToWin)?.name ?? null
+    : null;
   return {
-    complete: match.status === "complete",
-    scores: match.players.map(({ name, score }) => ({ name, score })),
-    winner: match.players[0].score === match.players[1].score
-      ? "Tie"
-      : match.players[0].score > match.players[1].score ? match.players[0].name : match.players[1].name
+    complete,
+    setComplete,
+    setNumber: match.setNumber,
+    setScores: [...match.setScores],
+    setResult: match.lastSetResult ?? null,
+    scores: match.players.map(({ name, score, setsWon }) => ({ name, score, setsWon })),
+    winner
   };
+}
+
+export function advanceToNextSet(match) {
+  if (match.status !== "set-complete") throw new Error("The current set is not ready to advance.");
+  match.setNumber += 1;
+  match.roundNumber = 0;
+  match.currentSetRounds = [];
+  match.setScores = [0, 0];
+  match.lastSetResult = null;
+  match.status = "ready";
+  return match.setNumber;
 }
 
 export function publicRoundState(round) {
   return {
     number: round.number,
+    setNumber: round.setNumber,
     clue: getVisibleClue(round),
     status: round.status,
-    activePlayerIndex: round.activePlayerIndex,
     guesses: round.guesses.map(({ playerIndex, clueIndex, guess, correct }) => ({ playerIndex, clueIndex, guess, correct })),
     winnerIndex: round.winnerIndex,
     pointsAwarded: round.pointsAwarded,
