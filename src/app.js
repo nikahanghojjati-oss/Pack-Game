@@ -1,7 +1,7 @@
 import { StadiumStage } from "./three-stage.js";
 import {
   createMatch, startRound, revealNextClue, submitGuess,
-  finishMatchIfReady, advanceToNextSet, advanceStage, clueValue, CLUE_STAGES, STAGE_TIME_MS, GUESS_CHIPS
+  finishMatchIfReady, advanceToNextSet, advanceStage, clueValue, filterPlayableItems, CLUE_STAGES, STAGE_TIME_MS, GUESS_CHIPS
 } from "./game-engine.mjs";
 
 const $ = id => document.getElementById(id);
@@ -13,10 +13,13 @@ async function loadArchive() {
     fetch("./data/fifa17/fifa17-game-pool.json").then(r => { if (!r.ok) throw new Error("FIFA 17 game pool is still being built"); return r.json(); }),
     fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); })
   ]);
-  state.items = pool;
+  state.items = filterPlayableItems(pool).map(item => ({ ...item, tier: "Gold" }));
+  if (state.items.length === 0 || state.items.some(item => item.overall < 75)) {
+    throw new Error("The playable pool must contain only FIFA 17 Gold and Special items rated 75+.");
+  }
   state.mapping = new Map(mapping.campaignMappings.map(x => [x.campaign, x.templateKey]));
   $("load-status").textContent = "FIFA 17 archive ready";
-  $("pool-summary").textContent = `${state.items.length.toLocaleString()} exact FIFA 17 item versions loaded across Bronze, Silver and Gold. Every card version remains a separate draw.`;
+  $("pool-summary").textContent = `${state.items.length.toLocaleString()} Gold and Special FIFA 17 item versions rated 75+ loaded. Players rated 74 or below are excluded; every eligible card version remains a separate draw.`;
   $("start-match").disabled = false;
 }
 
@@ -35,7 +38,7 @@ function scoreBoard() {
 
 function beginMatch() {
   const players = [$("player-one").value.trim(), $("player-two").value.trim()];
-  const tier = $("tier").value;
+  const tier = "Gold";
   try {
     state.match = createMatch({ players, tier, items: state.items });
     $("setup-error").textContent = "";
