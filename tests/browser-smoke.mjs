@@ -196,8 +196,8 @@ try {
   if (webgl) {
     if (browserName === "chromium") {
       assert.equal(
-        await page.locator("#stadium-scene").getAttribute("data-renderer-mode"),
-        "software-optimized-3d",
+        await page.locator("#stadium-scene").getAttribute("data-software-renderer"),
+        "true",
         "Chromium's SwiftShader runner must use the responsive software-rendering profile"
       );
     }
