@@ -9,8 +9,7 @@ const state = { items: [], match: null, round: null, mapping: new Map(), roster:
 async function loadArchive() {
   const [pool, mapping] = await Promise.all([
     fetch("./data/fifa17/fifa17-game-pool.json").then(r => { if (!r.ok) throw new Error("FIFA 17 game pool is still being built"); return r.json(); }),
-    fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); }),
-    Promise.resolve(null)
+    fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); })
   ]);
   const map = new Map(mapping.campaignMappings.map(x => [x.campaign, x.templateKey]));
   state.items = pool;
