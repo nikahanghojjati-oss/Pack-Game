@@ -202,3 +202,17 @@ These are original Pack Game interpretations informed by historical references, 
 **Stage 2 data work is complete. Stage 2 as a whole is not yet owner-accepted.**
 
 Do not set `productionApproved: true`, mark templates approved, or start Stage 3 until Nik has reviewed the preview sheets and accepted or requested changes to the visual families and provisional aliases. The 102 unresolved Kagafy rows remain transparently documented; absent stronger exact-item evidence, they must not be converted into invented FUT items or used to discard verified FifaRosters items.
+
+
+## Follow-up visual acceptance work — 2026-12-15
+
+A separate follow-up branch stacked on the existing Stage 2 text-layout/identity work contains:
+- A populated-preview renderer correction replacing the lower bust extension with one continuous rounded torso, eliminating the unwanted triangular gaps below the player silhouette.
+- A historical review matrix for all 27 player-free templates.
+- A campaign taxonomy correction: Confederation MOTM now uses the standard MOTM design family; the separate confederation-motm concept is unassigned. The map validator enforces this classification.
+- Clarified manifest notes for the unassigned Confederation MOTM concept and distinct Premium SBC Reward category.
+- A branch-scoped final acceptance workflow for SVG, campaign map, catalogue, draw-pool, discrepancy, blank render, populated render and missing identity-asset checks.
+
+Historical references include EA's FIFA 17 TOTY, TOTS, Ones to Watch, Ultimate Scream, Green Team and TOTW announcements, plus FIFAUTeam MOTM and WeFUT Award Winner/card-type archives. These establish campaign taxonomy and period identity; they do not certify pixel-perfect reproduction.
+
+**Not yet verified:** no corrected preview artifact has been generated from this branch in this session, and no final acceptance test run has been observed. GitHub reported no workflow run for the earlier branch commit; a local clone attempt was blocked by unavailable network resolution. Do not mark artwork accepted or production approved until the new stacked branch workflow passes and the resulting contact sheets are reviewed.
