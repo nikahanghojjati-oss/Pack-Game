@@ -194,6 +194,13 @@ try {
   const browserFallback = browserName !== "chromium" && !webgl;
   assert.ok(webgl || browserFallback, "Chromium must initialize the 3D stadium; Firefox and WebKit may use the accessible fallback when their CI runners disable WebGL");
   if (webgl) {
+    if (browserName === "chromium") {
+      assert.equal(
+        await page.locator("#stadium-scene").getAttribute("data-renderer-mode"),
+        "software-optimized-3d",
+        "Chromium's SwiftShader runner must use the responsive software-rendering profile"
+      );
+    }
     await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.stadiumModelReady === "true", null, { timeout: 30000 });
     assert.equal(await page.locator("#stadium-scene").getAttribute("data-stadium-model-ready"), "true", "the detailed 3D stadium bowl must load before the match is considered ready");
     await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
