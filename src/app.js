@@ -97,9 +97,9 @@ function clubBadgeMarkup(item) {
     ? "./visual-assets/fifa17-identity/icons/icon-legend.png"
     : clubId ? `./visual-assets/fifa17-identity/clubs/${encodeURIComponent(clubId)}.png` : "";
   const badge = clubSrc
-    ? `<img class="clue-club-badge" src="${clubSrc}" alt="${escapeHtml(item.club)} badge" onerror="this.style.display='none'">`
+    ? `<img class="clue-club-badge" src="${clubSrc}" alt="${escapeHtml(item.club)} club badge" onerror="this.style.display='none'">`
     : "";
-  return `${badge}<strong>${escapeHtml(displayClueValue(item, "club"))}</strong>`;
+  return badge || `<strong>${escapeHtml(displayClueValue(item, "club"))}</strong>`;
 }
 
 function renderClues() {
