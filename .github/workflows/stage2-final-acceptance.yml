@@ -3,7 +3,7 @@ name: Stage 2 final FIFA 17 acceptance
 on:
   push:
     branches:
-      - stage2/fifa17-visual-acceptance
+      - stage2/**
     paths:
       - "scripts/render-fifa17-card-contact-sheet.py"
       - "scripts/render-fifa17-populated-card-previews.py"
