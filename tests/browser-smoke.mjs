@@ -264,7 +264,7 @@ try {
   }
 
   assert.deepEqual(identity404s, [], "all flags and club crests used in the browser run must load locally");
-  console.log(`PASS: ${process.env.BROWSER || "chromium"} completed a full first-to-three match, verified WebGL context, stadium stage transitions, timed six-stage reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
+  console.log(`PASS: ${process.env.BROWSER || "chromium"} completed ${fullMatchBrowser ? "the full first-to-three match" : "the three-card local smoke sequence"}, verifying WebGL context, stadium stage transitions, timed six-stage reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
