@@ -30,14 +30,22 @@
     <section class="leaderboard-panel panel hidden" id="leaderboard-panel" aria-labelledby="leaderboard-title">
       <div class="section-kicker">PACK GAME · RECORDS</div>
       <h2 id="leaderboard-title">Leaderboard</h2>
-      <div class="leaderboard-tabs" role="tablist" aria-label="Leaderboard game modes">
-        <button class="leaderboard-tab active" id="leaderboard-tab-online" type="button" role="tab" aria-selected="true" aria-controls="leaderboard-content" data-leaderboard-mode="online">TWO PLAYER ONLINE</button>
-        <button class="leaderboard-tab" id="leaderboard-tab-solo" type="button" role="tab" aria-selected="false" aria-controls="leaderboard-content" data-leaderboard-mode="solo">ONE PLAYER GAME</button>
-        <button class="leaderboard-tab" id="leaderboard-tab-offline" type="button" role="tab" aria-selected="false" aria-controls="leaderboard-content" data-leaderboard-mode="offline">TWO PLAYER OFFLINE</button>
-      </div>
-      <div class="leaderboard-content" id="leaderboard-content" role="tabpanel" aria-live="polite">
-        <h3 id="leaderboard-mode-title">Two Player Online</h3>
-        <p class="leaderboard-empty" id="leaderboard-empty">No ranked results yet. Online rankings will appear here when Firebase multiplayer and score saving are available.</p>
+      <div class="leaderboard-grid" id="leaderboard-grid">
+        <section class="leaderboard-column leaderboard-priority" data-leaderboard-mode="online" aria-labelledby="leaderboard-online-title">
+          <span class="leaderboard-order">01 · TOP PRIORITY</span>
+          <h3 id="leaderboard-online-title">Two Player Online</h3>
+          <p class="leaderboard-empty">No ranked results yet. Online rankings will appear here when Firebase multiplayer and score saving are available.</p>
+        </section>
+        <section class="leaderboard-column" data-leaderboard-mode="solo" aria-labelledby="leaderboard-solo-title">
+          <span class="leaderboard-order">02</span>
+          <h3 id="leaderboard-solo-title">One Player Game</h3>
+          <p class="leaderboard-empty">No ranked results yet. Solo rankings will appear here when One Player Game and score saving are available.</p>
+        </section>
+        <section class="leaderboard-column" data-leaderboard-mode="offline" aria-labelledby="leaderboard-offline-title">
+          <span class="leaderboard-order">03</span>
+          <h3 id="leaderboard-offline-title">Two Player Offline</h3>
+          <p class="leaderboard-empty">No ranked results yet. Offline match rankings will appear here when match results can be saved.</p>
+        </section>
       </div>
       <button class="secondary-button" id="leaderboard-back" type="button">BACK TO MAIN MENU</button>
     </section>
