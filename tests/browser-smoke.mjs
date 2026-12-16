@@ -49,6 +49,9 @@ try {
     }
   });
   page.on("requestfailed", request => console.log("REQUEST FAILED: " + request.url() + " " + request.failure()?.errorText));
+  page.on("response", response => {
+    if (response.status() >= 400) console.log("HTTP " + response.status() + ": " + response.url());
+  });
   await page.addInitScript(() => {
     Math.random = () => 0;
     let fakeNow = Date.now();
