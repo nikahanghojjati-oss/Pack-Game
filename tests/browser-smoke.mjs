@@ -48,14 +48,17 @@ try {
   const identity404s = [];
   async function clickGuessButton(playerIndex) {
     const button = page.locator(`#guess-button-${playerIndex}`);
+    await button.scrollIntoViewIfNeeded();
     const box = await button.boundingBox();
     assert.ok(box, `Guess button ${playerIndex} must have a visible box`);
+    const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     const hit = await page.evaluate(({ x, y }) => {
       const target = document.elementFromPoint(x, y);
       return target?.closest("button")?.id || target?.id || target?.className || target?.tagName;
-    }, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+    }, point);
     assert.equal(hit, `guess-button-${playerIndex}`, `autocomplete or the 3D layer must not cover Guess button ${playerIndex}`);
-    await button.click();
+    // Use a real viewport mouse click after scrolling and hit-target verification.
+    await page.mouse.click(point.x, point.y);
   }
   page.on("pageerror", error => { throw error; });
   page.on("console", message => {
