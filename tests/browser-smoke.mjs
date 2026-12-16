@@ -236,6 +236,16 @@ try {
       }
       await nikGuess.fill("");
       await danielGuess.fill("");
+      const afterClearState = await page.evaluate(() => ({
+        fullChips: document.querySelectorAll("#guess-chips-1 img[src$='token_full.webp']").length,
+        spentChips: document.querySelectorAll("#guess-chips-1 img[src$='token_spent.webp']").length,
+        feedback: document.querySelector("#feedback")?.textContent,
+        clue: document.querySelector("#clue-title")?.textContent,
+        input0: document.querySelector("#guess-input-0")?.value,
+        input1: document.querySelector("#guess-input-1")?.value,
+        resultVisible: !document.querySelector("#result-area")?.classList.contains("hidden")
+      }));
+      assert.equal(afterClearState.fullChips, 2, "Clearing the input must not restore a spent chip: " + JSON.stringify(afterClearState));
 
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
       assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
