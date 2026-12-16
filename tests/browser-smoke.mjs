@@ -88,14 +88,19 @@ try {
 
       if (cardIndex === 0) {
         assert.equal(await page.locator("#stage-timer").textContent(), "15");
-        await page.waitForFunction(() => /Stage 5 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 15000 });
+        for (let stage = 2; stage <= 5; stage++) {
+          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 8000 });
+          assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
+        }
+        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-stage"), "5");
         assert.match(await page.locator("#clue-title").textContent(), /Stage 5 of 6 · Fifth random stat \+ club badge/);
         if (goldItems[cardIndex].sourceClubId) {
           assert.equal(await page.locator("#clue-list .clue-club-badge").count(), 1);
         } else {
           assert.match(await page.locator("#clue-list").textContent(), /Club badge/);
         }
-        await page.waitForFunction(() => /Stage 6 of 6/.test(document.querySelector("#clue-title")?.textContent || ""), null, { timeout: 5000 });
+        await page.waitForFunction(() => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) === 6, null, { timeout: 8000 });
+        assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6/);
         await page.locator("#guess-input-0").fill("wrong at stage six");
         await page.locator("#guess-button-0").click();
         assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
@@ -103,6 +108,7 @@ try {
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
+        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else if (cardIndex === 1) {
         await page.locator("#guess-input-0").fill("not the player");
         await page.locator("#guess-button-0").click();
