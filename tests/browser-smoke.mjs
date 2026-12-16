@@ -101,6 +101,13 @@ try {
     3,
     "desktop leaderboard should display three columns side by side"
   );
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(
+    await page.locator("#leaderboard-grid").evaluate(grid => getComputedStyle(grid).gridTemplateColumns.split(" ").length),
+    1,
+    "mobile leaderboard should stack the three sections vertically"
+  );
+  await page.setViewportSize({ width: 1360, height: 1000 });
   await page.locator("#leaderboard-back").click();
 
   // The new main menu must be passed before the setup form can be used.
