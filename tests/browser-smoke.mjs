@@ -206,9 +206,12 @@ try {
           await advanceToStage(stage);
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
-        // Expire the sixth clue explicitly; the deterministic test clock does not
-        // advance on its own while the browser is rendering.
-        await page.evaluate(() => window.__advancePackGameClock(16000));
+        // Both players miss the final clue: the game must reveal the answer and award no points.
+        await page.locator("#guess-input-0").fill("wrong final guess one");
+        await page.locator("#guess-button-0").click();
+        assert.equal(await page.locator("#guess-input-0").isDisabled(), true);
+        await page.locator("#guess-input-1").fill("wrong final guess two");
+        await page.locator("#guess-button-1").click();
         await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
         assert.match(await page.locator("#result-area").textContent(), /0 points/);
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
@@ -228,7 +231,7 @@ try {
       );
       if (cardIndex === 0) {
         assert.equal((await page.locator("#scoreboard .score-player").count()), 2);
-        await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: true });
+        await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: false, timeout: 60000 });
       }
     }
     if (setIndex < 2) {
