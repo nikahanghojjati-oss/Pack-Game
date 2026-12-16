@@ -80,8 +80,8 @@ test("the sixth stat is followed by the club badge for one point", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
+  revealNextClue(round);
   for (let stage = 0; stage < 9; stage++) {
-    revealNextClue(round);
     submitGuess(match, round, "wrong", 0);
     submitGuess(match, round, "wrong", 1);
   }
@@ -141,8 +141,8 @@ test("a tied set is recorded without awarding either player a set win", () => {
   const match = createMatch({ items: pool, random: () => 0 });
   for (let card = 0; card < 10; card++) {
     const round = startRound(match, pool);
+    revealNextClue(round);
     for (let clue = 0; clue < 10; clue++) {
-      revealNextClue(round);
       submitGuess(match, round, "wrong", 0);
       submitGuess(match, round, "wrong", 1);
     }
