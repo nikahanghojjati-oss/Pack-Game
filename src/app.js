@@ -106,7 +106,7 @@ function renderClues() {
   const rows = [];
   const keeper = Boolean(state.round.item.goalkeeperStats && !state.round.item.faceStats);
   const labels = {
-    overall: "Overall", position: "Position", nation: "Nationality",
+    overall: "Overall rating", position: "Position", nation: "Nationality",
     PAC: keeper ? "Diving" : "Pace",
     SHO: keeper ? "Handling" : "Shooting",
     PAS: keeper ? "Kicking" : "Passing",
