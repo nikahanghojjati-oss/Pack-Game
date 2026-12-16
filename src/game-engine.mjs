@@ -171,7 +171,7 @@ export function submitGuess(match, round, guess, playerIndex = round.activePlaye
     }
     round.clueIndex += 1;
     round.attemptsAtClue = [];
-    round.activePlayerIndex = (round.activePlayerIndex + 1) % 2;
+    round.activePlayerIndex = playerIndex;
     return { correct: false, points: 0, roundComplete: false, nextClue: getVisibleClue(round) };
   }
   round.activePlayerIndex = (playerIndex + 1) % 2;
