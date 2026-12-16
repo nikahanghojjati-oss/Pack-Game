@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  CLUE_STAGES, createMatch, startRound, revealNextClue, submitGuess,
+  CLUE_STAGES, createMatch, startRound, revealNextClue, getVisibleClue, submitGuess,
   finishMatchIfReady, advanceToNextSet
 } from "../src/game-engine.mjs";
 
@@ -85,7 +85,7 @@ test("the sixth stat is followed by the club badge for one point", () => {
     submitGuess(match, round, "wrong", 0);
     submitGuess(match, round, "wrong", 1);
   }
-  const finalClue = revealNextClue(round);
+  const finalClue = getVisibleClue(round);
   assert.equal(finalClue.label, "Club badge");
   assert.equal(finalClue.points, 1);
   assert.equal(finalClue.values.club, "Club 0");
