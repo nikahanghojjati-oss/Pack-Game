@@ -282,13 +282,7 @@ try {
         input0: document.querySelector("#guess-input-0")?.value,
         input1: document.querySelector("#guess-input-1")?.value,
         resultVisible: !document.querySelector("#result-area")?.classList.contains("hidden"),
-        gameState: {
-          chipsUsed0: document.querySelector("#stadium-scene")?.dataset.chipsUsed0,
-          chipsUsed1: document.querySelector("#stadium-scene")?.dataset.chipsUsed1,
-          roundNumber: document.querySelector("#stadium-scene")?.dataset.roundNumber,
-          player0: document.querySelector("#stadium-scene")?.dataset.player0,
-          player1: document.querySelector("#stadium-scene")?.dataset.player1
-        }
+
       }));
       const expectedRemainingChips = cardIndex === 0 ? 2 : 3;
       assert.equal(afterClearState.fullChips, expectedRemainingChips, "Clearing the input must not change the current card's chip count: " + JSON.stringify(afterClearState));
@@ -296,7 +290,7 @@ try {
 
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
       assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
-      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 2);
+      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), expectedRemainingChips);
 
       if (cardIndex === 0) {
         const timerValue = Number(await page.locator("#stage-timer").textContent());
