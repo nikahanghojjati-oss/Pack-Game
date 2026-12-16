@@ -77,6 +77,17 @@ test("both players can guess on the same stage; the first correct guess takes it
   assert.equal(round.winnerIndex, 1);
 });
 
+test("guess matching uses the same accent and special-letter folding as Prime Pack and Transfer Bar", () => {
+  const pool = [{ ...makePool(1)[0], drawId: "odegaard", playerName: "Ødegaard", fullName: "Martin Ødegaard" }, ...makePool(9)];
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
+  revealNextClue(round);
+  const result = submitGuess(match, round, "Odegaard", 0);
+  assert.equal(result.correct, true);
+  assert.equal(result.points, 6);
+  assert.equal(match.players[0].score, 6);
+});
+
 test("the stage timer advances clues without resetting either player's two card-wide guess chips", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
