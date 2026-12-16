@@ -142,5 +142,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 
 /* Keep autocomplete suggestions from sitting over the Guess control. */
-.player-guess-grid .guess-form .primary-button{margin-top:0;align-self:start}
+.player-guess-grid .guess-form .primary-button{margin-top:0;align-self:start;position:relative;z-index:41}
 @media(max-width:620px){.player-guess-grid .guess-form .primary-button{margin-top:0}.player-guess-grid .guess-field .guess-suggestions{position:static;top:auto;left:auto;right:auto;margin-top:5px;max-height:160px}}
