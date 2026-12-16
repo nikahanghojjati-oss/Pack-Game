@@ -83,8 +83,6 @@ try {
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
   assert.equal(await page.locator("#tier").count(), 0, "Bronze and Silver pack selector must not exist");
   assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\+/);
-  assert.equal(await page.locator("#tier").count(), 0);
-  assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\\+/);
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
   await page.waitForFunction(() => document.querySelector("#stadium-scene canvas") || document.querySelector("#stadium-scene")?.dataset.sceneError, null, { timeout: 30000 });
   if (!await page.locator("#stadium-scene canvas").count()) {
