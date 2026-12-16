@@ -1,6 +1,6 @@
 # Pack Game Roadmap
 
-**Status date:** 15 December 2026  
+**Status date:** 16 December 2026  
 **Repository:** `nikahanghojjati-oss/Pack-Game`  
 **Scope:** Independent Pack Game project. The FIFA17 Career Mode Showdown repository remains read-only and must not be modified.
 
@@ -17,7 +17,7 @@ The first playable release is a **Gold + Special FIFA 17 item guessing game**. T
 | 3. Local two-player gameplay and 3D presentation | Core implemented; final visual/acceptance work open | Six-stage randomized stat reveals, 10-card sets, first-to-three match, simultaneous player guesses, three flexible guess chips per player per card, 3D stadium/card reveal, timed progression, scoring and browser smoke coverage. |
 | 4. One-player game | Not started | Add a solo mode and opponent/AI behavior using the same gameplay engine. |
 | 5. Two-player online | Not started | Firebase-backed private sessions, synchronization, reconnect/recovery, authoritative scoring and end-to-end two-device testing. |
-| 6. Leaderboards | Menu destination and tab order specified; data/behavior pending | Required order: Two Player Online, One Player Game, Two Player Offline. Implement persistence and ranking once the relevant modes are available. |
+| 6. Leaderboards | Three-column layout implemented; persistence and ranking pending | Required left-to-right order: Two Player Online, One Player Game, Two Player Offline. Implement persistence and ranking once the relevant modes are available. |
 | 7. Final acceptance and release | Pending | Full regression, manual Nik/Daniel playtest, device/browser checks, accessibility, performance and release checklist. |
 
 ## Locked local gameplay rules
@@ -37,7 +37,7 @@ The first playable release is a **Gold + Special FIFA 17 item guessing game**. T
 
 ## Active pull requests / immediate work
 
-- **PR #19 — Stage 3 final acceptance: three flexible guess chips, visual clarity, main menu and player autocomplete:** open; branch reconciliation and fresh verification pending. Includes sharper WebGL/card rendering, the detailed stadium-bowl model, the four requested menu destinations, required leaderboard tab order, and name autocomplete in both local guess fields using the full 17,597-player roster while restricting suggestions to eligible playable players (plus eligible Icons/Legends). Real-browser verification of stadium-model loading is still required.
+- **PR #19 — Stage 3 final acceptance: three flexible guess chips, visual clarity, main menu and player autocomplete:** open; branch reconciliation and fresh verification pending. Includes sharper WebGL/card rendering, the detailed stadium-bowl model, the four requested menu destinations, three visible leaderboard columns, and name autocomplete in both local guess fields using the full 17,597-player roster while restricting suggestions to eligible playable players (plus eligible Icons/Legends). Real-browser verification of stadium-model loading is still required.
 - **PR #11 — Chromium stadium/card blur correction (carried into PR #19):** open. Removes the broad backdrop blur affecting the WebGL scene; browser smoke matrix is being rerun.
 - **PR #10 — Gold 75+ identity-art acceptance:** open. Aligns artwork acceptance with the playable pool; reports 4,044 playable item versions, 296 club crests and 91 nationality flags, with the acquisition/validation workflow passing.
 - **PR #5 — stat-tray inset visual fix:** open. Requires regenerated preview and visual acceptance.
@@ -46,7 +46,7 @@ The first playable release is a **Gold + Special FIFA 17 item guessing game**. T
 
 ## Next execution order
 
-1. Reconcile PR #19 with the latest `main` documentation without losing its stadium asset or gameplay changes; then run fresh Node and browser verification, especially stadium loading, visual sharpness, menu navigation, leaderboard tab order and autocomplete keyboard/pointer behavior.
+1. Reconcile PR #19 with the latest `main` documentation without losing its stadium asset or gameplay changes; then complete the fresh Node and browser verification, especially stadium loading, visual sharpness, menu navigation, the three-column leaderboard layout, and autocomplete keyboard/pointer behavior.
 2. Finish PR #11 blur regression verification and PR #10 identity-art acceptance; resolve or explicitly defer the stat-tray visual check in PR #5.
 3. Run the full local two-player acceptance checklist: all six clues, randomized stat uniqueness, goalkeeper stats, three flexible guess chips, scoring, 10 cards per set, tied sets, first-to-three, restart/replay and invalid setup recovery.
 4. Conduct a manual two-person Nik/Daniel playtest and record findings before calling local multiplayer release-ready.
