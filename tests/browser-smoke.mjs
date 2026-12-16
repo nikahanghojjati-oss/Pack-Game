@@ -146,7 +146,7 @@ try {
     assert.equal(await page.locator("#tier-label").textContent(), `${tier.toUpperCase()} PACK`);
     await page.locator("#open-pack").click();
     await page.locator("#clue-area").waitFor({ state: "visible" });
-    assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall + position + random stat/);
+    assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
   }
 
   console.log("PASS: browser completed a first-to-three match (three ten-card sets), verified simultaneous guesses, six-stage 6-to-1 clues, card rendering, and Bronze/Silver startup.");
