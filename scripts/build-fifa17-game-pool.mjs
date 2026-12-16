@@ -18,6 +18,8 @@ export function buildGamePool(items, roster) {
   }
   const rosterById = new Map(roster.cols.id.map((id, index) => [String(id), {
     age: roster.cols.a[index],
+    clubIndex: roster.cols.c[index],
+    nationIndex: roster.cols.na[index],
     fullName: typeof roster.cols.f[index] === "string" && roster.cols.f[index]
       ? roster.cols.f[index] : roster.cols.n[index],
     rosterDisplayName: roster.cols.n[index]
@@ -35,9 +37,8 @@ export function buildGamePool(items, roster) {
       throw new Error(`Missing or duplicate exact source item ID at source record ${index}.`);
     }
     seen.add(sourceItemId);
-    if (!item.playerId || !item.playerName || !item.position ||
-        !item.nation || !item.league || !item.club) {
-      throw new Error(`Missing required player/clue identity at source record ${index}.`);
+    if (!item.playerId || !item.playerName || !item.position) {
+      throw new Error(`Missing required player identity at source record ${index}.`);
     }
     const keeper = item.position === "GK";
     const stats = keeper ? item.goalkeeperStats : item.faceStats;
@@ -48,6 +49,15 @@ export function buildGamePool(items, roster) {
     const tier = item.overall <= 64 ? "Bronze" : item.overall <= 74 ? "Silver" : "Gold";
     counts[tier] += 1;
     const rosterPlayer = rosterById.get(String(item.playerId)) || {};
+    const rosterClub = Number.isInteger(rosterPlayer.clubIndex) && rosterPlayer.clubIndex >= 0
+      ? roster.clubs[rosterPlayer.clubIndex] : null;
+    const iconItem = /icon|legend/i.test(item.campaignLabel || "");
+    const club = item.club || rosterClub?.[0] || (iconItem ? "No domestic club" : null);
+    const league = item.league ||
+      (rosterClub && Number.isInteger(rosterClub[1]) ? roster.leagues[rosterClub[1]] : null) ||
+      (iconItem ? "No domestic league" : null);
+    const nation = item.nation ||
+      (Number.isInteger(rosterPlayer.nationIndex) ? roster.nations[rosterPlayer.nationIndex] : null);
     output.push({
       drawId: `fifa17-futid-${sourceItemId}`,
       sourceItemId,
@@ -61,9 +71,9 @@ export function buildGamePool(items, roster) {
       position: item.position,
       cardFamily: item.campaignLabel || "Unclassified",
       sourceClubId: item.sourceClubId == null ? null : String(item.sourceClubId),
-      nation: item.nation,
-      league: item.league,
-      club: item.club,
+      nation,
+      league,
+      club,
       faceStats: item.faceStats || null,
       goalkeeperStats: item.goalkeeperStats || null
     });
@@ -85,6 +95,9 @@ async function main() {
     exactItemVersions: built.items.length,
     tierCounts: built.counts,
     missingAgeCount: built.items.filter(item => item.age === null).length,
+    missingClubClueCount: built.items.filter(item => !item.club).length,
+    missingLeagueClueCount: built.items.filter(item => !item.league).length,
+    missingNationClueCount: built.items.filter(item => !item.nation).length,
     bytes: (await fs.stat(OUTPUT)).size
   }, null, 2));
 }
