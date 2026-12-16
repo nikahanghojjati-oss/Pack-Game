@@ -46,6 +46,8 @@ function beginMatch() {
 
 function prepareRound() {
   state.round = startRound(state.match, state.items);
+  document.querySelector(".pack-visual").classList.remove("opening");
+  $("open-pack").disabled = false;
   $("round-label").textContent = `ROUND ${state.round.number} / ${state.match.targetRounds}`;
   $("pack-stage").classList.remove("hidden");
   $("clue-area").classList.add("hidden");
