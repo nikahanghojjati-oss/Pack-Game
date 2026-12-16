@@ -7,7 +7,7 @@ import {
 
 const $ = id => document.getElementById(id);
 const STAGE_REVEAL_MS = 1150;
-const state = { items: [], autocomplete: null, suggestions: [{ players: [], activeIndex: -1 }, { players: [], activeIndex: -1 }], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null };
+const state = { items: [], autocomplete: null, suggestions: [{ players: [], activeIndex: -1 }, { players: [], activeIndex: -1 }], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null, renderedRound: null, renderedClueIndex: -1 };
 
 async function loadArchive() {
   const [pool, mapping, roster] = await Promise.all([
@@ -74,6 +74,8 @@ function clearStageTimer() {
 function prepareRound() {
   clearStageTimer();
   state.round = startRound(state.match, state.items);
+  state.renderedRound = null;
+  state.renderedClueIndex = -1;
   const currentRound = state.round;
   const currentTier = state.match.tier;
   const templateKey = cardTemplateKey(currentRound.item);
@@ -140,6 +142,7 @@ function clubBadgeMarkup(item) {
 }
 
 function renderClues() {
+  const clueChanged = state.renderedRound !== state.round || state.renderedClueIndex !== state.round.clueIndex;
   const rows = [];
   const keeper = Boolean(state.round.item.goalkeeperStats && !state.round.item.faceStats);
   const labels = {
@@ -167,11 +170,10 @@ function renderClues() {
   $("stadium-scene").dataset.cardStage = String(stage);
   state.sceneReady?.then(() => state.scene?.revealStage(stage));
   $("points-pill").textContent = `${currentStage.points} PTS`;
-  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · TWO GUESS CHIPS EACH";
+  $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · THREE GUESS CHIPS EACH";
   for (let i = 0; i < 2; i++) {
     const remaining = Math.max(0, GUESS_CHIPS - state.round.chipsUsed[i]);
     const exhausted = remaining === 0;
-    const alreadyGuessed = state.round.attemptsAtClue.includes(i);
     const used = state.round.chipsUsed[i];
     $("guess-chips-" + i).innerHTML = Array.from({ length: GUESS_CHIPS }, (_, chip) =>
       '<img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/' +
@@ -181,12 +183,16 @@ function renderClues() {
     $("guess-chips-" + i).classList.toggle("empty", exhausted);
     const input = $(`guess-input-${i}`);
     const button = $(`guess-button-${i}`);
-    input.disabled = exhausted || alreadyGuessed;
-    button.disabled = exhausted || alreadyGuessed;
-    input.value = "";
-    closePlayerSuggestions(i);
-    input.placeholder = exhausted ? "No guess chips remaining" : alreadyGuessed ? "Already guessed this clue" : `Guess for ${state.match.players[i].name}…`;
+    input.disabled = exhausted;
+    button.disabled = exhausted;
+    if (clueChanged) {
+      input.value = "";
+      closePlayerSuggestions(i);
+    }
+    input.placeholder = exhausted ? "No guess chips remaining" : `Guess for ${state.match.players[i].name}…`;
   }
+  state.renderedRound = state.round;
+  state.renderedClueIndex = state.round.clueIndex;
   scoreBoard();
   startStageTimer();
 }
@@ -336,6 +342,7 @@ function submitCurrentGuess(event) {
     $("feedback").textContent = error.message;
     return;
   }
+  input.value = "";
   if (result.correct) {
     clearStageTimer();
     scoreBoard();
@@ -453,29 +460,10 @@ $("offline-option").addEventListener("click", () => {
 $("leaderboard-option").addEventListener("click", () => {
   $("main-menu").classList.add("hidden");
   $("leaderboard-panel").classList.remove("hidden");
-  setLeaderboardMode("online");
 });
 $("leaderboard-back").addEventListener("click", () => {
   $("leaderboard-panel").classList.add("hidden");
   $("main-menu").classList.remove("hidden");
-});
-function setLeaderboardMode(mode) {
-  const modes = {
-    solo: { title: "One Player Game", empty: "No ranked results yet. Solo rankings will appear here when One Player Game and score saving are available." },
-    offline: { title: "Two Player Offline", empty: "No ranked results yet. Offline match rankings will appear here when match results can be saved." },
-    online: { title: "Two Player Online", empty: "No ranked results yet. Online rankings will appear here when Firebase multiplayer and score saving are available." }
-  };
-  const selected = modes[mode] || modes.online;
-  $("leaderboard-mode-title").textContent = selected.title;
-  $("leaderboard-empty").textContent = selected.empty;
-  document.querySelectorAll(".leaderboard-tab").forEach(tab => {
-    const active = tab.dataset.leaderboardMode === mode;
-    tab.classList.toggle("active", active);
-    tab.setAttribute("aria-selected", String(active));
-  });
-}
-document.querySelectorAll(".leaderboard-tab").forEach(tab => {
-  tab.addEventListener("click", () => setLeaderboardMode(tab.dataset.leaderboardMode));
 });
 for (const id of ["one-player-option", "online-option"]) {
   $(id).addEventListener("click", () => {
