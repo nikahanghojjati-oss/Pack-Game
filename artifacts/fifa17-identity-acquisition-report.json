@@ -11,16 +11,6 @@
       "cached": true
     },
     {
-      "id": "3",
-      "name": "Blackburn Rovers",
-      "source": "logos/england/Blackburn_Rovers.svg"
-    },
-    {
-      "id": "4",
-      "name": "Bolton Wanderers",
-      "source": "logos/england/Bolton_Wanderers.svg"
-    },
-    {
       "id": "5",
       "name": "Chelsea",
       "cached": true
@@ -261,24 +251,9 @@
       "cached": true
     },
     {
-      "id": "77",
-      "name": "Aberdeen",
-      "source": "logos/scotland/Aberdeen.svg"
-    },
-    {
       "id": "78",
       "name": "Celtic",
       "cached": true
-    },
-    {
-      "id": "82",
-      "name": "Kilmarnock",
-      "source": "logos/scotland/Kilmarnock.svg"
-    },
-    {
-      "id": "83",
-      "name": "Motherwell",
-      "source": "logos/scotland/Motherwell.svg"
     },
     {
       "id": "86",
@@ -291,19 +266,9 @@
       "cached": true
     },
     {
-      "id": "89",
-      "name": "Charlton Athletic",
-      "source": "logos/england/Charlton_Athletic.svg"
-    },
-    {
       "id": "91",
       "name": "Derby County",
       "cached": true
-    },
-    {
-      "id": "92",
-      "name": "Grimsby Town",
-      "source": "logos/england/Grimsby_Town.svg"
     },
     {
       "id": "95",
@@ -331,49 +296,9 @@
       "cached": true
     },
     {
-      "id": "121",
-      "name": "Crewe Alexandra",
-      "source": "logos/england/Crewe_Alexandra.svg"
-    },
-    {
-      "id": "127",
-      "name": "Shrewsbury Town",
-      "source": "logos/england/Shrewsbury_Town.svg"
-    },
-    {
-      "id": "135",
-      "name": "Barnet",
-      "source": "logos/england/Barnet.svg"
-    },
-    {
-      "id": "142",
-      "name": "Doncaster Rovers",
-      "source": "logos/england/Doncaster_Rovers.svg"
-    },
-    {
-      "id": "143",
-      "name": "Exeter City",
-      "source": "logos/england/Exeter_City.svg"
-    },
-    {
       "id": "144",
       "name": "Fulham",
       "cached": true
-    },
-    {
-      "id": "159",
-      "name": "Arminia Bielefeld",
-      "source": "logos/germany/Arminia_Bielefeld.svg"
-    },
-    {
-      "id": "160",
-      "name": "VfL Bochum",
-      "source": "logos/germany/VfL_Bochum.svg"
-    },
-    {
-      "id": "165",
-      "name": "SpVgg Greuther Fürth",
-      "source": "logos/germany/SpVgg_Greuther_Fürth.svg"
     },
     {
       "id": "166",
@@ -391,19 +316,9 @@
       "cached": true
     },
     {
-      "id": "184",
-      "name": "Hamilton Academical",
-      "source": "logos/scotland/Hamilton_Academical.svg"
-    },
-    {
       "id": "189",
       "name": "Bologna",
       "cached": true
-    },
-    {
-      "id": "190",
-      "name": "Brescia",
-      "source": "logos/italy/Brescia.svg"
     },
     {
       "id": "191",
@@ -416,11 +331,6 @@
       "cached": true
     },
     {
-      "id": "199",
-      "name": "Perugia",
-      "source": "logos/italy/Perugia.svg"
-    },
-    {
       "id": "200",
       "name": "Pescara",
       "cached": true
@@ -429,11 +339,6 @@
       "id": "206",
       "name": "Hellas Verona",
       "cached": true
-    },
-    {
-      "id": "209",
-      "name": "Sturm Graz",
-      "source": "logos/austria/Sturm_Graz.svg"
     },
     {
       "id": "210",
@@ -449,11 +354,6 @@
       "id": "219",
       "name": "Olympique de Marseille",
       "cached": true
-    },
-    {
-      "id": "224",
-      "name": "Nîmes Olympique",
-      "source": "logos/france/Nîmes_Olympique.svg"
     },
     {
       "id": "229",
@@ -506,11 +406,6 @@
       "cached": true
     },
     {
-      "id": "244",
-      "name": "Real Zaragoza",
-      "source": "logos/spain/Real_Zaragoza.svg"
-    },
-    {
       "id": "245",
       "name": "Ajax",
       "cached": true
@@ -524,21 +419,6 @@
       "id": "247",
       "name": "PSV",
       "cached": true
-    },
-    {
-      "id": "256",
-      "name": "Austria Wien",
-      "source": "logos/austria/Austria_Wien.svg"
-    },
-    {
-      "id": "269",
-      "name": "Brøndby IF",
-      "source": "logos/denmark/Brøndby_IF.svg"
-    },
-    {
-      "id": "270",
-      "name": "Silkeborg IF",
-      "source": "logos/denmark/Silkeborg_IF.svg"
     },
     {
       "id": "271",
@@ -556,24 +436,9 @@
       "cached": true
     },
     {
-      "id": "300",
-      "name": "Viking FK",
-      "source": "logos/norway/Viking_FK.svg"
-    },
-    {
-      "id": "306",
-      "name": "Shamrock Rovers",
-      "source": "logos/republic-of-ireland/Shamrock_Rovers.svg"
-    },
-    {
       "id": "315",
       "name": "CSKA Moskva",
       "cached": true
-    },
-    {
-      "id": "319",
-      "name": "IFK Göteborg",
-      "source": "logos/sweden/IFK_Göteborg.svg"
     },
     {
       "id": "322",
@@ -596,21 +461,6 @@
       "cached": true
     },
     {
-      "id": "346",
-      "name": "Yeovil Town",
-      "source": "logos/england/Yeovil_Town.svg"
-    },
-    {
-      "id": "357",
-      "name": "Morecambe",
-      "source": "logos/england/Morecambe.svg"
-    },
-    {
-      "id": "361",
-      "name": "Stevenage",
-      "source": "logos/england/Stevenage.svg"
-    },
-    {
       "id": "379",
       "name": "Stade de Reims",
       "cached": true
@@ -621,29 +471,9 @@
       "cached": true
     },
     {
-      "id": "422",
-      "name": "Cork City",
-      "source": "logos/republic-of-ireland/Cork_City.svg"
-    },
-    {
-      "id": "423",
-      "name": "St. Patrick's Athletic",
-      "source": "logos/republic-of-ireland/St_Patrick's_Athletic.svg"
-    },
-    {
-      "id": "433",
-      "name": "AIK",
-      "source": "logos/sweden/AIK.svg"
-    },
-    {
       "id": "436",
       "name": "Trabzonspor",
       "cached": true
-    },
-    {
-      "id": "445",
-      "name": "Derry City",
-      "source": "logos/republic-of-ireland/Derry_City.svg"
     },
     {
       "id": "448",
@@ -731,16 +561,6 @@
       "cached": true
     },
     {
-      "id": "503",
-      "name": "Dynamo Dresden",
-      "source": "logos/germany/Dynamo_Dresden.svg"
-    },
-    {
-      "id": "563",
-      "name": "Sligo Rovers",
-      "source": "logos/republic-of-ireland/Sligo_Rovers.svg"
-    },
-    {
       "id": "570",
       "name": "Ternana",
       "cached": true
@@ -759,26 +579,6 @@
       "id": "607",
       "name": "Al Ittihad",
       "cached": true
-    },
-    {
-      "id": "614",
-      "name": "AC Ajaccio",
-      "source": "logos/france/AC_Ajaccio.svg"
-    },
-    {
-      "id": "620",
-      "name": "Inverness Caledonian Thistle",
-      "source": "logos/scotland/Inverness_Caledonian_Thistle.svg"
-    },
-    {
-      "id": "631",
-      "name": "Ross County",
-      "source": "logos/scotland/Ross_County.svg"
-    },
-    {
-      "id": "650",
-      "name": "ADO Den Haag",
-      "source": "logos/netherlands/ADO_Den_Haag.svg"
     },
     {
       "id": "665",
@@ -881,26 +681,6 @@
       "cached": true
     },
     {
-      "id": "837",
-      "name": "Dundalk FC",
-      "source": "logos/republic-of-ireland/Dundalk_FC.svg"
-    },
-    {
-      "id": "838",
-      "name": "Bray Wanderers",
-      "source": "logos/republic-of-ireland/Bray_Wanderers.svg"
-    },
-    {
-      "id": "873",
-      "name": "Lech Poznań",
-      "source": "logos/poland/Lech_Poznań.svg"
-    },
-    {
-      "id": "874",
-      "name": "Ruch Chorzów",
-      "source": "logos/poland/Ruch_Chorzów.svg"
-    },
-    {
       "id": "896",
       "name": "FC Basel",
       "cached": true
@@ -919,16 +699,6 @@
       "id": "900",
       "name": "BSC Young Boys",
       "cached": true
-    },
-    {
-      "id": "920",
-      "name": "Vålerenga",
-      "source": "logos/norway/Vålerenga.svg"
-    },
-    {
-      "id": "981",
-      "name": "Seongnam FC",
-      "source": "logos/south-korea/Seongnam_FC.svg"
     },
     {
       "id": "982",
@@ -961,34 +731,9 @@
       "cached": true
     },
     {
-      "id": "1443",
-      "name": "Viborg FF",
-      "source": "logos/denmark/Viborg_FF.svg"
-    },
-    {
-      "id": "1465",
-      "name": "Sogndal Fotball",
-      "source": "logos/norway/Sogndal_Fotball.svg"
-    },
-    {
-      "id": "1474",
-      "name": "Pohang Steelers",
-      "source": "logos/south-korea/Pohang_Steelers.svg"
-    },
-    {
-      "id": "1475",
-      "name": "Jeonnam Dragons",
-      "source": "logos/south-korea/Jeonnam_Dragons.svg"
-    },
-    {
       "id": "1477",
       "name": "Jeonbuk Hyundai Motors",
       "cached": true
-    },
-    {
-      "id": "1480",
-      "name": "Carlisle United",
-      "source": "logos/england/Carlisle_United.svg"
     },
     {
       "id": "1516",
@@ -996,64 +741,14 @@
       "cached": true
     },
     {
-      "id": "1524",
-      "name": "IK Start",
-      "source": "logos/norway/IK_Start.svg"
-    },
-    {
       "id": "1530",
       "name": "Angers SCO",
       "cached": true
     },
     {
-      "id": "1569",
-      "name": "Wisła Płock",
-      "source": "logos/poland/Wisła_Płock.svg"
-    },
-    {
-      "id": "1586",
-      "name": "Longford Town",
-      "source": "logos/republic-of-ireland/Longford_Town.svg"
-    },
-    {
-      "id": "1596",
-      "name": "GIF Sundsvall",
-      "source": "logos/sweden/GIF_Sundsvall.svg"
-    },
-    {
-      "id": "1738",
-      "name": "Le Havre AC",
-      "source": "logos/france/Le_Havre_AC.svg"
-    },
-    {
       "id": "1746",
       "name": "Empoli",
       "cached": true
-    },
-    {
-      "id": "1754",
-      "name": "Partick Thistle",
-      "source": "logos/scotland/Partick_Thistle.svg"
-    },
-    {
-      "id": "1785",
-      "name": "SV Mattersburg",
-      "source": "logos/austria/SV_Mattersburg.svg"
-    },
-    {
-      "id": "1786",
-      "name": "Randers FC",
-      "source": "logos/denmark/Randers_FC.svg"
-    },
-    {
-      "id": "1788",
-      "name": "FC Nordsjælland",
-      "source": "logos/denmark/FC_Nordsjælland.svg"
-    },
-    {
-      "id": "1790",
-      "name": "Portsmouth",
-      "source": "logos/england/Portsmouth.svg"
     },
     {
       "id": "1792",
@@ -1066,11 +761,6 @@
       "cached": true
     },
     {
-      "id": "1794",
-      "name": "Sheffield United",
-      "source": "logos/england/Sheffield_United.svg"
-    },
-    {
       "id": "1795",
       "name": "Watford",
       "cached": true
@@ -1081,44 +771,14 @@
       "cached": true
     },
     {
-      "id": "1797",
-      "name": "Rotherham United",
-      "source": "logos/england/Rotherham_United.svg"
-    },
-    {
-      "id": "1798",
-      "name": "Milton Keynes Dons",
-      "source": "logos/england/Milton_Keynes_Dons.svg"
-    },
-    {
       "id": "1799",
       "name": "Crystal Palace",
       "cached": true
     },
     {
-      "id": "1800",
-      "name": "Coventry City",
-      "source": "logos/england/Coventry_City.svg"
-    },
-    {
       "id": "1801",
       "name": "Preston North End",
       "cached": true
-    },
-    {
-      "id": "1802",
-      "name": "Gillingham",
-      "source": "logos/england/Gillingham.svg"
-    },
-    {
-      "id": "1803",
-      "name": "Walsall",
-      "source": "logos/england/Walsall.svg"
-    },
-    {
-      "id": "1804",
-      "name": "Bradford City",
-      "source": "logos/england/Bradford_City.svg"
     },
     {
       "id": "1806",
@@ -1141,16 +801,6 @@
       "cached": true
     },
     {
-      "id": "1815",
-      "name": "Clermont Foot",
-      "source": "logos/france/Clermont_Foot.svg"
-    },
-    {
-      "id": "1816",
-      "name": "Amiens SC",
-      "source": "logos/france/Amiens_SC.svg"
-    },
-    {
       "id": "1819",
       "name": "AS Saint-Étienne",
       "cached": true
@@ -1159,11 +809,6 @@
       "id": "1824",
       "name": "Eintracht Frankfurt",
       "cached": true
-    },
-    {
-      "id": "1832",
-      "name": "Karlsruher SC",
-      "source": "logos/germany/Karlsruher_SC.svg"
     },
     {
       "id": "1837",
@@ -1179,11 +824,6 @@
       "id": "1843",
       "name": "Palermo",
       "cached": true
-    },
-    {
-      "id": "1847",
-      "name": "Ascoli",
-      "source": "logos/italy/Ascoli.svg"
     },
     {
       "id": "1848",
@@ -1214,11 +854,6 @@
       "id": "1871",
       "name": "Legia Warszawa",
       "cached": true
-    },
-    {
-      "id": "1873",
-      "name": "Wisła Kraków",
-      "source": "logos/poland/Wisła_Kraków.svg"
     },
     {
       "id": "1876",
@@ -1296,11 +931,6 @@
       "cached": true
     },
     {
-      "id": "1902",
-      "name": "Roda JC Kerkrade",
-      "source": "logos/netherlands/Roda_JC_Kerkrade.svg"
-    },
-    {
       "id": "1903",
       "name": "FC Utrecht",
       "cached": true
@@ -1309,11 +939,6 @@
       "id": "1906",
       "name": "AZ",
       "cached": true
-    },
-    {
-      "id": "1907",
-      "name": "Willem II",
-      "source": "logos/netherlands/Willem_II.svg"
     },
     {
       "id": "1909",
@@ -1326,39 +951,9 @@
       "cached": true
     },
     {
-      "id": "1914",
-      "name": "PEC Zwolle",
-      "source": "logos/netherlands/PEC_Zwolle.svg"
-    },
-    {
       "id": "1915",
       "name": "FC Groningen",
       "cached": true
-    },
-    {
-      "id": "1917",
-      "name": "Wigan Athletic",
-      "source": "logos/england/Wigan_Athletic.svg"
-    },
-    {
-      "id": "1919",
-      "name": "Bristol City",
-      "source": "logos/england/Bristol_City.svg"
-    },
-    {
-      "id": "1920",
-      "name": "Oldham Athletic",
-      "source": "logos/england/Oldham_Athletic.svg"
-    },
-    {
-      "id": "1923",
-      "name": "Luton Town",
-      "source": "logos/england/Luton_Town.svg"
-    },
-    {
-      "id": "1924",
-      "name": "Chesterfield",
-      "source": "logos/england/Chesterfield.svg"
     },
     {
       "id": "1925",
@@ -1366,69 +961,9 @@
       "cached": true
     },
     {
-      "id": "1926",
-      "name": "Blackpool",
-      "source": "logos/england/Blackpool.svg"
-    },
-    {
-      "id": "1929",
-      "name": "Plymouth Argyle",
-      "source": "logos/england/Plymouth_Argyle.svg"
-    },
-    {
-      "id": "1930",
-      "name": "Northampton Town",
-      "source": "logos/england/Northampton_Town.svg"
-    },
-    {
-      "id": "1932",
-      "name": "Barnsley",
-      "source": "logos/england/Barnsley.svg"
-    },
-    {
-      "id": "1933",
-      "name": "Wycombe Wanderers",
-      "source": "logos/england/Wycombe_Wanderers.svg"
-    },
-    {
-      "id": "1934",
-      "name": "Swindon Town",
-      "source": "logos/england/Swindon_Town.svg"
-    },
-    {
-      "id": "1935",
-      "name": "Colchester United",
-      "source": "logos/england/Colchester_United.svg"
-    },
-    {
-      "id": "1936",
-      "name": "Cheltenham Town",
-      "source": "logos/england/Cheltenham_Town.svg"
-    },
-    {
-      "id": "1937",
-      "name": "Notts County",
-      "source": "logos/england/Notts_County.svg"
-    },
-    {
-      "id": "1938",
-      "name": "Peterborough United",
-      "source": "logos/england/Peterborough_United.svg"
-    },
-    {
       "id": "1939",
       "name": "Huddersfield Town",
       "cached": true
-    },
-    {
-      "id": "1940",
-      "name": "Mansfield Town",
-      "source": "logos/england/Mansfield_Town.svg"
-    },
-    {
-      "id": "1941",
-      "name": "Hartlepool United",
-      "source": "logos/england/Hartlepool_United.svg"
     },
     {
       "id": "1943",
@@ -1436,44 +971,14 @@
       "cached": true
     },
     {
-      "id": "1944",
-      "name": "Cambridge United",
-      "source": "logos/england/Cambridge_United.svg"
-    },
-    {
       "id": "1945",
       "name": "Bury",
       "cached": true
     },
     {
-      "id": "1949",
-      "name": "Scunthorpe United",
-      "source": "logos/england/Scunthorpe_United.svg"
-    },
-    {
-      "id": "1951",
-      "name": "Oxford United",
-      "source": "logos/england/Oxford_United.svg"
-    },
-    {
       "id": "1952",
       "name": "Hull City",
       "cached": true
-    },
-    {
-      "id": "1954",
-      "name": "Southend United",
-      "source": "logos/england/Southend_United.svg"
-    },
-    {
-      "id": "1955",
-      "name": "Rochdale",
-      "source": "logos/england/Rochdale.svg"
-    },
-    {
-      "id": "1958",
-      "name": "Leyton Orient",
-      "source": "logos/england/Leyton_Orient.svg"
     },
     {
       "id": "1960",
@@ -1484,16 +989,6 @@
       "id": "1961",
       "name": "Cardiff City",
       "cached": true
-    },
-    {
-      "id": "1962",
-      "name": "Bristol Rovers",
-      "source": "logos/england/Bristol_Rovers.svg"
-    },
-    {
-      "id": "1968",
-      "name": "Cádiz CF",
-      "source": "logos/spain/Cádiz_CF.svg"
     },
     {
       "id": "1970",
@@ -1516,44 +1011,14 @@
       "cached": true
     },
     {
-      "id": "15015",
-      "name": "Burton Albion",
-      "source": "logos/england/Burton_Albion.svg"
-    },
-    {
       "id": "15029",
       "name": "Universidad de Chile",
       "cached": true
     },
     {
-      "id": "100081",
-      "name": "KV Kortrijk",
-      "source": "logos/belgium/KV_Kortrijk.svg"
-    },
-    {
-      "id": "100325",
-      "name": "HJK Helsinki",
-      "source": "logos/finland/HJK_Helsinki.svg"
-    },
-    {
       "id": "100409",
       "name": "FC Augsburg",
       "cached": true
-    },
-    {
-      "id": "100632",
-      "name": "Go Ahead Eagles",
-      "source": "logos/netherlands/Go_Ahead_Eagles.svg"
-    },
-    {
-      "id": "100634",
-      "name": "Heracles Almelo",
-      "source": "logos/netherlands/Heracles_Almelo.svg"
-    },
-    {
-      "id": "100646",
-      "name": "Sparta Rotterdam",
-      "source": "logos/netherlands/Sparta_Rotterdam.svg"
     },
     {
       "id": "100765",
@@ -1574,11 +1039,6 @@
       "id": "100769",
       "name": "Zenit St. Petersburg",
       "cached": true
-    },
-    {
-      "id": "100804",
-      "name": "St. Johnstone",
-      "source": "logos/scotland/St_Johnstone.svg"
     },
     {
       "id": "100831",
@@ -1641,11 +1101,6 @@
       "cached": true
     },
     {
-      "id": "101097",
-      "name": "Audax Italiano",
-      "source": "logos/chile/Audax_Italiano.svg"
-    },
-    {
       "id": "101100",
       "name": "Atlético Nacional",
       "cached": true
@@ -1676,11 +1131,6 @@
       "cached": true
     },
     {
-      "id": "101106",
-      "name": "Once Caldas",
-      "source": "logos/colombia/Once_Caldas.svg"
-    },
-    {
       "id": "101112",
       "name": "Vancouver Whitecaps",
       "cached": true
@@ -1696,29 +1146,14 @@
       "cached": true
     },
     {
-      "id": "101145",
-      "name": "Kashiwa Reysol",
-      "source": "logos/japan/Kashiwa_Reysol.svg"
-    },
-    {
       "id": "101146",
       "name": "Vissel Kobe",
       "cached": true
     },
     {
-      "id": "101147",
-      "name": "Kashima Antlers",
-      "source": "logos/japan/Kashima_Antlers.svg"
-    },
-    {
       "id": "101150",
       "name": "FC Tokyo",
       "cached": true
-    },
-    {
-      "id": "101151",
-      "name": "Yokohama F. Marinos",
-      "source": "logos/japan/Yokohama_F._Marinos.svg"
     },
     {
       "id": "110062",
@@ -1756,21 +1191,6 @@
       "cached": true
     },
     {
-      "id": "110152",
-      "name": "Puebla",
-      "source": "logos/mexico/Puebla.svg"
-    },
-    {
-      "id": "110178",
-      "name": "SV Sandhausen",
-      "source": "logos/germany/SV_Sandhausen.svg"
-    },
-    {
-      "id": "110197",
-      "name": "Würzburger Kickers",
-      "source": "logos/germany/Würzburger_Kickers.svg"
-    },
-    {
       "id": "110227",
       "name": "Rubin Kazan",
       "cached": true
@@ -1781,29 +1201,9 @@
       "cached": true
     },
     {
-      "id": "110313",
-      "name": "Accrington Stanley",
-      "source": "logos/england/Accrington_Stanley.svg"
-    },
-    {
-      "id": "110373",
-      "name": "Salernitana",
-      "source": "logos/italy/Salernitana.svg"
-    },
-    {
       "id": "110374",
       "name": "Fiorentina",
       "cached": true
-    },
-    {
-      "id": "110392",
-      "name": "Atlético de Rafaela",
-      "source": "logos/argentina/Atlético_de_Rafaela.svg"
-    },
-    {
-      "id": "110394",
-      "name": "Arsenal de Sarandi",
-      "source": "logos/argentina/Arsenal_de_Sarandí.svg"
     },
     {
       "id": "110395",
@@ -1816,24 +1216,9 @@
       "cached": true
     },
     {
-      "id": "110401",
-      "name": "Adanaspor",
-      "source": "logos/turkey/Adanaspor.svg"
-    },
-    {
       "id": "110404",
       "name": "Banfield",
       "cached": true
-    },
-    {
-      "id": "110456",
-      "name": "Valenciennes FC",
-      "source": "logos/france/Valenciennes_FC.svg"
-    },
-    {
-      "id": "110500",
-      "name": "Eintracht Braunschweig",
-      "source": "logos/germany/Eintracht_Braunschweig.svg"
     },
     {
       "id": "110502",
@@ -1846,11 +1231,6 @@
       "cached": true
     },
     {
-      "id": "110565",
-      "name": "Górnik Łęczna",
-      "source": "logos/poland/Górnik_Łęczna.svg"
-    },
-    {
       "id": "110569",
       "name": "Dijon Football",
       "cached": true
@@ -1861,64 +1241,14 @@
       "cached": true
     },
     {
-      "id": "110581",
-      "name": "Patronato",
-      "source": "logos/argentina/Patronato.svg"
-    },
-    {
       "id": "110636",
       "name": "Fortuna Düsseldorf",
       "cached": true
     },
     {
-      "id": "110714",
-      "name": "Sevilla Atlético",
-      "source": "logos/spain/Sevilla_Atletico.svg"
-    },
-    {
-      "id": "110724",
-      "name": "KV Mechelen",
-      "source": "logos/belgium/KV_Mechelen.svg"
-    },
-    {
-      "id": "110734",
-      "name": "Crotone",
-      "source": "logos/italy/Crotone.svg"
-    },
-    {
-      "id": "110738",
-      "name": "Pisa",
-      "source": "logos/italy/Pisa.svg"
-    },
-    {
-      "id": "110741",
-      "name": "Spezia",
-      "source": "logos/italy/Spezia.svg"
-    },
-    {
       "id": "110745",
       "name": "Jagiellonia Białystok",
       "cached": true
-    },
-    {
-      "id": "110746",
-      "name": "Pogoń Szczecin",
-      "source": "logos/poland/Pogoń_Szczecin.svg"
-    },
-    {
-      "id": "110749",
-      "name": "Zagłębie Lubin",
-      "source": "logos/poland/Zagłębie_Lubin.svg"
-    },
-    {
-      "id": "110756",
-      "name": "Arsenal Tula",
-      "source": "logos/russia/Arsenal_Tula.svg"
-    },
-    {
-      "id": "110765",
-      "name": "Incheon United",
-      "source": "logos/south-korea/Incheon_United.svg"
     },
     {
       "id": "110770",
@@ -1946,16 +1276,6 @@
       "cached": true
     },
     {
-      "id": "110854",
-      "name": "CF Reus Deportiu",
-      "source": "logos/spain/CF_Reus_Deportiu.svg"
-    },
-    {
-      "id": "110890",
-      "name": "Crawley Town",
-      "source": "logos/england/Crawley_Town.svg"
-    },
-    {
       "id": "110929",
       "name": "Kaizer Chiefs",
       "cached": true
@@ -1971,21 +1291,6 @@
       "cached": true
     },
     {
-      "id": "110976",
-      "name": "Santiago Wanderers",
-      "source": "logos/chile/Santiago_Wanderers.svg"
-    },
-    {
-      "id": "110977",
-      "name": "Unión Española",
-      "source": "logos/chile/Unión_Española.svg"
-    },
-    {
-      "id": "110978",
-      "name": "Cobresal",
-      "source": "logos/chile/Cobresal.svg"
-    },
-    {
       "id": "110980",
       "name": "Colo-Colo",
       "cached": true
@@ -1994,36 +1299,6 @@
       "id": "111065",
       "name": "Real Salt Lake",
       "cached": true
-    },
-    {
-      "id": "111082",
-      "name": "Arka Gdynia",
-      "source": "logos/poland/Arka_Gdynia.svg"
-    },
-    {
-      "id": "111083",
-      "name": "Korona Kielce",
-      "source": "logos/poland/Korona_Kielce.svg"
-    },
-    {
-      "id": "111086",
-      "name": "Piast Gliwice",
-      "source": "logos/poland/Piast_Gliwice.svg"
-    },
-    {
-      "id": "111091",
-      "name": "Lechia Gdańsk",
-      "source": "logos/poland/Lechia_Gdańsk.svg"
-    },
-    {
-      "id": "111092",
-      "name": "Śląsk Wrocław",
-      "source": "logos/poland/Śląsk_Wrocław.svg"
-    },
-    {
-      "id": "111131",
-      "name": "Finn Harps",
-      "source": "logos/republic-of-ireland/Finn_Harps.svg"
     },
     {
       "id": "111139",
@@ -2049,21 +1324,6 @@
       "id": "111264",
       "name": "FC Ural",
       "cached": true
-    },
-    {
-      "id": "111273",
-      "name": "Red Star FC",
-      "source": "logos/france/Red_Star_FC.svg"
-    },
-    {
-      "id": "111327",
-      "name": "Huachipato",
-      "source": "logos/chile/Huachipato.svg"
-    },
-    {
-      "id": "111328",
-      "name": "Palestino",
-      "source": "logos/chile/Palestino.svg"
     },
     {
       "id": "111339",
@@ -2111,34 +1371,9 @@
       "cached": true
     },
     {
-      "id": "111674",
-      "name": "Al Shabab",
-      "source": "logos/saudi-arabia/Al_Shabab.svg"
-    },
-    {
       "id": "111678",
       "name": "Tijuana",
       "cached": true
-    },
-    {
-      "id": "111706",
-      "name": "Godoy Cruz",
-      "source": "logos/argentina/Godoy_Cruz.svg"
-    },
-    {
-      "id": "111707",
-      "name": "Aldosivi",
-      "source": "logos/argentina/Aldosivi.svg"
-    },
-    {
-      "id": "111708",
-      "name": "Atlético Tucumán",
-      "source": "logos/argentina/Atlético_Tucumán.svg"
-    },
-    {
-      "id": "111710",
-      "name": "Defensa y Justicia",
-      "source": "logos/argentina/Defensa_y_Justicia.svg"
     },
     {
       "id": "111715",
@@ -2146,59 +1381,9 @@
       "cached": true
     },
     {
-      "id": "111722",
-      "name": "Deportes Tolima",
-      "source": "logos/colombia/Deportes_Tolima.svg"
-    },
-    {
-      "id": "111723",
-      "name": "Deportivo Pasto",
-      "source": "logos/colombia/Deportivo_Pasto.svg"
-    },
-    {
-      "id": "111730",
-      "name": "Kawasaki Frontale",
-      "source": "logos/japan/Kawasaki_Frontale.svg"
-    },
-    {
-      "id": "111928",
-      "name": "San Jose Earthquakes",
-      "source": "logos/usa/San_Jose_Earthquakes.svg"
-    },
-    {
       "id": "111974",
       "name": "Sassuolo",
       "cached": true
-    },
-    {
-      "id": "111993",
-      "name": "Cittadella",
-      "source": "logos/italy/Cittadella.svg"
-    },
-    {
-      "id": "112019",
-      "name": "Boyacá Chicó",
-      "source": "logos/colombia/Boyacá_Chicó.svg"
-    },
-    {
-      "id": "112026",
-      "name": "Benevento",
-      "source": "logos/italy/Benevento.svg"
-    },
-    {
-      "id": "112092",
-      "name": "Nagoya Grampus",
-      "source": "logos/japan/Nagoya_Grampus.svg"
-    },
-    {
-      "id": "112093",
-      "name": "Gamba Osaka",
-      "source": "logos/japan/Gamba_Osaka.svg"
-    },
-    {
-      "id": "112096",
-      "name": "Al Ettifaq",
-      "source": "logos/saudi-arabia/Al_Ettifaq.svg"
     },
     {
       "id": "112116",
@@ -2211,19 +1396,9 @@
       "cached": true
     },
     {
-      "id": "112130",
-      "name": "Jönköpings Södra IF",
-      "source": "logos/sweden/Jönköpings_Södra_IF.svg"
-    },
-    {
       "id": "112134",
       "name": "Philadelphia Union",
       "cached": true
-    },
-    {
-      "id": "112139",
-      "name": "Al Nassr",
-      "source": "logos/saudi-arabia/Al_Nassr.svg"
     },
     {
       "id": "112172",
@@ -2241,39 +1416,9 @@
       "cached": true
     },
     {
-      "id": "112225",
-      "name": "Novara",
-      "source": "logos/italy/Novara.svg"
-    },
-    {
-      "id": "112254",
-      "name": "Newport County",
-      "source": "logos/england/Newport_County.svg"
-    },
-    {
-      "id": "112258",
-      "name": "Gwangju FC",
-      "source": "logos/south-korea/Gwangju_FC.svg"
-    },
-    {
-      "id": "112259",
-      "name": "AFC Wimbledon",
-      "source": "logos/england/AFC_Wimbledon.svg"
-    },
-    {
-      "id": "112260",
-      "name": "Fleetwood Town",
-      "source": "logos/england/Fleetwood_Town.svg"
-    },
-    {
       "id": "112261",
       "name": "FC Orenburg",
       "cached": true
-    },
-    {
-      "id": "112276",
-      "name": "US Orléans",
-      "source": "logos/france/US_Orléans.svg"
     },
     {
       "id": "112387",
@@ -2281,24 +1426,9 @@
       "cached": true
     },
     {
-      "id": "112389",
-      "name": "Al Faisaly",
-      "source": "logos/jordan/Al-Faisaly.svg"
-    },
-    {
-      "id": "112390",
-      "name": "Al Fateh",
-      "source": "logos/saudi-arabia/Al_Fateh.svg"
-    },
-    {
       "id": "112392",
       "name": "Al Raed",
       "cached": true
-    },
-    {
-      "id": "112393",
-      "name": "Al Taawoun",
-      "source": "logos/saudi-arabia/Al_Taawoun.svg"
     },
     {
       "id": "112398",
@@ -2306,69 +1436,9 @@
       "cached": true
     },
     {
-      "id": "112408",
-      "name": "Al Wehda",
-      "source": "logos/saudi-arabia/Al_Wehda.svg"
-    },
-    {
-      "id": "112410",
-      "name": "Trapani",
-      "source": "logos/italy/Trapani.svg"
-    },
-    {
-      "id": "112510",
-      "name": "Bruk-Bet Termalica Nieciecza",
-      "source": "logos/poland/Bruk-Bet_Termalica_Nieciecza.svg"
-    },
-    {
-      "id": "112513",
-      "name": "Arouca",
-      "source": "logos/portugal/Arouca.svg"
-    },
-    {
       "id": "112516",
       "name": "Tondela",
       "cached": true
-    },
-    {
-      "id": "112523",
-      "name": "La Equidad",
-      "source": "logos/colombia/La_Equidad.svg"
-    },
-    {
-      "id": "112526",
-      "name": "Envigado",
-      "source": "logos/colombia/Envigado.svg"
-    },
-    {
-      "id": "112528",
-      "name": "Atlético Huila",
-      "source": "logos/colombia/Atlético_Huila.svg"
-    },
-    {
-      "id": "112531",
-      "name": "Deportes Iquique",
-      "source": "logos/chile/Deportes_Iquique.svg"
-    },
-    {
-      "id": "112533",
-      "name": "Deportes Antofagasta",
-      "source": "logos/chile/Deportes_Antofagasta.svg"
-    },
-    {
-      "id": "112534",
-      "name": "Universidad de Concepción",
-      "source": "logos/chile/Universidad_de_Concepción.svg"
-    },
-    {
-      "id": "112558",
-      "name": "Suwon FC",
-      "source": "logos/south-korea/Suwon_FC.svg"
-    },
-    {
-      "id": "112584",
-      "name": "Everton de Viña del Mar",
-      "source": "logos/chile/Everton_de_Viña_del_Mar.svg"
     },
     {
       "id": "112606",
@@ -2376,64 +1446,14 @@
       "cached": true
     },
     {
-      "id": "112668",
-      "name": "San Luis de Quillota",
-      "source": "logos/chile/San_Luis_de_Quillota.svg"
-    },
-    {
-      "id": "112709",
-      "name": "Deportes Temuco",
-      "source": "logos/chile/Deportes_Temuco.svg"
-    },
-    {
-      "id": "112713",
-      "name": "Sarmiento",
-      "source": "logos/argentina/Sarmiento.svg"
-    },
-    {
-      "id": "112791",
-      "name": "Spal",
-      "source": "logos/italy/SPAL.svg"
-    },
-    {
       "id": "112828",
       "name": "New York City FC",
       "cached": true
     },
     {
-      "id": "112834",
-      "name": "Fortaleza CEIF",
-      "source": "logos/colombia/Fortaleza_CEIF.svg"
-    },
-    {
-      "id": "112836",
-      "name": "Vegalta Sendai",
-      "source": "logos/japan/Vegalta_Sendai.svg"
-    },
-    {
-      "id": "112883",
-      "name": "Al Khaleej",
-      "source": "logos/saudi-arabia/Al_Khaleej.svg"
-    },
-    {
       "id": "112885",
-      "name": "Torino",
+      "name": "FIFA 17 club 112885",
       "cached": true
-    },
-    {
-      "id": "112903",
-      "name": "Jaguares de Córdoba",
-      "source": "logos/colombia/Jaguares_de_Córdoba.svg"
-    },
-    {
-      "id": "112906",
-      "name": "Albirex Niigata",
-      "source": "logos/japan/Albirex_Niigata.svg"
-    },
-    {
-      "id": "112954",
-      "name": "Vicenza",
-      "source": "logos/italy/Vicenza.svg"
     },
     {
       "id": "112958",
@@ -2441,19 +1461,9 @@
       "cached": true
     },
     {
-      "id": "112990",
-      "name": "Al Batin",
-      "source": "logos/saudi-arabia/Al_Batin.svg"
-    },
-    {
       "id": "113142",
       "name": "Aytemiz Alanyaspor",
       "cached": true
-    },
-    {
-      "id": "113147",
-      "name": "Virtus Entella",
-      "source": "logos/italy/Virtus_Entella.svg"
     },
     {
       "id": "113157",
@@ -2466,604 +1476,13 @@
       "cached": true
     },
     {
-      "id": "113161",
-      "name": "Shonan Bellmare",
-      "source": "logos/japan/Shonan_Bellmare.svg"
-    },
-    {
-      "id": "113162",
-      "name": "Ventforet Kofu",
-      "source": "logos/japan/Ventforet_Kofu.svg"
-    },
-    {
       "id": "113173",
       "name": "Östersunds FK",
       "cached": true
-    },
-    {
-      "id": "113186",
-      "name": "Avispa Fukuoka",
-      "source": "logos/japan/Avispa_Fukuoka.svg"
-    },
-    {
-      "id": "113216",
-      "name": "UCAM Murcia",
-      "source": "logos/spain/UCAM_Murcia.svg"
     }
   ],
-  "clubFailed": [
-    {
-      "id": "76",
-      "name": "RC Strasbourg",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/76/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/76/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/76/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "80",
-      "name": "Heart of Midlothian",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/80/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/80/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/80/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "94",
-      "name": "Ipswich Town",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/94/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/94/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/94/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "171",
-      "name": "1. FC Nürnberg",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/171/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/171/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/171/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "180",
-      "name": "Dundee FC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/180/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/180/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/180/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "226",
-      "name": "FC Sochaux",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/226/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/226/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/226/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "254",
-      "name": "Rapid Wien",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/254/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/254/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/254/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "260",
-      "name": "CD Tenerife",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/260/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/260/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/260/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "272",
-      "name": "Odense Boldklub",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/272/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/272/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/272/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "286",
-      "name": "FC Vaduz",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/286/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/286/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/286/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "294",
-      "name": "ES Troyes AC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/294/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/294/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/294/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "299",
-      "name": "Lillestrøm SK",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/299/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/299/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/299/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "305",
-      "name": "Bohemian FC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/305/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/305/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/305/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "320",
-      "name": "Malmö FF",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/320/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/320/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/320/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "378",
-      "name": "Stade Brestois 29",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/378/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/378/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/378/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "417",
-      "name": "Molde FK",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/417/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/417/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/417/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "418",
-      "name": "Tromsø IL",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/418/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/418/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/418/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "432",
-      "name": "Helsingborgs IF",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/432/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/432/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/432/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "468",
-      "name": "Elche CF",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/468/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/468/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/468/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "477",
-      "name": "CD Numancia",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/477/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/477/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/477/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "506",
-      "name": "Erzgebirge Aue",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/506/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/506/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/506/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "518",
-      "name": "Chaves",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/518/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/518/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/518/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "670",
-      "name": "Charleroi",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/670/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/670/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/670/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "680",
-      "name": "Sint-Truiden",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/680/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/680/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/680/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "681",
-      "name": "Westerlo",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/681/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/681/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/681/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "698",
-      "name": "Houston Dynamo",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/698/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/698/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/698/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "700",
-      "name": "IF Elfsborg",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/700/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/700/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/700/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "705",
-      "name": "Örebro SK",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/705/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/705/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/705/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "708",
-      "name": "Hammarby IF",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/708/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/708/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/708/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "711",
-      "name": "BK Häcken",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/711/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/711/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/711/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "780",
-      "name": "SV Ried",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/780/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/780/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/780/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "917",
-      "name": "Stabæk Fotball",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/917/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/917/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/917/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "918",
-      "name": "FK Bodø/Glimt",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/918/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/918/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/918/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "919",
-      "name": "SK Brann",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/919/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/919/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/919/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "922",
-      "name": "Strømsgodset Toppfotball",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/922/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/922/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/922/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1445",
-      "name": "Esbjerg fB",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1445/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1445/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1445/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1446",
-      "name": "AC Horsens",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1446/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1446/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1446/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1447",
-      "name": "SønderjyskE",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1447/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1447/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1447/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1456",
-      "name": "Odds Ballklubb",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1456/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1456/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1456/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1463",
-      "name": "FK Haugesund",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1463/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1463/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1463/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1473",
-      "name": "Ulsan Hyundai",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1473/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1473/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1473/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1478",
-      "name": "Jeju United",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1478/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1478/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1478/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1571",
-      "name": "Galway United",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1571/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1571/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1571/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1715",
-      "name": "FC Thun",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1715/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1715/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1715/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1755",
-      "name": "Aalesunds FK",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1755/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1755/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1755/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1813",
-      "name": "Chamois Niortais FC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1813/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1813/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1813/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1814",
-      "name": "Stade Lavallois MFC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1814/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1814/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1814/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1823",
-      "name": "AS Nancy",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1823/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1823/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1823/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1831",
-      "name": "1. FC Union Berlin",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1831/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1831/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1831/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1867",
-      "name": "Córdoba CF",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1867/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1867/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1867/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1892",
-      "name": "Paços de Ferreira",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1892/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1892/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1892/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1908",
-      "name": "FC Twente",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1908/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1908/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1908/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1910",
-      "name": "NEC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1910/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1910/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1910/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1928",
-      "name": "Port Vale",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1928/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1928/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1928/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "1971",
-      "name": "Excelsior",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/1971/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1971/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/1971/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "2007",
-      "name": "Lokeren",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/2007/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/2007/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/2007/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "2013",
-      "name": "Eupen",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/2013/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/2013/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/2013/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "2038",
-      "name": "Avellino",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/2038/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/2038/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/2038/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "2055",
-      "name": "Sangju Sangmu",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/2055/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/2055/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/2055/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "10032",
-      "name": "FC Lugano",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/10032/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/10032/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/10032/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "15001",
-      "name": "Lyngby BK",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/15001/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/15001/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/15001/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "15005",
-      "name": "SV Zulte Waregem",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/15005/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/15005/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/15005/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "15009",
-      "name": "SCR Altach",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/15009/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/15009/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/15009/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "15019",
-      "name": "Nástic de Tarragona",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/15019/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/15019/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/15019/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "100764",
-      "name": "Krylya Sovetov Samara",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/100764/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/100764/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/100764/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "101084",
-      "name": "Gimnasia y Esgrima La Plata",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/101084/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/101084/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/101084/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "101114",
-      "name": "Atlas",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/101114/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/101114/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/101114/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110069",
-      "name": "CD Mirandés",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110069/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110069/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110069/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110233",
-      "name": "Tom Tomsk",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110233/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110233/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110233/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110234",
-      "name": "Amkar Perm",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110234/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110234/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110234/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110316",
-      "name": "GFC Ajaccio",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110316/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110316/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110316/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110326",
-      "name": "Tours FC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110326/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110326/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110326/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110329",
-      "name": "FC St. Pauli",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110329/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110329/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110329/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110398",
-      "name": "Olimpo Bahía Blanca",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110398/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110398/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110398/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110406",
-      "name": "Colón",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110406/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110406/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110406/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110554",
-      "name": "Quilmes Atlético Club",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110554/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110554/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110554/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110576",
-      "name": "Bourg en Bresse 01",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110576/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110576/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110576/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110747",
-      "name": "Cracovia Kraków",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110747/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110747/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110747/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110831",
-      "name": "CD Lugo",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110831/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110831/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110831/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110839",
-      "name": "SD Huesca",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110839/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110839/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110839/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110913",
-      "name": "Waasland-Beveren",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110913/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110913/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110913/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "110915",
-      "name": "Cesena",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/110915/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110915/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/110915/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111022",
-      "name": "Belgrano de Córdoba",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111022/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111022/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111022/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111138",
-      "name": "Orlando City SC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111138/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111138/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111138/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111235",
-      "name": "1. FC Heidenheim",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111235/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111235/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111235/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111277",
-      "name": "Gefle IF",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111277/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111277/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111277/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111393",
-      "name": "Adelaide United",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111393/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111393/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111393/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111396",
-      "name": "Central Coast Mariners",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111396/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111396/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111396/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111398",
-      "name": "Newcastle Jets",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111398/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111398/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111398/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111560",
-      "name": "Excel Mouscron",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111560/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111560/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111560/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111711",
-      "name": "Huracán",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111711/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111711/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111711/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111713",
-      "name": "San Martín de San Juan",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111713/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111713/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111713/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111716",
-      "name": "Unión Santa Fe",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111716/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111716/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111716/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111766",
-      "name": "Wellington Phoenix",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111766/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111766/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111766/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111821",
-      "name": "FC Admira Wacker Mödling",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111821/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111821/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111821/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111822",
-      "name": "Wolfsberger AC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111822/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111822/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111822/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "111968",
-      "name": "Wexford Youths",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/111968/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111968/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/111968/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112075",
-      "name": "SKN St. Pölten",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112075/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112075/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112075/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112169",
-      "name": "Falkenbergs FF",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112169/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112169/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112169/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112199",
-      "name": "Sarpsborg 08 FF",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112199/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112199/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112199/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112345",
-      "name": "Omiya Ardija",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112345/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112345/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112345/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112391",
-      "name": "Al Qadisiyah",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112391/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112391/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112391/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112409",
-      "name": "Carpi",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112409/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112409/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112409/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112427",
-      "name": "Western Sydney Wanderers",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112427/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112427/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112427/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112487",
-      "name": "Latina",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112487/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112487/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112487/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112527",
-      "name": "Patriotas Boyacá",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112527/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112527/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112527/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112578",
-      "name": "Rionegro Águilas",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112578/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112578/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112578/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112579",
-      "name": "Alianza Petrolera",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112579/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112579/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112579/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112670",
-      "name": "Talleres de Córdoba",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112670/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112670/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112670/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112679",
-      "name": "Chiapas FC",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112679/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112679/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112679/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112904",
-      "name": "Temperley",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112904/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112904/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112904/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112934",
-      "name": "Cortuluá",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112934/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112934/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112934/light_60.png: HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "112992",
-      "name": "Atlético Bucaramanga",
-      "error": "SoFIFA team-image fallback failed: https://cdn.sofifa.com/teams/112992/light_30.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112992/60.png: HTTP Error 403: Forbidden | https://cdn.sofifa.com/teams/112992/light_60.png: HTTP Error 403: Forbidden"
-    }
-  ],
+  "clubFailed": [],
   "flagDownloaded": [
-    {
-      "name": "Afghanistan",
-      "code": "af",
-      "source": "FlagCDN/Flagpedia"
-    },
     {
       "name": "Albania",
       "code": "al",
@@ -3080,11 +1499,6 @@
       "cached": true
     },
     {
-      "name": "Antigua and Barbuda",
-      "code": "ag",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Argentina",
       "code": "ar",
       "cached": true
@@ -3093,11 +1507,6 @@
       "name": "Armenia",
       "code": "am",
       "cached": true
-    },
-    {
-      "name": "Aruba",
-      "code": "aw",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Australia",
@@ -3110,16 +1519,6 @@
       "cached": true
     },
     {
-      "name": "Azerbaijan",
-      "code": "az",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Barbados",
-      "code": "bb",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Belarus",
       "code": "by",
       "cached": true
@@ -3128,26 +1527,6 @@
       "name": "Belgium",
       "code": "be",
       "cached": true
-    },
-    {
-      "name": "Belize",
-      "code": "bz",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Benin",
-      "code": "bj",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Bermuda",
-      "code": "bm",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Bolivia",
-      "code": "bo",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Bosnia and Herzegovina",
@@ -3185,44 +1564,14 @@
       "cached": true
     },
     {
-      "name": "Central African Republic",
-      "code": "cf",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Chad",
-      "code": "td",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Chile",
       "code": "cl",
       "cached": true
     },
     {
-      "name": "China PR",
-      "code": "cn",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Chinese Taipei",
-      "code": "tw",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Colombia",
       "code": "co",
       "cached": true
-    },
-    {
-      "name": "Comoros",
-      "code": "km",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Congo",
-      "code": "cg",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Congo DR",
@@ -3250,11 +1599,6 @@
       "cached": true
     },
     {
-      "name": "Cyprus",
-      "code": "cy",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Czech Republic",
       "code": "cz",
       "cached": true
@@ -3270,11 +1614,6 @@
       "cached": true
     },
     {
-      "name": "Dominican Republic",
-      "code": "do",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Ecuador",
       "code": "ec",
       "cached": true
@@ -3285,49 +1624,14 @@
       "cached": true
     },
     {
-      "name": "El Salvador",
-      "code": "sv",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "England",
       "code": "gb-eng",
       "cached": true
     },
     {
-      "name": "Equatorial Guinea",
-      "code": "gq",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Eritrea",
-      "code": "er",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Estonia",
       "code": "ee",
       "cached": true
-    },
-    {
-      "name": "Ethiopia",
-      "code": "et",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "FYR Macedonia",
-      "code": "mk",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Faroe Islands",
-      "code": "fo",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Fiji",
-      "code": "fj",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Finland",
@@ -3365,49 +1669,14 @@
       "cached": true
     },
     {
-      "name": "Gibraltar",
-      "code": "gi",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Greece",
       "code": "gr",
       "cached": true
     },
     {
-      "name": "Grenada",
-      "code": "gd",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Guam",
-      "code": "gu",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Guatemala",
-      "code": "gt",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Guinea",
       "code": "gn",
       "cached": true
-    },
-    {
-      "name": "Guinea-Bissau",
-      "code": "gw",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Guyana",
-      "code": "gy",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Haiti",
-      "code": "ht",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Holland",
@@ -3430,19 +1699,9 @@
       "cached": true
     },
     {
-      "name": "India",
-      "code": "in",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Iran",
       "code": "ir",
       "cached": true
-    },
-    {
-      "name": "Iraq",
-      "code": "iq",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Israel",
@@ -3465,19 +1724,9 @@
       "cached": true
     },
     {
-      "name": "Kazakhstan",
-      "code": "kz",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Kenya",
       "code": "ke",
       "cached": true
-    },
-    {
-      "name": "Korea DPR",
-      "code": "kp",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Korea Republic",
@@ -3485,44 +1734,9 @@
       "cached": true
     },
     {
-      "name": "Kosovo",
-      "code": "xk",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Kuwait",
-      "code": "kw",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Kyrgyzstan",
-      "code": "kg",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Latvia",
-      "code": "lv",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Lebanon",
-      "code": "lb",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Liberia",
       "code": "lr",
       "cached": true
-    },
-    {
-      "name": "Libya",
-      "code": "ly",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Liechtenstein",
-      "code": "li",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Lithuania",
@@ -3530,34 +1744,9 @@
       "cached": true
     },
     {
-      "name": "Luxembourg",
-      "code": "lu",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Madagascar",
-      "code": "mg",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Mali",
       "code": "ml",
       "cached": true
-    },
-    {
-      "name": "Malta",
-      "code": "mt",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Mauritania",
-      "code": "mr",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Mauritius",
-      "code": "mu",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Mexico",
@@ -3575,11 +1764,6 @@
       "cached": true
     },
     {
-      "name": "Montserrat",
-      "code": "ms",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Morocco",
       "code": "ma",
       "cached": true
@@ -3590,11 +1774,6 @@
       "cached": true
     },
     {
-      "name": "Namibia",
-      "code": "na",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "New Caledonia",
       "code": "nc",
       "cached": true
@@ -3603,11 +1782,6 @@
       "name": "New Zealand",
       "code": "nz",
       "cached": true
-    },
-    {
-      "name": "Niger",
-      "code": "ne",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Nigeria",
@@ -3625,26 +1799,6 @@
       "cached": true
     },
     {
-      "name": "Oman",
-      "code": "om",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Palestine",
-      "code": "ps",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Panama",
-      "code": "pa",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Papua New Guinea",
-      "code": "pg",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Paraguay",
       "code": "py",
       "cached": true
@@ -3655,11 +1809,6 @@
       "cached": true
     },
     {
-      "name": "Philippines",
-      "code": "ph",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Poland",
       "code": "pl",
       "cached": true
@@ -3668,16 +1817,6 @@
       "name": "Portugal",
       "code": "pt",
       "cached": true
-    },
-    {
-      "name": "Puerto Rico",
-      "code": "pr",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Qatar",
-      "code": "qa",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Republic of Ireland",
@@ -3693,11 +1832,6 @@
       "name": "Russia",
       "code": "ru",
       "cached": true
-    },
-    {
-      "name": "Saudi Arabia",
-      "code": "sa",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Scotland",
@@ -3730,11 +1864,6 @@
       "cached": true
     },
     {
-      "name": "Somalia",
-      "code": "so",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "South Africa",
       "code": "za",
       "cached": true
@@ -3743,31 +1872,6 @@
       "name": "Spain",
       "code": "es",
       "cached": true
-    },
-    {
-      "name": "St. Kitts and Nevis",
-      "code": "kn",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "St. Lucia",
-      "code": "lc",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "St. Vincent and the Grenadines",
-      "code": "vc",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Sudan",
-      "code": "sd",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Suriname",
-      "code": "sr",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Sweden",
@@ -3785,29 +1889,9 @@
       "cached": true
     },
     {
-      "name": "Tajikistan",
-      "code": "tj",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Tanzania",
-      "code": "tz",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
-      "name": "Timor-Leste",
-      "code": "tl",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Togo",
       "code": "tg",
       "cached": true
-    },
-    {
-      "name": "Trinidad and Tobago",
-      "code": "tt",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Tunisia",
@@ -3818,11 +1902,6 @@
       "name": "Turkey",
       "code": "tr",
       "cached": true
-    },
-    {
-      "name": "Uganda",
-      "code": "ug",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Ukraine",
@@ -3850,19 +1929,9 @@
       "cached": true
     },
     {
-      "name": "Vietnam",
-      "code": "vn",
-      "source": "FlagCDN/Flagpedia"
-    },
-    {
       "name": "Wales",
       "code": "gb-wls",
       "cached": true
-    },
-    {
-      "name": "Zambia",
-      "code": "zm",
-      "source": "FlagCDN/Flagpedia"
     },
     {
       "name": "Zimbabwe",
@@ -3872,7 +1941,7 @@
   ],
   "flagFailed": [],
   "iconMark": "visual-assets/fifa17-identity/icons/icon-legend.png",
-  "expectedClubCount": 611,
-  "expectedFlagCount": 162,
-  "complete": false
+  "expectedClubCount": 296,
+  "expectedFlagCount": 91,
+  "complete": true
 }
