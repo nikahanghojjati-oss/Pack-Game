@@ -1,1 +1,37 @@
-# Pack-Game
+# Pack Game
+
+A local two-player FIFA 17 player-pack guessing game for Nik and Daniel.
+
+## Current development status
+
+- Stage 1: pinned FIFA 17 roster foundation.
+- Stage 2: complete FUT item catalogue and card artwork. Nik approved the existing 27 original SVG campaign designs for the first playable release; visual redesign is deferred.
+- Stage 3: local two-player game engine and first browser interface are now under development.
+- Online Firebase multiplayer is a later phase, after the local game is stable.
+
+## Run locally
+
+Requires Node.js 22+ and Python is not needed for the game itself.
+
+1. Build the compact all-tier data file: `npm run build:game-pool`.
+2. Start a static web server from the repository root, for example: `python -m http.server 8000`.
+3. Open `http://localhost:8000`.
+
+The game loads the exact item archive, the pinned FIFA 17 roster-derived clue fields, the campaign-to-template map, the current 27 card templates, and cached flag/crest artwork.
+
+## Tests
+
+`npm test` runs JavaScript syntax checks and the Node test suite.
+
+## Locked gameplay rules
+
+- Bronze: 45–64 OVR; Silver: 65–74; Gold: 75+.
+- Every exact FUT item version is a separate possible draw; no deduplication by footballer.
+- Ten progressive clues score 10 down to 1.
+- Clue order: position + first face stat, nationality, second stat, third stat, league, fourth stat, fifth stat, sixth stat, age, club.
+- Goalkeepers use their six goalkeeper stats in the same clue positions.
+- Player portraits are out of scope. Revealed cards use a neutral silhouette, actual flags/club marks where available, and exact item data.
+
+## Project boundaries
+
+All Pack Game work belongs in this repository. The separate FIFA17 Career Mode Showdown repository is read-only and must not be modified.
