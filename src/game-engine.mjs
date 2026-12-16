@@ -78,20 +78,19 @@ export function getAnswerAliases(item) {
 }
 
 export function tierMinimum(tier) {
-  const minimums = { Bronze: 45, Silver: 65, Gold: 75 };
-  if (!(tier in minimums)) throw new Error("Tier must be Bronze, Silver or Gold.");
+  const minimums = { Gold: 75 };
+  if (!(tier in minimums)) throw new Error("Pack Game only supports Gold and Special items rated 75+.");
   return minimums[tier];
 }
 
 export function tierMaximum(tier) {
-  const maximums = { Bronze: 64, Silver: 74, Gold: 99 };
+  const maximums = { Gold: 99 };
   if (!(tier in maximums)) throw new Error("Tier must be Bronze, Silver or Gold.");
   return maximums[tier];
 }
 
 function isInTier(item, tier) {
-  return Number.isInteger(item.overall) &&
-    item.overall >= tierMinimum(tier) && item.overall <= tierMaximum(tier);
+  return Number.isInteger(item.overall) && item.overall >= 75 && item.overall <= 99;
 }
 
 export function createMatch({
@@ -101,14 +100,15 @@ export function createMatch({
   if (!Array.isArray(players) || players.length !== 2 || players.some(p => !String(p).trim())) {
     throw new Error("A local match requires exactly two named players.");
   }
-  if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty item pool is required.");
+  if (tier !== "Gold") throw new Error("Only Gold and Special player items rated 75+ are playable.");
+  if (!Array.isArray(items) || items.length === 0) throw new Error("A non-empty 75+ item pool is required.");
   if (!Number.isInteger(cardsPerSet) || cardsPerSet !== CARDS_PER_SET) {
     throw new Error("Each set must contain exactly 10 player cards.");
   }
   if (!Number.isInteger(setsToWin) || setsToWin !== SETS_TO_WIN) {
     throw new Error("A match is first to three set wins.");
   }
-  const eligible = items.filter(item => item && isInTier(item, tier));
+  const eligible = items.filter(item => item && isInTier(item, "Gold"));
   if (eligible.length < cardsPerSet) throw new Error(`At least 10 eligible ${tier} items are required.`);
   return {
     players: players.map((name, id) => ({ id, name: String(name).trim(), score: 0, setsWon: 0 })),
@@ -134,7 +134,7 @@ export function startRound(match, items) {
     throw new Error("All 10 cards in this set have been played.");
   }
   const pool = items.filter(item =>
-    isInTier(item, match.tier) &&
+    isInTier(item, "Gold") &&
     !match.usedDrawIds.includes(String(item.drawId ?? item.sourceItemId))
   );
   if (!pool.length) throw new Error("No unused eligible items remain in this match.");
