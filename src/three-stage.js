@@ -47,6 +47,10 @@ export class StadiumStage {
       this.renderer.toneMappingExposure = 1.08;
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = T.PCFShadowMap;
+      // The stadium and pitch are static. Recompute dynamic pack/card shadows
+      // only while a reveal animation is running, not on every idle render.
+      this.renderer.shadowMap.autoUpdate = false;
+      this.renderer.shadowMap.needsUpdate = true;
       this.container.replaceChildren(this.renderer.domElement);
 
       this.scene = new T.Scene();
@@ -529,6 +533,7 @@ export class StadiumStage {
       this.burstParticles.geometry.attributes.position.needsUpdate = true;
     }
     this.anim = null;
+    if (this.renderer?.shadowMap) this.renderer.shadowMap.needsUpdate = true;
   }
 
   openPack(tier) {
@@ -564,6 +569,7 @@ export class StadiumStage {
     if (now - this.lastFrame < 42) return;
     this.lastFrame = now;
     if (this.anim) {
+      this.renderer.shadowMap.needsUpdate = true;
       const t = Math.min(1, (now - this.anim.start) / this.anim.duration);
       const ease = t * t * (3 - 2 * t);
       if (this.anim.kind === "open") {
