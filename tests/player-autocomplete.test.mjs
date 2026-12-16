@@ -36,7 +36,7 @@ test("search ranks exact and whole-name matches ahead of partial matches", () =>
   assert.equal(suggestPlayablePlayers(index, "kante")[0].name, "Kanté");
   assert.equal(suggestPlayablePlayers(index, "  ").length, 0);
   assert.equal(suggestPlayablePlayers(index, "x").length, 0);
-  assert.equal(suggestPlayablePlayers(index, "messi", { limit: 2 }).length, 2);
+  assert.equal(suggestPlayablePlayers(index, "ron", { limit: 2 }).length, 2);
 });
 
 test("eligible Icons and Legends outside the regular 17,597-player roster remain searchable", () => {
