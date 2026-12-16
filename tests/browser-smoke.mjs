@@ -163,9 +163,17 @@ try {
       assert.ok((await danielGuess.inputValue()).length > 0, "keyboard Enter selects the active suggestion");
       assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 3);
       await danielGuess.fill("");
+
+      // A miss from one player must not erase the other player's in-progress draft.
+      await nikGuess.fill("pending draft");
+      await danielGuess.fill("not the player");
+      await page.locator("#guess-button-1").click();
+      assert.equal(await nikGuess.inputValue(), "pending draft");
+      await nikGuess.fill("");
+
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
       assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
-      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 3);
+      assert.equal(await page.locator("#guess-chips-1 img[src$='token_full.webp']").count(), 2);
 
       if (cardIndex === 0) {
         const timerValue = Number(await page.locator("#stage-timer").textContent());
