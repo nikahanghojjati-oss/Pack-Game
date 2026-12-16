@@ -85,17 +85,22 @@ try {
   assert.equal(await page.locator("#guess-chips-0 img").count(), 3, "Player 1 should see three guess chips before the first clue");
   assert.equal(await page.locator("#guess-chips-1 img").count(), 3, "Player 2 should see three guess chips before the first clue");
 
-  // Verify the leaderboard opens with the requested left-to-right priority.
+  // Verify all three leaderboard sections are visible in the requested left-to-right column order.
   await page.locator("#leaderboard-option").click();
   assert.deepEqual(
-    await page.locator(".leaderboard-tab").evaluateAll(tabs => tabs.map(tab => tab.dataset.leaderboardMode)),
+    await page.locator(".leaderboard-column").evaluateAll(columns => columns.map(column => column.dataset.leaderboardMode)),
     ["online", "solo", "offline"]
   );
-  assert.equal(await page.locator("#leaderboard-mode-title").textContent(), "Two Player Online");
-  await page.locator("#leaderboard-tab-solo").click();
-  assert.equal(await page.locator("#leaderboard-mode-title").textContent(), "One Player Game");
-  await page.locator("#leaderboard-tab-offline").click();
-  assert.equal(await page.locator("#leaderboard-mode-title").textContent(), "Two Player Offline");
+  assert.deepEqual(
+    await page.locator(".leaderboard-column h3").allTextContents(),
+    ["Two Player Online", "One Player Game", "Two Player Offline"]
+  );
+  assert.equal(await page.locator(".leaderboard-column").count(), 3);
+  assert.equal(
+    await page.locator("#leaderboard-grid").evaluate(grid => getComputedStyle(grid).gridTemplateColumns.split(" ").length),
+    3,
+    "desktop leaderboard should display three columns side by side"
+  );
   await page.locator("#leaderboard-back").click();
 
   // The new main menu must be passed before the setup form can be used.
