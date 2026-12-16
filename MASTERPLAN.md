@@ -839,7 +839,7 @@ Files committed on `main`:
 - `scripts/build-fifa17-game-pool.mjs`: reproducible compact all-tier data build and audit.
 - `.github/workflows/test-game-engine.yml` and `.github/workflows/build-fifa17-game-pool.yml`: repeatable CI checks and game-pool generation.
 
-Latest completed engine test run at this checkpoint: [49687817483](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49687817483), 24 tests passed, including JS syntax checks. The latest card-stat layout refinement was committed afterward and its CI run must be checked before treating that final UI adjustment as validated.
+Latest completed engine test run: [49688120941](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688120941), 29 tests passed, 0 failed, including JS syntax checks and all-tier data-pool integrity checks. The clue-opening advantage now alternates between players at each clue stage as well as each new round.
 
 ### Stage 3 next work order
 
