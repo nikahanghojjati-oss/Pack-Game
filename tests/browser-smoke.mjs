@@ -71,9 +71,27 @@ try {
       assert.match(await page.locator("#clue-title").textContent(), /Clue 1 of 10 · Overall rating/);
 
       if (cardIndex === 0) {
+        for (let missedClue = 0; missedClue < 9; missedClue++) {
+          await page.locator("#guess-input-0").fill("not the player");
+          await page.locator("#guess-button-0").click();
+          if (missedClue === 0) assert.ok(await page.locator("#guess-input-0").isDisabled());
+          await page.locator("#guess-input-1").fill("still not the player");
+          await page.locator("#guess-button-1").click();
+        }
+        assert.match(await page.locator("#clue-title").textContent(), /Clue 10 of 10 · Club badge/);
+        if (goldItems[cardIndex].sourceClubId) {
+          assert.equal(await page.locator("#clue-list .clue-club-badge").count(), 1);
+        } else {
+          assert.match(await page.locator("#clue-list").textContent(), /Club badge/);
+        }
+        await page.locator("#guess-input-0").fill("wrong at the final clue");
+        await page.locator("#guess-button-0").click();
+        await page.locator("#guess-input-1").fill("also wrong at the final clue");
+        await page.locator("#guess-button-1").click();
+        assert.match(await page.locator("#result-area").textContent(), /0 points/);
+      } else if (cardIndex === 1) {
         await page.locator("#guess-input-0").fill("not the player");
         await page.locator("#guess-button-0").click();
-        assert.ok(await page.locator("#guess-input-0").isDisabled());
         await page.locator("#guess-input-1").fill("still not the player");
         await page.locator("#guess-button-1").click();
         assert.match(await page.locator("#clue-title").textContent(), /Clue 2 of 10 · Position/);
