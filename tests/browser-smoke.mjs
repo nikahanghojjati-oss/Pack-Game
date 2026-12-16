@@ -51,6 +51,7 @@ try {
   await page.locator("#start-match").click();
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
   await page.locator("#open-pack").click();
+  await page.locator("#clue-area").waitFor({ state: "visible" });
   assert.equal(await page.locator("#clue-title").textContent(), "Clue 1 of 10");
 
   await page.locator("#guess-input").fill("not the player");
@@ -81,6 +82,7 @@ try {
       assert.equal(await page.locator("#round-label").textContent(), `ROUND ${roundIndex + 1} / 5`);
     }
     await page.locator("#open-pack").click();
+    await page.locator("#clue-area").waitFor({ state: "visible" });
     assert.equal(await page.locator("#clue-title").textContent(), "Clue 1 of 10");
     await page.locator("#guess-input").fill(goldItems[roundIndex].playerName);
     await page.locator("#guess-form").locator("button").click();
