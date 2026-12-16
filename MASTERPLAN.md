@@ -839,7 +839,7 @@ Files committed on `main`:
 - `scripts/build-fifa17-game-pool.mjs`: reproducible compact all-tier data build and audit.
 - `.github/workflows/test-game-engine.yml` and `.github/workflows/build-fifa17-game-pool.yml`: repeatable CI checks and game-pool generation.
 
-Latest completed engine test run: [49688120941](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688120941), 29 tests passed, 0 failed, including JS syntax checks and all-tier data-pool integrity checks. The clue-opening advantage now alternates between players at each clue stage as well as each new round. A real-browser full-match smoke test also passed: [run 49688499758](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688499758) loaded the full pool, completed five Gold rounds, verified alternating guesses, a 9-point clue-2 award, 10-point clue-1 awards, the final 20–29 score, loaded the populated card's SVG/flag/crest assets, and successfully started Bronze and Silver matches.
+Latest completed engine test run: [49688626390](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688626390), 29 tests passed, 0 failed, including JS syntax checks and all-tier data-pool integrity checks. The clue-opening advantage now alternates between players at each clue stage as well as each new round. A real-browser full-match smoke test also passed: [run 49688626279](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49688626279) loaded the full pool, completed five Gold rounds, verified alternating guesses, a 9-point clue-2 award, 10-point clue-1 awards, the final 20–29 score, loaded the populated card's SVG/flag/crest assets, and successfully started Bronze and Silver matches.
 
 ### Stage 3 next work order
 
