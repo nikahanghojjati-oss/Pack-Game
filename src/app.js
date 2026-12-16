@@ -142,7 +142,7 @@ function renderCard(item) {
   const flagSrc = `./visual-assets/fifa17-identity/nations/${encodeURIComponent(flag)}.png`;
   const stats = item.goalkeeperStats || item.faceStats || {};
   const order = item.goalkeeperStats ? ["DIV","HAN","KIC","REF","SPD","POS"] : ["PAC","SHO","PAS","DRI","DEF","PHY"];
-  const statsHtml = order.map(k => `<div class="card-stat"><span>${k}</span><strong>${escapeHtml(stats[k] ?? "—")}</strong></div>`).join("");
+  const statsHtml = [order.slice(0, 3), order.slice(3)].map(column => `<div class="card-stat-column">${column.map(k => `<div class="card-stat"><span>${k}</span><strong>${escapeHtml(stats[k] ?? "—")}</strong></div>`).join("")}</div>`).join("");
   return `<div class="reveal-card tier-${String(item.tier || "Gold").toLowerCase()}">
     <img class="card-bg" src="./visual-assets/fifa17-card-templates/${key}.svg" alt="">
     <div class="card-shade"></div>
