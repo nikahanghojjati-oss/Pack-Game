@@ -7,6 +7,7 @@ export class StadiumStage {
     this.ready = false;
     this.failed = false;
     this.frame = 0;
+    this.lastFrame = 0;
     this.lastStage = 0;
     this.anim = null;
     this.textures = {};
@@ -27,7 +28,7 @@ export class StadiumStage {
     }
     try {
       this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.outputColorSpace = T.SRGBColorSpace;
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -49,7 +50,7 @@ export class StadiumStage {
       this.sun.position.set(-22, 35, 25);
       this.sun.target.position.set(0, 0, -8);
       this.sun.castShadow = true;
-      this.sun.shadow.mapSize.set(1024, 1024);
+      this.sun.shadow.mapSize.set(512, 512);
       Object.assign(this.sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 90 });
       this.sun.shadow.bias = -0.0004;
       this.sun.shadow.normalBias = 0.04;
@@ -417,6 +418,8 @@ export class StadiumStage {
     if (!this.ready) return;
     this.frame = requestAnimationFrame(() => this.animate());
     const now = performance.now();
+    if (now - this.lastFrame < 33) return;
+    this.lastFrame = now;
     if (this.anim) {
       const t = Math.min(1, (now - this.anim.start) / this.anim.duration);
       const ease = t * t * (3 - 2 * t);
