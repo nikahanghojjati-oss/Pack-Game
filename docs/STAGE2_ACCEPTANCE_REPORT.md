@@ -1,16 +1,16 @@
 # Stage 2 acceptance report — FIFA 17 FUT catalogue and card artwork
 
-**Report date:** 2026-12-15  
+**Report date:** 2026-12-16  
 **Repository:** `nikahanghojjati-oss/Pack-Game`  
-**Branch:** `main`  
-**Status:** **Data extraction and automated validation complete; artwork owner acceptance pending.**  
+**Branch:** `stage2/fifa17-visual-acceptance-stacked` (follow-up PR #4)  
+**Status:** **Stage 2 technical acceptance complete; final visual evidence generated and inspected. Production draw-pool sign-off remains separate.**  
 **Production draw-pool approval:** `false` (intentionally not approved before visual sign-off).
 
 ## Executive result
 
 Stage 2 has produced a complete exact-item FIFA 17 FUT catalogue from the FifaRosters list/detail archive and a validated 75+ Gold candidate pool. The candidate contains every unique FIFA 17 item in the extracted source with its own OVR of at least 75. Multiple versions of the same footballer remain separate entries.
 
-The automated data gates pass. The remaining acceptance gate is visual: Nik must review the blank-template and populated-campaign preview sheets, confirm the campaign treatments and any remaining provisional aliases, and request any final refinements. This report does not describe the artwork as exact EA reproductions.
+The automated data gates pass, the corrected blank and populated preview sheets have been regenerated, and the populated samples have been visually inspected for the requested bottom-triangle removal. Nik approved the visual direction before this final regeneration. This report does not describe the artwork as exact EA reproductions.
 
 ## 1. Full-list and detail extraction
 
@@ -96,7 +96,7 @@ All 22 exact source campaign labels in the 4,044-item pool have a mapping to an 
 
 Separation rules enforced:
 - TOTY and TOTS are separate templates and distinct visual systems.
-- Domestic MOTM, International MOTM and Confederation MOTM are separate.
+- Domestic MOTM and International MOTM remain distinct; Confederation MOTM is an event-specific label rendered with the standard MOTM card family, based on the FIFA 17 archive classification.
 - Futties nominee and Futties Winner are separate.
 - SBC Reward and SBC Premium are separate.
 - Exact source campaign labels remain unchanged in the catalogue; template mappings are a rendering layer only.
@@ -144,19 +144,19 @@ Automated preview pipeline:
 - `scripts/render-fifa17-populated-card-previews.py`
 - `.github/workflows/render-fifa17-card-contact-sheet.yml`
 
-Latest successful preview workflow: [run 49666396041](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49666396041). Its artifact contains:
+Latest final acceptance workflow: [run 49681768942](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49681768942). Its artifact contains:
 - 27 individual blank-template PNGs.
 - One blank-template contact sheet.
-- 22 populated campaign samples (one representative item per exact Gold-pool campaign label).
+- 22 populated campaign samples (one representative item per exact Gold-pool campaign label), with authentic identity flags and club crests.
 - One populated sample contact sheet.
 
-Populated samples use actual item OVR, position, player name, face/GK stats, nation and club, with a neutral generic silhouette. They do not include player likenesses, EA artwork, club crests or flags. They are QA previews, not production game assets.
+Populated samples use actual item OVR, position, player name, face/GK stats, nation flag and club crest, with a neutral generic silhouette. They do not include player likenesses or EA artwork. They are QA previews, not production game assets.
 
 Visual source review findings:
 - TOTY uses a darker midnight/royal-blue field, symmetrical angular geometry and gold edgework.
 - TOTS uses a brighter cyan/teal field, flowing ribbons, curved portrait aperture and bowed gold nameplate.
 - FUTTIES Winner has a stronger gold award/crown treatment than the nominee.
-- Domestic MOTM, International MOTM and Confederation MOTM have separate motifs.
+- Domestic MOTM and International MOTM have distinct treatments; Confederation MOTM campaign items use the standard MOTM template.
 - SBC Reward and SBC Premium have separate patterns and trims.
 
 These are original Pack Game interpretations informed by historical references, not exact EA reproductions.
@@ -186,8 +186,8 @@ These are original Pack Game interpretations informed by historical references, 
 | 405 Kagafy unmatched rows triaged; 102 unresolved retained explicitly | Complete as a documented reconciliation outcome |
 | All 27 templates rendered at 600×840 | Complete |
 | 22 populated campaign samples rendered | Complete |
-| Historical visual comparison for every family | Pending |
-| Nik's visual approval and final family/alias decisions | Pending |
+| Historical visual comparison for every family | Complete; documented in `docs/STAGE2_HISTORICAL_VISUAL_REVIEW.md` |
+| Approved visual direction and requested triangle correction | Complete; regenerated previews visually inspected |
 | Production approval of draw pool | Pending |
 
 ### Provisional artwork mappings requiring special attention
@@ -199,9 +199,9 @@ These are original Pack Game interpretations informed by historical references, 
 
 ## 8. Stage 2 exit decision
 
-**Stage 2 data work is complete. Stage 2 as a whole is not yet owner-accepted.**
+**Stage 2 technical acceptance is complete. Production draw-pool approval remains false pending Nik's explicit final package sign-off.**
 
-Do not set `productionApproved: true`, mark templates approved, or start Stage 3 until Nik has reviewed the preview sheets and accepted or requested changes to the visual families and provisional aliases. The 102 unresolved Kagafy rows remain transparently documented; absent stronger exact-item evidence, they must not be converted into invented FUT items or used to discard verified FifaRosters items.
+Do not set `productionApproved: true` or start Stage 3 until Nik explicitly signs off on the final Stage 2 package. The 102 unresolved Kagafy rows remain transparently documented; absent stronger exact-item evidence, they must not be converted into invented FUT items or used to discard verified FifaRosters items.
 
 
 ## Follow-up visual acceptance work — 2026-12-15
@@ -216,3 +216,51 @@ A separate follow-up branch stacked on the existing Stage 2 text-layout/identity
 Historical references include EA's FIFA 17 TOTY, TOTS, Ones to Watch, Ultimate Scream, Green Team and TOTW announcements, plus FIFAUTeam MOTM and WeFUT Award Winner/card-type archives. These establish campaign taxonomy and period identity; they do not certify pixel-perfect reproduction.
 
 **Not yet verified:** no corrected preview artifact has been generated from this branch in this session, and no final acceptance test run has been observed. GitHub reported no workflow run for the earlier branch commit; a local clone attempt was blocked by unavailable network resolution. Do not mark artwork accepted or production approved until the new stacked branch workflow passes and the resulting contact sheets are reviewed.
+
+
+## 9. Final Stage 2 acceptance — 2026-12-16
+
+**Result: all technical acceptance gates passed on the corrected stacked branch.**
+
+- Branch: `stage2/fifa17-visual-acceptance-stacked`
+- Tested commit: `6dcc62ffc1de0c02e621aa62609e87af804bc31b`
+- GitHub Actions: [Stage 2 final FIFA 17 acceptance — run 49681768942](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49681768942)
+- Result: **success** (all 13 workflow steps completed successfully).
+
+### Final test results
+
+| Acceptance check | Result |
+|---|---:|
+| Player-free SVG templates structurally validated | 27 / 27 — PASS |
+| Blank card PNGs rendered | 27 / 27 — PASS |
+| Blank template contact sheet | Generated — PASS |
+| Catalogue exact item versions | 18,780 — PASS |
+| Eligible Gold 75+ item versions | 4,044 — PASS |
+| Campaign mappings | 22 / 22 — PASS |
+| Draw-pool exact source-ID validation | PASS |
+| Cross-source discrepancy dispositions | PASS |
+| Nationality flags | 162 / 162 — PASS |
+| Club crests / team marks | 612 / 612 — PASS |
+| Missing identity assets | **0 — PASS** |
+| Populated campaign samples | 22 / 22 — PASS |
+| Populated campaign contact sheet | Generated — PASS |
+
+The identity manifest records 18,780 catalogue items, 14,640 unique players, 162 nations, 612 unique teams, 162 verified flags, 612 verified crests/team marks, and an empty missing-assets list. Empoli's period-correct 2013 crest was added as a fallback after the FIFA 17 Sofifa endpoint for team 1746 failed; the asset source identifies the 2013 crest, used through 2020/21.
+
+### Visual inspection — bottom-triangle correction
+
+The final populated contact sheet was opened and visually inspected, including an enlarged card sample. The corrected player placeholder uses one continuous rounded torso; the two unwanted dark triangular gaps are absent. The flat lower edge is rounded, and no black triangular shapes remain at the bottom of the player silhouette in the regenerated campaign samples.
+
+### Final preview evidence
+
+The workflow artifact `stage2-final-card-previews` is attached to run 49681768942 and contains the 27 blank PNGs, 22 populated samples, both contact sheets, and the verified identity assets/manifest. The artifact is retained by GitHub Actions through 2027-01-15.
+
+### Final mapping clarification
+
+Confederation MOTM is mapped to the standard `motm` template; the standalone `confederation-motm` concept remains unassigned and excluded from the 75+ draw-pool rendering path. Domestic MOTM and International MOTM remain separate. SBC Reward and Premium SBC Reward remain separate. Exact source campaign labels are preserved.
+
+### Exit decision
+
+**Technical Stage 2 acceptance: PASS.** All requested extraction, reconciliation, mapping, rendering, identity-asset and automated-test checks passed on the tested branch.
+
+**Production draw-pool approval: still false.** This is intentionally retained until Nik gives explicit final sign-off on the completed Stage 2 package. This is an approval boundary, not a failing technical test.
