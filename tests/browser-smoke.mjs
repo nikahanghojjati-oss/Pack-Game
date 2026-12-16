@@ -231,6 +231,7 @@ try {
         await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
       }
       await page.locator("#clue-area").waitFor({ state: "visible" });
+      await page.evaluate(() => { window.__packGameSubmitLog = []; });
 
       const nikGuess = page.locator("#guess-input-0");
       const danielGuess = page.locator("#guess-input-1");
@@ -289,7 +290,9 @@ try {
           player1: document.querySelector("#stadium-scene")?.dataset.player1
         }
       }));
-      assert.equal(afterClearState.fullChips, 2, "Clearing the input must not restore a spent chip: " + JSON.stringify(afterClearState));
+      const expectedRemainingChips = cardIndex === 0 ? 2 : 3;
+      assert.equal(afterClearState.fullChips, expectedRemainingChips, "Clearing the input must not change the current card's chip count: " + JSON.stringify(afterClearState));
+      assert.equal(afterClearState.spentChips, cardIndex === 0 ? 1 : 0, "Spent chips must persist only within their card: " + JSON.stringify(afterClearState));
 
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
       assert.equal(await page.locator("#guess-chips-0 img[src$='token_full.webp']").count(), 3);
