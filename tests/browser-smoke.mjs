@@ -68,25 +68,30 @@ try {
       }
       await page.locator("#open-pack").click();
       await page.locator("#clue-area").waitFor({ state: "visible" });
-      assert.match(await page.locator("#clue-title").textContent(), /Clue 1 of 10 · Overall rating/);
+      assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall + position + random stat/);
 
       if (cardIndex === 0) {
-        for (let missedClue = 0; missedClue < 9; missedClue++) {
+        for (let missedStage = 0; missedStage < 4; missedStage++) {
           await page.locator("#guess-input-0").fill("not the player");
           await page.locator("#guess-button-0").click();
           if (missedClue === 0) assert.ok(await page.locator("#guess-input-0").isDisabled());
           await page.locator("#guess-input-1").fill("still not the player");
           await page.locator("#guess-button-1").click();
         }
-        assert.match(await page.locator("#clue-title").textContent(), /Clue 10 of 10 · Club badge/);
+        assert.match(await page.locator("#clue-title").textContent(), /Stage 5 of 6 · Fifth random stat \+ club badge/);
         if (goldItems[cardIndex].sourceClubId) {
           assert.equal(await page.locator("#clue-list .clue-club-badge").count(), 1);
         } else {
           assert.match(await page.locator("#clue-list").textContent(), /Club badge/);
         }
-        await page.locator("#guess-input-0").fill("wrong at the final clue");
+        await page.locator("#guess-input-0").fill("wrong at stage five");
         await page.locator("#guess-button-0").click();
-        await page.locator("#guess-input-1").fill("also wrong at the final clue");
+        await page.locator("#guess-input-1").fill("also wrong at stage five");
+        await page.locator("#guess-button-1").click();
+        assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6 · Final random stat/);
+        await page.locator("#guess-input-0").fill("wrong at stage six");
+        await page.locator("#guess-button-0").click();
+        await page.locator("#guess-input-1").fill("also wrong at stage six");
         await page.locator("#guess-button-1").click();
         assert.match(await page.locator("#result-area").textContent(), /0 points/);
       } else if (cardIndex === 1) {
@@ -94,18 +99,18 @@ try {
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill("still not the player");
         await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#clue-title").textContent(), /Clue 2 of 10 · Position/);
+        assert.match(await page.locator("#clue-title").textContent(), /Stage 2 of 6 · Nationality \+ random stat/);
         await page.locator("#guess-input-0").fill("still wrong");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#result-area").textContent(), /9 points/);
+        assert.match(await page.locator("#result-area").textContent(), /5 points/);
       } else {
         await page.locator("#guess-input-0").fill("not the player");
         await page.locator("#guess-button-0").click();
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
-        assert.match(await page.locator("#result-area").textContent(), /10 points/);
+        assert.match(await page.locator("#result-area").textContent(), /6 points/);
       }
 
       await page.locator("#result-area").waitFor({ state: "visible" });
@@ -141,10 +146,10 @@ try {
     assert.equal(await page.locator("#tier-label").textContent(), `${tier.toUpperCase()} PACK`);
     await page.locator("#open-pack").click();
     await page.locator("#clue-area").waitFor({ state: "visible" });
-    assert.match(await page.locator("#clue-title").textContent(), /Clue 1 of 10 · Overall rating/);
+    assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall + position + random stat/);
   }
 
-  console.log("PASS: browser completed a first-to-three match (three ten-card sets), verified simultaneous guesses, 10-to-1 clues, card rendering, and Bronze/Silver startup.");
+  console.log("PASS: browser completed a first-to-three match (three ten-card sets), verified simultaneous guesses, six-stage 6-to-1 clues, card rendering, and Bronze/Silver startup.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
