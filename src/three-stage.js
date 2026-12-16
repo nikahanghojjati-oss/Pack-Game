@@ -37,8 +37,8 @@ export class StadiumStage {
       this.scene = new T.Scene();
       this.scene.background = new T.Color(0x05080d);
       this.camera = new T.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 180);
-      this.camera.position.set(0, 3.4, 11.8);
-      this.camera.lookAt(0, 1.35, -1.8);
+      this.camera.position.set(0, 4.0, 11.8);
+      this.camera.lookAt(0, 1.95, -1.8);
 
       // FIFA 17 Showdown lighting recipe: cool/warm hemisphere fill, strong directional stadium key,
       // local pack point-light, environment reflections and shadow mapping.
@@ -347,7 +347,7 @@ export class StadiumStage {
     this.packLight.intensity = 2.6 + stage * 0.18;
     this.floorGlow.material.opacity = 0.24 + stage * 0.025;
     this.camera.position.z = 11.8 - Math.min(stage, 6) * 0.16;
-    this.camera.lookAt(0, 1.35, -1.8);
+    this.camera.lookAt(0, 1.95, -1.8);
   }
 
   finishReveal() {
@@ -377,13 +377,13 @@ export class StadiumStage {
           this.pack.rotation.y = p * 0.7;
           this.packLight.intensity = 3.2 * (1 - p) + 0.25;
           this.card.visible = true;
-          this.card.position.y = -3.8 + 5.2 * (p * p * (3 - 2 * p));
+          this.card.position.y = -3.8 + 6.3 * (p * p * (3 - 2 * p));
           this.card.rotation.y = -0.2 + p * 0.2;
           this.card.scale.setScalar(0.9 + 0.1 * p);
         }
         if (t >= 1) {
           this.pack.visible = false;
-          this.card.position.y = 1.4;
+          this.card.position.y = 2.5;
           this.card.rotation.y = 0;
           this.card.scale.setScalar(1);
           this.anim = null;
@@ -412,7 +412,7 @@ export class StadiumStage {
     if (this.card.visible && !this.anim) {
       this.card.rotation.y = Math.sin(now * 0.00055) * 0.045 + (this.pointer?.x || 0) * 0.11;
       this.card.rotation.x = (this.pointer?.y || 0) * 0.055;
-      this.card.position.y = 1.4 + Math.sin(now * 0.0011) * 0.035;
+      this.card.position.y = 2.5 + Math.sin(now * 0.0011) * 0.035;
     }
     this.floorGlow.material.opacity = 0.15 + Math.sin(now * 0.0015) * 0.035;
     this.renderer.render(this.scene, this.camera);
