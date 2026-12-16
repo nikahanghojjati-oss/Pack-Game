@@ -62,12 +62,20 @@ try {
     Math.random = () => 0;
     let fakeNow = Date.now();
     Date.now = () => fakeNow;
-    const nativeInterval = window.setInterval.bind(window);
-    window.setInterval = (callback, delay, ...args) => nativeInterval(() => {
-      fakeNow += Math.max(1, Number(delay) || 100) * 2.5;
-      callback(...args);
-    }, delay, ...args);
+    // Browser tests advance the game clock explicitly instead of racing a
+    // sped-up interval against browser rendering and input dispatch.
+    window.__advancePackGameClock = milliseconds => {
+      fakeNow += Math.max(0, Number(milliseconds) || 0);
+    };
   });
+  const advanceToStage = async target => {
+    await page.evaluate(() => window.__advancePackGameClock(16000));
+    await page.waitForFunction(stage => {
+      const title = document.querySelector("#clue-title")?.textContent || "";
+      return title.startsWith("Stage " + stage + " of 6") &&
+        !document.querySelector("#clue-area")?.classList.contains("hidden");
+    }, target, { timeout: 8000 });
+  };
   await page.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() =>
     document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
@@ -160,7 +168,7 @@ try {
         const timerValue = Number(await page.locator("#stage-timer").textContent());
         assert.ok(timerValue > 0 && timerValue <= 15, "stage countdown should be active and no higher than 15 seconds");
         for (let stage = 2; stage <= 5; stage++) {
-          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 12000 });
+          await advanceToStage(stage);
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
         assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-stage"), "5");
@@ -170,7 +178,7 @@ try {
         } else {
           assert.match(await page.locator("#clue-list").textContent(), /Club badge/);
         }
-        await page.waitForFunction(() => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) === 6, null, { timeout: 12000 });
+        await advanceToStage(6);
         assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6/);
         await page.locator("#guess-input-0").fill("wrong at stage six");
         await page.locator("#guess-button-0").click();
@@ -193,7 +201,7 @@ try {
         assert.match(await page.locator("#result-area").textContent(), /5 points/);
       } else if (cardIndex === 2) {
         for (let stage = 2; stage <= 6; stage++) {
-          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 12000 });
+          await advanceToStage(stage);
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
         await page.locator("#result-area").waitFor({ state: "visible", timeout: 12000 });
