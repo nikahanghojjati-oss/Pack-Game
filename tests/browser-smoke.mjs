@@ -81,6 +81,8 @@ try {
   await page.locator("#player-one").fill("Nik");
   await page.locator("#start-match").click();
   assert.equal(await page.locator("#tier-label").textContent(), "GOLD PACK");
+  assert.equal(await page.locator("#tier").count(), 0, "Bronze and Silver pack selector must not exist");
+  assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\+/);
   assert.equal(await page.locator("#tier").count(), 0);
   assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\\+/);
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
@@ -88,6 +90,8 @@ try {
   if (!await page.locator("#stadium-scene canvas").count()) {
     throw new Error("3D scene did not initialize: " + await page.locator("#stadium-scene").getAttribute("data-scene-error"));
   }
+  const webgl = await page.locator("#stadium-scene canvas").evaluate(canvas => Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")));
+  assert.equal(webgl, true, "the stadium must have a working WebGL context");
   assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
   assert.equal(await page.locator("#guess-chips-1 img").count(), 2);
 
@@ -181,22 +185,8 @@ try {
   assert.match(await page.locator("#scoreboard").textContent(), /SETS 3\/3/);
   await page.screenshot({ path: path.join(process.cwd(), "pack-game-match-result.png"), fullPage: true });
 
-  for (const tier of ["Bronze", "Silver"]) {
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() =>
-      document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
-      null, { timeout: 120000 }
-    );
-    await page.locator("#tier").selectOption(tier);
-    await page.locator("#start-match").click();
-    assert.equal(await page.locator("#tier-label").textContent(), `${tier.toUpperCase()} PACK`);
-    await page.locator("#open-pack").click();
-    await page.locator("#clue-area").waitFor({ state: "visible" });
-    assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
-  }
-
   assert.deepEqual(identity404s, [], "all flags and club crests used in the browser run must load locally");
-  console.log(`PASS: ${process.env.BROWSER || "chromium"} completed a full first-to-three match, verified the WebGL stadium, timed six-stage reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
+  console.log(`PASS: ${process.env.BROWSER || "chromium"} completed a full first-to-three match, verified WebGL context, stadium stage transitions, timed six-stage reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
