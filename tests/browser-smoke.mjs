@@ -108,6 +108,7 @@ try {
     }
   }
 
+  await page.locator("#continue-button").click();
   assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins the match/);
   assert.match(await page.locator("#result-area").textContent(), /3 sets/);
   assert.match(await page.locator("#scoreboard").textContent(), /SETS 3\/3/);
