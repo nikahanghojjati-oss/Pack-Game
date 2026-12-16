@@ -176,8 +176,10 @@ def main() -> int:
         silhouette = (235, 240, 248, 165)
         outline = (255, 255, 255, 125)
         draw.ellipse((257, 190, 343, 276), fill=silhouette, outline=outline, width=2)
-        draw.rounded_rectangle((224, 270, 376, 465), radius=66, fill=silhouette, outline=outline, width=2)
-        draw.rectangle((263, 425, 337, 480), fill=silhouette)
+        # One continuous rounded torso avoids the two dark triangular gaps
+        # that appeared below the earlier rounded bust + rectangular extension.
+        draw.rounded_rectangle((224, 270, 376, 480), radius=48,
+                               fill=silhouette, outline=outline, width=2)
 
         # OVR/position are a compact, consistently aligned left rail.
         rail_rgb = card.convert("RGB").getpixel((105, 150))

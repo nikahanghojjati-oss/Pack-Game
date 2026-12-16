@@ -27,13 +27,16 @@ for e in entries:
 if m.get("eligibleItemCount")!=len(pool) or audit.get("drawPoolItems")!=len(pool): fail("pool count metadata mismatch")
 if len(entries)!=22: fail(f"expected 22 eligible campaign labels, found {len(entries)}")
 # Critical families must not collapse into each other.
-for a,b in [("Man of the Match","Int'l Man of the Match"),("Man of the Match","Confederation MOTM"),("Squad Builder Reward","Squad Builder Premium"),("Futties","Futties Winner")]:
+for a,b in [("Man of the Match","Int'l Man of the Match"),("Squad Builder Reward","Squad Builder Premium"),("Futties","Futties Winner")]:
  if next(x for x in entries if x["campaign"]==a)["templateKey"]==next(x for x in entries if x["campaign"]==b)["templateKey"]:
   fail(f"distinct campaign families collapsed: {a} / {b}")
 if next(x for x in entries if x["campaign"]=="Team of the Tournaments")["templateKey"]!="tott":
  fail("Team of the Tournaments must map to TOTT, not TOGS")
 print(f"PASS: all {len(entries)} exact FIFA 17 campaign labels map to existing dedicated templates.")
 print(f"PASS: mapping counts reconcile to all {len(pool)} item versions.")
-print("PASS: MOTM variants, SBC tiers and FUTTIES nominee/winner remain distinct.")
+if next(x for x in entries if x["campaign"]=="Confederation MOTM")["templateKey"] != "motm":
+ fail("Confederation MOTM must use the standard historical FIFA 17 MOTM design family")
+print("PASS: domestic/iMOTM, SBC tiers and FUTTIES nominee/winner are correctly classified.")
+print("PASS: Confederation MOTM event items use the standard MOTM card design family.")
 print("PASS: Team of the Tournaments maps to TOTT, while TOGS remains separate.")
 print(f"INFO: {len(m.get('unusedTemplates',[]))} supplemental templates are not used by the current 75+ pool.")
