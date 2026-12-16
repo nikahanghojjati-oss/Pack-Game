@@ -279,7 +279,7 @@ export class StadiumStage {
       ctx.fillRect(0, 0, width, height);
     }
 
-    const keeper = Boolean(item.goalkeeperStats && !item.faceStats);
+    const keeper = Boolean(item.goalkeeperStats);
     const sourceStats = item.goalkeeperStats || item.faceStats || {};
     const alias = keeper ? { PAC: "DIV", SHO: "HAN", PAS: "KIC", DRI: "REF", DEF: "SPD", PHY: "POS" } : {};
     const order = keeper ? ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] : ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
