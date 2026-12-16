@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <div id="stadium-scene" aria-hidden="true"></div>
   <main class="app-shell">
     <header class="topbar">
       <div class="brand-mark">PG</div>
@@ -41,7 +42,10 @@
             <button class="primary-button" id="open-pack">OPEN PACK</button>
           </div>
           <div class="clue-area hidden" id="clue-area">
-            <div class="clue-heading"><div><span class="section-kicker">PLAYER CLUES</span><h2 id="clue-title">Stage 1 of 6</h2></div><div class="stage-clock"><span class="clock-value" id="stage-timer">15</span><span class="clock-caption">SECONDS LEFT</span></div><div class="points-pill" id="points-pill">6 PTS</div></div>
+            <div class="clue-heading"><div><span class="section-kicker">PLAYER CLUES</span><h2 id="clue-title">Stage 1 of 6</h2></div><div class="stage-clock" aria-label="Stage countdown">
+                <svg class="timer-ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="ring-track" cx="20" cy="20" r="16"/><circle class="ring-progress" id="stage-ring-progress" cx="20" cy="20" r="16"/></svg>
+                <span class="clock-value" id="stage-timer">15</span><span class="clock-caption">SECONDS LEFT</span>
+              </div><div class="points-pill" id="points-pill">6 PTS</div></div>
             <div class="clue-list" id="clue-list" aria-live="polite"></div>
             <div class="turn-banner" id="turn-banner" role="status" aria-live="polite"></div>
             <div class="player-guess-grid">
@@ -68,6 +72,7 @@
     </section>
     <footer>Unofficial fan-made project · FIFA 17 data archive · No EA endorsement</footer>
   </main>
+  <script src="./visual-assets/v10_1/roulette/vendor/three-r187.min.js"></script>
   <script type="module" src="./src/app.js"></script>
 </body>
 </html>
