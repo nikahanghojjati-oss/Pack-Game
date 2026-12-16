@@ -182,6 +182,8 @@ try {
         assert.match(await page.locator("#clue-title").textContent(), /Stage 6 of 6/);
         await page.locator("#guess-input-0").fill("wrong at stage six");
         await page.locator("#guess-button-0").click();
+        assert.equal(await page.locator("#guess-input-0").isDisabled(), true, "a player cannot guess twice on the same clue");
+        assert.equal(await page.locator("#guess-input-1").isDisabled(), false, "the other player still gets their guess on this clue");
         assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
         assert.match(await page.locator("#guess-chips-0 img").nth(0).getAttribute("src"), /token_spent\.webp/);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
