@@ -6,10 +6,10 @@ A local two-player FIFA 17 player-pack guessing game for Nik and Daniel.
 
 - Stage 1: FIFA 17 roster and source-data foundation complete.
 - Stage 2: card artwork and identity assets technically accepted; Nik approved the current 27 original SVG campaign designs for the first playable release. Visual redesign is deferred.
-- Stage 3: six-stage local two-player gameplay, 3D stadium/card reveal, roster-backed autocomplete and first-to-three set format are in the Stage 3 release candidate. Final automated/browser verification and manual two-person acceptance remain open.
+- Stage 3: six-stage local two-player gameplay, 3D stadium/card reveal, roster-backed autocomplete, first-to-three set format and the three-column leaderboard layout are in the release candidate. Final automated/browser verification and manual two-person acceptance remain open.
 - Stage 4: One Player Game — pending.
 - Stage 5: Firebase Two Player Online — pending.
-- Stage 6: persistent leaderboards — pending. Required tab order: Two Player Online, One Player Game, Two Player Offline.
+- Stage 6: persistent leaderboards — pending. Required left-to-right column order: Two Player Online, One Player Game, Two Player Offline.
 - Stage 7: final device/browser acceptance and release — pending.
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed status and acceptance order.
@@ -26,7 +26,7 @@ The game loads the exact item archive, the pinned FIFA 17 roster-derived clue fi
 
 ## Tests
 
-`npm test` runs JavaScript syntax checks and the Node test suite.
+`npm test` runs JavaScript syntax checks and the Node test suite. The Stage 3 GitHub Actions workflow also runs the full local-match browser smoke test in Chromium, Firefox and WebKit.
 
 ## Locked first-release gameplay rules
 
