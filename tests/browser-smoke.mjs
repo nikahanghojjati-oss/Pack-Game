@@ -220,6 +220,18 @@ try {
         await nikGuess.fill("pending draft");
         await danielGuess.fill("not the player");
         await clickGuessButton(1);
+        const firstMissState = await page.evaluate(() => ({
+          clickSeen: window.__packGameGuessClickSeen,
+          input: document.querySelector("#guess-input-1")?.value,
+          feedback: document.querySelector("#feedback")?.textContent,
+          fullChips: document.querySelectorAll("#guess-chips-1 img[src$='token_full.webp']").length,
+          spentChips: document.querySelectorAll("#guess-chips-1 img[src$='token_spent.webp']").length,
+          buttonDisabled: document.querySelector("#guess-button-1")?.disabled,
+          formValid: document.querySelector("#guess-form-1")?.checkValidity(),
+          clue: document.querySelector("#clue-title")?.textContent,
+          resultVisible: !document.querySelector("#result-area")?.classList.contains("hidden")
+        }));
+        assert.equal(firstMissState.fullChips, 2, "Player 2's first miss should spend one chip: " + JSON.stringify(firstMissState));
         assert.equal(await nikGuess.inputValue(), "pending draft");
       }
       await nikGuess.fill("");
