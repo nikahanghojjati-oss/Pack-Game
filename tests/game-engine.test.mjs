@@ -66,7 +66,7 @@ test("both players can guess on the same stage; the first correct guess takes it
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   assert.equal(revealNextClue(round).points, 6);
-  assert.equal(submitGuess(match, round, "wrong", 0).waitingForOtherPlayer, true);
+  assert.equal(submitGuess(match, round, "wrong", 0).chipsRemaining, 1);
   const result = submitGuess(match, round, "Player 0", 1);
   assert.equal(result.correct, true);
   assert.equal(result.points, 6);
@@ -121,7 +121,7 @@ test("the club badge appears with the fifth stat at stage five; the sixth stat i
   assert.equal(Object.keys(sixth.values).filter(key => STAT_KEYS.includes(key)).length, 1);
   assert.equal("club" in sixth.values, false);
   const missed = missStage(match, round);
-  assert.equal(missed.roundComplete, true);
+  assert.equal(missed.complete, true);
   assert.equal(match.players[0].score + match.players[1].score, 0);
 });
 
