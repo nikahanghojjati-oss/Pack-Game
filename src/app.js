@@ -45,6 +45,9 @@ function beginMatch() {
   $("setup-panel").classList.add("hidden");
   $("game-panel").classList.remove("hidden");
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
+  for (let i = 0; i < 2; i++) {
+    document.querySelector(`#guess-form-${i} label`).textContent = players[i].toUpperCase();
+  }
   scoreBoard();
   prepareRound();
 }
