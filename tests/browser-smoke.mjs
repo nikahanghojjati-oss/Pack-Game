@@ -43,7 +43,7 @@ try {
   await page.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() =>
     document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
-    { timeout: 120000 }
+    null, { timeout: 120000 }
   );
 
   await page.locator("#round-count").selectOption("5");
