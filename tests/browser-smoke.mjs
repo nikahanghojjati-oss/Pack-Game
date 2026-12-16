@@ -99,7 +99,7 @@ try {
         await page.locator("#guess-input-0").fill("wrong at stage six");
         await page.locator("#guess-button-0").click();
         assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
-        assert.match(await page.locator("#guess-chips-0 img").nth(1).getAttribute("src"), /token_spent\.webp/);
+        assert.match(await page.locator("#guess-chips-0 img").nth(0).getAttribute("src"), /token_spent\.webp/);
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
