@@ -30,3 +30,13 @@ jobs:
           npx playwright install chromium
       - name: Run real-browser local match smoke test
         run: node tests/browser-smoke.mjs
+
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pack-game-browser-smoke
+          path: |
+            pack-game-card-preview.png
+            pack-game-match-result.png
+          if-no-files-found: ignore
