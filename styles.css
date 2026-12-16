@@ -144,3 +144,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* Keep autocomplete suggestions from sitting over the Guess control. */
 .player-guess-grid .guess-form .primary-button{margin-top:0;align-self:start;position:relative;z-index:41}
 @media(max-width:620px){.player-guess-grid .guess-form .primary-button{margin-top:0}.player-guess-grid .guess-field .guess-suggestions{position:static;top:auto;left:auto;right:auto;margin-top:5px;max-height:160px}}
+
+
+/* Leaderboard: preserve the requested priority order in three desktop columns. */
+.leaderboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.leaderboard-column{min-width:0;padding:18px 16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(155deg,#17263a,#0c1624)}
+.leaderboard-column.leaderboard-priority{border-color:#a78e51;background:linear-gradient(155deg,#302a1c,#111d2b)}
+.leaderboard-order{display:block;margin-bottom:10px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.4px}
+.leaderboard-column h3{font:800 20px 'Barlow Condensed',sans-serif;line-height:1.15;margin:0 0 12px}
+.leaderboard-column .leaderboard-empty{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+@media(max-width:680px){.leaderboard-grid{grid-template-columns:1fr}.leaderboard-column{padding:16px}}
