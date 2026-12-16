@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fifa17/fifa17-game-pool.json
+          git add data/fifa17/fifa17-game-pool.json data/fifa17/fifa17-game-pool-audit.json
           if ! git diff --cached --quiet; then
             git commit -m "Build compact FIFA 17 all-tier game pool"
             git push
