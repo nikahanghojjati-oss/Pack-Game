@@ -90,6 +90,9 @@ try {
   }
   const webgl = await page.locator("#stadium-scene canvas").evaluate(canvas => Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")));
   assert.equal(webgl, true, "the stadium must have a working WebGL context");
+  await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardTextureReady === "true", null, { timeout: 10000 });
+  assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-canvas-active"), "true");
   assert.equal(await page.locator("#guess-chips-0 img").count(), 2);
   assert.equal(await page.locator("#guess-chips-1 img").count(), 2);
 
