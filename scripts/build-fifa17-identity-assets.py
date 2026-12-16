@@ -138,11 +138,16 @@ def main() -> int:
                       [f"https://flagcdn.com/w80/{code}.png",
                        f"https://cdn.sofifa.com/flags/{code}.png"]))
     for team_id, label in sorted(teams.items(), key=lambda row: int(row[0])):
-        tasks.append(("club", team_id, f"{label} FIFA 17 crest", [
+        # Empoli's 2013 crest is the period-correct badge used during FIFA 17
+        # (2013–2021). Sofifa's team-1746 endpoints can be unavailable, so use
+        # the archived 2013 crest source first, then retain the Sofifa fallbacks.
+        empoli_2013 = "https://i.logos-download.com/6138/32159-37497b2db8fb5638750f882032f8fe3b.png/Empoli_FC_Logo_2013.png?dl="
+        urls = ([empoli_2013] if team_id == "1746" else []) + [
             f"https://cdn.sofifa.org/24/17/teams/{team_id}.png",
             f"https://cdn.sofifa.net/teams/{team_id}/60.png",
             f"https://cdn.sofifa.com/teams/{team_id}/light_60.png",
-        ]))
+        ]
+        tasks.append(("club", team_id, f"{label} FIFA 17 crest", urls))
 
     results, errors = [], []
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as executor:
