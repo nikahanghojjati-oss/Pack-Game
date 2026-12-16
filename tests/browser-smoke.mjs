@@ -59,12 +59,16 @@ try {
     assert.equal(hit, `guess-button-${playerIndex}`, `autocomplete or the 3D layer must not cover Guess button ${playerIndex}`);
     // Verify the visible topmost target above, then submit through the form's
     // native submitter path. Real pointer activation is covered by the Nik/Daniel playtest.
+    const input = page.locator(`#guess-input-${playerIndex}`);
+    const guess = await input.inputValue();
+    assert.ok(guess.trim(), `Player ${playerIndex} must have a non-empty guess before submission`);
     await button.evaluate(el => {
       window.__packGameGuessSubmitSeen = false;
       el.form.addEventListener("submit", () => { window.__packGameGuessSubmitSeen = true; }, { once: true, capture: true });
       el.form.requestSubmit(el);
     });
     assert.equal(await page.evaluate(() => window.__packGameGuessSubmitSeen), true, "Guess form must receive its native submit event");
+    await page.waitForFunction(id => document.querySelector(id)?.value === "", `#guess-input-${playerIndex}`, { timeout: 3000 });
   }
   page.on("pageerror", error => { throw error; });
   page.on("console", message => {
