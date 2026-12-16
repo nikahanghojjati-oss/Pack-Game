@@ -53,8 +53,7 @@ function beginMatch() {
   }
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
   for (let i = 0; i < 2; i++) {
-    const label = document.querySelector(`#guess-form-${i} label`);
-    if (label.firstChild) label.firstChild.textContent = players[i].toUpperCase() + " ";
+    $("player-label-" + i).textContent = players[i].toUpperCase();
   }
   scoreBoard();
   prepareRound();
