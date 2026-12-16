@@ -1,10 +1,11 @@
+import { StadiumStage } from "./three-stage.js";
 import {
   createMatch, startRound, revealNextClue, submitGuess,
   finishMatchIfReady, advanceToNextSet, advanceStage, clueValue, CLUE_STAGES, STAGE_TIME_MS, GUESS_CHIPS
 } from "./game-engine.mjs";
 
 const $ = id => document.getElementById(id);
-const state = { items: [], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0 };
+const state = { items: [], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null };
 
 async function loadArchive() {
   const [pool, mapping] = await Promise.all([
@@ -44,6 +45,11 @@ function beginMatch() {
   state.round = null;
   $("setup-panel").classList.add("hidden");
   $("game-panel").classList.remove("hidden");
+  document.body.classList.add("cinematic-match");
+  if (!state.scene) {
+    state.scene = new StadiumStage($("stadium-scene"));
+    state.sceneReady = state.scene.init();
+  }
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
   for (let i = 0; i < 2; i++) {
     document.querySelector(`#guess-form-${i} label`).textContent = players[i].toUpperCase();
@@ -61,6 +67,7 @@ function clearStageTimer() {
 function prepareRound() {
   clearStageTimer();
   state.round = startRound(state.match, state.items);
+  state.sceneReady?.then(() => state.scene?.prepareRound(state.match?.tier || "Gold"));
   document.querySelector(".pack-visual").classList.remove("opening");
   $("open-pack").disabled = false;
   $("round-label").textContent = `SET ${state.match.setNumber} · CARD ${state.round.number} / 10`;
@@ -74,6 +81,7 @@ function prepareRound() {
 }
 
 function openPack() {
+  state.sceneReady?.then(() => state.scene?.openPack(state.match?.tier || "Gold"));
   const pack = document.querySelector(".pack-visual");
   const button = $("open-pack");
   button.disabled = true;
@@ -133,14 +141,20 @@ function renderClues() {
   $("clue-list").innerHTML = rows.join("");
   const stage = state.round.clueIndex + 1;
   const currentStage = state.round.clueStages[state.round.clueIndex];
-  $("clue-title").textContent = `Stage ${stage} of 6 · ${currentStage.label}`;
+  $("clue-title").textContent = "Stage " + stage + " of 6 · " + currentStage.label;
+  state.sceneReady?.then(() => state.scene?.revealStage(stage));
   $("points-pill").textContent = `${currentStage.points} PTS`;
   $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · TWO GUESS CHIPS EACH";
   for (let i = 0; i < 2; i++) {
     const remaining = Math.max(0, GUESS_CHIPS - state.round.chipsUsed[i]);
     const exhausted = remaining === 0;
-    $(`guess-chips-${i}`).textContent = `${remaining} / ${GUESS_CHIPS} GUESS CHIPS`;
-    $(`guess-chips-${i}`).classList.toggle("empty", exhausted);
+    const used = state.round.chipsUsed[i];
+    $("guess-chips-" + i).innerHTML = Array.from({ length: GUESS_CHIPS }, (_, chip) =>
+      '<img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/' +
+      (chip < used ? "token_spent.webp" : "token_full.webp") + '" alt="">'
+    ).join("");
+    $("guess-chips-" + i).setAttribute("aria-label", remaining + " of " + GUESS_CHIPS + " guess chips remaining");
+    $("guess-chips-" + i).classList.toggle("empty", exhausted);
     const input = $(`guess-input-${i}`);
     const button = $(`guess-button-${i}`);
     input.disabled = exhausted;
@@ -184,6 +198,11 @@ function updateStageTimer() {
     node.textContent = String(seconds);
     node.classList.toggle("urgent", seconds <= 5);
   }
+  const ring = $("stage-ring-progress");
+  if (ring) {
+    const fraction = Math.max(0, Math.min(1, (state.stageDeadline - Date.now()) / STAGE_TIME_MS));
+    ring.style.strokeDashoffset = String(100.53 * (1 - fraction));
+  }
 }
 
 function submitCurrentGuess(event) {
@@ -221,6 +240,7 @@ function submitCurrentGuess(event) {
 
 function showRoundResult(message) {
   clearStageTimer();
+  state.sceneReady?.then(() => state.scene?.finishReveal());
   $("clue-area").classList.add("hidden");
   $("result-area").classList.remove("hidden");
   const summary = finishMatchIfReady(state.match);
@@ -296,6 +316,7 @@ function showMatchResult() {
   $("new-match").addEventListener("click", () => {
     clearStageTimer();
     $("game-panel").classList.add("hidden");
+    document.body.classList.remove("cinematic-match");
     $("setup-panel").classList.remove("hidden");
     state.match = null;
     state.round = null;
