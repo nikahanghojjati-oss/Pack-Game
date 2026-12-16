@@ -121,6 +121,14 @@ try {
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await page.locator("#guess-button-1").click();
         assert.match(await page.locator("#result-area").textContent(), /5 points/);
+      } else if (cardIndex === 2) {
+        for (let stage = 2; stage <= 6; stage++) {
+          await page.waitForFunction(value => Number(document.querySelector("#stadium-scene")?.dataset.cardStage) >= value, stage, { timeout: 8000 });
+          assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
+        }
+        await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
+        assert.match(await page.locator("#result-area").textContent(), /0 points/);
+        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else {
         await page.locator("#guess-input-0").fill("not the player");
         await page.locator("#guess-button-0").click();
