@@ -87,7 +87,7 @@ export function tierMinimum(tier) {
 
 export function tierMaximum(tier) {
   const maximums = { Gold: 99 };
-  if (!(tier in maximums)) throw new Error("Tier must be Bronze, Silver or Gold.");
+  if (!(tier in maximums)) throw new Error("Pack Game only supports Gold and Special items rated 75+.");
   return maximums[tier];
 }
 
