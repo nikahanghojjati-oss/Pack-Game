@@ -74,6 +74,21 @@ try {
     null, { timeout: 120000 }
   );
 
+  // Verify the leaderboard opens with the requested left-to-right priority.
+  await page.locator("#leaderboard-option").click();
+  assert.deepEqual(
+    await page.locator(".leaderboard-tab").evaluateAll(tabs => tabs.map(tab => tab.dataset.leaderboardMode)),
+    ["online", "solo", "offline"]
+  );
+  assert.equal(await page.locator("#leaderboard-mode-title").textContent(), "Two Player Online");
+  await page.locator("#leaderboard-tab-solo").click();
+  assert.equal(await page.locator("#leaderboard-mode-title").textContent(), "One Player Game");
+  await page.locator("#leaderboard-tab-offline").click();
+  assert.equal(await page.locator("#leaderboard-mode-title").textContent(), "Two Player Offline");
+  await page.locator("#leaderboard-back").click();
+
+  // The new main menu must be passed before the setup form can be used.
+  await page.locator("#offline-option").click();
   await page.locator("#player-one").fill("");
   await page.locator("#start-match").click();
   assert.match(await page.locator("#setup-error").textContent(), /exactly two named players/);
