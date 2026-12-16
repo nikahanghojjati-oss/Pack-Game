@@ -108,6 +108,7 @@ export class StadiumStage {
       });
       this.scene.add(stadiumBowl);
       this.stadiumBowl = stadiumBowl;
+      if (this.container) this.container.dataset.stadiumModelReady = "true";
       grass.colorSpace = T.SRGBColorSpace;
       grass.wrapS = grass.wrapT = T.RepeatWrapping;
       grass.repeat.set(28, 28);
