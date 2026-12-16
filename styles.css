@@ -43,7 +43,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cinematic-match .app-shell{position:relative;z-index:1}
 .cinematic-match .topbar{background:linear-gradient(90deg,#05080de8,#101b2bd9);padding:12px 16px;border:1px solid #d6b35c55;border-radius:12px}
 .cinematic-match .panel{background:linear-gradient(145deg,rgba(8,15,25,.72),rgba(5,10,18,.76));backdrop-filter:blur(7px);border-color:#9c844d77}
-.cinematic-match .round-panel{min-height:640px}
+.cinematic-match .round-panel{min-height:640px;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
 .cinematic-match .pack-stage,.cinematic-match .clue-area{position:relative}
 .cinematic-match .pack-stage{background:linear-gradient(180deg,transparent,#05080d33);border-radius:12px}
 .cinematic-match .pack-visual{box-shadow:0 0 70px #d5aa4a44,0 22px 70px #000b}
@@ -91,3 +91,66 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .cinematic-match .player-guess-grid{grid-template-columns:1fr}
   .cinematic-match .scoreboard{padding:10px}
 }
+
+
+/* First Kick main menu */
+.menu-panel{max-width:920px;margin:8vh auto;padding:34px}
+.menu-panel h2{font:800 34px 'Barlow Condensed',sans-serif;margin:6px 0 24px}
+.main-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.menu-option{position:relative;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px;padding:22px;text-align:left;color:var(--white);background:linear-gradient(145deg,#1c2d43,#0b1421);border:1px solid #53647a;border-radius:12px;transition:transform .18s,border-color .18s,background .18s}
+.menu-option.active{border-color:var(--gold);background:linear-gradient(145deg,#34445a,#121d2c);cursor:pointer}
+.menu-option.active:hover{transform:translateY(-3px);border-color:#ffe3a0}
+.menu-option.unavailable{opacity:.7;cursor:not-allowed}
+.menu-option-number{position:absolute;top:15px;right:18px;color:#b8c4d2;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.menu-option strong{font:900 23px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.menu-option small{color:var(--gold);font-size:9px;letter-spacing:1.6px;font-weight:800}
+.menu-note{font-size:12px;line-height:1.6;color:var(--muted);margin:18px 0 0}
+@media(max-width:620px){.menu-panel{padding:22px;margin:4vh auto}.main-menu-grid{grid-template-columns:1fr}.menu-option{min-height:112px}}
+
+/* Sharp-render mode: remove glass blur over the stadium and raise 3D texture detail. */
+.cinematic-match .panel,.cinematic-match .scoreboard,.cinematic-match .round-topline,
+.cinematic-match .clue-area,.cinematic-match .result-area{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.cinematic-match .panel{background:rgba(5,10,18,.84)}
+.cinematic-match .scoreboard{background:rgba(5,10,18,.86)}
+.cinematic-match .round-topline{background:rgba(5,10,18,.84)}
+.cinematic-match .clue-area,.cinematic-match .result-area{background:rgba(5,10,18,.94)}
+
+
+/* Leaderboard mode selector */
+.leaderboard-panel{max-width:980px;margin:8vh auto;padding:34px}
+.leaderboard-panel h2{font:900 36px 'Barlow Condensed',sans-serif;margin:8px 0 22px}
+.leaderboard-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-bottom:1px solid #526176;padding-bottom:12px}
+.leaderboard-tab{min-height:54px;padding:12px 14px;background:#101d2d;color:#d7dfeb;border:1px solid #53647a;border-radius:8px;font:800 13px 'Barlow Condensed',sans-serif;letter-spacing:.7px;cursor:pointer}
+.leaderboard-tab.active{background:linear-gradient(145deg,#554626,#182536);border-color:var(--gold);color:#ffe4a1}
+.leaderboard-content{min-height:210px;padding:24px 8px}
+.leaderboard-content h3{font:800 24px 'Barlow Condensed',sans-serif;margin:0 0 12px}
+.leaderboard-empty{max-width:620px;color:var(--muted);font-size:13px;line-height:1.7}
+#leaderboard-back{margin-top:8px}
+@media(max-width:680px){.leaderboard-panel{padding:22px;margin:4vh auto}.leaderboard-tabs{grid-template-columns:1fr}.leaderboard-tab{min-height:46px}}
+
+
+/* Pack Game name autocomplete: transfer-bar keyboard behavior with Prime Pack's compact six-name list. */
+.player-guess-grid .guess-form .guess-field{position:relative;min-width:0;grid-column:1}
+.player-guess-grid .guess-form .guess-field input{width:100%}
+.guess-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:40;max-height:190px;overflow-y:auto;border:1px solid #a78e51;border-radius:8px;background:#081321;box-shadow:0 14px 30px #000b;padding:4px}
+.guess-suggestion{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:5px;background:transparent;color:var(--white);text-align:left;cursor:pointer}
+.guess-suggestion strong{font-size:13px;font-weight:800}
+.guess-suggestion span{font-size:10px;color:var(--muted);text-align:right}
+.guess-suggestion.active,.guess-suggestion:hover{background:#d6b35c22;outline:1px solid #d6b35c66}
+.guess-field input[aria-expanded="true"]{border-color:var(--gold)}
+@media(max-width:620px){.player-guess-grid .guess-form .guess-field{grid-column:1}.guess-suggestions{max-height:160px}.guess-suggestion{align-items:flex-start;flex-direction:column;gap:3px}.guess-suggestion span{text-align:left}}
+
+
+/* Keep autocomplete suggestions from sitting over the Guess control. */
+.player-guess-grid .guess-form .primary-button{margin-top:0;align-self:start;position:relative;z-index:41}
+@media(max-width:620px){.player-guess-grid .guess-form .primary-button{margin-top:0}.player-guess-grid .guess-field .guess-suggestions{position:static;top:auto;left:auto;right:auto;margin-top:5px;max-height:160px}}
+
+
+/* Leaderboard: preserve the requested priority order in three desktop columns. */
+.leaderboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.leaderboard-column{min-width:0;padding:18px 16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(155deg,#17263a,#0c1624)}
+.leaderboard-column.leaderboard-priority{border-color:#a78e51;background:linear-gradient(155deg,#302a1c,#111d2b)}
+.leaderboard-order{display:block;margin-bottom:10px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.4px}
+.leaderboard-column h3{font:800 20px 'Barlow Condensed',sans-serif;line-height:1.15;margin:0 0 12px}
+.leaderboard-column .leaderboard-empty{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+@media(max-width:680px){.leaderboard-grid{grid-template-columns:1fr}.leaderboard-column{padding:16px}}

@@ -1,63 +1,71 @@
 # Pack Game Roadmap
 
-**Status date:** 15 December 2026  
+**Status date:** 16 December 2026  
 **Repository:** `nikahanghojjati-oss/Pack-Game`  
 **Scope:** Independent Pack Game project. The FIFA17 Career Mode Showdown repository remains read-only and must not be modified.
 
 ## Current release direction
 
-The first playable release is a **Gold + Special FIFA 17 item guessing game**. The runtime draw pool contains exact FUT item versions rated **75 OVR and above**. The complete FIFA 17 catalogue remains available for provenance and audit; items rated 74 and below are not eligible for this release.
+The first playable release is a FIFA 17 Gold + Special player-pack guessing game. The runtime draw pool contains every exact FUT item version rated **75 OVR and above**. Different card versions remain separate possible draws; items rated 74 or below are excluded from play.
 
 ## Stage status
 
 | Stage | Status | Notes |
 |---|---|---|
-| 1. Foundation and source data | Complete | Pinned FIFA 17 roster, item catalogue, loaders, audit and validation foundation. |
-| 2. FIFA 17 card artwork and identity assets | Technically complete; artwork direction approved by Nik | Existing 27 original SVG campaign designs retained for the first release. Visual redesign is deferred. The 75+ identity-art acceptance follow-up is tracked in PR #10. |
-| 3. Local two-player gameplay and 3D presentation | Core implemented; final visual/acceptance work open | Six-stage randomized stat reveals, 10-card sets, first-to-three match, simultaneous player guesses, two guess opportunities per player per card, 3D stadium/card reveal, timed progression, scoring and browser smoke coverage. |
-| 4. One-player game | Not started | Add a solo mode and opponent/AI behavior using the same gameplay engine. |
-| 5. Two-player online | Not started | Firebase-backed private sessions, synchronization, reconnect/recovery, authoritative scoring and end-to-end two-device testing. |
-| 6. Leaderboards | Menu destination and tab order specified; data/behavior pending | Required order: Two Player Online, One Player Game, Two Player Offline. Implement persistence and ranking once the relevant modes are available. |
-| 7. Final acceptance and release | Pending | Full regression, manual Nik/Daniel playtest, device/browser checks, accessibility, performance and release checklist. |
+| 1. FIFA 17 foundation and source data | Complete | Pinned roster, exact item catalogue, data loaders, audits and validation. |
+| 2. Card artwork and identity assets | Accepted for first playable release | Nik approved the existing 27 original SVG campaign designs. Portraits remain out of scope; visual redesign is deferred. |
+| 3. Two Player Local | Release candidate; final browser/owner acceptance pending | Six-stage clue engine, three flexible guess chips per player/card, 10-card sets, first-to-three match, 3D stadium/card reveal, 15-second progression, autocomplete and leaderboard layout. |
+| 4. One Player Game | Not started | Begins only after Two Player Local is accepted. Reuse the shared game engine and clue/scoring rules. |
+| 5. Two Player Online | Not started | Firebase-backed private sessions, synchronized state, reconnect/recovery and authoritative scoring. |
+| 6. Persistent leaderboards | Not started | Required display order: Two Player Online, One Player Game, Two Player Offline. |
+| 7. Final device/browser acceptance and release | Pending | Manual playtest, real-device/browser checks, accessibility, performance and release checklist. |
 
-## Locked local gameplay rules
+## Locked Two Player Local gameplay rules
 
-- Each set contains 10 player cards.
-- Each card has six reveal stages worth 6, 5, 4, 3, 2 and 1 points.
-- Stage 1 reveals overall rating, position and one randomly selected stat.
-- Stage 2 reveals nationality and a second randomly selected stat.
-- Stages 3 and 4 reveal one new stat each.
-- Stage 5 reveals the fifth stat and the club badge.
-- Stage 6 reveals the final remaining stat.
-- PAC, SHO, PAS, DRI, DEF and PHY are shuffled independently for every card; each appears exactly once and retains its actual FIFA 17 value. Goalkeepers use their six goalkeeper attributes in the randomized stat positions.
-- Both players can submit one guess per stage. The first correct answer wins that stage's points. A wrong answer locks only that player's input for that stage; if both miss, progression continues.
-- A set is worth up to 60 points. A tied set awards neither player a set win. The first player to win three sets wins the match.
-- Each exact FUT item version remains a distinct possible draw. The playable pool is Gold and Special items rated 75+ only; no deduplication by footballer.
-- Player portraits are out of scope for the first release. Use the approved campaign artwork, neutral player silhouette, flags and club marks.
+- Two named players share one device.
+- Each set contains 10 player cards. A match ends when one player wins three sets.
+- Each card has six progressive reveal stages worth 6, 5, 4, 3, 2 and 1 points:
+  1. Overall rating + position + one random stat.
+  2. Nationality + a second random stat.
+  3. Third random stat.
+  4. Fourth random stat.
+  5. Fifth random stat + club badge.
+  6. Final random stat.
+- Each player receives **three guess chips per card**. Multiple guesses on the same clue are allowed. A player may spend all three chips on one clue or distribute them across clues. Every incorrect guess spends one chip.
+- The first correct guess wins the current clue's points and completes the card. A player who has spent all three chips cannot guess again on that card, but the opponent may continue.
+- The next clue appears when the 15-second timer expires or both players have spent all three chips. The full card is revealed after the sixth clue if nobody guesses correctly.
+- PAC, SHO, PAS, DRI, DEF and PHY are shuffled independently for each outfield card; each appears exactly once. Goalkeepers use their six goalkeeper attributes in the randomized stat positions.
+- A set winner is determined by total points across its 10 cards (maximum 60). A tied set awards neither player a set win.
+- Every exact Gold/Special FUT item version rated 75+ remains a distinct possible draw. Bronze, Silver and items rated 74 or below are excluded.
+- Player portraits are out of scope for the first release. Use the approved campaign artwork, neutral silhouette, flags and club marks where available.
 
-## Active pull requests / immediate work
+## Main menu and leaderboard
 
-- **PR #12 — visual clarity, main menu and player autocomplete:** open. Includes sharper WebGL/card rendering, the detailed stadium-bowl model, the four requested menu destinations, required leaderboard tab order, and name autocomplete in both local guess fields using the full 17,597-player roster while restricting suggestions to eligible playable players (plus eligible Icons/Legends). Real-browser verification of stadium-model loading is still required.
-- **PR #11 — Chromium stadium/card blur correction:** open. Removes the broad backdrop blur affecting the WebGL scene; browser smoke matrix is being rerun.
-- **PR #10 — Gold 75+ identity-art acceptance:** open. Aligns artwork acceptance with the playable pool; reports 4,044 playable item versions, 296 club crests and 91 nationality flags, with the acquisition/validation workflow passing.
-- **PR #5 — stat-tray inset visual fix:** open. Requires regenerated preview and visual acceptance.
-- **PR #4 — Stage 2 visual acceptance follow-up:** open draft. Technical acceptance evidence is recorded; retain the explicit human artwork approval boundary and do not infer further approval beyond Nik's stated approval of the current artwork direction.
-- **PR #9 — previous roadmap wording:** open. This roadmap supersedes its earlier next-phase summary once reviewed/merged.
+The main menu contains four destinations: One Player Game, Two Player Offline, Two Player Online and Leaderboard. Only Two Player Offline is playable in this release.
+
+The leaderboard sections must appear left-to-right in this exact order: **Two Player Online**, **One Player Game**, **Two Player Offline**. The three-column layout stacks vertically on mobile. Persistent ranking storage is a later phase.
+
+## Stage 3 acceptance checklist
+
+1. Automated Node regression suite passes, including three guesses on one clue, distributing chips across clues, opponent continuation, timer progression, scoring, goalkeeper attributes, ten-card sets, tied sets and first-to-three.
+2. Chromium completes a full first-to-three match with the real 3D stadium/card presentation.
+3. Firefox and WebKit complete the six-clue card flow and verify the accessible fallback where WebGL is unavailable.
+4. Leaderboard layout and ordering work at desktop and mobile widths; player autocomplete works by pointer and keyboard and does not cover either Guess button.
+5. Nik and Daniel complete the manual two-person playtest using [docs/STAGE3_MANUAL_ACCEPTANCE.md](STAGE3_MANUAL_ACCEPTANCE.md).
+6. Only after those gates pass is Two Player Local accepted and ready for the playable release.
 
 ## Next execution order
 
-1. Finish review and browser verification for PR #12, especially stadium model loading, visual sharpness, menu navigation, leaderboard tab order and autocomplete keyboard/pointer behavior.
-2. Finish PR #11 blur regression verification and PR #10 identity-art acceptance; resolve or explicitly defer the stat-tray visual check in PR #5.
-3. Run the full local two-player acceptance checklist: all six clues, randomized stat uniqueness, goalkeeper stats, two guess opportunities, scoring, 10 cards per set, tied sets, first-to-three, restart/replay and invalid setup recovery.
-4. Conduct a manual two-person Nik/Daniel playtest and record findings before calling local multiplayer release-ready.
-5. Build One Player Game on the shared engine.
-6. Implement Firebase Two Player Online with private room creation/join, synchronized state, reconnect/recovery and server-authoritative results; test on two separate devices/networks.
-7. Implement persistent leaderboards in the required order: online two-player, one-player, offline two-player.
-8. Complete cross-browser/device, accessibility, performance and release checks; then publish the first playable release.
+1. Finish browser-matrix failures and verify the full Chromium first-to-three match.
+2. Prepare the playable Two Player Local build and conduct the manual Nik/Daniel playtest.
+3. After Two Player Local acceptance, implement One Player Game.
+4. After the local modes are stable, implement Firebase Two Player Online and test on two separate devices/networks.
+5. Implement persistent leaderboards in the required order: online two-player, one-player, offline two-player.
+6. Complete device/browser, accessibility, performance and release checks.
 
-## Acceptance boundaries and constraints
+## Acceptance boundaries
 
 - Automated tests and browser smoke tests do not replace the manual Nik/Daniel acceptance session.
 - WebKit CI is Safari-engine coverage, not proof of testing on a physical iPhone, iPad or Mac.
-- Do not describe one-player AI, Firebase online play or persistent leaderboard storage as complete until implemented and tested.
-- All changes for this game belong only in this Pack Game repository. The separate FIFA17 Career Mode Showdown repository must remain untouched.
+- Do not describe One Player Game, Firebase online play or persistent leaderboard storage as complete until implemented and tested.
+- All Pack Game changes belong only in this repository. The separate FIFA17 Career Mode Showdown repository remains untouched.

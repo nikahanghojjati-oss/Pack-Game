@@ -1,5 +1,5 @@
 export const STAT_KEYS = Object.freeze(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]);
-export const GUESS_CHIPS = 2;
+export const GUESS_CHIPS = 3;
 export const STAGE_TIME_MS = 15000;
 export const CLUE_STAGES = Object.freeze([
   { label: "Overall + position + random stat", points: 6, fields: ["overall", "position"] },
@@ -158,7 +158,6 @@ export function startRound(match, items) {
     item,
     clueStages: makeRoundClueStages(match.random),
     clueIndex: -1,
-    attemptsAtClue: [],
     chipsUsed: [0, 0],
     stageStartedAt: null,
     guesses: [],
@@ -200,7 +199,6 @@ export function advanceStage(round) {
   }
   round.clueIndex += 1;
   round.stageStartedAt = Date.now();
-  round.attemptsAtClue = [];
   return { complete: false, clue: getVisibleClue(round) };
 }
 
@@ -208,7 +206,7 @@ export function submitGuess(match, round, guess, playerIndex) {
   if (round.status !== "active") throw new Error("This round is not active.");
   if (round.clueIndex < 0) throw new Error("Reveal the first clue before guessing.");
   if (![0, 1].includes(playerIndex)) throw new Error("Invalid player.");
-  if (round.chipsUsed[playerIndex] >= GUESS_CHIPS) throw new Error("This player has used both guess chips.");
+  if (round.chipsUsed[playerIndex] >= GUESS_CHIPS) throw new Error("This player has used all three guess chips.");
   const cleanGuess = clean(guess);
   if (!cleanGuess) throw new Error("Enter a player name before spending a guess chip.");
   const accepted = getAnswerAliases(round.item);
@@ -226,8 +224,11 @@ export function submitGuess(match, round, guess, playerIndex) {
   }
   const chipsRemaining = GUESS_CHIPS - round.chipsUsed[playerIndex];
   if (round.chipsUsed[0] >= GUESS_CHIPS && round.chipsUsed[1] >= GUESS_CHIPS) {
-    round.status = "complete";
-    return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName, chipsRemaining: 0 };
+    const next = advanceStage(round);
+    if (next.complete) {
+      return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName, chipsRemaining, nextClue: null };
+    }
+    return { correct: false, points: 0, roundComplete: false, nextClue: next.clue, chipsRemaining };
   }
   return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: false, chipsRemaining };
 }

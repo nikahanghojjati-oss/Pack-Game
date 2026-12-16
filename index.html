@@ -16,7 +16,40 @@
       <div class="header-status" id="load-status">Loading player archive…</div>
     </header>
 
-    <section class="setup-panel panel" id="setup-panel">
+    <section class="menu-panel panel" id="main-menu">
+      <div class="section-kicker">PACK GAME · FIRST KICK</div>
+      <h2>Choose your game</h2>
+      <div class="main-menu-grid">
+        <button class="menu-option unavailable" id="one-player-option" type="button" aria-describedby="one-player-status"><span class="menu-option-number">01</span><strong>ONE PLAYER GAME</strong><small id="one-player-status">COMING SOON</small></button>
+        <button class="menu-option active" id="offline-option" type="button"><span class="menu-option-number">02</span><strong>TWO PLAYER OFFLINE</strong><small>PLAY ON THIS DEVICE</small></button>
+        <button class="menu-option unavailable" id="online-option" type="button" aria-describedby="online-status"><span class="menu-option-number">03</span><strong>TWO PLAYER ONLINE</strong><small id="online-status">COMING SOON</small></button>
+        <button class="menu-option active" id="leaderboard-option" type="button"><span class="menu-option-number">04</span><strong>LEADERBOARD</strong><small>VIEW RANKINGS</small></button>
+      </div>
+      <p class="menu-note" id="menu-note">Choose Two Player Offline to start a local match. The other modes will be activated in later releases.</p>
+    </section>
+    <section class="leaderboard-panel panel hidden" id="leaderboard-panel" aria-labelledby="leaderboard-title">
+      <div class="section-kicker">PACK GAME · RECORDS</div>
+      <h2 id="leaderboard-title">Leaderboard</h2>
+      <div class="leaderboard-grid" id="leaderboard-grid">
+        <section class="leaderboard-column leaderboard-priority" data-leaderboard-mode="online" aria-labelledby="leaderboard-online-title">
+          <span class="leaderboard-order">01 · TOP PRIORITY</span>
+          <h3 id="leaderboard-online-title">Two Player Online</h3>
+          <p class="leaderboard-empty">No ranked results yet. Online rankings will appear here when Firebase multiplayer and score saving are available.</p>
+        </section>
+        <section class="leaderboard-column" data-leaderboard-mode="solo" aria-labelledby="leaderboard-solo-title">
+          <span class="leaderboard-order">02</span>
+          <h3 id="leaderboard-solo-title">One Player Game</h3>
+          <p class="leaderboard-empty">No ranked results yet. Solo rankings will appear here when One Player Game and score saving are available.</p>
+        </section>
+        <section class="leaderboard-column" data-leaderboard-mode="offline" aria-labelledby="leaderboard-offline-title">
+          <span class="leaderboard-order">03</span>
+          <h3 id="leaderboard-offline-title">Two Player Offline</h3>
+          <p class="leaderboard-empty">No ranked results yet. Offline match rankings will appear here when match results can be saved.</p>
+        </section>
+      </div>
+      <button class="secondary-button" id="leaderboard-back" type="button">BACK TO MAIN MENU</button>
+    </section>
+    <section class="setup-panel panel hidden" id="setup-panel">
       <div class="section-kicker">MATCH SETUP</div>
       <h2>Who’s opening packs?</h2>
       <div class="setup-grid">
@@ -50,13 +83,13 @@
             <div class="turn-banner" id="turn-banner" role="status" aria-live="polite"></div>
             <div class="player-guess-grid">
               <form id="guess-form-0" class="guess-form" data-player-index="0">
-                <label for="guess-input-0"><span class="player-label" id="player-label-0">NIK</span><span class="guess-chip-count" id="guess-chips-0"><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""></span></label>
-                <input id="guess-input-0" autocomplete="off" placeholder="Nik’s guess…" required>
+                <label for="guess-input-0"><span class="player-label" id="player-label-0">NIK</span><span class="guess-chip-count" id="guess-chips-0"><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""></span></label>
+                <div class="guess-field"><input id="guess-input-0" role="combobox" aria-autocomplete="list" aria-controls="guess-suggestions-0" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="Nik’s guess…" required><div class="guess-suggestions hidden" id="guess-suggestions-0" role="listbox" aria-label="FIFA 17 player suggestions"></div></div>
                 <button class="primary-button" id="guess-button-0" type="submit">GUESS</button>
               </form>
               <form id="guess-form-1" class="guess-form" data-player-index="1">
-                <label for="guess-input-1"><span class="player-label" id="player-label-1">DANIEL</span><span class="guess-chip-count" id="guess-chips-1"><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""></span></label>
-                <input id="guess-input-1" autocomplete="off" placeholder="Daniel’s guess…" required>
+                <label for="guess-input-1"><span class="player-label" id="player-label-1">DANIEL</span><span class="guess-chip-count" id="guess-chips-1"><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""><img class="guess-chip-icon" src="./visual-assets/v10_1/prime-pack/assets/token_full.webp" alt=""></span></label>
+                <div class="guess-field"><input id="guess-input-1" role="combobox" aria-autocomplete="list" aria-controls="guess-suggestions-1" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="Daniel’s guess…" required><div class="guess-suggestions hidden" id="guess-suggestions-1" role="listbox" aria-label="FIFA 17 player suggestions"></div></div>
                 <button class="primary-button" id="guess-button-1" type="submit">GUESS</button>
               </form>
             </div>
@@ -65,14 +98,20 @@
           <div class="result-area hidden" id="result-area" aria-live="polite"></div>
         </section>
         <aside class="side-panel">
-          <section class="panel rules-panel"><span class="section-kicker">HOW TO PLAY</span><h3>Six stages. Six points at stake.</h3><ol><li>Overall + position + random stat — 6 points</li><li>Nationality + random stat — 5 points</li><li>Third random stat — 4 points</li><li>Fourth random stat — 3 points</li><li>Fifth random stat + club badge — 2 points</li><li>Final random stat — 1 point</li></ol><p class="muted small">Each player has two guess chips for the whole card. A wrong guess spends one chip. The first correct guess wins the current stage points. The stage advances after 15 seconds, and the full card is revealed when all six stages finish or both players run out of chips.</p><p class="muted small">Each set has 10 player cards. The player with the most points wins the set. First to 3 set wins takes the match.</p></section>
+          <section class="panel rules-panel"><span class="section-kicker">HOW TO PLAY</span><h3>Six stages. Six points at stake.</h3><ol><li>Overall + position + random stat — 6 points</li><li>Nationality + random stat — 5 points</li><li>Third random stat — 4 points</li><li>Fourth random stat — 3 points</li><li>Fifth random stat + club badge — 2 points</li><li>Final random stat — 1 point</li></ol><p class="muted small">Each player has three guess chips for the whole card. Multiple guesses on the same clue are allowed, and a player may spend all three chips there or spread them across clues. Every wrong guess spends one chip. The first correct guess wins the current stage points. The stage advances after 15 seconds, or when both players have spent all three chips; the full card is revealed after the sixth stage.</p><p class="muted small">Each set has 10 player cards. The player with the most points wins the set. First to 3 set wins takes the match.</p></section>
           <section class="panel history-panel"><span class="section-kicker">MATCH STATUS</span><div id="match-status">Waiting to start</div></section>
         </aside>
       </div>
     </section>
     <footer>Unofficial fan-made project · FIFA 17 data archive · No EA endorsement</footer>
   </main>
-  <script src="./visual-assets/v10_1/roulette/vendor/three-r187.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+  </script>
   <script type="module" src="./src/app.js"></script>
 </body>
 </html>
