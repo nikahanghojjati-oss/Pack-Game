@@ -192,7 +192,7 @@ def main() -> int:
         for col, names in enumerate((order[:3], order[3:])):
             x = 116 if col == 0 else 326
             for row, stat in enumerate(names):
-                y = 631 + row * 40
+                y = 624 + row * 35
                 value = stats.get(stat, "—")
                 draw.text((x, y), stat, font=font(17, bold=True),
                           fill=(224, 235, 248, 238), stroke_width=1,
