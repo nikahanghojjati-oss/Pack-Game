@@ -34,7 +34,14 @@ function makeRoundClueStages(random) {
 export const CARDS_PER_SET = 10;
 export const SETS_TO_WIN = 3;
 
+const SPECIAL_LETTERS = Object.freeze({
+  "ø":"o","Ø":"o","æ":"ae","Æ":"ae","œ":"oe","Œ":"oe","ß":"ss","ẞ":"ss",
+  "đ":"d","Đ":"d","ð":"d","Ð":"d","þ":"th","Þ":"th","ł":"l","Ł":"l",
+  "ı":"i","ħ":"h","Ħ":"h","ŀ":"l","Ŀ":"l"
+});
+const SPECIAL_RE = new RegExp(`[${Object.keys(SPECIAL_LETTERS).join("")}]`, "g");
 const clean = value => String(value ?? "")
+  .replace(SPECIAL_RE, character => SPECIAL_LETTERS[character])
   .normalize("NFKD")
   .replace(/[\u0300-\u036f]/g, "")
   .toLocaleLowerCase()
