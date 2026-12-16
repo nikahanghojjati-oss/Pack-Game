@@ -85,6 +85,8 @@ try {
       await page.locator("#open-pack").click();
       await page.locator("#clue-area").waitFor({ state: "visible" });
       assert.match(await page.locator("#clue-title").textContent(), /Stage 1 of 6 · Overall \+ position \+ random stat/);
+      assert.equal(await page.locator("#guess-chips-0 img[src$=token_full.webp]").count(), 2);
+      assert.equal(await page.locator("#guess-chips-1 img[src$=token_full.webp]").count(), 2);
 
       if (cardIndex === 0) {
         const timerValue = Number(await page.locator("#stage-timer").textContent());
