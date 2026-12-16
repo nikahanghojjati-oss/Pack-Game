@@ -84,3 +84,39 @@ test("finish summary calculates winner and tie", () => {
   match.players[1].score = 5;
   assert.equal(finishMatchIfReady(match).winner, "Tie");
 });
+
+test("keeps the owner-approved tier boundaries exact", () => {
+  const bronze = { drawId: "b", overall: 64, playerName: "Bronze" };
+  const silver = { drawId: "s", overall: 65, playerName: "Silver" };
+  const gold = { drawId: "g", overall: 75, playerName: "Gold" };
+  const pool = [bronze, silver, gold];
+  assert.equal(createMatch({ tier: "Bronze", items: pool, rounds: 1 }).tier, "Bronze");
+  assert.equal(createMatch({ tier: "Silver", items: pool, rounds: 1 }).tier, "Silver");
+  assert.equal(createMatch({ tier: "Gold", items: pool, rounds: 1 }).tier, "Gold");
+  assert.throws(() => createMatch({ tier: "Bronze", items: [silver, gold] }), /No eligible Bronze/);
+});
+
+test("maps the six goalkeeper clue positions to goalkeeper face stats", () => {
+  const keeper = {
+    drawId: "gk",
+    playerName: "Keeper",
+    overall: 80,
+    position: "GK",
+    nation: "England",
+    league: "Premier League",
+    club: "Club",
+    age: 30,
+    faceStats: null,
+    goalkeeperStats: { DIV: 80, HAN: 79, KIC: 75, REF: 82, SPD: 55, POS: 81 }
+  };
+  const match = createMatch({ items: [keeper], rounds: 1 });
+  const round = startRound(match, [keeper]);
+  assert.equal(revealNextClue(round).values.PAC, 80);
+  assert.equal(revealNextClue(round).values.nation, "England");
+  assert.equal(revealNextClue(round).values.SHO, 79);
+  assert.equal(revealNextClue(round).values.PAS, 75);
+  assert.equal(revealNextClue(round).values.league, "Premier League");
+  assert.equal(revealNextClue(round).values.DRI, 82);
+  assert.equal(revealNextClue(round).values.DEF, 55);
+  assert.equal(revealNextClue(round).values.PHY, 81);
+});
