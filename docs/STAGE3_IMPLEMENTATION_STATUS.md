@@ -19,9 +19,9 @@ Updated: 2026-12-16
 
 ## Automated validation
 
-- Node engine and catalogue tests passed on the latest gameplay-rule revision before the browser-test harness correction.
-- The first browser run exposed a duplicate click in the test script at a set boundary (the test attempted to click NEXT SET twice). The test flow has been corrected; a fresh browser run is pending.
-- The full browser test is designed to play through three complete ten-card sets, verify the first-to-three result, and check Bronze/Silver startup.
+- Latest Node suite: **30/30 tests passed**, including clue order, goalkeeper stat mapping, simultaneous guesses, set scoring, tie handling and first-to-three completion.
+- A previous browser run passed the full three-set / 30-card match. The expanded browser test now also checks all ten reveals and the final club-badge clue; its latest run is in progress.
+- An earlier browser-test harness duplicate-click at the set boundary was corrected.
 
 ## Remaining Stage 3 work
 
