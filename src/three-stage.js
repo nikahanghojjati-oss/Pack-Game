@@ -100,21 +100,24 @@ export class StadiumStage {
       pitch.receiveShadow = true;
       this.scene.add(pitch);
 
-      const lineMaterial = new T.LineBasicMaterial({ color: 0xd9e8d8, transparent: true, opacity: 0.58 });
-      const addPitchLine = (coords, loop = false) => {
-        const closedCoords = loop && coords.length ? coords.concat([coords[0]]) : coords;
-        const points = closedCoords.map(point => new T.Vector3(point[0], -0.032, point[1]));
-        const geometry = new T.BufferGeometry().setFromPoints(points);
-        const line = new T.Line(geometry, lineMaterial);
-        this.scene.add(line);
+      const pitchMarkMaterial = new T.MeshBasicMaterial({ color: 0xd9e8d8, transparent: true, opacity: 0.58 });
+      const addPitchMark = (x, z, width, depth) => {
+        const mark = new T.Mesh(new T.BoxGeometry(width, 0.012, depth), pitchMarkMaterial);
+        mark.position.set(x, -0.032, z);
+        this.scene.add(mark);
       };
-      addPitchLine([[-15.8,-14.2],[15.8,-14.2],[15.8,5.2],[-15.8,5.2]], true);
-      addPitchLine([[0,-14.2],[0,5.2]]);
-      addPitchLine(Array.from({ length: 65 }, (_, i) => [Math.cos(i / 64 * Math.PI * 2) * 3.15, -4.5 + Math.sin(i / 64 * Math.PI * 2) * 3.15]), true);
-      addPitchLine([[-8.5,5.2],[8.5,5.2],[8.5,-0.8],[-8.5,-0.8]], true);
-      addPitchLine([[-3.5,5.2],[3.5,5.2],[3.5,2.4],[-3.5,2.4]], true);
-      addPitchLine([[-8.5,-14.2],[8.5,-14.2],[8.5,-8.2],[-8.5,-8.2]], true);
-      addPitchLine([[-3.5,-14.2],[3.5,-14.2],[3.5,-11.4],[-3.5,-11.4]], true);
+      // Simple pitch markings use low-cost meshes rather than line primitives, for the lean Chromebook renderer.
+      addPitchMark(0, -14.2, 31.6, 0.07);
+      addPitchMark(0, 5.2, 31.6, 0.07);
+      addPitchMark(-15.8, -4.5, 0.07, 19.4);
+      addPitchMark(15.8, -4.5, 0.07, 19.4);
+      addPitchMark(0, -4.5, 0.07, 19.4);
+      addPitchMark(0, -0.8, 17, 0.07);
+      addPitchMark(-8.5, 2.2, 0.07, 6);
+      addPitchMark(8.5, 2.2, 0.07, 6);
+      addPitchMark(0, -8.2, 17, 0.07);
+      addPitchMark(-8.5, -11.2, 0.07, 6);
+      addPitchMark(8.5, -11.2, 0.07, 6);
 
       const goldMat = new T.MeshStandardMaterial({ color: 0xd4a744, metalness: 0.92, roughness: 0.24, envMapIntensity: 1.1 });
       const blackMat = new T.MeshStandardMaterial({ color: 0x111318, metalness: 0.72, roughness: 0.3 });
