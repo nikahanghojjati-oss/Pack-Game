@@ -16,7 +16,18 @@
       <div class="header-status" id="load-status">Loading player archive…</div>
     </header>
 
-    <section class="setup-panel panel" id="setup-panel">
+    <section class="menu-panel panel" id="main-menu">
+      <div class="section-kicker">PACK GAME · FIRST KICK</div>
+      <h2>Choose your game</h2>
+      <div class="main-menu-grid">
+        <button class="menu-option unavailable" id="one-player-option" type="button" aria-describedby="one-player-status"><span class="menu-option-number">01</span><strong>ONE PLAYER GAME</strong><small id="one-player-status">COMING SOON</small></button>
+        <button class="menu-option active" id="offline-option" type="button"><span class="menu-option-number">02</span><strong>TWO PLAYER OFFLINE</strong><small>PLAY ON THIS DEVICE</small></button>
+        <button class="menu-option unavailable" id="online-option" type="button" aria-describedby="online-status"><span class="menu-option-number">03</span><strong>TWO PLAYER ONLINE</strong><small id="online-status">COMING SOON</small></button>
+        <button class="menu-option unavailable" id="leaderboard-option" type="button" aria-describedby="leaderboard-status"><span class="menu-option-number">04</span><strong>LEADERBOARD</strong><small id="leaderboard-status">COMING SOON</small></button>
+      </div>
+      <p class="menu-note" id="menu-note">Choose Two Player Offline to start a local match. The other modes will be activated in later releases.</p>
+    </section>
+    <section class="setup-panel panel hidden" id="setup-panel">
       <div class="section-kicker">MATCH SETUP</div>
       <h2>Who’s opening packs?</h2>
       <div class="setup-grid">
