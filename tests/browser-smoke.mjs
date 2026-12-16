@@ -106,6 +106,8 @@ try {
   const firefoxFallback = process.env.BROWSER === "firefox" && !webgl;
   assert.ok(webgl || firefoxFallback, "Chromium and WebKit must initialize the 3D stadium; Firefox may use the accessible fallback when its runner disables WebGL2");
   if (webgl) {
+    await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.stadiumModelReady === "true", null, { timeout: 30000 });
+    assert.equal(await page.locator("#stadium-scene").getAttribute("data-stadium-model-ready"), "true", "the detailed 3D stadium bowl must load before the match is considered ready");
     await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
     await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardTextureReady === "true", null, { timeout: 10000 });
     assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-canvas-active"), "true");
