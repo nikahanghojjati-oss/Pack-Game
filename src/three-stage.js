@@ -567,6 +567,7 @@ export class StadiumStage {
     // CanvasTexture with the static tier texture immediately before the reveal.
     this.renderer.shadowMap.needsUpdate = true;
     this.anim = { kind: "open", start: performance.now(), duration: 2500 };
+    if (this.softwareRenderer) this.animate();
   }
 
   revealStage(stage) {
@@ -575,6 +576,7 @@ export class StadiumStage {
     this.renderCardFace(stage, false);
     this.renderer.shadowMap.needsUpdate = true;
     this.anim = { kind: "stage", start: performance.now(), duration: 1150, stage };
+    if (this.softwareRenderer) this.animate();
     this.packLight.intensity = 2.6 + stage * 0.18;
     this.floorGlow.material.opacity = 0.24 + stage * 0.025;
     this.camera.position.z = 11.8 - Math.min(stage, 6) * 0.16;
@@ -586,12 +588,16 @@ export class StadiumStage {
     this.renderCardFace(6, true);
     this.renderer.shadowMap.needsUpdate = true;
     this.anim = { kind: "finish", start: performance.now(), duration: 1200 };
+    if (this.softwareRenderer) this.animate();
     this.packLight.intensity = 4.2;
   }
 
   animate() {
     if (!this.ready) return;
-    this.frame = requestAnimationFrame(() => this.animate());
+    // Software WebGL is expensive on CI and some low-power devices. Render a
+    // still frame while idle; wake the render loop only for reveal animations.
+    if (this.softwareRenderer && this.frame) return;
+    this.frame = 0;
     const now = performance.now();
     if (now - this.lastFrame < this.frameInterval) return;
     this.lastFrame = now;
@@ -657,13 +663,20 @@ export class StadiumStage {
         }
       }
     }
-    if (this.card.visible && !this.anim) {
+    if (this.card.visible && !this.anim && !this.softwareRenderer) {
       this.card.rotation.y = Math.sin(now * 0.00055) * 0.045 + (this.pointer?.x || 0) * 0.11;
       this.card.rotation.x = (this.pointer?.y || 0) * 0.055;
       this.card.position.y = 2.5 + Math.sin(now * 0.0011) * 0.035;
     }
-    this.floorGlow.material.opacity = 0.15 + Math.sin(now * 0.0015) * 0.035;
+    if (!this.softwareRenderer || this.anim) {
+      this.floorGlow.material.opacity = 0.15 + Math.sin(now * 0.0015) * 0.035;
+    }
     this.renderer.render(this.scene, this.camera);
+    if (!this.softwareRenderer || this.anim) {
+      this.frame = requestAnimationFrame(() => this.animate());
+    } else {
+      this.frame = 0;
+    }
   }
 
   dispose() {
