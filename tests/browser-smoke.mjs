@@ -137,6 +137,18 @@ try {
     document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
     null, { timeout: 120000 }
   );
+  await page.evaluate(() => {
+    window.__packGameSubmitLog = [];
+    document.querySelectorAll(".guess-form").forEach(form => {
+      form.addEventListener("submit", event => {
+        window.__packGameSubmitLog.push({
+          formId: form.id,
+          playerIndex: form.dataset.playerIndex,
+          submitterId: event.submitter?.id
+        });
+      }, true);
+    });
+  });
 
   assert.equal(await page.locator("#guess-chips-0 img").count(), 3, "Player 1 should see three guess chips before the first clue");
   assert.equal(await page.locator("#guess-chips-1 img").count(), 3, "Player 2 should see three guess chips before the first clue");
@@ -261,6 +273,9 @@ try {
       const afterClearState = await page.evaluate(() => ({
         fullChips: document.querySelectorAll("#guess-chips-1 img[src$='token_full.webp']").length,
         spentChips: document.querySelectorAll("#guess-chips-1 img[src$='token_spent.webp']").length,
+        player0FullChips: document.querySelectorAll("#guess-chips-0 img[src$='token_full.webp']").length,
+        player0SpentChips: document.querySelectorAll("#guess-chips-0 img[src$='token_spent.webp']").length,
+        submitLog: window.__packGameSubmitLog,
         feedback: document.querySelector("#feedback")?.textContent,
         clue: document.querySelector("#clue-title")?.textContent,
         input0: document.querySelector("#guess-input-0")?.value,
