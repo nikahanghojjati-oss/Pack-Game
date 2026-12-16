@@ -1,4 +1,8 @@
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/meshopt_decoder.module.js";
+
 const ASSET = "./visual-assets/v10_1/special-player/assets/";
+const STADIUM_MODEL = "./visual-assets/v10_1/chamber-men/assets/stadium_bowl_V1_1k.glb";
 
 export class StadiumStage {
   constructor(container) {
@@ -17,6 +21,13 @@ export class StadiumStage {
     return new Promise((resolve, reject) => {
       new this.T.TextureLoader().load(url, resolve, undefined, reject);
     });
+  }
+
+  async loadStadiumModel() {
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const gltf = await loader.loadAsync(STADIUM_MODEL);
+    return gltf.scene;
   }
 
   async init() {
@@ -59,13 +70,14 @@ export class StadiumStage {
       this.packLight.position.set(0, 1.8, 0.3);
       this.scene.add(this.packLight);
 
-      const [stadium, grass, pack, gold, silver, bronze] = await Promise.all([
+      const [stadium, grass, pack, gold, silver, bronze, stadiumBowl] = await Promise.all([
         this.loadTexture(ASSET + "stadium_soft_V1.jpg"),
         this.loadTexture(ASSET + "grass.jpg"),
         this.loadTexture(ASSET + "pack.webp"),
         this.loadTexture(ASSET + "card_gold.jpg"),
         this.loadTexture(ASSET + "card_silver.jpg"),
-        this.loadTexture(ASSET + "card_bronze.jpg")
+        this.loadTexture(ASSET + "card_bronze.jpg"),
+        this.loadStadiumModel()
       ]);
       stadium.colorSpace = T.SRGBColorSpace;
       stadium.mapping = T.EquirectangularReflectionMapping;
@@ -73,12 +85,29 @@ export class StadiumStage {
       stadium.minFilter = T.LinearMipmapLinearFilter;
       stadium.magFilter = T.LinearFilter;
       stadium.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
-      this.scene.background = stadium;
+      // Keep the soft panorama out of the visible background. It is used only for reflections;
+      // the detailed stadium-bowl model supplies the actual in-scene architecture.
+      this.scene.background = new T.Color(0x07111c);
       const pmrem = new T.PMREMGenerator(this.renderer);
       const env = pmrem.fromEquirectangular(stadium);
       this.scene.environment = env.texture;
-      this.scene.environmentIntensity = 0.9;
+      this.scene.environmentIntensity = 0.72;
       pmrem.dispose();
+
+      stadiumBowl.scale.setScalar(0.1);
+      stadiumBowl.position.set(0, -0.05, -13.5);
+      stadiumBowl.traverse(object => {
+        if (!object.isMesh) return;
+        object.castShadow = false;
+        object.receiveShadow = true;
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        materials.forEach(material => {
+          if ("envMapIntensity" in material) material.envMapIntensity = 0.72;
+          material.needsUpdate = true;
+        });
+      });
+      this.scene.add(stadiumBowl);
+      this.stadiumBowl = stadiumBowl;
       grass.colorSpace = T.SRGBColorSpace;
       grass.wrapS = grass.wrapT = T.RepeatWrapping;
       grass.repeat.set(28, 28);
@@ -95,11 +124,11 @@ export class StadiumStage {
       this.scene.add(ground);
 
       const pitch = new T.Mesh(
-        new T.PlaneGeometry(32, 20),
+        new T.PlaneGeometry(12, 7.5),
         new T.MeshStandardMaterial({ color: 0x163a28, roughness: 0.95 })
       );
       pitch.rotation.x = -Math.PI / 2;
-      pitch.position.set(0, -0.045, -4.5);
+      pitch.position.set(0, -0.045, -13.5);
       pitch.receiveShadow = true;
       this.scene.add(pitch);
 
@@ -110,17 +139,17 @@ export class StadiumStage {
         this.scene.add(mark);
       };
       // Simple pitch markings use low-cost meshes rather than line primitives, for the lean Chromebook renderer.
-      addPitchMark(0, -14.2, 31.6, 0.07);
-      addPitchMark(0, 5.2, 31.6, 0.07);
-      addPitchMark(-15.8, -4.5, 0.07, 19.4);
-      addPitchMark(15.8, -4.5, 0.07, 19.4);
-      addPitchMark(0, -4.5, 0.07, 19.4);
-      addPitchMark(0, -0.8, 17, 0.07);
-      addPitchMark(-8.5, 2.2, 0.07, 6);
-      addPitchMark(8.5, 2.2, 0.07, 6);
-      addPitchMark(0, -8.2, 17, 0.07);
-      addPitchMark(-8.5, -11.2, 0.07, 6);
-      addPitchMark(8.5, -11.2, 0.07, 6);
+      addPitchMark(0, -17.2, 11.8, 0.035);
+      addPitchMark(0, -9.8, 11.8, 0.035);
+      addPitchMark(-6, -13.5, 0.035, 7.3);
+      addPitchMark(6, -13.5, 0.035, 7.3);
+      addPitchMark(0, -13.5, 0.035, 7.3);
+      addPitchMark(0, -12.1, 6.4, 0.035);
+      addPitchMark(-3.2, -11.5, 0.035, 1.2);
+      addPitchMark(3.2, -11.5, 0.035, 1.2);
+      addPitchMark(0, -14.9, 6.4, 0.035);
+      addPitchMark(-3.2, -15.5, 0.035, 1.2);
+      addPitchMark(3.2, -15.5, 0.035, 1.2);
 
       const goldMat = new T.MeshStandardMaterial({ color: 0xd4a744, metalness: 0.92, roughness: 0.24, envMapIntensity: 1.1 });
       const blackMat = new T.MeshStandardMaterial({ color: 0x111318, metalness: 0.72, roughness: 0.3 });
