@@ -803,3 +803,51 @@ The first testable version is a **local two-player alpha**, not the final comple
 - The populated renderer reported **Identity marks missing: 0**. The refreshed previews confirm that the flag and enlarged crest now sit vertically beneath OVR/position; dark club marks such as Juventus have a light backing.
 - Preview artifact: [fifa17-card-identity-previews](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49679760170/artifacts/16944049513), artifact ID `16944049513`.
 - This closes the automated identity acquisition/render coverage gate. It does not constitute Nik's visual approval of all 27 designs or the provisional Award Winner, Confederation MOTM and SBC Premium mappings. Stage 2 remains data-complete / owner visual-acceptance-pending; production draw-pool approval remains false until owner sign-off.
+
+
+---
+
+## 12. Latest authoritative checkpoint — 2026-12-16
+
+This section supersedes earlier 2026-12-15 statements that Stage 2 visual approval was still pending or that Stage 3 must not begin. Nik has now explicitly approved the current artwork and instructed that Stage 3 begin immediately.
+
+### Stage 2 — accepted for the first playable release
+
+- Nik approved the existing **27 original SVG campaign designs** for the first playable game release on 2026-12-16. Do not wait for new ImageGen designs. Any new artwork is a later post-playable upgrade.
+- The 27 current designs remain the active campaign artwork. Real-player portraits are permanently out of scope; populated cards use the neutral generic silhouette.
+- Fresh populated render completed on main: [workflow 49687409817](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49687409817), artifact [16949831734](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49687409817/artifacts/16949831734). It contains 27 blank templates, 22 populated Gold campaign examples, both contact sheets and the identity acquisition report. The missing identity-assets report is empty.
+- Full-size TOTY, TOTS and Icon/Legend samples were inspected. The stat tray is inset, all six stats are present, flag and crest positions follow the FIFA 17 left rail, and the silhouette is generic.
+- Production Gold draw-pool approval is now true. The audit records `docs/STAGE2_OWNER_ARTWORK_APPROVAL.md` as the explicit approval evidence. The draw-pool validator was updated to require this evidence.
+- Main-branch validation passed:
+  - [75+ candidate pool validation, run 49687812953](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49687812953).
+  - [Campaign artwork mapping validation, run 49687817481](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49687817481).
+  - [Fresh populated card render, run 49687409817](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49687409817).
+- The compact runtime data file `data/fifa17/fifa17-game-pool.json` has been built from the reconciled catalogue and pinned roster:
+  - 18,780 distinct FUT item versions.
+  - Bronze 5,806; Silver 8,930; Gold 4,044.
+  - No missing club or nationality clues after roster enrichment; two items have no league clue.
+  - 168 items have no age in the pinned roster. The game shows “Not available” for those age clues rather than inventing data. Details are recorded in `data/fifa17/fifa17-game-pool-audit.json`.
+- The 102 unresolved Kagafy secondary-source rows and the 69 Gold item players absent from the pinned standard roster remain explicit, documented source limitations. They do not alter the exact FifaRosters catalogue or delete item versions.
+- **Stage 2 is accepted for the first playable release, with the clue-data caveats above.**
+
+### Stage 3 — actively started on main
+
+Files committed on `main`:
+- `src/game-engine.mjs`: local match creation, exact tier filtering, unique item-version draws, ten clue stages, two-player guess attempts, 10-to-1 scoring, answer reveal and match scoring.
+- `src/app.js`, `index.html`, `styles.css`: initial browser UI with Nik/Daniel defaults, tier/round setup, pack opening, progressive clues, guessing, scoreboard and populated card reveal.
+- `tests/game-engine.test.mjs`: engine tests for clue order, scoring, turn rotation, unique item draws, tier boundaries and goalkeeper clue stats.
+- `scripts/build-fifa17-game-pool.mjs`: reproducible compact all-tier data build and audit.
+- `.github/workflows/test-game-engine.yml` and `.github/workflows/build-fifa17-game-pool.yml`: repeatable CI checks and game-pool generation.
+
+Latest completed engine test run at this checkpoint: [49687817483](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49687817483), 24 tests passed, including JS syntax checks. The latest card-stat layout refinement was committed afterward and its CI run must be checked before treating that final UI adjustment as validated.
+
+### Stage 3 next work order
+
+1. Confirm CI for the latest app/card-layout commits.
+2. Run a browser smoke test against the generated 18,780-item pool and verify Bronze, Silver and Gold selection.
+3. Verify a complete match from start to final result, including correct guesses, two misses per clue, scoring, round rotation, duplicate-item prevention and all ten clue stages.
+4. Refine the pack-opening and reveal interaction, card layout, mobile responsiveness and accessibility.
+5. Deploy a local-playable alpha to static hosting after the full match checklist passes.
+6. Only after local play is stable, design the two-player Firebase online room and secure scoring flow.
+
+All Pack Game changes remain in this repository. The separate FIFA17 Career Mode Showdown repository remains read-only and untouched.
