@@ -117,16 +117,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 
 /* Leaderboard mode selector */
-.leaderboard-panel{max-width:980px;margin:8vh auto;padding:34px}
+.leaderboard-panel{max-width:1200px;margin:8vh auto;padding:34px}
 .leaderboard-panel h2{font:900 36px 'Barlow Condensed',sans-serif;margin:8px 0 22px}
-.leaderboard-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-bottom:1px solid #526176;padding-bottom:12px}
-.leaderboard-tab{min-height:54px;padding:12px 14px;background:#101d2d;color:#d7dfeb;border:1px solid #53647a;border-radius:8px;font:800 13px 'Barlow Condensed',sans-serif;letter-spacing:.7px;cursor:pointer}
-.leaderboard-tab.active{background:linear-gradient(145deg,#554626,#182536);border-color:var(--gold);color:#ffe4a1}
-.leaderboard-content{min-height:210px;padding:24px 8px}
-.leaderboard-content h3{font:800 24px 'Barlow Condensed',sans-serif;margin:0 0 12px}
-.leaderboard-empty{max-width:620px;color:var(--muted);font-size:13px;line-height:1.7}
+.leaderboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 20px}
+.leaderboard-column{min-width:0;min-height:250px;padding:22px 20px;background:rgba(12,22,35,.82);border:1px solid #46566b;border-radius:12px;display:flex;flex-direction:column}
+.leaderboard-priority{border-color:var(--gold);background:linear-gradient(155deg,rgba(79,62,31,.34),rgba(12,22,35,.9) 55%)}
+.leaderboard-order{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;color:var(--muted);margin-bottom:12px}
+.leaderboard-priority .leaderboard-order{color:#f3d28c}
+.leaderboard-column h3{font:800 24px 'Barlow Condensed',sans-serif;line-height:1.05;margin:0 0 14px}
+.leaderboard-empty{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
 #leaderboard-back{margin-top:8px}
-@media(max-width:680px){.leaderboard-panel{padding:22px;margin:4vh auto}.leaderboard-tabs{grid-template-columns:1fr}.leaderboard-tab{min-height:46px}}
+@media(max-width:900px){.leaderboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.leaderboard-panel{padding:22px;margin:4vh auto}.leaderboard-grid{grid-template-columns:1fr;gap:10px}.leaderboard-column{min-height:170px;padding:18px}}
 
 
 /* Pack Game name autocomplete: transfer-bar keyboard behavior with Prime Pack's compact six-name list. */
