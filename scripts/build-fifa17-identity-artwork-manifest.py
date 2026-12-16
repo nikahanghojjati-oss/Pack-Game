@@ -8,8 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POOL = ROOT / "data/fifa17/fifa17-game-pool.json"
-GOLD_POOL = ROOT / "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
+POOL = ROOT / "data/fifa17/fifa17-75plus-draw-pool-candidate.json"
 ROSTER = ROOT / "data/fifa17/players-170002.0aeb6a8d.json"
 OUT = ROOT / "data/fifa17/fifa17-identity-artwork-manifest.json"
 ICON_CLUB_ID = "112658"
@@ -47,10 +46,8 @@ def inventory(players):
 
 def main() -> None:
     players = json.loads(POOL.read_text(encoding="utf-8"))
-    gold_players = json.loads(GOLD_POOL.read_text(encoding="utf-8"))
     roster = json.loads(ROSTER.read_text(encoding="utf-8"))
     clubs, nationalities = inventory(players)
-    gold_clubs, gold_nationalities = inventory(gold_players)
     manifest = {
         "schemaVersion": 3,
         "gameVersion": 17,
@@ -62,9 +59,9 @@ def main() -> None:
         "drawPoolUniqueRealClubs": len(clubs),
         "drawPoolUniqueNationalities": len(nationalities),
         "gold75Plus": {
-            "playerVersions": len(gold_players),
-            "uniqueRealClubs": len(gold_clubs),
-            "uniqueNationalities": len(gold_nationalities)
+            "playerVersions": len(players),
+            "uniqueRealClubs": len(clubs),
+            "uniqueNationalities": len(nationalities)
         },
         "specialIdentity": {
             "sourceClubId": ICON_CLUB_ID,
@@ -75,15 +72,16 @@ def main() -> None:
         "sources": {
             "clubCrests": "JoseArroyave/football-logos SVGs and documented historical fallbacks; SoFIFA FIFA 17 team-image CDN and TheSportsDB public badge API are acquisition fallbacks.",
             "nationalityFlags": "FlagCDN (Flagpedia), public-domain flag artwork based on Wikimedia Commons.",
-            "playerPool": "data/fifa17/fifa17-game-pool.json"
+            "playerPool": "data/fifa17/fifa17-75plus-draw-pool-candidate.json",
+            "fullCatalogueForAudit": "data/fifa17/fifa17-game-pool.json"
         },
         "clubs": clubs,
         "nationalities": nationalities
     }
     OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
-        f"Playable identity inventory: {len(clubs)} real clubs, {len(nationalities)} nationalities, "
-        f"{len(players)} FUT item versions; Gold 75+ subset {len(gold_clubs)} clubs / {len(gold_nationalities)} nations."
+        f"Gold 75+ playable identity inventory: {len(clubs)} real clubs, {len(nationalities)} nationalities, "
+        f"{len(players)} FUT item versions; the wider catalogue remains audit-only."
     )
 
 if __name__ == "__main__":
