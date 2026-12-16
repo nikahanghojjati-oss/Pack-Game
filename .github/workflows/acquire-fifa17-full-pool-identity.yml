@@ -51,6 +51,11 @@ jobs:
         continue-on-error: true
         run: python scripts/acquire-fifa17-identity-artwork.py
 
+      - name: Validate complete all-tier identity coverage
+        id: validate
+        continue-on-error: true
+        run: python scripts/validate-fifa17-identity-artwork.py
+
       - name: Commit acquired identity assets and report
         if: always()
         env:
@@ -60,14 +65,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/fifa17/fifa17-identity-artwork-manifest.json
           git add visual-assets/fifa17-identity/clubs visual-assets/fifa17-identity/nations
-          git add artifacts/fifa17-identity-acquisition-report.json
+          git add artifacts/fifa17-identity-acquisition-report.json artifacts/fifa17-identity-validation-report.json
           if ! git diff --cached --quiet; then
             git commit -m "assets: complete FIFA 17 identity artwork for all tiers"
             git push origin "HEAD:${BRANCH_NAME}"
           fi
 
       - name: Fail if any playable identity asset is missing
-        if: steps.acquire.outcome == 'failure'
+        if: steps.acquire.outcome == 'failure' || steps.validate.outcome == 'failure'
         run: |
           python - <<'PY'
           import json
