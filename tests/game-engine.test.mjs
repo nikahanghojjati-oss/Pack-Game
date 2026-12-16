@@ -90,6 +90,28 @@ test("the stage timer advances clues without resetting either player's three car
   assert.deepEqual(round.chipsUsed, [0, 0]);
 });
 
+test("a player can distribute three card-wide guess chips across different timed clues", () => {
+  const pool = makePool();
+  const match = createMatch({ items: pool, random: () => 0 });
+  const round = startRound(match, pool);
+  revealNextClue(round);
+
+  const firstMiss = submitGuess(match, round, "wrong on clue one", 0);
+  assert.equal(firstMiss.chipsRemaining, 2);
+  assert.equal(advanceStage(round).clue.stage, 2);
+
+  const secondMiss = submitGuess(match, round, "wrong on clue two", 0);
+  assert.equal(secondMiss.chipsRemaining, 1);
+  assert.equal(advanceStage(round).clue.stage, 3);
+
+  const correct = submitGuess(match, round, "Player 0", 0);
+  assert.equal(correct.correct, true);
+  assert.equal(correct.points, 4);
+  assert.equal(match.players[0].score, 4);
+  assert.deepEqual(round.chipsUsed, [3, 0]);
+  assert.equal(round.status, "complete");
+});
+
 test("a player may spend all three guess chips on the same clue while the other player can still guess", () => {
   const pool = makePool();
   const match = createMatch({ items: pool, random: () => 0 });
