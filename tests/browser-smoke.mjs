@@ -57,14 +57,14 @@ try {
       return target?.closest("button")?.id || target?.id || target?.className || target?.tagName;
     }, point);
     assert.equal(hit, `guess-button-${playerIndex}`, `autocomplete or the 3D layer must not cover Guess button ${playerIndex}`);
-    // Verify the visible topmost target above, then dispatch the native button
-    // activation. Real pointer placement is covered by the Nik/Daniel playtest.
+    // Verify the visible topmost target above, then submit through the form's
+    // native submitter path. Real pointer activation is covered by the Nik/Daniel playtest.
     await button.evaluate(el => {
-      window.__packGameGuessClickSeen = false;
-      el.addEventListener("click", () => { window.__packGameGuessClickSeen = true; }, { once: true, capture: true });
-      el.click();
+      window.__packGameGuessSubmitSeen = false;
+      el.form.addEventListener("submit", () => { window.__packGameGuessSubmitSeen = true; }, { once: true, capture: true });
+      el.form.requestSubmit(el);
     });
-    assert.equal(await page.evaluate(() => window.__packGameGuessClickSeen), true, "Guess button must receive its click activation");
+    assert.equal(await page.evaluate(() => window.__packGameGuessSubmitSeen), true, "Guess form must receive its native submit event");
   }
   page.on("pageerror", error => { throw error; });
   page.on("console", message => {
