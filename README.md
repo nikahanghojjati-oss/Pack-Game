@@ -11,6 +11,10 @@ A FIFA 17-inspired player-pack guessing game. The first playable mode is local t
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for the concise stage-by-stage roadmap, [MASTERPLAN.md](MASTERPLAN.md) for the detailed implementation record, and [the Stage 3 manual acceptance checklist](docs/STAGE3_MANUAL_ACCEPTANCE.md).
 
+**Playtest build:** [Launch Pack Game](https://nikahanghojjati-oss.github.io/Pack-Game/)
+
+Only **Two Player Offline** is playable in this build. The One Player Game and Two Player Online menu entries are planned modes, not completed features. Nik and Daniel's manual hardware-WebGL and local-match acceptance is still pending.
+
 ## Run locally
 
 Requires Node.js 22+. Python is not needed for the game itself.
