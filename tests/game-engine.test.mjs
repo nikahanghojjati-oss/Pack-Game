@@ -68,7 +68,7 @@ test("both players can guess on the same stage; the first correct guess takes it
   const match = createMatch({ items: pool, random: () => 0 });
   const round = startRound(match, pool);
   assert.equal(revealNextClue(round).points, 6);
-  assert.equal(submitGuess(match, round, "wrong", 0).chipsRemaining, 1);
+  assert.equal(submitGuess(match, round, "wrong", 0).chipsRemaining, 2);
   const result = submitGuess(match, round, "Player 0", 1);
   assert.equal(result.correct, true);
   assert.equal(result.points, 6);
