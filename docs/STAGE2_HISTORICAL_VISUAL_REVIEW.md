@@ -1,7 +1,7 @@
 # Stage 2 historical visual review and acceptance plan
 
-**Date:** 2026-12-15  
-**Branch:** `stage2/fifa17-visual-acceptance`  
+**Date:** 2026-12-16  
+**Branch:** `stage2/fifa17-visual-acceptance-stacked`  
 **Scope:** 27 player-free FIFA 17-inspired templates, populated preview renderer, and 75+ campaign mapping.
 
 ## Review standard
@@ -85,7 +85,20 @@ The populated preview renderer previously used angular dark jersey polygons and 
 - WeFUT, [FIFA 17 Award Winner archive](https://wefut.com/player/type/17/28).
 - WeFUT, [FIFA 17 player database and card-type taxonomy](https://wefut.com/player-database/17/skill-upgrades).
 
-## Acceptance gates still to execute
+## Final acceptance outcome — 2026-12-16
+
+All gates below were executed successfully on [GitHub Actions run 49681768942](https://github.com/nikahanghojjati-oss/Pack-Game/actions/runs/49681768942):
+
+1. All 27 blank templates rendered; the 27-card contact sheet was generated.
+2. All 22 populated Gold-pool campaign samples rendered; the populated contact sheet was generated.
+3. The populated contact sheet and an enlarged sample were visually inspected. The two unwanted black triangular gaps are absent from the player placeholder bottoms.
+4. SVG artwork, campaign mapping, full catalogue, draw-pool and discrepancy validators all passed.
+5. The identity manifest verifies 162/162 nationality flags and 612/612 club crests/team marks, with zero missing assets.
+6. The final acceptance report is published in `docs/STAGE2_ACCEPTANCE_REPORT.md`.
+
+The run artifact contains both contact sheets, all individual rendered PNGs, the 22 populated samples, and the identity asset manifest. Technical acceptance is complete; production draw-pool approval remains false pending Nik's explicit sign-off.
+
+## Acceptance gates (completed)
 
 1. Run the blank and populated preview renderers against the corrected branch.
 2. Confirm 27 blank templates and all eligible campaign sample renders are produced.
@@ -93,4 +106,4 @@ The populated preview renderer previously used angular dark jersey polygons and 
 4. Run SVG artwork, campaign mapping, catalogue, draw-pool, and discrepancy validators.
 5. Review generated contact sheets at full resolution before changing owner-approval or production-approval flags.
 
-**Important:** the code and mapping changes in this branch do not themselves mean the preview artifact or final acceptance tests have passed. Do not set `productionApproved: true` until the final artifact and all checks are verified and Nik explicitly approves the finished Stage 2 package.
+**Final status:** the final artifact and all technical checks have been verified. Do not set `productionApproved: true` until Nik explicitly approves the finished Stage 2 package.
