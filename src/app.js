@@ -57,11 +57,22 @@ function prepareRound() {
 }
 
 function openPack() {
-  $("pack-stage").classList.add("hidden");
-  $("clue-area").classList.remove("hidden");
-  revealNextClue(state.round);
-  renderClues();
-  $("guess-input").focus();
+  const pack = document.querySelector(".pack-visual");
+  const button = $("open-pack");
+  button.disabled = true;
+  pack.classList.add("opening");
+  let revealed = false;
+  const revealClue = () => {
+    if (revealed) return;
+    revealed = true;
+    $("pack-stage").classList.add("hidden");
+    $("clue-area").classList.remove("hidden");
+    revealNextClue(state.round);
+    renderClues();
+    $("guess-input").focus();
+  };
+  pack.addEventListener("animationend", revealClue, { once: true });
+  window.setTimeout(revealClue, 700);
 }
 
 function displayClueValue(item, key) {
@@ -124,6 +135,7 @@ function showRoundResult(message) {
     ${renderCard(item)}
     <p><strong>${state.round.pointsAwarded} points</strong> awarded · ${escapeHtml(item.cardFamily || "FIFA 17 item")}</p>
     <button class="primary-button" id="continue-button">${summary.complete ? "VIEW MATCH RESULT" : "NEXT ROUND"}</button>`;
+  $("continue-button").focus();
   $("continue-button").addEventListener("click", () => {
     if (summary.complete) showMatchResult();
     else prepareRound();
@@ -168,6 +180,7 @@ function showMatchResult() {
     <h2>${summary.winner === "Tie" ? "It’s a tie!" : `${escapeHtml(summary.winner)} wins!`}</h2>
     <p>${summary.scores.map(s => `${escapeHtml(s.name)}: ${s.score} points`).join(" · ")}</p>
     <button class="primary-button" id="new-match">NEW MATCH</button>`;
+  $("new-match").focus();
   $("new-match").addEventListener("click", () => {
     $("game-panel").classList.add("hidden");
     $("setup-panel").classList.remove("hidden");
