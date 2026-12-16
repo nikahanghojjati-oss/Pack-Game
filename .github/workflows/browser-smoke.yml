@@ -47,7 +47,9 @@ jobs:
       - name: Run real-browser local match smoke test
         env:
           BROWSER: ${{ matrix.browser }}
-        run: node tests/browser-smoke.mjs
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          MOZ_WEBRENDER: "1"
+        run: ${{ matrix.browser == 'firefox' && 'xvfb-run -a node tests/browser-smoke.mjs' || 'node tests/browser-smoke.mjs' }}
 
       - name: Upload browser screenshots
         if: always()
