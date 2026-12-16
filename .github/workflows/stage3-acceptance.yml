@@ -1,0 +1,55 @@
+name: Stage 3 acceptance
+
+on:
+  push:
+    branches:
+      - stage3/three-chip-final-acceptance
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    name: ${{ matrix.browser }} · engine and full-match smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - name: Check out Pack Game
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: npm install --no-save playwright
+
+      - name: Install browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Run syntax and engine tests
+        run: npm test
+
+      - name: Run complete local-match browser acceptance
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/browser-smoke.mjs
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage3-${{ matrix.browser }}-evidence
+          path: |
+            pack-game-card-preview.png
+            pack-game-match-result.png
+          if-no-files-found: ignore
