@@ -394,9 +394,8 @@ export class StadiumStage {
   openPack(tier) {
     if (!this.ready) return;
     // prepareRound() and setCardData() already ran before the user opens the pack.
-    // Do not call prepareRound() here: it would replace the dynamic campaign-card
+    // Do not reset the tier or round here: that would replace the dynamic campaign-card
     // CanvasTexture with the static tier texture immediately before the reveal.
-    this.setTier(tier);
     this.anim = { kind: "open", start: performance.now(), duration: 2500 };
   }
 
