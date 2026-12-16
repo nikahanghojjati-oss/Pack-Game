@@ -350,6 +350,19 @@ function showMatchResult() {
   $("match-status").textContent = "Match complete";
 }
 
+$("offline-option").addEventListener("click", () => {
+  $("main-menu").classList.add("hidden");
+  $("setup-panel").classList.remove("hidden");
+});
+for (const id of ["one-player-option", "online-option", "leaderboard-option"]) {
+  $(id).addEventListener("click", () => {
+    $("menu-note").textContent = id === "one-player-option"
+      ? "One Player Game is planned for a future release. The current game engine is built for local two-player matches."
+      : id === "online-option"
+        ? "Two Player Online will arrive with the Firebase multiplayer release."
+        : "The leaderboard will be activated when player results can be saved and shared.";
+  });
+}
 $("start-match").addEventListener("click", beginMatch);
 $("player-one").addEventListener("input", () => { $("setup-error").textContent = ""; });
 $("player-two").addEventListener("input", () => { $("setup-error").textContent = ""; });
