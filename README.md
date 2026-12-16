@@ -9,7 +9,7 @@ A FIFA 17-inspired player-pack guessing game. The first playable mode is local t
 - **Stage 3 — Two Player Local:** release candidate in [PR #30](https://github.com/nikahanghojjati-oss/Pack-Game/pull/30). Automated engine tests pass. Final Chromium/Firefox/WebKit browser acceptance and Nik/Daniel's manual playtest are the remaining gates.
 - **Next:** One Player Game starts only after Two Player Local is accepted. Firebase Two Player Online and persistent leaderboard saving follow later.
 
-See [MASTERPLAN.md](MASTERPLAN.md) for the authoritative roadmap and [the Stage 3 manual acceptance checklist](docs/STAGE3_MANUAL_ACCEPTANCE.md).
+See [docs/ROADMAP.md](docs/ROADMAP.md) for the concise stage-by-stage roadmap, [MASTERPLAN.md](MASTERPLAN.md) for the detailed implementation record, and [the Stage 3 manual acceptance checklist](docs/STAGE3_MANUAL_ACCEPTANCE.md).
 
 ## Run locally
 
