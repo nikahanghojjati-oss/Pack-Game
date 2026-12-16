@@ -1,5 +1,5 @@
 export const STAT_KEYS = Object.freeze(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]);
-export const GUESS_CHIPS = 2;
+export const GUESS_CHIPS = 3;
 export const STAGE_TIME_MS = 15000;
 export const CLUE_STAGES = Object.freeze([
   { label: "Overall + position + random stat", points: 6, fields: ["overall", "position"] },
@@ -34,14 +34,7 @@ function makeRoundClueStages(random) {
 export const CARDS_PER_SET = 10;
 export const SETS_TO_WIN = 3;
 
-const SPECIAL_LETTERS = Object.freeze({
-  "ø":"o","Ø":"o","æ":"ae","Æ":"ae","œ":"oe","Œ":"oe","ß":"ss","ẞ":"ss",
-  "đ":"d","Đ":"d","ð":"d","Ð":"d","þ":"th","Þ":"th","ł":"l","Ł":"l",
-  "ı":"i","ħ":"h","Ħ":"h","ŀ":"l","Ŀ":"l"
-});
-const SPECIAL_RE = new RegExp(`[${Object.keys(SPECIAL_LETTERS).join("")}]`, "g");
 const clean = value => String(value ?? "")
-  .replace(SPECIAL_RE, character => SPECIAL_LETTERS[character])
   .normalize("NFKD")
   .replace(/[\u0300-\u036f]/g, "")
   .toLocaleLowerCase()
@@ -165,7 +158,6 @@ export function startRound(match, items) {
     item,
     clueStages: makeRoundClueStages(match.random),
     clueIndex: -1,
-    attemptsAtClue: [],
     chipsUsed: [0, 0],
     stageStartedAt: null,
     guesses: [],
@@ -207,7 +199,6 @@ export function advanceStage(round) {
   }
   round.clueIndex += 1;
   round.stageStartedAt = Date.now();
-  round.attemptsAtClue = [];
   return { complete: false, clue: getVisibleClue(round) };
 }
 
@@ -215,16 +206,12 @@ export function submitGuess(match, round, guess, playerIndex) {
   if (round.status !== "active") throw new Error("This round is not active.");
   if (round.clueIndex < 0) throw new Error("Reveal the first clue before guessing.");
   if (![0, 1].includes(playerIndex)) throw new Error("Invalid player.");
-  if (round.chipsUsed[playerIndex] >= GUESS_CHIPS) throw new Error("This player has used both guess chips.");
-  if (round.attemptsAtClue.includes(playerIndex)) {
-    throw new Error("This player has already guessed on this clue.");
-  }
+  if (round.chipsUsed[playerIndex] >= GUESS_CHIPS) throw new Error("This player has used all three guess chips.");
   const cleanGuess = clean(guess);
   if (!cleanGuess) throw new Error("Enter a player name before spending a guess chip.");
   const accepted = getAnswerAliases(round.item);
   const correct = accepted.includes(cleanGuess);
   round.chipsUsed[playerIndex] += 1;
-  round.attemptsAtClue.push(playerIndex);
   round.guesses.push({ playerIndex, clueIndex: round.clueIndex, guess: String(guess ?? ""), correct });
   if (correct) {
     const points = round.clueStages[round.clueIndex].points;
@@ -236,14 +223,14 @@ export function submitGuess(match, round, guess, playerIndex) {
     return { correct: true, points, winnerIndex: playerIndex, roundComplete: true, chipsRemaining: GUESS_CHIPS - round.chipsUsed[playerIndex] };
   }
   const chipsRemaining = GUESS_CHIPS - round.chipsUsed[playerIndex];
-  if (round.attemptsAtClue.length === 2) {
+  if (round.chipsUsed[0] >= GUESS_CHIPS && round.chipsUsed[1] >= GUESS_CHIPS) {
     const next = advanceStage(round);
     if (next.complete) {
       return { correct: false, points: 0, roundComplete: true, answer: round.item.playerName, chipsRemaining, nextClue: null };
     }
     return { correct: false, points: 0, roundComplete: false, nextClue: next.clue, chipsRemaining };
   }
-  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: true, chipsRemaining };
+  return { correct: false, points: 0, roundComplete: false, waitingForOtherPlayer: false, chipsRemaining };
 }
 
 export function finishMatchIfReady(match) {
