@@ -673,7 +673,7 @@ export class StadiumStage {
     }
     this.renderer.render(this.scene, this.camera);
     if (!this.softwareRenderer || this.anim) {
-      this.frame = requestAnimationFrame(() => this.animate());
+      this.frame = requestAnimationFrame(() => { this.frame = 0; this.animate(); });
     } else {
       this.frame = 0;
     }
