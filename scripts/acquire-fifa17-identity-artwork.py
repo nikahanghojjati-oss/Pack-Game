@@ -360,17 +360,17 @@ def thesportsdb_badge(club: dict, target: Path) -> str:
     queries = [SPORTSDB_NAMES.get(cid), club.get("name")]
     errors = []
     for query in dict.fromkeys(q for q in queries if q):
-        time.sleep(3.2)  # Stay comfortably below the public API free-tier limit of 30 requests/minute.
+        time.sleep(6.5)  # Conservative pacing for the shared public test key.
         endpoint = "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?" + urllib.parse.urlencode({"t": query})
         try:
             payload = None
-            for attempt in range(3):
+            for attempt in range(2):
                 try:
                     payload = json.loads(fetch(endpoint).decode("utf-8"))
                     break
                 except Exception as exc:
-                    if getattr(exc, "code", None) == 429 and attempt < 2:
-                        time.sleep(65 * (attempt + 1))
+                    if getattr(exc, "code", None) == 429 and attempt == 0:
+                        time.sleep(65)
                         continue
                     raise
             teams = (payload or {}).get("teams") or []
@@ -395,6 +395,8 @@ def thesportsdb_badge(club: dict, target: Path) -> str:
             return badge_url
         except Exception as exc:
             errors.append(f"{query}: {exc}")
+            if getattr(exc, "code", None) == 429:
+                break
     raise RuntimeError("TheSportsDB badge fallback failed: " + " | ".join(errors))
 
 def create_icon_mark(path: Path) -> None:
