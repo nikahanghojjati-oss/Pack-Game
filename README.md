@@ -12,7 +12,7 @@ A local two-player FIFA 17 player-pack guessing game for Nik and Daniel.
 - Stage 6: persistent leaderboards — pending. Required left-to-right column order: Two Player Online, One Player Game, Two Player Offline.
 - Stage 7: final device/browser acceptance and release — pending.
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed status and acceptance order.
+See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed status and acceptance order. The final human playtest is recorded in [docs/STAGE3_MANUAL_ACCEPTANCE.md](docs/STAGE3_MANUAL_ACCEPTANCE.md).
 
 ## Run locally
 
