@@ -48,7 +48,7 @@ function beginMatch() {
   document.body.classList.add("cinematic-match");
   if (!state.scene) {
     state.scene = new StadiumStage($("stadium-scene"));
-    state.sceneReady = state.scene.init();
+    state.sceneReady = state.scene.init().then(ready => { if (!ready) document.body.classList.add("scene-fallback"); return ready; });
   }
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
   for (let i = 0; i < 2; i++) {
