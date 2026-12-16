@@ -6,8 +6,9 @@ import { chromium } from "playwright";
 
 const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
 const pool = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fifa17/fifa17-game-pool.json"), "utf8"));
-const firstGold = pool.find(item => item.tier === "Gold");
-if (!firstGold) throw new Error("Gold pool is empty.");
+const goldItems = pool.filter(item => item.tier === "Gold");
+const firstGold = goldItems[0];
+if (goldItems.length < 5) throw new Error("Gold pool does not contain five test items.");
 
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -73,6 +74,23 @@ try {
 
   await page.locator("#continue-button").click();
   assert.equal(await page.locator("#round-label").textContent(), "ROUND 2 / 5");
+
+  for (let roundIndex = 1; roundIndex < 5; roundIndex++) {
+    if (roundIndex > 1) {
+      await page.locator("#continue-button").click();
+      assert.equal(await page.locator("#round-label").textContent(), `ROUND ${roundIndex + 1} / 5`);
+    }
+    await page.locator("#open-pack").click();
+    assert.equal(await page.locator("#clue-title").textContent(), "Clue 1 of 10");
+    await page.locator("#guess-input").fill(goldItems[roundIndex].playerName);
+    await page.locator("#guess-form").locator("button").click();
+    await page.locator("#result-area").waitFor({ state: "visible" });
+    assert.equal((await page.locator("#result-area .card-name").textContent()).trim(), goldItems[roundIndex].playerName);
+  }
+
+  await page.locator("#continue-button").click();
+  assert.match(await page.locator("#result-area h2").textContent(), /Daniel wins/);
+  assert.equal((await page.locator("#scoreboard .score-value").allTextContents()).join(","), "20,29");
 
   for (const tier of ["Bronze", "Silver"]) {
     await page.reload({ waitUntil: "domcontentloaded" });
