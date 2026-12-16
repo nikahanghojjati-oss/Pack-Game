@@ -2,7 +2,7 @@ name: Acquire Gold 75+ identity artwork
 
 on:
   push:
-    branches: [feature/timed-stages-guess-chips]
+    branches: [fix/gold-75plus-identity-acceptance]
     paths:
       - "scripts/build-fifa17-identity-artwork-manifest.py"
       - "scripts/acquire-fifa17-identity-artwork.py"
