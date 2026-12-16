@@ -7,36 +7,16 @@ const $ = id => document.getElementById(id);
 const state = { items: [], match: null, round: null, mapping: new Map(), roster: null };
 
 async function loadArchive() {
-  const [pool, mapping, roster] = await Promise.all([
-    fetch("./data/fifa17/fifa17-75plus-draw-pool-candidate.json").then(r => { if (!r.ok) throw new Error("FUT item archive could not be loaded"); return r.json(); }),
+  const [pool, mapping] = await Promise.all([
+    fetch("./data/fifa17/fifa17-game-pool.json").then(r => { if (!r.ok) throw new Error("FIFA 17 game pool is still being built"); return r.json(); }),
     fetch("./data/fifa17/fifa17-75plus-campaign-template-map.json").then(r => { if (!r.ok) throw new Error("Campaign mapping could not be loaded"); return r.json(); }),
-    fetch("./data/fifa17/players-170002.0aeb6a8d.json").then(r => { if (!r.ok) throw new Error("FIFA 17 roster could not be loaded"); return r.json(); })
+    Promise.resolve(null)
   ]);
   const map = new Map(mapping.campaignMappings.map(x => [x.campaign, x.templateKey]));
-  const ids = roster.cols.id;
-  const ages = roster.cols.a;
-  const fullNames = roster.cols.f;
-  const rosterNames = roster.cols.n;
-  const rosterById = new Map(ids.map((id, i) => [String(id), {
-    age: ages[i],
-    fullName: typeof fullNames[i] === "string" && fullNames[i] ? fullNames[i] : rosterNames[i],
-    rosterName: rosterNames[i]
-  }]));
-  state.items = pool.map(item => {
-    const base = rosterById.get(String(item.playerId)) || {};
-    return {
-      ...item,
-      age: Number.isInteger(item.age) ? item.age : base.age ?? null,
-      fullName: item.fullName || base.fullName || item.playerName,
-      rosterDisplayName: base.rosterName || null,
-      drawId: item.drawId || `fifa17-futid-${item.sourceItemId}`,
-      cardFamily: item.cardFamily || item.campaignLabel
-    };
-  });
+  state.items = pool;
   state.mapping = map;
-  state.roster = roster;
   $("load-status").textContent = "FIFA 17 archive ready";
-  $("pool-summary").textContent = `${state.items.length.toLocaleString()} exact Gold item versions loaded. Each version remains a separate draw entry.`;
+  $("pool-summary").textContent = `${state.items.length.toLocaleString()} exact FIFA 17 item versions loaded across Bronze, Silver and Gold. Each version remains a separate draw entry.`;
   $("start-match").disabled = false;
 }
 
@@ -154,7 +134,7 @@ function showRoundResult(message) {
 
 function renderCard(item) {
   const family = item.cardFamily || item.campaignLabel || "Rare Gold";
-  const key = state.mapping.get(family) || "rare-gold";
+  const key = state.mapping.get(family) || (item.tier === "Bronze" || item.tier === "Silver" ? "common-gold" : "rare-gold");
   const flag = slug(item.nation);
   const clubId = String(item.sourceClubId || "");
   const clubSrc = clubId === "112658"
@@ -164,7 +144,7 @@ function renderCard(item) {
   const stats = item.goalkeeperStats || item.faceStats || {};
   const order = item.goalkeeperStats ? ["DIV","HAN","KIC","REF","SPD","POS"] : ["PAC","SHO","PAS","DRI","DEF","PHY"];
   const statsHtml = order.map(k => `<div class="card-stat"><span>${k}</span><strong>${escapeHtml(stats[k] ?? "—")}</strong></div>`).join("");
-  return `<div class="reveal-card">
+  return `<div class="reveal-card tier-${String(item.tier || "Gold").toLowerCase()}">
     <img class="card-bg" src="./visual-assets/fifa17-card-templates/${key}.svg" alt="">
     <div class="card-shade"></div>
     <div class="card-rating">${escapeHtml(item.overall)}</div>
