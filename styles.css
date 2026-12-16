@@ -91,3 +91,26 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .cinematic-match .player-guess-grid{grid-template-columns:1fr}
   .cinematic-match .scoreboard{padding:10px}
 }
+
+
+/* First Kick main menu */
+.menu-panel{max-width:920px;margin:8vh auto;padding:34px}
+.menu-panel h2{font:800 34px 'Barlow Condensed',sans-serif;margin:6px 0 24px}
+.main-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.menu-option{position:relative;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px;padding:22px;text-align:left;color:var(--white);background:linear-gradient(145deg,#1c2d43,#0b1421);border:1px solid #53647a;border-radius:12px;transition:transform .18s,border-color .18s,background .18s}
+.menu-option.active{border-color:var(--gold);background:linear-gradient(145deg,#34445a,#121d2c);cursor:pointer}
+.menu-option.active:hover{transform:translateY(-3px);border-color:#ffe3a0}
+.menu-option.unavailable{opacity:.7;cursor:not-allowed}
+.menu-option-number{position:absolute;top:15px;right:18px;color:#b8c4d2;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.menu-option strong{font:900 23px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.menu-option small{color:var(--gold);font-size:9px;letter-spacing:1.6px;font-weight:800}
+.menu-note{font-size:12px;line-height:1.6;color:var(--muted);margin:18px 0 0}
+@media(max-width:620px){.menu-panel{padding:22px;margin:4vh auto}.main-menu-grid{grid-template-columns:1fr}.menu-option{min-height:112px}}
+
+/* Sharp-render mode: remove glass blur over the stadium and raise 3D texture detail. */
+.cinematic-match .panel,.cinematic-match .scoreboard,.cinematic-match .round-topline,
+.cinematic-match .clue-area,.cinematic-match .result-area{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.cinematic-match .panel{background:rgba(5,10,18,.84)}
+.cinematic-match .scoreboard{background:rgba(5,10,18,.86)}
+.cinematic-match .round-topline{background:rgba(5,10,18,.84)}
+.cinematic-match .clue-area,.cinematic-match .result-area{background:rgba(5,10,18,.94)}
