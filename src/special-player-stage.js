@@ -164,7 +164,7 @@ export function createSpecialPlayerStage() {
         chunks.push({mesh:chip,offset:new T.Vector3((Math.random()-.5)*W,(Math.random()-.5)*H,0),velocity:new T.Vector3(),spin:new T.Vector3(),age:0,small:true});
       }
     }
-    let opening=null, elapsed=0, lastFrame=performance.now(), pixelRatio=Math.min(window.devicePixelRatio||1,1.35);
+    let opening=null, elapsed=0, lastFrame=performance.now(), pixelRatio=Math.min(window.devicePixelRatio||1,1.1);
     let viewW=1,viewH=1,perfFrames=0,perfMs=0;
     const resize=()=>{
       const w=viewW=Math.max(1,host.clientWidth),h=viewH=Math.max(1,host.clientHeight);
@@ -213,7 +213,7 @@ export function createSpecialPlayerStage() {
       if(perfFrames>=90){
         const avg=perfMs/perfFrames;
         if(avg>23&&pixelRatio>.85){pixelRatio=Math.max(.85,pixelRatio-.15);resize();}
-        else if(avg<15&&pixelRatio<Math.min(window.devicePixelRatio||1,1.5)){pixelRatio=Math.min(Math.min(window.devicePixelRatio||1,1.5),pixelRatio+.1);resize();}
+        else if(avg<15&&pixelRatio<Math.min(window.devicePixelRatio||1,1.25)){pixelRatio=Math.min(Math.min(window.devicePixelRatio||1,1.25),pixelRatio+.05);resize();}
         perfFrames=0;perfMs=0;
       }
       const t=opening?Math.max(0,elapsed-opening.started):0;
@@ -249,6 +249,17 @@ export function createSpecialPlayerStage() {
       panoSphere.position.copy(camera.position);
       if(document.visibilityState==="visible") renderer.render(scene,camera);
     }
+    // Compile and warm the visible scene before the user opens the pack. The original
+    // Special Player renderer does this deliberately: lazy shader compilation on the
+    // first burst is a major source of the hitch the user sees.
+    const hiddenChunks=chunks.map(q=>q.mesh.visible);
+    chunks.forEach(q=>{q.mesh.visible=true;});
+    try {
+      if(renderer.compileAsync) await renderer.compileAsync(scene,camera);
+      else renderer.compile(scene,camera);
+      renderer.render(scene,camera);
+    } catch(error) { console.warn("Scene shader warm-up fell back to lazy compilation.",error); }
+    chunks.forEach((q,i)=>{q.mesh.visible=hiddenChunks[i];});
     frameLoop();
     api={
       resetPack(){
