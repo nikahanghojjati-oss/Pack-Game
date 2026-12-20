@@ -281,7 +281,7 @@ export function createSpecialPlayerStage() {
       camera.aspect=w/h;camera.position.set(0,1.05,6.6);
       camera.lookAt(lookRest);camera.updateProjectionMatrix();
     };
-    const observer=new ResizeObserver(resize);observer.observe(host);resize();
+    const observer=new ResizeObserver(resize);observer.observe(host);const clueHud=document.getElementById("clue-area");if(clueHud)observer.observe(clueHud);const roundHud=host.parentElement?.querySelector(".round-topline");if(roundHud)observer.observe(roundHud);resize();
     const clamp01=x=>Math.max(0,Math.min(1,x));
     const smooth=x=>{x=clamp01(x);return x*x*(3-2*x);};
     const lerp=(a,b,t)=>a+(b-a)*t;
