@@ -155,7 +155,7 @@ export function createSpecialPlayerStage() {
     const CARD_W=512,CARD_H=745;
     const cardCanvas=document.createElement("canvas");cardCanvas.width=1024;cardCanvas.height=1490;
     const cardCtx=cardCanvas.getContext("2d");
-    const cardTexture=new T.CanvasTexture(cardCanvas);cardTexture.colorSpace=T.SRGBColorSpace;
+    let cardTexture=new T.CanvasTexture(cardCanvas);cardTexture.colorSpace=T.SRGBColorSpace;
     // Normalize the shield geometry UVs to the original card canvas.
     cardTexture.repeat.set(.25,.5);cardTexture.offset.set(0,.5);
     cardTexture.anisotropy=aniso;cardTexture.generateMipmaps=true;cardTexture.minFilter=T.LinearMipmapLinearFilter;
@@ -334,7 +334,21 @@ export function createSpecialPlayerStage() {
           variant.width=0;variant.height=0;
           if(i<7)await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
         }
-        preparedCardAtlas=atlas;cardTexture.image=atlas;cardTexture.repeat.set(1/cols,1/rows);cardTexture.generateMipmaps=true;cardTexture.needsUpdate=true;
+        preparedCardAtlas=atlas;
+        // Replace the GPU texture source rather than mutating CanvasTexture.image in place.
+        // WebKit/Firefox can retain the original blank canvas source after initTexture(); a
+        // fresh CanvasTexture guarantees the uploaded image is the completed 4x2 atlas.
+        cardTexture.dispose();
+        cardTexture=new T.CanvasTexture(atlas);
+        cardTexture.colorSpace=T.SRGBColorSpace;
+        cardTexture.repeat.set(1/cols,1/rows);
+        cardTexture.generateMipmaps=true;
+        cardTexture.minFilter=T.LinearMipmapLinearFilter;
+        cardTexture.magFilter=T.LinearFilter;
+        cardTexture.anisotropy=aniso;
+        cardTexture.needsUpdate=true;
+        cardFaceMat.map=cardTexture;
+        cardFaceMat.needsUpdate=true;
         try{renderer.initTexture(cardTexture);}catch(error){console.warn("Card atlas will upload on first use.",error);}
         preparedCardKey=key;
       }
