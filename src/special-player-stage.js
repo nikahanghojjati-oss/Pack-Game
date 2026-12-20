@@ -163,6 +163,25 @@ export function createSpecialPlayerStage() {
     [[-1.1,1.36],[-.9,1.6],[-.26,1.6],[0,1.48],[.26,1.6],[.9,1.6],[1.1,1.36],[1.1,-.9],[0,-1.6],[-1.1,-.9]].forEach(([x,y],i)=>i?cardShape.lineTo(x,y):cardShape.moveTo(x,y));
     cardShape.closePath();
     const cardGroup=new T.Group();cardGroup.position.set(0,1.86,-1.2);cardGroup.visible=false;scene.add(cardGroup);
+    // Match the reference's tactile card inspection: pointer/finger movement gently
+    // tilts the settled card, then eases home when the pointer leaves.
+    let cardTiltX=0,cardTiltY=0,cardTiltTargetX=0,cardTiltTargetY=0,pointerHeld=false;
+    const reducedCardMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
+    const clampPointer=value=>Math.max(-1,Math.min(1,value));
+    function aimCardTilt(event){
+      if(reducedCardMotion||!cardGroup.visible)return;
+      const rect=renderer.domElement.getBoundingClientRect();
+      const x=clampPointer((event.clientX-rect.left)/Math.max(1,rect.width)*2-1);
+      const y=clampPointer((event.clientY-rect.top)/Math.max(1,rect.height)*2-1);
+      cardTiltTargetY=x*.2;cardTiltTargetX=-y*.12;
+    }
+    renderer.domElement.style.touchAction="none";
+    renderer.domElement.addEventListener("pointerdown",event=>{pointerHeld=true;aimCardTilt(event);});
+    renderer.domElement.addEventListener("pointermove",event=>{if(event.pointerType==="mouse"||pointerHeld)aimCardTilt(event);});
+    const releaseCardTilt=()=>{pointerHeld=false;cardTiltTargetX=0;cardTiltTargetY=0;};
+    renderer.domElement.addEventListener("pointerup",releaseCardTilt);
+    renderer.domElement.addEventListener("pointercancel",releaseCardTilt);
+    renderer.domElement.addEventListener("pointerleave",releaseCardTilt);
     const cardGold=new T.MeshPhysicalMaterial({color:0xe9bd62,metalness:.9,roughness:.24,clearcoat:.65,clearcoatRoughness:.16});
     const cardEdge=new T.Mesh(new T.ExtrudeGeometry(cardShape,{depth:.085,bevelEnabled:true,bevelThickness:.025,bevelSize:.035,bevelSegments:3}),cardGold);
     cardEdge.geometry.translate(0,0,-.0425);cardEdge.castShadow=true;cardGroup.add(cardEdge);
@@ -523,7 +542,7 @@ export function createSpecialPlayerStage() {
         const reveal=smooth((t-3.7)/1.1);if(cardGroup.visible){const e=1-Math.pow(1-reveal,3);cardGroup.position.y=lerp(1.22,1.86,e)+Math.sin(t*2.4)*.025*(1-reveal);cardGroup.rotation.y=Math.PI*(1-e)+Math.sin(t*1.7)*.035*(1-reveal);cardGroup.scale.setScalar(lerp(.28,1.04,e));cardAura.material.opacity=.62-.2*reveal;rayMesh.material.opacity=.9-.35*reveal;}
         if(t>=4.8){audioFX.play("flash");finishOpening();}
       }else{
-        if(cardGroup.visible){cardGroup.rotation.y=Math.sin(elapsed*.55)*.08;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardFoilMat.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardFoilMat.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;rayMesh.rotation.z=elapsed*.055;rayMesh.material.opacity=.48+Math.sin(elapsed*.9)*.08;const fxAge=clubEffectsStart<0?99:elapsed-clubEffectsStart,fxFade=1-smooth(fxAge/2.6);beams.forEach((b,i)=>{b.material.opacity=fxFade*Math.max(0,.22+Math.sin(elapsed*.8+i)*.12);});fountainLights.forEach(l=>l.intensity=fxFade*(.8+Math.sin(elapsed*2)*.5));}
+        if(cardGroup.visible){cardTiltX+=(cardTiltTargetX-cardTiltX)*Math.min(1,dt*7);cardTiltY+=(cardTiltTargetY-cardTiltY)*Math.min(1,dt*7);cardGroup.rotation.x=cardTiltX;cardGroup.rotation.y=Math.sin(elapsed*.55)*.08+cardTiltY;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardFoilMat.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardFoilMat.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;rayMesh.rotation.z=elapsed*.055;rayMesh.material.opacity=.48+Math.sin(elapsed*.9)*.08;const fxAge=clubEffectsStart<0?99:elapsed-clubEffectsStart,fxFade=1-smooth(fxAge/2.6);beams.forEach((b,i)=>{b.material.opacity=fxFade*Math.max(0,.22+Math.sin(elapsed*.8+i)*.12);});fountainLights.forEach(l=>l.intensity=fxFade*(.8+Math.sin(elapsed*2)*.5));}
         pack.visible=!cardGroup.visible;pack.position.set(0,1.78+Math.sin(elapsed*.75)*.025,-1.2);
         pack.rotation.y=Math.sin(elapsed*.38)*.025;
         packMat.emissiveIntensity=0;crack.material.opacity=0;pillar.material.opacity=0;
