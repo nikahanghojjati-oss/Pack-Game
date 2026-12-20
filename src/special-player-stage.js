@@ -12,14 +12,18 @@ export function createSpecialPlayerStage() {
     let renderer;
     try { renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"}); }
     catch(error){ console.warn("Special Player 3D needs WebGL; retaining the original stadium artwork.",error); return false; }
-    // Match the original Special Player renderer's legacy light/color pipeline.
-    T.ColorManagement.enabled=false;
-    if (T.cmsLegacyLights) T.cmsLegacyLights();
+    // Port Special Player's tuned late-afternoon film curve. The original uses a
+    // custom shoulder above the knee so the sun and floodlights keep detail instead
+    // of clipping to flat white.
+    const toneChunk=T.ShaderChunk.tonemapping_pars_fragment;
+    const customTone="vec3 CustomToneMapping( vec3 color ) { return color; }";
+    const hasCustomTone=toneChunk.includes(customTone);
+    if(hasCustomTone) T.ShaderChunk.tonemapping_pars_fragment=toneChunk.replace(customTone,
+      "vec3 CustomToneMapping( vec3 color ) { color*=toneMappingExposure; return min(color,vec3(.7))+(1.-.7)*(1.-exp(-max(color-.7,0.)/(1.-.7))); }");
     renderer.outputColorSpace=T.SRGBColorSpace;
-    renderer.toneMapping=T.NoToneMapping;
-    renderer.toneMappingExposure=1;
-    // The source Special Player scene relies on baked stadium lighting; realtime
-    // shadow maps only add GPU cost here and were a major source of frame spikes.
+    renderer.toneMapping=hasCustomTone?5:T.LinearToneMapping;
+    renderer.toneMappingExposure=.9;
+    // The panorama and stands are baked-lit; keep realtime shadows disabled for stable frame pacing.
     renderer.shadowMap.enabled=false;
     host.replaceChildren(renderer.domElement);
     renderer.domElement.style.cssText="display:block;width:100%;height:100%";
@@ -79,24 +83,18 @@ export function createSpecialPlayerStage() {
     boardSource.dispose();
     const panoMat=new T.ShaderMaterial({
       side:T.BackSide,depthWrite:false,depthTest:false,fog:false,
-      uniforms:{tex:{value:pano},plate:{value:plate},plateL:{value:left},plateR:{value:right},yaw:{value:0}},
+      uniforms:{tex:{value:pano},plate:{value:plate},hasPlate:{value:1},plateL:{value:left},hasL:{value:1},plateR:{value:right},hasR:{value:1},yaw:{value:0},expo:{value:.78},warm:{value:1},night:{value:0}},
       vertexShader:"varying vec3 vD; void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-      fragmentShader:`uniform sampler2D tex,plate,plateL,plateR; uniform float yaw; varying vec3 vD;
-      vec3 plateMix(vec3 c,vec3 d,sampler2D pl,float a){
-        vec3 q=vec3(d.x*cos(a)+d.z*sin(a),d.y,-d.x*sin(a)+d.z*cos(a));
-        if(q.z>-.2)return c; vec2 g=q.xy/(-q.z);
-        vec2 pu=vec2(.5+g.x/1.453,(g.y+.098)/.8177);
-        float m=smoothstep(0.,.09,pu.x)*smoothstep(1.,.91,pu.x)*smoothstep(0.,.04,pu.y)*smoothstep(1.,.8,pu.y);
-        return m>0.?mix(c,pow(texture2D(pl,clamp(pu,0.,1.)).rgb,vec3(2.2)),m):c;
-      }
-      void main(){
-        vec3 d=normalize(vD); float lon=atan(d.x,-d.z)+yaw;
-        vec2 uv=vec2(fract(lon/6.2831853+.5),asin(clamp(d.y,-1.,1.))/3.1415926+.5);
-        vec3 c=pow(texture2D(tex,uv).rgb,vec3(2.2));
-        c=plateMix(c,d,plateL,yaw-1.012); c=plateMix(c,d,plateR,yaw+1.012); c=plateMix(c,d,plate,yaw);
-        vec3 sunDir=normalize(vec3(-.62,.42,-.66)); float sunGlow=max(dot(d,sunDir),0.);
-        c*=vec3(1.035,1.025,.995); c+=vec3(1.,.78,.48)*(pow(sunGlow,12.)*.22+pow(sunGlow,64.)*.52)*c.g*.9+vec3(1.,.86,.68)*pow(sunGlow,180.)*.22;
-        gl_FragColor=vec4(c,1.);
+      fragmentShader:`uniform sampler2D tex,plate,plateL,plateR; uniform float yaw,expo,hasPlate,hasL,hasR,warm,night; varying vec3 vD;
+      vec3 plateMix(vec3 c,vec3 d,sampler2D pl,float a){vec3 q=vec3(d.x*cos(a)+d.z*sin(a),d.y,-d.x*sin(a)+d.z*cos(a));if(q.z>-.2)return c;vec2 g=q.xy/(-q.z);vec2 pu=vec2(.5+g.x/1.453,(g.y+.098)/.8177);float m=smoothstep(0.,.09,pu.x)*smoothstep(1.,.91,pu.x)*smoothstep(0.,.04,pu.y)*smoothstep(1.,.8,pu.y);return m>0.?mix(c,pow(texture2D(pl,clamp(pu,0.,1.)).rgb,vec3(2.2)),m):c;}
+      vec3 invAces(vec3 y){y=min(y,vec3(.985));vec3 a=2.51-2.43*y,b=.03-.59*y,c=-.14*y;return(-b+sqrt(b*b-4.*a*c))/(2.*a);}
+      void main(){vec3 d=normalize(vD);float lon=atan(d.x,-d.z)+yaw;vec2 uv=vec2(fract(lon/6.2831853+.5),asin(clamp(d.y,-1.,1.))/3.1415926+.5);vec3 c=pow(texture2D(tex,uv).rgb,vec3(2.2));
+      if(hasL>.5)c=plateMix(c,d,plateL,yaw-1.012);if(hasR>.5)c=plateMix(c,d,plateR,yaw+1.012);if(hasPlate>.5)c=plateMix(c,d,plate,yaw);
+      if(night>.5){float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,.12)*vec3(.03,.031,.04);float lp=0.,fl=0.,bk=0.;for(int i=0;i<5;i++){float dl=lon-(-1.2+float(i)*.6);dl-=6.2831853*floor((dl+3.1415926)/6.2831853);lp+=exp(-dl*dl*70.);float f=exp(-dl*dl*1600.);fl+=f;if(f>.02){for(int k=0;k<5;k++){float u=dl-(float(k)-2.)*.0075;float eu=exp(-u*u*2e5);bk+=eu*(exp(-pow((d.y-.3055)*520.,2.))+exp(-pow((d.y-.3145)*520.,2.)));}}}c+=vec3(.95,.78,.5)*lp*(.004+.035*l)*smoothstep(-.06,.1,d.y)*smoothstep(.34,.18,d.y);c+=vec3(1.,.86,.62)*fl*exp(-pow((d.y-.31)*60.,2.))*.55+vec3(1.,.95,.85)*bk*1.6;float h=clamp(d.y,0.,1.);vec3 skyN=mix(vec3(.03,.035,.05),vec3(.006,.009,.02),smoothstep(.12,.6,h));c=mix(c,skyN,smoothstep(.4,.62,d.y));}
+      else if(warm>.5){c*=vec3(1.07,.985,.87);float sunGlow=max(dot(d,normalize(vec3(-.62,.42,-.66))),0.);c+=vec3(1.,.72,.38)*(pow(sunGlow,10.)*.55+pow(sunGlow,60.)*1.4)*c.g*1.6+vec3(1.,.8,.5)*pow(sunGlow,200.)*.6;}
+      gl_FragColor=vec4(min(invAces(c)/expo,vec3(1.35)),1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
       }`
     });
     const panoSphere=new T.Mesh(new T.SphereGeometry(400,64,32),panoMat);
