@@ -167,7 +167,7 @@ export function createSpecialPlayerStage() {
     const cardEdge=new T.Mesh(new T.ExtrudeGeometry(cardShape,{depth:.085,bevelEnabled:true,bevelThickness:.025,bevelSize:.035,bevelSegments:3}),cardGold);
     cardEdge.geometry.translate(0,0,-.0425);cardEdge.castShadow=true;cardGroup.add(cardEdge);
     const cardFaceGeo=new T.ShapeGeometry(cardShape);
-    const cardFaceMat=new T.MeshPhysicalMaterial({map:cardTexture,metalness:.22,roughness:.36,clearcoat:.65,clearcoatRoughness:.14});
+    const cardFaceMat=new T.MeshBasicMaterial({map:cardTexture,color:0xffffff,side:T.DoubleSide,toneMapped:false});
     const cardFace=new T.Mesh(cardFaceGeo,cardFaceMat);cardFace.position.z=.09;cardGroup.add(cardFace);
     const cardBack=new T.Mesh(cardFaceGeo,cardFaceMat);cardBack.position.z=-.09;cardBack.rotation.y=Math.PI;cardGroup.add(cardBack);
     const cardShine=new T.Mesh(cardFaceGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sweep:{value:-2},time:{value:0}},vertexShader:"varying vec2 vUv2; void main(){vUv2=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec2 vUv2;uniform float sweep,time;void main(){float d=vUv2.x*.9+vUv2.y*.55-sweep;float b=exp(-d*d*34.)*.28;vec3 h=.5+.5*cos(vec3(0.,2.,4.)+(vUv2.x-vUv2.y+time*.08)*6.283);gl_FragColor=vec4(h*b,b);}",side:T.DoubleSide}));
@@ -338,7 +338,7 @@ export function createSpecialPlayerStage() {
         preparedCardKey=key;
       }
       const index=final?7:Math.max(0,Math.min(6,stageIndex)),col=index%4,row=Math.floor(index/4);
-      cardTexture.offset.set((col+.5)/4,(2-row-.5)/2);cardTexture.updateMatrix();
+      cardTexture.offset.set((col+.5)/4,(2-row-.5)/2);cardTexture.updateMatrix();cardTexture.needsUpdate=true;
       host.dataset.cardMesh="ready";
     }
 
