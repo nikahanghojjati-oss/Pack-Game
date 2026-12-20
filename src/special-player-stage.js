@@ -174,7 +174,7 @@ export function createSpecialPlayerStage() {
       const p=new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src.startsWith("fifa17-identity/")?new URL("../visual-assets/"+src,import.meta.url).href:asset(src);});
       cardCache.set(src,p);return p;
     }
-    const cardSlug=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    const cardSlug=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
     async function setCardData(item,fields=[],final=false){
       host.dataset.cardMesh="updating";host.dataset.cardStage=final?"final":String(fields.length);
       const clubId=String(item.sourceClubId||"");
