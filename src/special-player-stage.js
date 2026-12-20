@@ -179,7 +179,7 @@ export function createSpecialPlayerStage() {
       const flag=await imageFor("fifa17-identity/nations/"+cardSlug(item.nation)+".png");
       const clubId=String(item.sourceClubId||"");
       const crest=await imageFor(clubId?(clubId==="112658"?"fifa17-identity/icons/icon-legend.png":"fifa17-identity/clubs/"+clubId+".png"):null);
-      const ctx=cardCtx;ctx.clearRect(0,0,1024,1490);
+      const ctx=cardCtx;ctx.clearRect(0,0,1024,1490);host.dataset.cardMesh="ready";host.dataset.cardStage=final?"final":String(fields.length);
       if(cardArt.image)ctx.drawImage(cardArt.image,0,0,1024,1490);
       else {const g=ctx.createLinearGradient(0,0,1024,1490);g.addColorStop(0,"#b88a35");g.addColorStop(.5,"#1a2633");g.addColorStop(1,"#9d712b");ctx.fillStyle=g;ctx.fillRect(0,0,1024,1490);}
       ctx.save();ctx.beginPath();ctx.moveTo(0,110);ctx.lineTo(180,0);ctx.lineTo(844,0);ctx.lineTo(1024,110);ctx.lineTo(1024,1220);ctx.lineTo(512,1490);ctx.lineTo(0,1220);ctx.closePath();ctx.clip();
