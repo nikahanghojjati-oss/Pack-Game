@@ -210,6 +210,7 @@ try {
         assert.equal(await page.locator("#round-label").textContent(), `SET ${setIndex + 1} · CARD ${cardInSet + 1} / 10`);
       }
       await page.locator("#open-pack").click();
+      await page.waitForFunction(() => getComputedStyle(document.querySelector(".pack-visual")).animationName === "pack-open", null, { timeout: 3000 });
       await page.locator("#clue-area").waitFor({ state: "visible" });
       await page.evaluate(() => { window.__packGameSubmitLog = []; });
 
