@@ -252,7 +252,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cinematic-match .pack-stage p{color:#e4e9f1;text-shadow:0 2px 10px #000}
 .cinematic-match .pack-stage .primary-button{min-width:230px;box-shadow:0 0 28px #d7b35b66}
 .cinematic-match .live-card-wrap{position:absolute;z-index:3;top:13%;left:50%;width:min(320px,32vw);aspect-ratio:600/840;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 20px 34px #000c)}
-.cinematic-match .live-card-wrap .reveal-card{width:100%;height:100%;margin:0;animation:card-reveal .55s cubic-bezier(.18,.72,.22,1) both}
+.cinematic-match .live-card-wrap .reveal-card{width:100%;height:100%;max-height:none;aspect-ratio:512/745;margin:0;animation:card-reveal .55s cubic-bezier(.18,.72,.22,1) both}
 .cinematic-match .live-card-wrap .card-name{display:none}
 .cinematic-match .clue-area{position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);width:min(1100px,calc(100% - 28px));max-height:46vh;overflow:auto;padding:15px 18px 12px;background:rgba(4,8,14,.95);border:1px solid #d2ad65aa;border-radius:14px;box-shadow:0 18px 55px #000c}
 .cinematic-match .clue-heading{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
@@ -279,7 +279,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .cinematic-match .round-panel{min-height:calc(100svh - 180px)}
  .cinematic-match .round-topline{font-size:10px;padding:8px}
  .cinematic-match .pack-stage{min-height:calc(100svh - 210px);padding-bottom:22px}
- .cinematic-match .live-card-wrap{top:9%;width:min(230px,55vw)}
+ .cinematic-match .live-card-wrap{top:7%;width:min(340px,34vh,78vw);aspect-ratio:512/745}
  .cinematic-match .clue-area{width:calc(100% - 12px);bottom:6px;max-height:49vh;padding:10px}
  .cinematic-match .clue-heading{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
  .cinematic-match .points-pill{grid-column:1/4;grid-row:2;justify-self:center;font-size:clamp(28px,7vw,36px);padding:8px 24px}
