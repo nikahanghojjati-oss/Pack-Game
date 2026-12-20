@@ -343,6 +343,8 @@ try {
       assert.equal(await page.locator("#result-area .card-stat").count(), 6);
       assert.equal(await page.locator("#result-area .reveal-card").isVisible(), true, "the redesigned Pack Game card must be visible in the round result");
       assert.match(await page.locator("#result-area .card-brand").textContent(), /PACK GAME/);
+      const stadiumAds = await page.locator("#stadium-scene canvas").count();
+      assert.equal(stadiumAds, 1, "the stadium remains a single WebGL canvas while ad brands are rendered as textures");
       const cardBounds = await page.locator("#result-area .reveal-card").boundingBox();
       const viewport = page.viewportSize();
       assert.ok(cardBounds && cardBounds.x >= 0 && cardBounds.y >= 0 && cardBounds.x + cardBounds.width <= viewport.width + 1 && cardBounds.y + cardBounds.height <= viewport.height + 1,
