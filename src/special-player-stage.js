@@ -170,7 +170,7 @@ export function createSpecialPlayerStage() {
     const cardFaceMat=new T.MeshPhysicalMaterial({map:cardTexture,metalness:.22,roughness:.36,clearcoat:.65,clearcoatRoughness:.14});
     const cardFace=new T.Mesh(cardFaceGeo,cardFaceMat);cardFace.position.z=.052;cardGroup.add(cardFace);
     const cardBack=new T.Mesh(cardFaceGeo,cardFaceMat);cardBack.position.z=-.052;cardBack.rotation.y=Math.PI;cardGroup.add(cardBack);
-    const cardShine=new T.Mesh(cardFaceGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sweep:{value:-2},time:{value:0}},vertexShader:"varying vec2 vUv2; void main(){vUv2=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec2 vUv2;uniform float sweep,time;void main(){float d=vUv2.x*.9+vUv2.y*.55-sweep;float b=exp(-d*d*34.)*.28;float h=.5+.5*cos((vUv2.x-vUv2.y+time*.08)*6.283+vec3(0.,2.,4.));gl_FragColor=vec4(h*b,b);}",side:T.DoubleSide}));
+    const cardShine=new T.Mesh(cardFaceGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sweep:{value:-2},time:{value:0}},vertexShader:"varying vec2 vUv2; void main(){vUv2=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec2 vUv2;uniform float sweep,time;void main(){float d=vUv2.x*.9+vUv2.y*.55-sweep;float b=exp(-d*d*34.)*.28;vec3 h=.5+.5*cos(vec3(0.,2.,4.)+(vUv2.x-vUv2.y+time*.08)*6.283);gl_FragColor=vec4(h*b,b);}",side:T.DoubleSide}));
     cardShine.position.z=.058;cardGroup.add(cardShine);
     const cardRaysCanvas=document.createElement("canvas");cardRaysCanvas.width=512;cardRaysCanvas.height=512;
     const rayCtx=cardRaysCanvas.getContext("2d");const rayGrad=rayCtx.createRadialGradient(256,256,12,256,256,250);
@@ -333,8 +333,7 @@ export function createSpecialPlayerStage() {
         preparedCardKey=key;
       }
       const index=final?7:Math.max(0,Math.min(6,stageIndex));
-      cardFaceMat.map=preparedCardTextures[index];cardBackMat.map=preparedCardTextures[index];
-      cardFaceMat.needsUpdate=true;cardBackMat.needsUpdate=true;
+      cardFaceMat.map=preparedCardTextures[index];cardFaceMat.needsUpdate=true;
       host.dataset.cardMesh="ready";
     }
 
