@@ -72,6 +72,8 @@ function prepareRound() {
   state.renderedRound = null;
   state.renderedClueIndex = -1;
   document.querySelector(".pack-visual").classList.remove("opening");
+  $("live-card-wrap").classList.add("hidden");
+  $("live-card-wrap").replaceChildren();
   $("open-pack").disabled = false;
   $("round-label").textContent = `SET ${state.match.setNumber} · CARD ${state.round.number} / 10`;
   $("pack-stage").classList.remove("hidden");
@@ -145,6 +147,11 @@ function renderClues() {
     rows.push(`<div class="clue-row">${values}</div>`);
   }
   $("clue-list").innerHTML = rows.join("");
+  if (clueChanged) {
+    const liveCard = $("live-card-wrap");
+    liveCard.innerHTML = renderCard(state.round.item, { stage: state.round.clueIndex + 1 });
+    liveCard.classList.remove("hidden");
+  }
   const stage = state.round.clueIndex + 1;
   const currentStage = state.round.clueStages[state.round.clueIndex];
   $("clue-title").textContent = "Stage " + stage + " of 6 · " + currentStage.label;
@@ -350,6 +357,7 @@ function submitCurrentGuess(event) {
 function showRoundResult(message) {
   clearStageTimer();
   $("clue-area").classList.add("hidden");
+  $("live-card-wrap").classList.add("hidden");
   $("result-area").classList.remove("hidden");
   const summary = finishMatchIfReady(state.match);
   const item = state.round.item;
@@ -367,7 +375,7 @@ function showRoundResult(message) {
     <div class="section-kicker">CARD COMPLETE</div>
     <h2>${escapeHtml(item.playerName)}</h2>
     <p>${escapeHtml(message)}</p>
-    ${renderCard(item)}
+    ${renderCard(item, { final: true })}
     <p><strong>${state.round.pointsAwarded} points</strong> awarded · ${escapeHtml(item.cardFamily || "FIFA 17 item")}</p>
     ${setMessage}
     <button class="primary-button" id="continue-button">${buttonLabel}</button>`;
@@ -387,7 +395,9 @@ function cardTemplateKey(item) {
   return state.mapping.get(family) || (item.tier === "Bronze" || item.tier === "Silver" ? "common-gold" : "rare-gold");
 }
 
-function renderCard(item) {
+function renderCard(item, options = {}) {
+  const final = options.final === true;
+  const stage = Number(options.stage || 0);
   const key = cardTemplateKey(item);
   const flag = slug(item.nation);
   const clubId = String(item.sourceClubId || "");
@@ -397,16 +407,24 @@ function renderCard(item) {
   const flagSrc = `./visual-assets/fifa17-identity/nations/${encodeURIComponent(flag)}.png`;
   const stats = item.goalkeeperStats || item.faceStats || {};
   const order = item.goalkeeperStats ? ["DIV","HAN","KIC","REF","SPD","POS"] : ["PAC","SHO","PAS","DRI","DEF","PHY"];
-  const statsHtml = [order.slice(0, 3), order.slice(3)].map(column => `<div class="card-stat-column">${column.map(k => `<div class="card-stat"><span>${k}</span><strong>${escapeHtml(stats[k] ?? "—")}</strong></div>`).join("")}</div>`).join("");
-  return `<div class="reveal-card tier-${String(item.tier || "Gold").toLowerCase()}">
+  const revealed = new Set((state.round?.clueStages || []).slice(0, stage).flatMap(clue => clue.fields || []));
+  const statLabels = item.goalkeeperStats
+    ? { PAC:"DIV", SHO:"HAN", PAS:"KIC", DRI:"REF", DEF:"SPD", PHY:"POS" }
+    : {};
+  const visibleStats = new Set([...revealed].map(key => statLabels[key] || key));
+  const statsHtml = [order.slice(0, 3), order.slice(3)].map(column => `<div class="card-stat-column">${column.map(k => {
+    const visible = final || visibleStats.has(k);
+    return `<div class="card-stat"><span>${k}</span><strong>${visible ? escapeHtml(stats[k] ?? "—") : "·"}</strong></div>`;
+  }).join("")}</div>`).join("");
+  return `<div class="reveal-card tier-${String(item.tier || "Gold").toLowerCase()} ${final ? "card-final" : "card-live"}">
     <img class="card-bg" src="./visual-assets/fifa17-card-templates/${key}.svg" alt="">
     <div class="card-shade"></div>
-    <div class="card-rating">${escapeHtml(item.overall)}</div>
-    <div class="card-position">${escapeHtml(item.position)}</div>
-    <img class="card-flag" src="${flagSrc}" alt="${escapeHtml(item.nation)} flag" onerror="this.style.display='none'">
-    <img class="card-crest" src="${clubSrc}" alt="${escapeHtml(item.club)} crest" onerror="this.style.display='none'">
+    <div class="card-rating">${stage >= 1 || final ? escapeHtml(item.overall) : "—"}</div>
+    <div class="card-position">${stage >= 1 || final ? escapeHtml(item.position) : ""}</div>
+    ${stage >= 2 || final ? `<img class="card-flag" src="${flagSrc}" alt="${escapeHtml(item.nation)} flag" onerror="this.style.display='none'">` : ""}
+    ${stage >= 5 || final ? `<img class="card-crest" src="${clubSrc}" alt="${escapeHtml(item.club)} crest" onerror="this.style.display='none'">` : ""}
     <div class="card-silhouette"><div class="sil-head"></div><div class="sil-body"></div></div>
-    <div class="card-name">${escapeHtml(item.playerName)}</div>
+    ${final ? `<div class="card-name">${escapeHtml(item.playerName)}</div>` : ""}
     <div class="card-stats">${statsHtml}</div>
   </div>`;
 }
