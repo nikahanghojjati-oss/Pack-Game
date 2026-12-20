@@ -310,7 +310,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cinematic-match .card-silhouette{display:none}
 
 /* The Special Player card must remain visible in the result panel (an earlier layout rule hid it). */
-.cinematic-match .result-area .reveal-card{display:block;width:min(210px,55vw);margin:12px auto 14px}
+.cinematic-match .result-area .reveal-card{display:block;width:min(36vh,360px,78vw);height:auto;max-height:none;aspect-ratio:512/745;margin:8px auto 10px}
 
 
 /* Pack Game visual overhaul — full-screen card reveal and custom premium card face. */
@@ -326,7 +326,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .result-area p{margin:0;max-width: min(90vw,680px);font-size:clamp(11px,1.5vh,14px)}
 .result-area .reveal-card{
   --card-accent:#e5bd65;--card-deep:#182b3b;position:relative;flex:0 0 auto;
-  height:min(42vh,360px,calc(100dvh - 340px));max-height:42dvh;width:auto;max-width:min(78vw,390px);
+  height:auto;max-height:none;width:min(36vh,360px,78vw);max-width:390px;
   aspect-ratio:512/745;margin:clamp(5px,1vh,12px) auto;overflow:hidden;isolation:isolate;
   clip-path:polygon(17% 1%,83% 1%,94% 9%,96% 14%,96% 82%,90% 89%,50% 99%,10% 89%,4% 82%,4% 14%,6% 9%);
   border:0;border-radius:0;background:
@@ -357,11 +357,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .result-area .reveal-card.tier-special,.result-area .reveal-card.tier-gold{--card-accent:#f0ca70}
 @media(max-width:640px){
  .result-area:not(.hidden){inset:5px;padding:8px;gap:5px;border-radius:12px}
- .result-area .reveal-card{height:min(38vh,310px,calc(100dvh - 310px));max-height:38dvh;max-width:86vw}
+ .result-area .reveal-card{height:auto;max-height:none;width:min(34vh,330px,82vw);max-width:86vw}
  .result-area h2{font-size:20px}
  .result-area p{font-size:11px}
 }
 
 /* Keep the complete reveal inside the usable result panel on short screens. */
-.result-area:not(.hidden){max-height:calc(100dvh - 16px);overflow-y:auto;justify-content:flex-start}
+.result-area:not(.hidden){max-height:calc(100dvh - 16px);overflow-y:auto;justify-content:center}
 .result-area .reveal-card{flex-shrink:0}
