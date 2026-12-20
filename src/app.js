@@ -424,6 +424,7 @@ function renderCard(item, options = {}) {
     return `<div class="card-stat"><span>${k}</span><strong>${visible ? escapeHtml(stats[k] ?? "—") : "·"}</strong></div>`;
   }).join("")}</div>`).join("");
   return `<div class="reveal-card tier-${String(item.tier || "Gold").toLowerCase()} ${final ? "card-final" : "card-live"}">
+    <img class="card-bg" src="./visual-assets/special-player/card_gold.jpg" alt="">
     <div class="card-frame"></div>
     <div class="card-brand">PACK GAME <span>FIFA 17 COLLECTION</span></div>
     <div class="card-identity">
@@ -432,7 +433,6 @@ function renderCard(item, options = {}) {
       ${stage >= 2 || final ? `<img class="card-flag" src="${flagSrc}" alt="${escapeHtml(item.nation)} flag" onerror="this.style.display='none'">` : ""}
       ${stage >= 5 || final ? `<img class="card-crest" src="${clubSrc}" alt="${escapeHtml(item.club)} crest" onerror="this.style.display='none'">` : ""}
     </div>
-    <div class="card-emblem" aria-hidden="true"><span>17</span><i></i></div>
     ${final ? `<div class="card-name">${escapeHtml(item.playerName)}</div>` : ""}
     <div class="card-stats">${statsHtml}</div>
     <div class="card-footer">ULTIMATE PACK • PLAYER ITEM</div>
