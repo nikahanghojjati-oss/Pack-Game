@@ -413,6 +413,15 @@ function showRoundResult(message) {
   scoreBoard();
 }
 
+function originalSpecialPlayerArtwork(item) {
+  const family = String(item.cardFamily || item.campaignLabel || "Rare Gold").toLowerCase();
+  if (/icon|legend|record breaker|award winner|futties winner/.test(family)) return "./visual-assets/special-player/card_black.jpg";
+  if (/team of the year|team of the season|tournament|hero|ones to watch|birthday|scream|futties|motm|squad builder|green team|movember/.test(family)) return "./visual-assets/special-player/card_blue.jpg";
+  if (/silver/.test(family)) return "./visual-assets/special-player/card_silver.jpg";
+  if (/bronze/.test(family)) return "./visual-assets/special-player/card_bronze.jpg";
+  return "./visual-assets/special-player/card_gold.jpg";
+}
+
 function cardTemplateKey(item) {
   const family = item.cardFamily || item.campaignLabel || "Rare Gold";
   return state.mapping.get(family) || (item.tier === "Bronze" || item.tier === "Silver" ? "common-gold" : "rare-gold");
