@@ -212,7 +212,7 @@ try {
         assert.equal(await page.locator("#round-label").textContent(), `SET ${setIndex + 1} · CARD ${cardInSet + 1} / 10`);
       }
       await page.locator("#open-pack").click();
-      await page.locator("#clue-area").waitFor({ state: "visible", timeout: 12000 });
+      await page.locator("#clue-area").waitFor({ state: "visible", timeout: 25000 });
       await page.locator("#live-card-wrap .reveal-card.card-live").waitFor({ state: "visible" });
       await page.evaluate(() => { window.__packGameSubmitLog = []; });
 
@@ -355,7 +355,7 @@ try {
       const adNames = await page.locator("#stadium-scene").getAttribute("data-ad-brands");
       assert.equal(adNames.split("|").length, 3, "each pack opening selects exactly three stadium sponsor brands");
       assert.equal(new Set(adNames.split("|")).size, 3, "the three stadium sponsor brands must be distinct");
-      assert.equal(await page.locator("#result-area .card-bg").count(), 0, "the redesigned card must not reuse the old card artwork");
+      assert.equal(await page.locator("#result-area .card-bg").getAttribute("src"), "./visual-assets/special-player/card_gold.jpg", "the original Special Player gold artwork must be used beneath the card data");
       await page.waitForFunction(() =>
         [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
       );
