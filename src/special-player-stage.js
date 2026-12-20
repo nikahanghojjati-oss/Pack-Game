@@ -23,8 +23,8 @@ export function createSpecialPlayerStage() {
     renderer.outputColorSpace=T.LinearSRGBColorSpace;
     renderer.toneMapping=T.NoToneMapping;
     renderer.toneMappingExposure=.9;
-    // The panorama and stands are baked-lit; keep realtime shadows disabled for stable frame pacing.
-    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+    // The stadium plates are baked-lit; reserve dynamic shadows for the pack and 3D card.
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
     host.replaceChildren(renderer.domElement);
     renderer.domElement.style.cssText="display:block;width:100%;height:100%";
     renderer.domElement.setAttribute("aria-hidden","true");
