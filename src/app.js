@@ -1,4 +1,3 @@
-import { StadiumStage } from "./three-stage.js";
 import { buildPlayablePlayerIndex, suggestPlayablePlayers, foldPlayerName } from "./player-autocomplete.mjs";
 import {
   createMatch, startRound, revealNextClue, submitGuess,
@@ -7,7 +6,7 @@ import {
 
 const $ = id => document.getElementById(id);
 const STAGE_REVEAL_MS = 1150;
-const state = { items: [], autocomplete: null, suggestions: [{ players: [], activeIndex: -1 }, { players: [], activeIndex: -1 }], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, scene: null, sceneReady: null, renderedRound: null, renderedClueIndex: -1 };
+const state = { items: [], autocomplete: null, suggestions: [{ players: [], activeIndex: -1 }, { players: [], activeIndex: -1 }], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, renderedRound: null, renderedClueIndex: -1 };
 
 async function loadArchive() {
   const [pool, mapping, roster] = await Promise.all([
@@ -53,10 +52,6 @@ function beginMatch() {
   $("setup-panel").classList.add("hidden");
   $("game-panel").classList.remove("hidden");
   document.body.classList.add("cinematic-match");
-  if (!state.scene) {
-    state.scene = new StadiumStage($("stadium-scene"));
-    state.sceneReady = state.scene.init().then(ready => { if (!ready) document.body.classList.add("scene-fallback"); return ready; });
-  }
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
   for (let i = 0; i < 2; i++) {
     $("player-label-" + i).textContent = players[i].toUpperCase();
@@ -76,14 +71,6 @@ function prepareRound() {
   state.round = startRound(state.match, state.items);
   state.renderedRound = null;
   state.renderedClueIndex = -1;
-  const currentRound = state.round;
-  const currentTier = state.match.tier;
-  const templateKey = cardTemplateKey(currentRound.item);
-  state.sceneReady?.then(() => {
-    if (!state.scene) return;
-    state.scene.prepareRound(currentTier);
-    state.scene.setCardData(currentRound.item, "./visual-assets/fifa17-card-templates/" + templateKey + ".svg", currentRound.clueStages);
-  });
   document.querySelector(".pack-visual").classList.remove("opening");
   $("open-pack").disabled = false;
   $("round-label").textContent = `SET ${state.match.setNumber} · CARD ${state.round.number} / 10`;
@@ -110,18 +97,12 @@ function openPack() {
     renderClues();
     $("guess-input-0").focus();
   };
-  const begin = ready => {
-    if (ready) {
-      state.scene?.openPack(state.match?.tier || "Gold");
-      window.setTimeout(revealClue, 2500);
-    } else {
-      pack.classList.add("opening");
-      pack.addEventListener("animationend", revealClue, { once: true });
-      window.setTimeout(revealClue, 700);
-    }
-  };
-  if (state.sceneReady) state.sceneReady.then(begin);
-  else begin(false);
+  pack.classList.remove("opening");
+  // The CSS pack animation is the single, deterministic opening path. The timeout
+  // is a safety net for reduced-motion settings or browsers that skip animationend.
+  requestAnimationFrame(() => pack.classList.add("opening"));
+  pack.addEventListener("animationend", revealClue, { once: true });
+  window.setTimeout(revealClue, 760);
 }
 
 function displayClueValue(item, key) {
@@ -167,8 +148,6 @@ function renderClues() {
   const stage = state.round.clueIndex + 1;
   const currentStage = state.round.clueStages[state.round.clueIndex];
   $("clue-title").textContent = "Stage " + stage + " of 6 · " + currentStage.label;
-  $("stadium-scene").dataset.cardStage = String(stage);
-  if (clueChanged) state.sceneReady?.then(() => state.scene?.revealStage(stage));
   $("points-pill").textContent = `${currentStage.points} PTS`;
   $("turn-banner").textContent = "FIRST CORRECT GUESS WINS THE POINTS · THREE GUESS CHIPS EACH";
   for (let i = 0; i < 2; i++) {
@@ -370,8 +349,6 @@ function submitCurrentGuess(event) {
 
 function showRoundResult(message) {
   clearStageTimer();
-  $("stadium-scene").dataset.cardFinal = "true";
-  state.sceneReady?.then(() => state.scene?.finishReveal());
   $("clue-area").classList.add("hidden");
   $("result-area").classList.remove("hidden");
   const summary = finishMatchIfReady(state.match);
