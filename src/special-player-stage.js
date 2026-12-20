@@ -146,6 +146,8 @@ export function createSpecialPlayerStage() {
     const cardCanvas=document.createElement("canvas");cardCanvas.width=1024;cardCanvas.height=1490;
     const cardCtx=cardCanvas.getContext("2d");
     const cardTexture=new T.CanvasTexture(cardCanvas);cardTexture.colorSpace=T.SRGBColorSpace;
+    // Normalize the shield geometry UVs to the original card canvas.
+    cardTexture.repeat.set(1/2.2,1/3.2);cardTexture.offset.set(.5,.5);
     cardTexture.anisotropy=aniso;cardTexture.generateMipmaps=true;cardTexture.minFilter=T.LinearMipmapLinearFilter;
     const cardShape=new T.Shape();
     [[-1.1,1.36],[-.9,1.6],[-.26,1.6],[0,1.48],[.26,1.6],[.9,1.6],[1.1,1.36],[1.1,-.9],[0,-1.6],[-1.1,-.9]].forEach(([x,y],i)=>i?cardShape.lineTo(x,y):cardShape.moveTo(x,y));
