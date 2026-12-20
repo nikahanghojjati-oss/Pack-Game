@@ -12,11 +12,15 @@ export function createSpecialPlayerStage() {
     let renderer;
     try { renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"}); }
     catch(error){ console.warn("Special Player 3D needs WebGL; retaining the original stadium artwork.",error); return false; }
+    // Match the original Special Player renderer's legacy light/color pipeline.
+    T.ColorManagement.enabled=false;
+    if (T.cmsLegacyLights) T.cmsLegacyLights();
     renderer.outputColorSpace=T.SRGBColorSpace;
-    renderer.toneMapping=T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=.95;
-    renderer.shadowMap.enabled=true;
-    renderer.shadowMap.type=T.PCFShadowMap;
+    renderer.toneMapping=T.NoToneMapping;
+    renderer.toneMappingExposure=1;
+    // The source Special Player scene relies on baked stadium lighting; realtime
+    // shadow maps only add GPU cost here and were a major source of frame spikes.
+    renderer.shadowMap.enabled=false;
     host.replaceChildren(renderer.domElement);
     renderer.domElement.style.cssText="display:block;width:100%;height:100%";
     renderer.domElement.setAttribute("aria-hidden","true");
@@ -25,23 +29,37 @@ export function createSpecialPlayerStage() {
     const camera=new T.PerspectiveCamera(40,1,.1,900);
     camera.position.set(0,1.05,6.6);
     camera.lookAt(0,2.15,-1.2);
-    scene.add(new T.HemisphereLight(0xcfe4ff,0x2d5a22,.8));
-    const sun=new T.DirectionalLight(0xfff0d8,2.1);
-    sun.position.set(-36,79,49); sun.target.position.set(0,0,-10); sun.castShadow=true;
-    sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-14; sun.shadow.camera.right=14;
-    sun.shadow.camera.top=14; sun.shadow.camera.bottom=-14; sun.shadow.camera.near=10; sun.shadow.camera.far=320;
+    scene.add(new T.HemisphereLight(0xdceaff,0x31502b,1.05));
+    const sun=new T.DirectionalLight(0xfff4e4,1.35);
+    sun.position.set(-36,79,49); sun.target.position.set(0,0,-10); sun.castShadow=false;
+    
     scene.add(sun,sun.target);
-    const fill=new T.DirectionalLight(0xffd68a,.65); fill.position.set(18,12,8); scene.add(fill);
+    const fill=new T.DirectionalLight(0xffe5c2,.42); fill.position.set(18,12,8); scene.add(fill);
 
     const loader=new T.TextureLoader();
     const load=(name)=>new Promise((resolve,reject)=>loader.load(asset(name),t=>{
       t.colorSpace=T.SRGBColorSpace; resolve(t);
     },undefined,reject));
-    const [pano,left,right,plate,grass,board,packArt]=await Promise.all([
+    const [pano,left,right,plate,grass,boardSource,packArt]=await Promise.all([
       load("stadium_soft_V1.jpg"),load("stand_left_soft_V1.jpg"),load("stand_right_soft_V1.jpg"),
       load("stand_soft_V1.jpg"),load("grass.jpg"),load("board.jpg"),load("pack.webp")
     ]);
-    for(const t of [pano,left,right,plate]){t.generateMipmaps=false;t.minFilter=T.LinearFilter;t.magFilter=T.LinearFilter;}
+    // Keep the original high-detail stand plates crisp at oblique viewing angles.
+    const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    for(const t of [pano,left,right,plate,grass]){t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=aniso;}
+    // Rebuild the LED artwork at native resolution so the stadium reads PACKING,
+    // not the old Special Player branding. A single reusable texture keeps draw cost low.
+    const led=document.createElement("canvas");led.width=1024;led.height=256;
+    const lx=led.getContext("2d");
+    const lg=lx.createLinearGradient(0,0,0,256);lg.addColorStop(0,"#17120a");lg.addColorStop(.5,"#090807");lg.addColorStop(1,"#1a1207");
+    lx.fillStyle=lg;lx.fillRect(0,0,1024,256);
+    lx.strokeStyle="#d7a947";lx.lineWidth=9;lx.strokeRect(12,12,1000,232);
+    lx.strokeStyle="rgba(255,226,155,.35)";lx.lineWidth=2;lx.strokeRect(25,25,974,206);
+    lx.textAlign="center";lx.textBaseline="middle";
+    lx.font="900 116px Arial, sans-serif";lx.fillStyle="#f8d47d";lx.shadowColor="#f2b94d";lx.shadowBlur=22;lx.fillText("PACKING",512,130);
+    lx.shadowBlur=0;lx.font="700 19px Arial, sans-serif";lx.fillStyle="#fff1c7";lx.fillText("FIFA 17  •  CAREER SHOWDOWN",512,207);
+    const board=new T.CanvasTexture(led);board.colorSpace=T.SRGBColorSpace;board.anisotropy=aniso;board.generateMipmaps=true;board.minFilter=T.LinearMipmapLinearFilter;
+    boardSource.dispose();
     const panoMat=new T.ShaderMaterial({
       side:T.BackSide,depthWrite:false,depthTest:false,fog:false,
       uniforms:{tex:{value:pano},plate:{value:plate},plateL:{value:left},plateR:{value:right},yaw:{value:0}},
@@ -60,7 +78,7 @@ export function createSpecialPlayerStage() {
         vec3 c=pow(texture2D(tex,uv).rgb,vec3(2.2));
         c=plateMix(c,d,plateL,yaw-1.012); c=plateMix(c,d,plateR,yaw+1.012); c=plateMix(c,d,plate,yaw);
         vec3 sunDir=normalize(vec3(-.62,.42,-.66)); float sunGlow=max(dot(d,sunDir),0.);
-        c*=vec3(1.07,.985,.87); c+=vec3(1.,.72,.38)*(pow(sunGlow,10.)*.55+pow(sunGlow,60.)*1.4)*c.g*1.6+vec3(1.,.8,.5)*pow(sunGlow,200.)*.6;
+        c*=vec3(1.035,1.025,.995); c+=vec3(1.,.78,.48)*(pow(sunGlow,12.)*.22+pow(sunGlow,64.)*.52)*c.g*.9+vec3(1.,.86,.68)*pow(sunGlow,180.)*.22;
         gl_FragColor=vec4(c,1.);
       }`
     });
@@ -69,7 +87,7 @@ export function createSpecialPlayerStage() {
 
     grass.wrapS=grass.wrapT=T.MirroredRepeatWrapping;
     grass.repeat.set(110/2.4,110/2.4);
-    const grassMat=new T.MeshStandardMaterial({map:grass,color:0xc9d9b4,roughness:.92,metalness:0,transparent:true,depthWrite:true});
+    const grassMat=new T.MeshStandardMaterial({map:grass,color:0xf0f5e8,roughness:.94,metalness:0,transparent:true,depthWrite:true});
     const ground=new T.Mesh(new T.PlaneGeometry(110,110),grassMat);
     ground.rotation.x=-Math.PI/2; ground.position.y=0; ground.receiveShadow=true; scene.add(ground);
 
@@ -129,7 +147,7 @@ export function createSpecialPlayerStage() {
     let opening=null;
     const resize=()=>{
       const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.setSize(w,h,false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(w,h,false);
       camera.aspect=w/h;camera.fov=w<700?47:40;camera.position.set(0,1.05,6.6);
       camera.lookAt(0,2.15,-1.2);camera.updateProjectionMatrix();
     };
@@ -163,18 +181,18 @@ export function createSpecialPlayerStage() {
         if(q.age>1.4){const k=Math.max(0,1-(q.age-1.4)/.5);q.mesh.scale.setScalar(k>0?k:0);if(k<=0)q.mesh.visible=false;}
       });
     }
+    const camA=new T.Vector3(2.6,1,7.6),camB=new T.Vector3(1.1,.95,6.4),camC=new T.Vector3(.55,1,5.1),camD=new T.Vector3(0,1.05,6.6);
+    const lookStand=new T.Vector3(.4,3.2,-30),lookPack=new T.Vector3(0,1.6,-1.2),lookRest=new T.Vector3(0,2.15,-1.2),lookTemp=new T.Vector3();
     function frameLoop(){
       if(!alive)return;
       requestAnimationFrame(frameLoop);
-      const now=performance.now(),dt=Math.min(.05,clock.getDelta());
+      const now=performance.now(),dt=Math.min(.033,clock.getDelta());
       const t=opening?Math.max(0,(now-opening.started)/1000):0;
       if(opening){
         // Match the Special Player camera move: low pitch-side approach, then a close-up of the pack.
-        const A=new T.Vector3(2.6,1,7.6),B=new T.Vector3(1.1,.95,6.4),C=new T.Vector3(.55,1,5.1),Dcam=new T.Vector3(0,1.05,6.6);
-        const lookStand=new T.Vector3(.4,3.2,-30),lookPack=new T.Vector3(0,1.6,-1.2),lookRest=new T.Vector3(0,2.15,-1.2);
-        if(t<1.6){const k=smooth(t/1.6);camera.position.lerpVectors(A,B,k);camera.lookAt(lookStand.clone().lerp(lookPack,smooth(clamp01((t-.7)/.9))));}
-        else if(t<3.7){const k=smooth((t-1.6)/2.1);camera.position.lerpVectors(B,C,k);camera.lookAt(lookPack);}
-        else {const k=smooth((t-3.7)/1.1);camera.position.lerpVectors(C,Dcam,k);camera.lookAt(new T.Vector3(0,1.45,-1.2).lerp(lookRest,k));}
+        if(t<1.6){const k=smooth(t/1.6);camera.position.lerpVectors(camA,camB,k);lookTemp.copy(lookStand).lerp(lookPack,smooth(clamp01((t-.7)/.9)));camera.lookAt(lookTemp);}
+        else if(t<3.7){const k=smooth((t-1.6)/2.1);camera.position.lerpVectors(camB,camC,k);camera.lookAt(lookPack);}
+        else {const k=smooth((t-3.7)/1.1);camera.position.lerpVectors(camC,camD,k);lookTemp.set(0,1.45,-1.2).lerp(lookRest,k);camera.lookAt(lookTemp);}
         const fall=clamp01((t-.9)/.75),fk=1-Math.pow(1-fall,3);
         pack.visible=t>=.9&&t<3.7;
         if(pack.visible){
@@ -200,7 +218,7 @@ export function createSpecialPlayerStage() {
       }
       stepChunks(dt);
       panoSphere.position.copy(camera.position);
-      renderer.render(scene,camera);
+      if(document.visibilityState==="visible") renderer.render(scene,camera);
     }
     frameLoop();
     api={
