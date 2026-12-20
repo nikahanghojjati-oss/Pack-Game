@@ -311,3 +311,53 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 /* The Special Player card must remain visible in the result panel (an earlier layout rule hid it). */
 .cinematic-match .result-area .reveal-card{display:block;width:min(210px,55vw);margin:12px auto 14px}
+
+
+/* Pack Game visual overhaul — full-screen card reveal and custom premium card face. */
+.result-area:not(.hidden){
+  position:fixed;z-index:40;inset:clamp(8px,2vh,22px) clamp(8px,2vw,28px) clamp(10px,2vh,24px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.1vh,12px);
+  overflow-y:auto;overscroll-behavior:contain;padding:clamp(10px,2vh,22px);
+  background:radial-gradient(ellipse at 50% 36%,rgba(40,65,83,.96),rgba(5,11,19,.985) 72%);
+  border:1px solid rgba(221,181,93,.32);border-radius:18px;box-shadow:0 18px 90px #000d,inset 0 0 60px #b58b3810;
+}
+.result-area .section-kicker{margin:0;color:#e6c477;letter-spacing:.28em}
+.result-area h2{margin:0;font-size:clamp(20px,3vh,30px);line-height:1.05}
+.result-area p{margin:0;max-width: min(90vw,680px);font-size:clamp(11px,1.5vh,14px)}
+.result-area .reveal-card{
+  --card-accent:#e5bd65;--card-deep:#182b3b;position:relative;flex:0 0 auto;
+  height:min(61vh,560px,calc(100dvh - 205px));width:auto;max-width:min(78vw,390px);
+  aspect-ratio:512/745;margin:clamp(5px,1vh,12px) auto;overflow:hidden;isolation:isolate;
+  clip-path:polygon(17% 1%,83% 1%,94% 9%,96% 14%,96% 82%,90% 89%,50% 99%,10% 89%,4% 82%,4% 14%,6% 9%);
+  border:0;border-radius:0;background:
+    radial-gradient(ellipse at 50% 35%,#ffffff22,transparent 42%),
+    linear-gradient(145deg,#263e50 0%,#101b27 36%,#070c13 68%,#26394a 100%);
+  box-shadow:0 18px 55px #000b,0 0 28px color-mix(in srgb,var(--card-accent) 38%,transparent);
+}
+.result-area .reveal-card:before{content:"";position:absolute;inset:2.2%;z-index:0;clip-path:inherit;border:2px solid var(--card-accent);background:linear-gradient(135deg,#ffffff20,transparent 26% 70%,#ffffff14);pointer-events:none}
+.result-area .card-frame{position:absolute;inset:4%;z-index:0;border:1px solid color-mix(in srgb,var(--card-accent) 75%,white);clip-path:inherit;box-shadow:inset 0 0 35px #0009}
+.result-area .card-brand{position:absolute;top:9%;left:22%;right:10%;text-align:right;color:var(--card-accent);font:900 clamp(9px,1.5vh,13px)/1.1 Arial,sans-serif;letter-spacing:.22em}
+.result-area .card-brand span{display:block;margin-top:4px;color:#e7e1d1a8;font-size:.68em;letter-spacing:.18em}
+.result-area .card-identity{position:absolute;left:15%;top:15%;width:24%;display:grid;justify-items:center;gap:4px;color:#fff}
+.result-area .card-rating{position:static;font:900 clamp(34px,6vh,55px)/.85 Arial,sans-serif;color:#fff;text-shadow:0 3px 12px #000}
+.result-area .card-position{position:static;font:800 clamp(13px,2.2vh,18px)/1 Arial,sans-serif;letter-spacing:.12em;color:var(--card-accent)}
+.result-area .card-flag{position:static;width:34px;height:23px;object-fit:cover;margin-top:5px;border:1px solid #ffffff80;box-shadow:0 2px 8px #0009}
+.result-area .card-crest{position:static;width:42px;height:42px;object-fit:contain;background:#f5f4ed;border-radius:50%;padding:6px;margin-top:5px;box-shadow:0 3px 12px #0009}
+.result-area .card-emblem{position:absolute;left:37%;right:10%;top:22%;height:34%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--card-accent) 55%,transparent);background:radial-gradient(ellipse,#ffffff16,transparent 70%);clip-path:polygon(50% 0,90% 14%,84% 80%,50% 100%,16% 80%,10% 14%)}
+.result-area .card-emblem span{font:900 clamp(64px,13vh,112px)/1 Arial,sans-serif;color:color-mix(in srgb,var(--card-accent) 80%,white);text-shadow:0 5px 25px #000b}
+.result-area .card-emblem i{position:absolute;bottom:18%;width:44%;height:2px;background:var(--card-accent);box-shadow:0 0 12px var(--card-accent)}
+.result-area .card-name{position:absolute;top:59%;left:12%;width:76%;padding:8px 4px;text-align:center;font:900 clamp(17px,3vh,26px)/1 Arial,sans-serif;letter-spacing:.08em;color:#fff;text-shadow:0 3px 8px #000;background:linear-gradient(90deg,transparent,#0009 18% 82%,transparent);border-top:1px solid color-mix(in srgb,var(--card-accent) 75%,transparent);border-bottom:1px solid color-mix(in srgb,var(--card-accent) 75%,transparent)}
+.result-area .card-stats{position:absolute;left:15%;right:15%;bottom:11%;height:19%;padding:7px 10px;gap:16px;clip-path:none;border:1px solid color-mix(in srgb,var(--card-accent) 60%,transparent);border-radius:5px;background:linear-gradient(135deg,#07111beF,#172838eF);box-shadow:0 6px 18px #0008}
+.result-area .card-stat{font:800 clamp(9px,1.45vh,12px)/1 Arial,sans-serif;color:#e9e4d7;letter-spacing:.08em}
+.result-area .card-stat strong{font-size:clamp(12px,1.8vh,16px);color:var(--card-accent)}
+.result-area .card-footer{position:absolute;bottom:6.2%;left:10%;right:10%;text-align:center;color:#e7d5a4;font:700 clamp(7px,1vh,9px)/1 Arial,sans-serif;letter-spacing:.2em}
+.result-area .primary-button{margin:4px 0 0;flex:0 0 auto}
+.result-area .reveal-card.tier-silver{--card-accent:#dce4ec;--card-deep:#303b49}
+.result-area .reveal-card.tier-bronze{--card-accent:#df9b64;--card-deep:#472b1d}
+.result-area .reveal-card.tier-special,.result-area .reveal-card.tier-gold{--card-accent:#f0ca70}
+@media(max-width:640px){
+ .result-area:not(.hidden){inset:5px;padding:8px;gap:5px;border-radius:12px}
+ .result-area .reveal-card{height:min(57vh,calc(100dvh - 190px));max-width:86vw}
+ .result-area h2{font-size:20px}
+ .result-area p{font-size:11px}
+}
