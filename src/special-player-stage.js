@@ -473,6 +473,13 @@ export function createSpecialPlayerStage() {
         if(t<1.6){const k=smooth(t/1.6);camera.position.lerpVectors(camA,camB,k);lookTemp.copy(lookStand).lerp(lookPack,smooth(clamp01((t-.7)/.9)));camera.lookAt(lookTemp);}
         else if(t<3.7){const k=smooth((t-1.6)/2.1);camera.position.lerpVectors(camB,camC,k);camera.lookAt(lookPack);}
         else {const k=smooth((t-3.7)/1.1);camera.position.lerpVectors(camC,camD,k);lookTemp.set(0,1.45,-1.2).lerp(lookRest,k);camera.lookAt(lookTemp);}
+        // Restrained, damped impact response at the pack burst; the base camera path is rebuilt each frame.
+        const impactAge=Math.max(0,t-3.7),impact=Math.exp(-impactAge*5.2)*clamp01((t-3.66)/.04);
+        const chargeShake=smooth((t-2.55)/.9)*(1-smooth((t-3.58)/.12));
+        const shake=impact*.052+chargeShake*.006;
+        camera.position.x+=Math.sin(t*47)*shake;
+        camera.position.y+=Math.cos(t*39)*shake*.62;
+        camera.position.z+=Math.sin(t*31)*shake*.28;
         const fall=clamp01((t-.9)/.75),fk=1-Math.pow(1-fall,3);
         pack.visible=t>=.9&&t<3.7;
         if(pack.visible){
