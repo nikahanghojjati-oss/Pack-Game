@@ -171,7 +171,7 @@ export function createSpecialPlayerStage() {
     function imageFor(src){
       if(!src)return Promise.resolve(null);
       if(cardCache.has(src))return cardCache.get(src);
-      const p=new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=asset(src);});
+      const p=new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src.startsWith("fifa17-identity/")?new URL("../visual-assets/"+src,import.meta.url).href:asset(src);});
       cardCache.set(src,p);return p;
     }
     const cardSlug=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -353,6 +353,7 @@ export function createSpecialPlayerStage() {
   return {
     ready,
     resetPack(){api?.resetPack();},
+    setCard(item,fields,final=false){return api?.setCard?.(item,fields,final);},
     async openPack(){await ready;return api?.openPack?.();},
     dispose(){alive=false;api?.dispose?.();}
   };
