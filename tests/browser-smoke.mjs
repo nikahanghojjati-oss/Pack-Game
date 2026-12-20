@@ -194,7 +194,7 @@ try {
   await page.locator("#stadium-scene canvas").waitFor({ state: "attached", timeout: 20000 });
   assert.equal(await page.locator("#stadium-scene canvas").count(), 1, "the original Special Player 3D stadium must render a canvas");
   const stadiumBackground = await page.locator("#stadium-scene").evaluate(el => getComputedStyle(el).backgroundImage);
-  assert.match(stadiumBackground, /stadium_soft_V1\\.jpg/, "the Special Player panorama must be the visual fallback");
+  assert.match(stadiumBackground, /stadium_soft_V1\.jpg/, "the Special Player panorama must be the visual fallback");
   assert.equal(await page.locator("#guess-chips-0 img").count(), 3);
   assert.equal(await page.locator("#guess-chips-1 img").count(), 3);
 

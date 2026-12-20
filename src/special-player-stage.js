@@ -16,7 +16,7 @@ export function createSpecialPlayerStage() {
     renderer.toneMapping=T.ACESFilmicToneMapping;
     renderer.toneMappingExposure=.95;
     renderer.shadowMap.enabled=true;
-    renderer.shadowMap.type=T.PCFSoftShadowMap;
+    renderer.shadowMap.type=T.PCFShadowMap;
     host.replaceChildren(renderer.domElement);
     renderer.domElement.style.cssText="display:block;width:100%;height:100%";
     renderer.domElement.setAttribute("aria-hidden","true");
