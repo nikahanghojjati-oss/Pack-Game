@@ -51,9 +51,9 @@ export function createSpecialPlayerStage() {
         t.image=bitmap;t.flipY=false;t.needsUpdate=true;resolve(t);
       }).catch(()=>resolve(t));
     },undefined,reject));
-    const [pano,left,right,plate,grass,boardSource,packArt]=await Promise.all([
+    const [pano,left,right,plate,grass,boardSource,packArt,cardArt]=await Promise.all([
       load("stadium_soft_V1.jpg"),load("stand_left_soft_V1.jpg"),load("stand_right_soft_V1.jpg"),
-      load("stand_soft_V1.jpg"),load("grass.jpg"),load("board.jpg"),load("pack.webp")
+      load("stand_soft_V1.jpg"),load("grass.jpg"),load("board.jpg"),load("pack.webp"),load("card_gold.jpg")
     ]);
     // Keep the original high-detail stand plates crisp at oblique viewing angles.
     const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
@@ -139,6 +139,71 @@ export function createSpecialPlayerStage() {
     const front=new T.Mesh(panel,packMat);front.position.z=z;pack.add(front);
     const back=new T.Mesh(panel,packMat);back.position.z=-z;back.rotation.y=Math.PI;pack.add(back);
     const packLight=new T.PointLight(0xffc457,1.5,9,2);packLight.position.set(0,1.3,-.4);scene.add(packLight);
+
+    // The revealed player is a real 3D shield in the stadium, not a flat DOM
+    // panel. Its canvas is redrawn only when a clue changes, never in the frame loop.
+    const CARD_W=512,CARD_H=745;
+    const cardCanvas=document.createElement("canvas");cardCanvas.width=1024;cardCanvas.height=1490;
+    const cardCtx=cardCanvas.getContext("2d");
+    const cardTexture=new T.CanvasTexture(cardCanvas);cardTexture.colorSpace=T.SRGBColorSpace;
+    cardTexture.anisotropy=aniso;cardTexture.generateMipmaps=true;cardTexture.minFilter=T.LinearMipmapLinearFilter;
+    const cardShape=new T.Shape();
+    [[-1.1,1.36],[-.9,1.6],[-.26,1.6],[0,1.48],[.26,1.6],[.9,1.6],[1.1,1.36],[1.1,-.9],[0,-1.6],[-1.1,-.9]].forEach(([x,y],i)=>i?cardShape.lineTo(x,y):cardShape.moveTo(x,y));
+    cardShape.closePath();
+    const cardGroup=new T.Group();cardGroup.position.set(0,1.86,-1.2);cardGroup.visible=false;scene.add(cardGroup);
+    const cardGold=new T.MeshPhysicalMaterial({color:0xe9bd62,metalness:.9,roughness:.24,clearcoat:.65,clearcoatRoughness:.16});
+    const cardEdge=new T.Mesh(new T.ExtrudeGeometry(cardShape,{depth:.085,bevelEnabled:true,bevelThickness:.025,bevelSize:.035,bevelSegments:3}),cardGold);
+    cardEdge.geometry.translate(0,0,-.0425);cardEdge.castShadow=true;cardGroup.add(cardEdge);
+    const cardFaceGeo=new T.ShapeGeometry(cardShape);
+    const cardFaceMat=new T.MeshPhysicalMaterial({map:cardTexture,metalness:.22,roughness:.36,clearcoat:.65,clearcoatRoughness:.14});
+    const cardFace=new T.Mesh(cardFaceGeo,cardFaceMat);cardFace.position.z=.052;cardGroup.add(cardFace);
+    const cardBack=new T.Mesh(cardFaceGeo,cardFaceMat);cardBack.position.z=-.052;cardBack.rotation.y=Math.PI;cardGroup.add(cardBack);
+    const cardShine=new T.Mesh(cardFaceGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sweep:{value:-2},time:{value:0}},vertexShader:"varying vec2 vUv2; void main(){vUv2=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec2 vUv2;uniform float sweep,time;void main(){float d=vUv2.x*.9+vUv2.y*.55-sweep;float b=exp(-d*d*34.)*.28;float h=.5+.5*cos((vUv2.x-vUv2.y+time*.08)*6.283+vec3(0.,2.,4.));gl_FragColor=vec4(h*b,b);}",side:T.DoubleSide}));
+    cardShine.position.z=.058;cardGroup.add(cardShine);
+    const cardRaysCanvas=document.createElement("canvas");cardRaysCanvas.width=512;cardRaysCanvas.height=512;
+    const rayCtx=cardRaysCanvas.getContext("2d");const rayGrad=rayCtx.createRadialGradient(256,256,12,256,256,250);
+    rayGrad.addColorStop(0,"rgba(255,237,185,.8)");rayGrad.addColorStop(.32,"rgba(255,212,130,.25)");rayGrad.addColorStop(1,"rgba(255,200,100,0)");
+    rayCtx.fillStyle=rayGrad;rayCtx.fillRect(0,0,512,512);
+    const rayTex=new T.CanvasTexture(cardRaysCanvas);rayTex.colorSpace=T.SRGBColorSpace;
+    const cardAura=new T.Mesh(new T.PlaneGeometry(5.8,6.6),new T.MeshBasicMaterial({map:rayTex,transparent:true,opacity:.0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false}));
+    cardAura.position.set(0,1.86,-1.48);scene.add(cardAura);
+    const cardCache=new Map();
+    function imageFor(src){
+      if(!src)return Promise.resolve(null);
+      if(cardCache.has(src))return cardCache.get(src);
+      const p=new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=asset(src);});
+      cardCache.set(src,p);return p;
+    }
+    const cardSlug=value=>String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    async function setCardData(item,fields=[],final=false){
+      const flag=await imageFor("fifa17-identity/nations/"+cardSlug(item.nation)+".png");
+      const clubId=String(item.sourceClubId||"");
+      const crest=await imageFor(clubId?(clubId==="112658"?"fifa17-identity/icons/icon-legend.png":"fifa17-identity/clubs/"+clubId+".png"):null);
+      const ctx=cardCtx;ctx.clearRect(0,0,1024,1490);
+      if(cardArt.image)ctx.drawImage(cardArt.image,0,0,1024,1490);
+      else {const g=ctx.createLinearGradient(0,0,1024,1490);g.addColorStop(0,"#b88a35");g.addColorStop(.5,"#1a2633");g.addColorStop(1,"#9d712b");ctx.fillStyle=g;ctx.fillRect(0,0,1024,1490);}
+      ctx.save();ctx.beginPath();ctx.moveTo(0,110);ctx.lineTo(180,0);ctx.lineTo(844,0);ctx.lineTo(1024,110);ctx.lineTo(1024,1220);ctx.lineTo(512,1490);ctx.lineTo(0,1220);ctx.closePath();ctx.clip();
+      const visible=new Set(fields);
+      ctx.textAlign="left";ctx.fillStyle="#fff4d6";ctx.shadowColor="#17100a";ctx.shadowBlur=12;
+      ctx.font="900 142px Arial";ctx.fillText(final||visible.has("overall")?String(item.overall):"—",92,260);
+      ctx.font="800 54px Arial";ctx.fillStyle="#f3d18a";ctx.fillText(final||visible.has("position")?String(item.position||""):"—",100,328);
+      if(flag&&(final||visible.has("nation"))){ctx.shadowBlur=8;ctx.drawImage(flag,88,370,112,72);}
+      if(crest&&(final||visible.has("club"))){ctx.fillStyle="#f7f5ed";ctx.beginPath();ctx.roundRect(86,468,118,118,16);ctx.fill();ctx.drawImage(crest,101,483,88,88);}
+      ctx.textAlign="center";ctx.shadowBlur=0;ctx.fillStyle="#fff0c1";ctx.font="900 66px Arial";ctx.fillText(final?String(item.playerName||"").toUpperCase():"PLAYER",512,890,820);
+      ctx.fillStyle="rgba(5,12,20,.88)";ctx.fillRect(112,990,800,370);
+      ctx.strokeStyle="#e4bd68";ctx.lineWidth=3;ctx.strokeRect(112,990,800,370);
+      const source=item.goalkeeperStats||item.faceStats||{};
+      const order=item.goalkeeperStats?["DIV","HAN","KIC","REF","SPD","POS"]:["PAC","SHO","PAS","DRI","DEF","PHY"];
+      const keeperAlias={PAC:"DIV",SHO:"HAN",PAS:"KIC",DRI:"REF",DEF:"SPD",PHY:"POS"};
+      const labels=["PAC","SHO","PAS","DRI","DEF","PHY"];
+      order.forEach((key,i)=>{const x=i<3?170:570,y=1060+(i%3)*90,raw=source[key]??source[labels[i]]??source[keeperAlias[key]]??"—";
+        const shown=final||visible.has(key)||visible.has(labels[i]);
+        ctx.textAlign="left";ctx.font="800 46px Arial";ctx.fillStyle="#f3e7ce";ctx.fillText(key,x,y);
+        ctx.textAlign="right";ctx.font="900 58px Arial";ctx.fillStyle=shown?"#ffe1a0":"#9ba3ad";ctx.fillText(shown?String(raw):"·",x+250,y);
+      });
+      ctx.restore();cardTexture.needsUpdate=true;
+    }
+
 
     const cardGlow=new T.PointLight(0xffd16b,0,10,2);cardGlow.position.set(0,2,-1.8);scene.add(cardGlow);
     const crack=new T.Mesh(new T.PlaneGeometry(.16,2.5),new T.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));
@@ -238,10 +303,11 @@ export function createSpecialPlayerStage() {
         pillar.scale.set(.25+charge*.7,18*smooth((t-2.4)/.45),1);
         packLight.intensity=1.5+charge*12;
         cardGlow.intensity=charge*5;
-        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();pack.visible=false;pillar.material.opacity=0;crack.material.opacity=0;}
+        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.86,-1.2);cardGroup.rotation.set(0,Math.PI,0);cardGroup.scale.setScalar(.88);cardAura.material.opacity=.42;pillar.material.opacity=0;crack.material.opacity=0;}
         if(t>=4.15){camera.position.set(0,1.05,6.6);camera.lookAt(0,2.15,-1.2);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
       }else{
-        pack.visible=true;pack.position.set(0,1.78+Math.sin(elapsed*.75)*.025,-1.2);
+        if(cardGroup.visible){cardGroup.rotation.y=Math.PI+Math.sin(elapsed*.55)*.08;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardShine.material.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardShine.material.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;}
+        pack.visible=!cardGroup.visible;pack.position.set(0,1.78+Math.sin(elapsed*.75)*.025,-1.2);
         pack.rotation.y=Math.sin(elapsed*.38)*.025;
         packMat.emissiveIntensity=0;crack.material.opacity=0;pillar.material.opacity=0;
       }
@@ -262,8 +328,9 @@ export function createSpecialPlayerStage() {
     chunks.forEach((q,i)=>{q.mesh.visible=hiddenChunks[i];});
     frameLoop();
     api={
+      setCard(item,fields,final=false){return setCardData(item,fields,final);},
       resetPack(){
-        opening=null;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
+        opening=null;cardGroup.visible=false;cardAura.material.opacity=0;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
         pack.position.set(0,1.78,-1.2);packMat.emissiveIntensity=0;packLight.intensity=1.5;cardGlow.intensity=0;
         crack.material.opacity=0;pillar.material.opacity=0;chunks.forEach(q=>{q.mesh.visible=false;q.mesh.scale.setScalar(1);});
         camera.position.set(0,1.05,6.6);camera.lookAt(0,2.15,-1.2);
@@ -276,7 +343,7 @@ export function createSpecialPlayerStage() {
         let resolve;const promise=new Promise(done=>resolve=done);
         opening={started:elapsed,promise,resolve,burst:false};return promise;
       },
-      dispose(){alive=false;observer.disconnect();renderer.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());}
+      dispose(){alive=false;observer.disconnect();renderer.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();}
     };
     return true;
   }).catch(error=>{
