@@ -296,7 +296,7 @@ export function createSpecialPlayerStage() {
       const clubId=String(item.sourceClubId||"");
       const [flag,crest]=await Promise.all([imageFor("fifa17-identity/nations/"+cardSlug(item.nation||item.nationName)+".png"),imageFor(clubId?(clubId==="112658"?"fifa17-identity/icons/icon-legend.png":"fifa17-identity/clubs/"+clubId+".png"):null)]);
       if(crest&&!clubCoinTexture){const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");x.fillStyle="#111216";x.beginPath();x.arc(256,256,245,0,Math.PI*2);x.fill();x.strokeStyle="#f2d07b";x.lineWidth=22;x.stroke();x.fillStyle="#f7f5ed";x.beginPath();x.arc(256,256,174,0,Math.PI*2);x.fill();x.drawImage(crest,128,112,256,288);clubCoinTexture=new T.CanvasTexture(c);clubCoinTexture.colorSpace=T.SRGBColorSpace;clubCoinTexture.anisotropy=aniso;clubCoinFace.map=clubCoinTexture;clubCoinFace.needsUpdate=true;try{renderer.initTexture(clubCoinTexture);}catch(error){}}
-      if(fields.includes("club")&&!clubCoinActive&&crest){clubCoinActive=true;clubCoin.visible=true;clubCoinStart=elapsed;sparkBurst(160);confettiBurst(110);}
+      if(fields.includes("club")&&!clubCoinActive&&crest){clubCoinActive=true;clubCoin.visible=true;clubCoinStart=elapsed;sparkBurst(220);confettiBurst(180);beams.forEach(b=>b.material.opacity=.85);fountainLights.forEach(l=>l.intensity=4);}
       const nationShown=final||fields.includes("nation");
       roofFlags.forEach(f=>{f.target=nationShown&&flag?1:0;if(f.target)f.mesh.visible=true;});
       if(nationShown&&flag){if(!activeFlagTexture){activeFlagTexture=new T.Texture(flag);activeFlagTexture.colorSpace=T.SRGBColorSpace;activeFlagTexture.needsUpdate=true;}else if(activeFlagTexture.image!==flag){activeFlagTexture.dispose();activeFlagTexture=new T.Texture(flag);activeFlagTexture.colorSpace=T.SRGBColorSpace;activeFlagTexture.needsUpdate=true;}flagMaterial.map=activeFlagTexture;flagMaterial.needsUpdate=true;}
@@ -422,7 +422,8 @@ export function createSpecialPlayerStage() {
           pack.scale.setScalar(1+.035*Math.sin(t*16)*clamp01((t-2.25)/.2));
         }
         const charge=smooth((t-2.3)/1.4);
-        packMat.emissive.setRGB(.45*charge,.27*charge,.08*charge);
+        packMat.emissive.setRGB(.45*charge,.27*charge,.08*charge);rayMesh.position.set(0,1.78,-1.62);rayMesh.scale.setScalar(3.5+charge*2.5);rayMesh.material.opacity=charge*charge*.32;rayMesh.rotation.z=t*.5;
+        if(t>1.6&&t<3.7&&Math.random()<.9){const a=Math.random()*Math.PI*2,r=.8+Math.random()*.8;emitSpark(Math.cos(a)*r,1.0+Math.random()*1.6,-1.2+Math.sin(a)*r,-Math.sin(a)*1.2,.3+Math.random()*.5,Math.cos(a)*1.2,Math.random()<.6?[1,.84,.48]:[1,.95,.78],.5,.8);}
         packMat.emissiveIntensity=charge*.9;
         crack.material.opacity=clamp01((t-2.4)/.18)*(1-clamp01((t-3.55)/.15));
         crack.scale.x=.05+charge*.12;
@@ -430,7 +431,7 @@ export function createSpecialPlayerStage() {
         pillar.scale.set(.25+charge*.7,18*smooth((t-2.4)/.45),1);
         packLight.intensity=1.5+charge*12;
         cardGlow.intensity=charge*5;
-        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();sparkBurst(560);confettiBurst(240);pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.22,-1.2);cardGroup.rotation.set(0,Math.PI,0);cardGroup.scale.setScalar(.28);cardAura.material.opacity=.62;rayMesh.material.opacity=.9;beams.forEach(b=>b.material.opacity=.8);fountainLights.forEach(l=>l.intensity=4);pillar.material.opacity=0;crack.material.opacity=0;}
+        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();sparkBurst(560);confettiBurst(240);pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.22,-1.2);cardGroup.rotation.set(0,Math.PI,0);cardGroup.scale.setScalar(.28);cardAura.material.opacity=.62;rayMesh.material.opacity=.9;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);pillar.material.opacity=0;crack.material.opacity=0;}
         const reveal=smooth((t-3.7)/1.1);if(cardGroup.visible){const e=1-Math.pow(1-reveal,3);cardGroup.position.y=lerp(1.22,1.86,e)+Math.sin(t*2.4)*.025*(1-reveal);cardGroup.rotation.y=Math.PI*(1-e)+Math.sin(t*1.7)*.035*(1-reveal);cardGroup.scale.setScalar(lerp(.28,1.04,e));cardAura.material.opacity=.62-.2*reveal;rayMesh.material.opacity=.9-.35*reveal;}
         if(t>=4.8){camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
       }else{
