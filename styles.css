@@ -368,3 +368,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 /* The live clue card is rendered in 3D in the stadium; keep the semantic DOM mirror for accessibility and tests. */
 .cinematic-match .live-card-wrap{opacity:.001}
+
+/* Resolve the old centered-bottom transform against the new full-screen result overlay. */
+.result-area:not(.hidden){transform:none!important;width:auto!important;left:clamp(8px,2vw,28px);right:clamp(8px,2vw,28px)}
