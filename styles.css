@@ -371,3 +371,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 /* Resolve the old centered-bottom transform against the new full-screen result overlay. */
 .result-area:not(.hidden){transform:none!important;width:auto!important;left:clamp(8px,2vw,28px);right:clamp(8px,2vw,28px)}
+
+/* Final Special Player scale pass: keep the full shield visible, but give it the
+   same screen presence as the source pack instead of the undersized 34vh result. */
+.cinematic-match .live-card-wrap{width:min(420px,42vh,84vw)}
+.cinematic-match .result-area .reveal-card{width:min(420px,42vh,84vw);max-width:84vw}
+@media(max-width:500px){
+  .cinematic-match .live-card-wrap{width:min(360px,38vh,84vw)}
+  .cinematic-match .result-area .reveal-card{width:min(360px,38vh,84vw);max-width:84vw}
+}
