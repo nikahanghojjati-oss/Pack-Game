@@ -108,6 +108,9 @@ async function openPack() {
   try {
     if (stadiumStage) {
       await stadiumStage.ready;
+      // Prepare every clue-face texture and upload it before the cinematic begins;
+      // the six clue transitions then swap already-resident textures without canvas uploads.
+      await stadiumStage.setCard?.(state.round.item, [], false, 0, state.round.clueStages);
       // The clue clock must never be held hostage by a stalled GPU animation.
       // The 3D sequence normally resolves in ~4.2 s; 6.5 s is a hard fallback
       // for browsers whose requestAnimationFrame/WebGL pipeline is throttled.
@@ -166,7 +169,7 @@ function renderClues() {
     const liveCard = $("live-card-wrap");
     liveCard.innerHTML = renderCard(state.round.item, { stage: state.round.clueIndex + 1 });
     const visibleFields = state.round.clueStages.slice(0, state.round.clueIndex + 1).flatMap(clue => clue.fields || []);
-    stadiumStage?.setCard?.(state.round.item, visibleFields, false)?.catch?.(error => console.warn("3D card texture update failed.", error));
+    stadiumStage?.setCard?.(state.round.item, visibleFields, false, state.round.clueIndex + 1, state.round.clueStages)?.catch?.(error => console.warn("3D card texture update failed.", error));
     liveCard.classList.remove("hidden");
   }
   const stage = state.round.clueIndex + 1;
@@ -379,7 +382,7 @@ function showRoundResult(message) {
   const summary = finishMatchIfReady(state.match);
   const item = state.round.item;
   const finalFields = state.round.clueStages.flatMap(clue => clue.fields || []);
-  stadiumStage?.setCard?.(item, finalFields, true)?.catch?.(error => console.warn("Final 3D card texture update failed.", error));
+  stadiumStage?.setCard?.(item, finalFields, true, 6, state.round.clueStages)?.catch?.(error => console.warn("Final 3D card texture update failed.", error));
   let setMessage = "";
   if (summary.setComplete) {
     if (summary.setResult.tied) {
