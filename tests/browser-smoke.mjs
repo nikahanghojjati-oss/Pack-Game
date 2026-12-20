@@ -345,6 +345,8 @@ try {
       assert.match(await page.locator("#result-area .card-brand").textContent(), /PACK GAME/);
       const stadiumAds = await page.locator("#stadium-scene canvas").count();
       assert.equal(stadiumAds, 1, "the stadium remains a single WebGL canvas while ad brands are rendered as textures");
+      assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-mesh"), "ready", "the revealed player must be rendered as a 3D stadium card");
+      assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-stage"), "6", "the final 3D card must receive all six revealed clue stages");
       const cardBounds = await page.locator("#result-area .reveal-card").boundingBox();
       const viewport = page.viewportSize();
       if (cardIndex === 0) {
