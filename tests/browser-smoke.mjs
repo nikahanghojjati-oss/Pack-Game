@@ -341,8 +341,13 @@ try {
       await page.locator("#result-area").waitFor({ state: "visible" });
       assert.equal((await page.locator("#result-area .card-name").textContent()).trim(), goldItems[cardIndex].playerName);
       assert.equal(await page.locator("#result-area .card-stat").count(), 6);
-      assert.equal(await page.locator("#result-area .reveal-card").isVisible(), true, "the original Special Player card must be visible in the round result");
-      assert.ok((await page.locator("#result-area .card-bg").getAttribute("src")).includes("visual-assets/special-player/card_gold.jpg"));
+      assert.equal(await page.locator("#result-area .reveal-card").isVisible(), true, "the redesigned Pack Game card must be visible in the round result");
+      assert.match(await page.locator("#result-area .card-brand").textContent(), /PACK GAME/);
+      const cardBounds = await page.locator("#result-area .reveal-card").boundingBox();
+      const viewport = page.viewportSize();
+      assert.ok(cardBounds && cardBounds.x >= 0 && cardBounds.y >= 0 && cardBounds.x + cardBounds.width <= viewport.width + 1 && cardBounds.y + cardBounds.height <= viewport.height + 1,
+        "the complete player card must fit inside the viewport");
+      assert.equal(await page.locator("#result-area .card-bg").count(), 0, "the redesigned card must not reuse the old card artwork");
       await page.waitForFunction(() =>
         [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
       );
