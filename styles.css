@@ -365,3 +365,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* Keep the complete reveal inside the usable result panel on short screens. */
 .result-area:not(.hidden){max-height:calc(100dvh - 16px);overflow-y:auto;justify-content:center}
 .result-area .reveal-card{flex-shrink:0}
+
+/* The live clue card is rendered in 3D in the stadium; keep the semantic DOM mirror for accessibility and tests. */
+.cinematic-match .live-card-wrap{opacity:.001}
