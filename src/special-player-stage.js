@@ -157,7 +157,7 @@ export function createSpecialPlayerStage() {
     const cardCtx=cardCanvas.getContext("2d");
     const cardTexture=new T.CanvasTexture(cardCanvas);cardTexture.colorSpace=T.SRGBColorSpace;
     // Normalize the shield geometry UVs to the original card canvas.
-    cardTexture.repeat.set(1/2.2,1/3.2);cardTexture.offset.set(.5,.5);
+    cardTexture.repeat.set(.25,.5);cardTexture.offset.set(0,.5);
     cardTexture.anisotropy=aniso;cardTexture.generateMipmaps=true;cardTexture.minFilter=T.LinearMipmapLinearFilter;
     const cardShape=new T.Shape();
     [[-1.1,1.36],[-.9,1.6],[-.26,1.6],[0,1.48],[.26,1.6],[.9,1.6],[1.1,1.36],[1.1,-.9],[0,-1.6],[-1.1,-.9]].forEach(([x,y],i)=>i?cardShape.lineTo(x,y):cardShape.moveTo(x,y));
@@ -167,6 +167,7 @@ export function createSpecialPlayerStage() {
     const cardEdge=new T.Mesh(new T.ExtrudeGeometry(cardShape,{depth:.085,bevelEnabled:true,bevelThickness:.025,bevelSize:.035,bevelSegments:3}),cardGold);
     cardEdge.geometry.translate(0,0,-.0425);cardEdge.castShadow=true;cardGroup.add(cardEdge);
     const cardFaceGeo=new T.ShapeGeometry(cardShape);
+    {const p=cardFaceGeo.attributes.position,uv=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){uv[i*2]=(p.getX(i)+1.1)/2.2;uv[i*2+1]=(p.getY(i)+1.6)/3.2;}cardFaceGeo.setAttribute("uv",new T.BufferAttribute(uv,2));}
     const cardFaceMat=new T.MeshBasicMaterial({map:cardTexture,color:0xffffff,side:T.DoubleSide,toneMapped:false});
     const cardFace=new T.Mesh(cardFaceGeo,cardFaceMat);cardFace.position.z=.09;cardGroup.add(cardFace);
     const cardBack=new T.Mesh(cardFaceGeo,cardFaceMat);cardBack.position.z=-.09;cardBack.rotation.y=Math.PI;cardGroup.add(cardBack);
@@ -333,12 +334,12 @@ export function createSpecialPlayerStage() {
           variant.width=0;variant.height=0;
           if(i<7)await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
         }
-        preparedCardAtlas=atlas;cardTexture.image=atlas;cardTexture.repeat.set(1/(2.2*cols),1/(3.2*rows));cardTexture.generateMipmaps=true;cardTexture.needsUpdate=true;
+        preparedCardAtlas=atlas;cardTexture.image=atlas;cardTexture.repeat.set(1/cols,1/rows);cardTexture.generateMipmaps=true;cardTexture.needsUpdate=true;
         try{renderer.initTexture(cardTexture);}catch(error){console.warn("Card atlas will upload on first use.",error);}
         preparedCardKey=key;
       }
       const index=final?7:Math.max(0,Math.min(6,stageIndex)),col=index%4,row=Math.floor(index/4);
-      cardTexture.offset.set((col+.5)/4,(2-row-.5)/2);cardTexture.updateMatrix();cardTexture.needsUpdate=true;
+      cardTexture.offset.set(col/4,(1-row)/2);cardTexture.updateMatrix();cardTexture.needsUpdate=true;
       host.dataset.cardMesh="ready";
     }
 
