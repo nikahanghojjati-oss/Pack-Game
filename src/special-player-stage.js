@@ -47,18 +47,34 @@ export function createSpecialPlayerStage() {
     // Keep the original high-detail stand plates crisp at oblique viewing angles.
     const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     for(const t of [pano,left,right,plate,grass]){t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=aniso;}
-    // Rebuild the LED artwork at native resolution so the stadium reads PACKING,
-    // not the old Special Player branding. A single reusable texture keeps draw cost low.
-    const led=document.createElement("canvas");led.width=1024;led.height=256;
-    const lx=led.getContext("2d");
-    const lg=lx.createLinearGradient(0,0,0,256);lg.addColorStop(0,"#17120a");lg.addColorStop(.5,"#090807");lg.addColorStop(1,"#1a1207");
-    lx.fillStyle=lg;lx.fillRect(0,0,1024,256);
-    lx.strokeStyle="#d7a947";lx.lineWidth=9;lx.strokeRect(12,12,1000,232);
-    lx.strokeStyle="rgba(255,226,155,.35)";lx.lineWidth=2;lx.strokeRect(25,25,974,206);
-    lx.textAlign="center";lx.textBaseline="middle";
-    lx.font="900 116px Arial, sans-serif";lx.fillStyle="#f8d47d";lx.shadowColor="#f2b94d";lx.shadowBlur=22;lx.fillText("PACKING",512,130);
-    lx.shadowBlur=0;lx.font="700 19px Arial, sans-serif";lx.fillStyle="#fff1c7";lx.fillText("FIFA 17  •  CAREER SHOWDOWN",512,207);
-    const board=new T.CanvasTexture(led);board.colorSpace=T.SRGBColorSpace;board.anisotropy=aniso;board.generateMipmaps=true;board.minFilter=T.LinearMipmapLinearFilter;
+    // Three fictional, license-free sponsor brands are selected for each pack opening.
+    const brandPool=["NORTHSTAR ATHLETIC","STRIDEWORKS","FIELDHOUSE LAB","KINETIC SPORT","ORBITAL GEAR","APEX ELEVEN","PITCHCRAFT","VELOFORGE","CROWNLINE SPORT","RALLYFORM","MOTION THEORY","BLUEPEAK ATHLETIC"];
+    const adCanvases=[0,1,2].map(()=>{const c=document.createElement("canvas");c.width=1024;c.height=256;return c;});
+    const adTextures=adCanvases.map(c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;return t;});
+    const adMaterials=adTextures.map(map=>new T.MeshBasicMaterial({map,fog:false,transparent:false,toneMapped:false}));
+    let activeBrands=[];
+    function shuffleBrands(){
+      const pool=brandPool.slice();
+      for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+      activeBrands=pool.slice(0,3);
+      activeBrands.forEach((name,index)=>{
+        const c=adCanvases[index],ctx=c.getContext("2d");
+        const g=ctx.createLinearGradient(0,0,0,256);g.addColorStop(0,"#25201a");g.addColorStop(.5,"#090b10");g.addColorStop(1,"#211a11");
+        ctx.fillStyle=g;ctx.fillRect(0,0,1024,256);
+        ctx.strokeStyle="#caa65c";ctx.lineWidth=8;ctx.strokeRect(12,12,1000,232);
+        ctx.strokeStyle="rgba(255,232,185,.28)";ctx.lineWidth=2;ctx.strokeRect(26,26,972,204);
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillStyle="#f5dfae";ctx.font="900 24px Arial,sans-serif";ctx.fillText("INDEPENDENT SPORTS BRAND",512,65);
+        ctx.fillStyle="#fff0c9";ctx.shadowColor="#e5bd70";ctx.shadowBlur=18;
+        let fontSize=92;ctx.font=`900 ${fontSize}px Arial,sans-serif`;
+        while(ctx.measureText(name).width>900&&fontSize>48){fontSize-=4;ctx.font=`900 ${fontSize}px Arial,sans-serif`;}
+        ctx.fillText(name,512,151);ctx.shadowBlur=0;
+        ctx.fillStyle="#d5c6a6";ctx.font="700 18px Arial,sans-serif";ctx.fillText("SPORT • PERFORMANCE • CULTURE",512,211);
+        adTextures[index].needsUpdate=true;
+      });
+      return activeBrands.slice();
+    }
+    shuffleBrands();
     boardSource.dispose();
     const panoMat=new T.ShaderMaterial({
       side:T.BackSide,depthWrite:false,depthTest:false,fog:false,
@@ -92,13 +108,11 @@ export function createSpecialPlayerStage() {
     ground.rotation.x=-Math.PI/2; ground.position.y=0; ground.receiveShadow=true; scene.add(ground);
 
     const boardGroup=new T.Group();
-    board.wrapT=T.RepeatWrapping; board.repeat.set(1,.5);
-    const boardFace=new T.MeshBasicMaterial({map:board,fog:false,transparent:true});
     const boardFrame=new T.MeshStandardMaterial({color:0x0b0b0c,roughness:.6,metalness:.3});
     for(let i=-4;i<=4;i++){
       const g=new T.Group();
       const body=new T.Mesh(new T.BoxGeometry(9.6,1.66,.3),boardFrame);body.position.y=.83;g.add(body);
-      const face=new T.Mesh(new T.PlaneGeometry(9.5,1.58),boardFace);face.position.set(0,.83,.3);g.add(face);
+      const face=new T.Mesh(new T.PlaneGeometry(9.5,1.58),adMaterials[(i+12)%3]);face.position.set(0,.83,.3);g.add(face);
       g.position.set(i*9.62,0,-15);boardGroup.add(g);
     }
     scene.add(boardGroup);
@@ -143,11 +157,11 @@ export function createSpecialPlayerStage() {
         chunks.push({mesh:chip,offset:new T.Vector3((Math.random()-.5)*W,(Math.random()-.5)*H,0),velocity:new T.Vector3(),spin:new T.Vector3(),age:0,small:true});
       }
     }
-    const clock=new T.Clock();
-    let opening=null;
+    let opening=null, elapsed=0, lastFrame=performance.now(), pixelRatio=Math.min(window.devicePixelRatio||1,1.35);
+    let viewW=1,viewH=1,perfFrames=0,perfMs=0;
     const resize=()=>{
-      const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(w,h,false);
+      const w=viewW=Math.max(1,host.clientWidth),h=viewH=Math.max(1,host.clientHeight);
+      renderer.setPixelRatio(pixelRatio);renderer.setSize(w,h,false);
       camera.aspect=w/h;camera.fov=w<700?47:40;camera.position.set(0,1.05,6.6);
       camera.lookAt(0,2.15,-1.2);camera.updateProjectionMatrix();
     };
@@ -186,8 +200,16 @@ export function createSpecialPlayerStage() {
     function frameLoop(){
       if(!alive)return;
       requestAnimationFrame(frameLoop);
-      const now=performance.now(),dt=Math.min(.033,clock.getDelta());
-      const t=opening?Math.max(0,(now-opening.started)/1000):0;
+      const now=performance.now(),rawDt=Math.max(0,(now-lastFrame)/1000);lastFrame=now;
+      const dt=Math.min(.033,rawDt);if(document.visibilityState==="visible")elapsed+=dt;
+      perfFrames++;perfMs+=Math.min(rawDt,.1)*1000;
+      if(perfFrames>=90){
+        const avg=perfMs/perfFrames;
+        if(avg>23&&pixelRatio>.85){pixelRatio=Math.max(.85,pixelRatio-.15);resize();}
+        else if(avg<15&&pixelRatio<Math.min(window.devicePixelRatio||1,1.5)){pixelRatio=Math.min(Math.min(window.devicePixelRatio||1,1.5),pixelRatio+.1);resize();}
+        perfFrames=0;perfMs=0;
+      }
+      const t=opening?Math.max(0,elapsed-opening.started):0;
       if(opening){
         // Match the Special Player camera move: low pitch-side approach, then a close-up of the pack.
         if(t<1.6){const k=smooth(t/1.6);camera.position.lerpVectors(camA,camB,k);lookTemp.copy(lookStand).lerp(lookPack,smooth(clamp01((t-.7)/.9)));camera.lookAt(lookTemp);}
@@ -212,8 +234,8 @@ export function createSpecialPlayerStage() {
         if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();pack.visible=false;pillar.material.opacity=0;crack.material.opacity=0;}
         if(t>=4.15){camera.position.set(0,1.05,6.6);camera.lookAt(0,2.15,-1.2);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
       }else{
-        pack.visible=true;pack.position.set(0,1.78+Math.sin(clock.elapsedTime*.75)*.025,-1.2);
-        pack.rotation.y=Math.sin(clock.elapsedTime*.38)*.025;
+        pack.visible=true;pack.position.set(0,1.78+Math.sin(elapsed*.75)*.025,-1.2);
+        pack.rotation.y=Math.sin(elapsed*.38)*.025;
         packMat.emissiveIntensity=0;crack.material.opacity=0;pillar.material.opacity=0;
       }
       stepChunks(dt);
@@ -230,12 +252,13 @@ export function createSpecialPlayerStage() {
       },
       openPack(){
         if(opening)return opening.promise;
+        shuffleBrands();
         chunks.forEach(q=>q.mesh.visible=false);
         pack.visible=true;pack.position.set(0,9,-1.2);pack.rotation.set(-.8,.72,.5);pack.scale.setScalar(1);
         let resolve;const promise=new Promise(done=>resolve=done);
-        opening={started:performance.now(),promise,resolve,burst:false};return promise;
+        opening={started:elapsed,promise,resolve,burst:false};return promise;
       },
-      dispose(){alive=false;observer.disconnect();renderer.dispose();}
+      dispose(){alive=false;observer.disconnect();renderer.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());}
     };
     return true;
   }).catch(error=>{
