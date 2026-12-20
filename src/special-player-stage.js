@@ -20,8 +20,8 @@ export function createSpecialPlayerStage() {
     const hasCustomTone=toneChunk.includes(customTone);
     if(hasCustomTone) T.ShaderChunk.tonemapping_pars_fragment=toneChunk.replace(customTone,
       "vec3 CustomToneMapping( vec3 color ) { color*=toneMappingExposure; return min(color,vec3(.7))+(1.-.7)*(1.-exp(-max(color-.7,0.)/(1.-.7))); }");
-    renderer.outputColorSpace=T.SRGBColorSpace;
-    renderer.toneMapping=hasCustomTone?5:T.LinearToneMapping;
+    renderer.outputColorSpace=T.LinearSRGBColorSpace;
+    renderer.toneMapping=T.NoToneMapping;
     renderer.toneMappingExposure=.9;
     // The panorama and stands are baked-lit; keep realtime shadows disabled for stable frame pacing.
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
