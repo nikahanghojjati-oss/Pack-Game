@@ -439,7 +439,7 @@ function renderCard(item, options = {}) {
     return `<div class="card-stat"><span>${k}</span><strong>${visible ? escapeHtml(stats[k] ?? "—") : "·"}</strong></div>`;
   }).join("")}</div>`).join("");
   return `<div class="reveal-card tier-${String(item.tier || "Gold").toLowerCase()} ${final ? "card-final" : "card-live"}">
-    <img class="card-bg" src="./visual-assets/special-player/card_gold.jpg" alt="">
+    <img class="card-bg" src="${originalSpecialPlayerArtwork(item)}" alt="">
     <div class="card-frame"></div>
     <div class="card-brand">PACK GAME <span>FIFA 17 COLLECTION</span></div>
     <div class="card-identity">
