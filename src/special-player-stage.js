@@ -292,7 +292,7 @@ export function createSpecialPlayerStage() {
       });
     }
     const camA=new T.Vector3(2.6,1,7.6),camB=new T.Vector3(1.1,.95,6.4),camC=new T.Vector3(.55,1,5.1),camD=new T.Vector3(0,1.05,6.6);
-    const lookStand=new T.Vector3(.4,3.2,-30),lookPack=new T.Vector3(0,1.6,-1.2),lookRest=new T.Vector3(0,2.15,-1.2),lookTemp=new T.Vector3();
+    const lookStand=new T.Vector3(.4,3.2,-30),lookPack=new T.Vector3(0,1.6,-1.2),lookTemp=new T.Vector3();
     function frameLoop(){
       if(!alive)return;
       requestAnimationFrame(frameLoop);
