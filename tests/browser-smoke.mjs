@@ -191,7 +191,6 @@ try {
   assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\+/);
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
   assert.equal(await page.locator("#stadium-scene").count(), 0, "the game must not load or display the unwanted 3D stadium");
-  assert.equal(await page.locator("#pack-visual").count(), 0, "pack art remains the visible native CSS presentation");
   assert.equal(await page.locator(".pack-visual").isVisible(), true, "the pack must be visible before opening");
   assert.equal(await page.locator("#stadium-scene canvas").count(), 0);
   assert.equal(await page.locator("#guess-chips-0 img").count(), 3);
@@ -211,9 +210,6 @@ try {
         assert.equal(await page.locator("#round-label").textContent(), `SET ${setIndex + 1} · CARD ${cardInSet + 1} / 10`);
       }
       await page.locator("#open-pack").click();
-      if (cardIndex === 0 && webgl) {
-        await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
-      }
       await page.locator("#clue-area").waitFor({ state: "visible" });
       await page.evaluate(() => { window.__packGameSubmitLog = []; });
 
@@ -331,7 +327,6 @@ try {
         await page.evaluate(() => window.__advancePackGameClock(16000));
         await page.locator("#result-area").waitFor({ state: "visible", timeout: 8000 });
         assert.match(await page.locator("#result-area").textContent(), /0 points/);
-        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else {
         await page.locator("#guess-input-0").fill("not the player");
         await clickGuessButton(0);
