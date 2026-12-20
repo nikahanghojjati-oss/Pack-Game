@@ -192,7 +192,7 @@ export function createSpecialPlayerStage() {
         packLight.intensity=1.5+charge*12;
         cardGlow.intensity=charge*5;
         if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();pack.visible=false;pillar.material.opacity=0;crack.material.opacity=0;}
-        if(t>=4.15){opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
+        if(t>=4.15){camera.position.set(0,1.05,6.6);camera.lookAt(0,2.15,-1.2);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
       }else{
         pack.visible=true;pack.position.set(0,1.78+Math.sin(clock.elapsedTime*.75)*.025,-1.2);
         pack.rotation.y=Math.sin(clock.elapsedTime*.38)*.025;
