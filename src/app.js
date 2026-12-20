@@ -424,13 +424,12 @@ function renderCard(item, options = {}) {
     return `<div class="card-stat"><span>${k}</span><strong>${visible ? escapeHtml(stats[k] ?? "—") : "·"}</strong></div>`;
   }).join("")}</div>`).join("");
   return `<div class="reveal-card tier-${String(item.tier || "Gold").toLowerCase()} ${final ? "card-final" : "card-live"}">
-    <img class="card-bg" src="./visual-assets/fifa17-card-templates/${key}.svg" alt="">
+    <img class="card-bg" src="./visual-assets/special-player/card_gold.jpg" alt="">
     <div class="card-shade"></div>
     <div class="card-rating">${stage >= 1 || final ? escapeHtml(item.overall) : "—"}</div>
     <div class="card-position">${stage >= 1 || final ? escapeHtml(item.position) : ""}</div>
     ${stage >= 2 || final ? `<img class="card-flag" src="${flagSrc}" alt="${escapeHtml(item.nation)} flag" onerror="this.style.display='none'">` : ""}
     ${stage >= 5 || final ? `<img class="card-crest" src="${clubSrc}" alt="${escapeHtml(item.club)} crest" onerror="this.style.display='none'">` : ""}
-    <div class="card-silhouette"><div class="sil-head"></div><div class="sil-body"></div></div>
     ${final ? `<div class="card-name">${escapeHtml(item.playerName)}</div>` : ""}
     <div class="card-stats">${statsHtml}</div>
   </div>`;

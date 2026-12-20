@@ -294,3 +294,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .cinematic-match .player-guess-grid .guess-form .guess-field{grid-column:1}
  .cinematic-match .player-guess-grid .guess-form .primary-button{grid-column:2;min-width:74px}
 }
+
+/* Special Player card artwork and shield geometry: based on the original Special Player reveal (CW 512 x CH 745). */
+.cinematic-match .reveal-card{aspect-ratio:512/745;clip-path:polygon(0 7.5%,9.1% 0,38.2% 0,50% 3.75%,61.8% 0,90.9% 0,100% 7.5%,100% 78.1%,50% 100%,0 78.1%);background:#a77b2d;filter:drop-shadow(0 12px 30px #000b)}
+.cinematic-match .reveal-card>img.card-bg{filter:none;object-fit:fill}
+.cinematic-match .card-shade{background:linear-gradient(180deg,rgba(20,15,8,.08) 0 48%,rgba(8,8,9,.12) 48% 100%)}
+.cinematic-match .card-rating{left:13%;top:15%;font-size:clamp(30px,7vw,48px);color:#fff2c8;text-shadow:0 2px 5px #2b1a07}
+.cinematic-match .card-position{left:14%;top:23%;font-size:18px;color:#fff4d6;text-shadow:0 2px 4px #2b1a07}
+.cinematic-match .card-flag{left:12%;top:29%;width:42px;height:28px;filter:drop-shadow(0 2px 3px #21170b)}
+.cinematic-match .card-crest{left:11%;top:38%;width:42px;height:42px;background:#f8f5e9;border:2px solid #d7b35b;border-radius:50%;padding:5px;box-shadow:0 2px 8px #2b1a07}
+.cinematic-match .card-name{top:55.3%;left:10%;width:80%;height:8.2%;display:flex;align-items:center;justify-content:center;padding:0 4%;box-sizing:border-box;background:linear-gradient(180deg,#fff0bd,#d7a944 35%,#94651e 72%,#f2d18a);border-top:1px solid #fff1c4;border-bottom:2px solid #5e3d11;color:#21170b;font-size:clamp(15px,3.8vw,24px);text-shadow:0 1px 0 #fff0c7;white-space:nowrap;overflow:hidden}
+.cinematic-match .card-stats{left:17%;right:17%;bottom:7%;height:24%;padding:6px 10px 12px;background:linear-gradient(145deg,rgba(20,17,12,.92),rgba(4,7,10,.96));border:1px solid #e5c16f;clip-path:none;gap:12px}
+.cinematic-match .card-stat{font-size:clamp(10px,1.3vw,13px);color:#f5e8c9;text-shadow:0 1px 2px #000}
+.cinematic-match .card-stat strong{font-size:clamp(13px,1.7vw,17px);color:#ffe4a1}
+.cinematic-match .card-silhouette{display:none}
