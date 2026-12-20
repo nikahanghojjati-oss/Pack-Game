@@ -191,9 +191,10 @@ try {
   assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\+/);
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
   assert.equal(await page.locator("#stadium-scene").count(), 1, "the original 3D stadium stage must be mounted");
-  await page.waitForTimeout(2500);
-  const stadiumCanvasCount = await page.locator("#stadium-scene canvas").count();
-  assert.ok(stadiumCanvasCount === 0 || stadiumCanvasCount === 1, "the stadium should either mount one WebGL canvas or use the accessible fallback");
+  await page.locator("#stadium-scene canvas").waitFor({ state: "attached", timeout: 20000 });
+  assert.equal(await page.locator("#stadium-scene canvas").count(), 1, "the original Special Player 3D stadium must render a canvas");
+  const stadiumBackground = await page.locator("#stadium-scene").evaluate(el => getComputedStyle(el).backgroundImage);
+  assert.match(stadiumBackground, /stadium_soft_V1\\.jpg/, "the Special Player panorama must be the visual fallback");
   assert.equal(await page.locator("#guess-chips-0 img").count(), 3);
   assert.equal(await page.locator("#guess-chips-1 img").count(), 3);
 

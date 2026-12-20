@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --check src/game-engine.mjs && node --check src/player-autocomplete.mjs && node --check src/app.js && node --test tests/*.test.mjs",
+    "test": "node --check src/game-engine.mjs && node --check src/player-autocomplete.mjs && node --check src/app.js && node --check src/special-player-stage.js && node --test tests/*.test.mjs",
     "test:engine": "node --test tests/game-engine.test.mjs",
     "build:game-pool": "node scripts/build-fifa17-game-pool.mjs"
   }
