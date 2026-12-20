@@ -539,7 +539,7 @@ export class StadiumStage {
     this.setTier(tier);
     this.lastStage = 0;
     this.pack.visible = true;
-    this.pack.position.set(0, 5.5, -1.6);
+    this.pack.position.set(0, 3.4, -1.6);
     this.pack.rotation.set(0, 0, 0);
     this.pack.scale.setScalar(1);
     this.card.visible = false;
@@ -599,7 +599,12 @@ export class StadiumStage {
     if (this.softwareRenderer && this.frame) return;
     this.frame = 0;
     const now = performance.now();
-    if (now - this.lastFrame < this.frameInterval) return;
+    if (now - this.lastFrame < this.frameInterval) {
+      // Keep the RAF chain alive when a callback arrives before the frame budget.
+      // Returning without scheduling another frame permanently freezes the scene.
+      this.frame = requestAnimationFrame(() => { this.frame = 0; this.animate(); });
+      return;
+    }
     this.lastFrame = now;
     if (this.anim) {
       const t = Math.min(1, (now - this.anim.start) / this.anim.duration);
@@ -607,7 +612,7 @@ export class StadiumStage {
       if (this.anim.kind === "open") {
         if (t < 0.42) {
           const p = t / 0.42;
-          this.pack.position.y = 5.5 - 4.05 * (p * p * (3 - 2 * p));
+          this.pack.position.y = 3.4 - 1.95 * (p * p * (3 - 2 * p));
           this.pack.rotation.z = Math.sin(p * Math.PI) * 0.12;
           this.packLight.intensity = 0.6 + p * 2.4;
         } else {
