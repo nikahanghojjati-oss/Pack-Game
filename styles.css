@@ -36,25 +36,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .guess-chip-count{display:inline-flex;align-items:center;gap:4px;float:none;min-width:54px}
 .guess-chip-icon{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 2px 3px #0009)}
 .guess-chip-count.empty .guess-chip-icon{opacity:.7}
-#stadium-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#263c50,#05080d 75%)}
-#stadium-scene canvas{display:block;width:100%;height:100%}
 .cinematic-match{background:#05080d}
 .app-shell{position:relative;z-index:1}
 .cinematic-match .app-shell{position:relative;z-index:1}
 .cinematic-match .topbar{background:linear-gradient(90deg,#05080de8,#101b2bd9);padding:12px 16px;border:1px solid #d6b35c55;border-radius:12px}
-.cinematic-match .panel{background:linear-gradient(145deg,rgba(8,15,25,.72),rgba(5,10,18,.76));backdrop-filter:blur(7px);border-color:#9c844d77}
+.cinematic-match .panel{background:linear-gradient(145deg,rgba(8,15,25,.72),rgba(5,10,18,.76));backdrop-filter:none;border-color:#9c844d77}
 .cinematic-match .round-panel{min-height:640px;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
 .cinematic-match .pack-stage,.cinematic-match .clue-area{position:relative}
 .cinematic-match .pack-stage{background:linear-gradient(180deg,transparent,#05080d33);border-radius:12px}
 .cinematic-match .pack-visual{box-shadow:0 0 70px #d5aa4a44,0 22px 70px #000b}
 .cinematic-match .side-panel .panel{background:linear-gradient(145deg,rgba(5,10,18,.9),rgba(8,15,25,.86))}
 
-.cinematic-match .pack-visual{opacity:0;visibility:hidden;animation:none!important}
 .cinematic-match .pack-stage{background:transparent}
 
-.scene-fallback #stadium-scene{display:none}
-.scene-fallback .pack-visual{opacity:1;visibility:visible}
-.scene-fallback .pack-stage{background:linear-gradient(180deg,transparent,#05080d55)}
 
 /* Cinematic match layout: keep the 3D card unobstructed and anchor the clue HUD low. */
 .cinematic-match .app-shell{max-width:1500px;padding:14px 22px 20px}
@@ -68,7 +62,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cinematic-match .pack-stage h2{font:900 30px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-shadow:0 3px 20px #000}
 .cinematic-match .pack-stage p{font-size:13px;text-shadow:0 2px 10px #000}
 .cinematic-match .pack-stage .primary-button{pointer-events:auto;min-width:210px;box-shadow:0 0 28px #d7b35b55}
-.cinematic-match .clue-area{position:absolute;z-index:4;left:0;right:0;bottom:8px;max-height:44vh;overflow:auto;padding:12px 14px;background:linear-gradient(145deg,rgba(5,10,18,.88),rgba(7,13,22,.86));border:1px solid #b99b5b88;border-radius:14px;backdrop-filter:blur(10px);box-shadow:0 14px 50px #0009}
+.cinematic-match .clue-area{position:absolute;z-index:4;left:0;right:0;bottom:8px;max-height:44vh;overflow:auto;padding:12px 14px;background:linear-gradient(145deg,rgba(5,10,18,.88),rgba(7,13,22,.86));border:1px solid #b99b5b88;border-radius:14px;backdrop-filter:none;box-shadow:0 14px 50px #0009}
 .cinematic-match .clue-heading{gap:10px}
 .cinematic-match .clue-heading h2{margin:0;font-size:20px}
 .cinematic-match .clue-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
@@ -79,7 +73,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cinematic-match .player-guess-grid .guess-form input{padding:10px}
 .cinematic-match .player-guess-grid .guess-form .primary-button{padding:10px 12px;min-width:70px}
 .cinematic-match .feedback{min-height:16px;margin:5px 0 0}
-.cinematic-match .result-area{position:absolute;z-index:5;left:0;right:0;bottom:8px;padding:16px;background:rgba(5,10,18,.9);border:1px solid #b99b5b88;border-radius:14px;backdrop-filter:blur(10px);box-shadow:0 14px 50px #0009}
+.cinematic-match .result-area{position:absolute;z-index:5;left:0;right:0;bottom:8px;padding:16px;background:rgba(5,10,18,.9);border:1px solid #b99b5b88;border-radius:14px;backdrop-filter:none;box-shadow:0 14px 50px #0009}
 .cinematic-match .result-area .reveal-card{display:none}
 .cinematic-match .result-area h2{margin:4px 0;font-size:24px}
 .cinematic-match .result-area p{margin:4px 0 10px}
@@ -157,7 +151,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 
 /* Stable 2D match presentation: no 3D stadium, no glass blur, visible animated pack. */
-#stadium-scene { display:none !important; }
 .cinematic-match .panel,
 .cinematic-match .topbar,
 .cinematic-match .scoreboard,
