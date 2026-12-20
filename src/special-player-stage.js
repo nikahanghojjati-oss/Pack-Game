@@ -418,17 +418,18 @@ export function createSpecialPlayerStage() {
       if(!alive)return;
       requestAnimationFrame(frameLoop);
       const now=performance.now(),rawDt=Math.max(0,(now-lastFrame)/1000);lastFrame=now;
-      const dt=Math.min(.033,rawDt);elapsed+=dt;
+      const dt=Math.min(.1,rawDt);elapsed+=dt;
       perfFrames++;perfMs+=Math.min(rawDt,.1)*1000;
-      if(perfFrames>=90){
+      if(perfFrames>=45){
         const avg=perfMs/perfFrames;
         if(!opening){
-          const next=avg>31?Math.min(3,qualityStep+1):avg<16?Math.max(0,qualityStep-1):qualityStep;
+          const next=avg>65?3:avg>45?2:avg>28?1:avg<16?0:qualityStep;
           if(next!==qualityStep){
             qualityStep=next;
             bloomPasses=[4,3,2,1][qualityStep];bloomDiv=[2,2,4,4][qualityStep];
             const base=Math.min(window.devicePixelRatio||1,1.25);
             pixelRatio=Math.min(base,[1.25,1.1,.98,.85][qualityStep]);
+            renderer.shadowMap.enabled=qualityStep<3;sun.castShadow=qualityStep<3;
             resize();
           }
         }
