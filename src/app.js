@@ -1,4 +1,5 @@
 import { buildPlayablePlayerIndex, suggestPlayablePlayers, foldPlayerName } from "./player-autocomplete.mjs";
+import { createStadiumStage } from "./stadium-stage.js";
 import {
   createMatch, startRound, revealNextClue, submitGuess,
   finishMatchIfReady, advanceToNextSet, advanceStage, clueValue, filterPlayableItems, CLUE_STAGES, STAGE_TIME_MS, GUESS_CHIPS
@@ -6,6 +7,7 @@ import {
 
 const $ = id => document.getElementById(id);
 const STAGE_REVEAL_MS = 1150;
+let stadiumStage = null;
 const state = { items: [], autocomplete: null, suggestions: [{ players: [], activeIndex: -1 }, { players: [], activeIndex: -1 }], match: null, round: null, mapping: new Map(), timer: null, timerStage: -1, stageDeadline: 0, renderedRound: null, renderedClueIndex: -1 };
 
 async function loadArchive() {
@@ -20,7 +22,7 @@ async function loadArchive() {
     throw new Error("The playable pool must contain only FIFA 17 Gold and Special items rated 75+.");
   }
   state.mapping = new Map(mapping.campaignMappings.map(x => [x.campaign, x.templateKey]));
-  $("load-status").textContent = "FIFA 17 archive ready";
+  $("load-status").textContent = "READY TO PLAY";
   $("pool-summary").textContent = `${state.items.length.toLocaleString()} Gold and Special FIFA 17 item versions rated 75+ loaded. Players rated 74 or below are excluded; every eligible card version remains a separate draw.`;
   $("start-match").disabled = false;
 }
@@ -52,6 +54,8 @@ function beginMatch() {
   $("setup-panel").classList.add("hidden");
   $("game-panel").classList.remove("hidden");
   document.body.classList.add("cinematic-match");
+  if (!stadiumStage) stadiumStage = createStadiumStage();
+  else stadiumStage.resetPack();
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
   for (let i = 0; i < 2; i++) {
     $("player-label-" + i).textContent = players[i].toUpperCase();
@@ -68,6 +72,7 @@ function clearStageTimer() {
 
 function prepareRound() {
   clearStageTimer();
+  stadiumStage?.resetPack();
   state.round = startRound(state.match, state.items);
   state.renderedRound = null;
   state.renderedClueIndex = -1;
@@ -85,8 +90,7 @@ function prepareRound() {
   scoreBoard();
 }
 
-function openPack() {
-  const pack = document.querySelector(".pack-visual");
+async function openPack() {
   const button = $("open-pack");
   button.disabled = true;
   let revealed = false;
@@ -99,12 +103,13 @@ function openPack() {
     renderClues();
     $("guess-input-0").focus();
   };
-  pack.classList.remove("opening");
-  // The CSS pack animation is the single, deterministic opening path. The timeout
-  // is a safety net for reduced-motion settings or browsers that skip animationend.
-  requestAnimationFrame(() => pack.classList.add("opening"));
-  pack.addEventListener("animationend", revealClue, { once: true });
-  window.setTimeout(revealClue, 760);
+  try {
+    if (stadiumStage) await stadiumStage.openPack();
+    else await new Promise(resolve => window.setTimeout(resolve, 850));
+  } catch (error) {
+    console.warn("3D pack opening fell back to the clue reveal.", error);
+  }
+  revealClue();
 }
 
 function displayClueValue(item, key) {
