@@ -201,7 +201,7 @@ export function createSpecialPlayerStage() {
       function unlock(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.42;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;master.connect(comp);comp.connect(ctx.destination);noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=noise.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=.96*b+.04*w;d[i]=w*.65+b*1.8;}}if(ctx.state==="suspended")ctx.resume();}catch(error){console.warn("Pack audio unavailable.",error);}}
       function tone(f0,f1,dur,volume=.16,type="sine",delay=0){if(!ctx||!master)return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.04);}
       function hiss(dur=.35,volume=.12,low=300,high=2400,delay=0){if(!ctx||!noise)return;const t=ctx.currentTime+delay,src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=noise;filter.type="bandpass";filter.frequency.setValueAtTime(low,t);filter.frequency.exponentialRampToValueAtTime(high,t+dur);filter.Q.value=.7;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(filter);filter.connect(g);g.connect(master);src.start(t);src.stop(t+dur+.03);}
-      function play(name){try{if(!ctx||ctx.state!=="running")return;switch(name){case"whoosh":hiss(.8,.14,180,2100);break;case"land":tone(90,38,.34,.24,"sine");hiss(.16,.12,80,420,.02);break;case"charge":tone(110,460,.8,.12,"sawtooth");break;case"crack":hiss(.22,.2,900,5200);tone(680,180,.16,.08,"triangle");break;case"boom":tone(58,28,.65,.3,"sine");hiss(.55,.2,45,700);break;case"clue":tone(520,760,.18,.1,"triangle");break;case"nation":tone(640,980,.24,.11,"sine");tone(820,1180,.3,.08,"sine",.11);break;case"club":tone(520,780,.28,.12,"triangle");tone(780,1120,.34,.1,"sine",.13);hiss(.18,.08,2200,6200,.05);break;case"flash":tone(180,980,.65,.16,"sawtooth");hiss(.45,.15,800,6200);break;}}catch(error){console.warn("Pack sound cue failed.",error);}}
+      function play(name){try{if(!ctx||ctx.state!=="running")return;switch(name){case"whoosh":hiss(.8,.14,180,2100);break;case"land":tone(90,38,.34,.24,"sine");hiss(.16,.12,80,420,.02);break;case"charge":tone(110,460,.8,.12,"sawtooth");break;case"crack":hiss(.22,.2,900,5200);tone(680,180,.16,.08,"triangle");break;case"comet":hiss(.5,.11,1300,3600);tone(520,210,.42,.06,"sine");break;case"boom":tone(58,28,.65,.3,"sine");hiss(.55,.2,45,700);break;case"clue":tone(520,760,.18,.1,"triangle");break;case"nation":tone(640,980,.24,.11,"sine");tone(820,1180,.3,.08,"sine",.11);break;case"club":tone(520,780,.28,.12,"triangle");tone(780,1120,.34,.1,"sine",.13);hiss(.18,.08,2200,6200,.05);break;case"flash":tone(180,980,.65,.16,"sawtooth");hiss(.45,.15,800,6200);break;}}catch(error){console.warn("Pack sound cue failed.",error);}}
       return{unlock,play,dispose(){try{ctx?.close();}catch(error){}}};
     })();
     function renderScene(){
@@ -474,6 +474,16 @@ export function createSpecialPlayerStage() {
         if(t>=1.65&&!opening.sounds.land){opening.sounds.land=true;audioFX.play("land");}
         if(t>=2.3&&!opening.sounds.charge){opening.sounds.charge=true;audioFX.play("charge");}
         if(t>=2.4&&!opening.sounds.crack){opening.sounds.crack=true;audioFX.play("crack");}
+        if(t>=2.95&&!opening.sounds.comet){
+          opening.sounds.comet=true;audioFX.play("comet");
+          // Twin gold comet trails sweep in from the stands and converge on the pack.
+          for(const side of [-1,1])for(let i=0;i<90;i++){
+            const k=i/90,spread=(Math.random()-.5)*.42;
+            emitSpark(side*(7-2.5*k),3.4+spread,1.5+spread,
+              -side*(2.5+Math.random()*.35),2.6+Math.random()*.45,-.9,
+              i%3===0?[1,.78,.38]:[1,.94,.72],.55+Math.random()*.65,.55+Math.random()*.35);
+          }
+        }
         // Match the Special Player camera move: low pitch-side approach, then a close-up of the pack.
         if(t<1.6){const k=smooth(t/1.6);camera.position.lerpVectors(camA,camB,k);lookTemp.copy(lookStand).lerp(lookPack,smooth(clamp01((t-.7)/.9)));camera.lookAt(lookTemp);}
         else if(t<3.7){const k=smooth((t-1.6)/2.1);camera.position.lerpVectors(camB,camC,k);camera.lookAt(lookPack);}
