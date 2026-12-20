@@ -179,6 +179,27 @@ export function createSpecialPlayerStage() {
     const rayTex=new T.CanvasTexture(cardRaysCanvas);rayTex.colorSpace=T.SRGBColorSpace;
     const cardAura=new T.Mesh(new T.PlaneGeometry(5.8,6.6),new T.MeshBasicMaterial({map:rayTex,transparent:true,opacity:.0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false}));
     cardAura.position.set(0,1.86,-1.48);scene.add(cardAura);
+    // Original Special Player HDR/bloom pass chain (bright extraction + four blur radii).
+    const hdrAvailable=renderer.extensions.has("EXT_color_buffer_float")||renderer.extensions.has("EXT_color_buffer_half_float");
+    const targetType=hdrAvailable?T.HalfFloatType:T.UnsignedByteType;
+    const sceneTarget=new T.WebGLRenderTarget(4,4,{format:T.RGBAFormat,type:targetType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true,stencilBuffer:false,samples:renderer.capabilities.isWebGL2?4:0});
+    const bloomA=[],bloomB=[],bloomLevels=4;
+    const rtOpts={format:T.RGBAFormat,type:targetType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false,stencilBuffer:false};
+    for(let i=0;i<bloomLevels;i++){bloomA.push(new T.WebGLRenderTarget(4,4,rtOpts));bloomB.push(new T.WebGLRenderTarget(4,4,rtOpts));}
+    const quadScene=new T.Scene(),quadCamera=new T.OrthographicCamera(-1,1,1,-1,0,1),quadGeometry=new T.PlaneGeometry(2,2);
+    const quad=new T.Mesh(quadGeometry,new T.MeshBasicMaterial());quad.frustumCulled=false;quadScene.add(quad);
+    const quadVertex="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}";
+    const brightPass=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{source:{value:null},threshold:{value:hdrAvailable?1.5:.8}},vertexShader:quadVertex,fragmentShader:"uniform sampler2D source;uniform float threshold;varying vec2 vUv;void main(){vec3 c=texture2D(source,vUv).rgb;float l=max(c.r,max(c.g,c.b));float k=smoothstep(threshold,threshold+.75,l);gl_FragColor=vec4(c*k,1.);}"});
+    const blurPass=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{source:{value:null},direction:{value:new T.Vector2()}},vertexShader:quadVertex,fragmentShader:"uniform sampler2D source;uniform vec2 direction;varying vec2 vUv;void main(){vec3 c=texture2D(source,vUv).rgb*.227;c+=texture2D(source,vUv+direction*1.3846).rgb*.3162;c+=texture2D(source,vUv-direction*1.3846).rgb*.3162;c+=texture2D(source,vUv+direction*3.2308).rgb*.0703;c+=texture2D(source,vUv-direction*3.2308).rgb*.0703;gl_FragColor=vec4(c,1.);}"});
+    const compositePass=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{source:{value:null},b0:{value:null},b1:{value:null},b2:{value:null},b3:{value:null},strength:{value:.72},flash:{value:0}},vertexShader:quadVertex,fragmentShader:"uniform sampler2D source,b0,b1,b2,b3;uniform float strength,flash;varying vec2 vUv;vec3 filmic(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}void main(){vec3 c=texture2D(source,vUv).rgb;vec3 b=texture2D(b0,vUv).rgb*.52+texture2D(b1,vUv).rgb*.72+texture2D(b2,vUv).rgb*.92+texture2D(b3,vUv)*1.12;c=filmic((c+b*strength)*(1.+flash*1.6)+vec3(1.,.82,.55)*flash*.28);c=pow(c,vec3(1./2.2));gl_FragColor=vec4(c,1.);}"});
+    const fullscreen=(material,target)=>{quad.material=material;renderer.setRenderTarget(target);renderer.render(quadScene,quadCamera);};
+    let burstFlash=0;
+    function renderScene(){
+      renderer.setRenderTarget(sceneTarget);renderer.render(scene,camera);
+      brightPass.uniforms.source.value=sceneTarget.texture;fullscreen(brightPass,bloomA[0]);
+      for(let i=0;i<bloomLevels;i++){const src=i?bloomA[i-1]:bloomA[0];blurPass.uniforms.source.value=src.texture;blurPass.uniforms.direction.value.set(1/Math.max(1,bloomA[i].width),0);fullscreen(blurPass,bloomB[i]);blurPass.uniforms.source.value=bloomB[i].texture;blurPass.uniforms.direction.value.set(0,1/Math.max(1,bloomA[i].height));fullscreen(blurPass,bloomA[i]);}
+      compositePass.uniforms.source.value=sceneTarget.texture;bloomA.forEach((rt,i)=>compositePass.uniforms["b"+i].value=rt.texture);compositePass.uniforms.flash.value=burstFlash;fullscreen(compositePass,null);renderer.setRenderTarget(null);
+    }
     const cardCache=new Map();
     function imageFor(src){
       if(!src)return Promise.resolve(null);
