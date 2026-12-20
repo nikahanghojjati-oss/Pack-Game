@@ -51,9 +51,9 @@ export function createSpecialPlayerStage() {
         t.image=bitmap;t.flipY=false;t.needsUpdate=true;resolve(t);
       }).catch(()=>resolve(t));
     },undefined,reject));
-    const [pano,left,right,plate,grass,boardSource,packArt,cardArt]=await Promise.all([
+    const [pano,left,right,plate,grass,boardSource,boardNight,packArt,cardArt,cardBlue,cardBlack,cardSilver,cardBronze]=await Promise.all([
       load("stadium_soft_V1.jpg"),load("stand_left_soft_V1.jpg"),load("stand_right_soft_V1.jpg"),
-      load("stand_soft_V1.jpg"),load("grass.jpg"),load("board.jpg"),load("pack.webp"),load("card_gold.jpg")
+      load("stand_soft_V1.jpg"),load("grass.jpg"),load("board.jpg"),load("board_night_V1.jpg"),load("pack.webp"),load("card_gold.jpg"),load("card_blue.jpg"),load("card_black.jpg"),load("card_silver.jpg"),load("card_bronze.jpg")
     ]);
     // The source Special Player stage bakes its stadium panorama into a PMREM environment
     // so the pack, card edge and metallic foil reflect the actual stadium lighting.
@@ -92,7 +92,7 @@ export function createSpecialPlayerStage() {
       return activeBrands.slice();
     }
     shuffleBrands();
-    boardSource.dispose();
+    boardSource.dispose();boardNight.dispose();
     const panoMat=new T.ShaderMaterial({
       side:T.BackSide,depthWrite:false,depthTest:false,fog:false,
       uniforms:{tex:{value:pano},plate:{value:plate},hasPlate:{value:1},plateL:{value:left},hasL:{value:1},plateR:{value:right},hasR:{value:1},yaw:{value:0},expo:{value:.78},warm:{value:1},night:{value:0}},
@@ -266,9 +266,17 @@ export function createSpecialPlayerStage() {
     }
     const cardSlug=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
     let preparedCardKey="",preparedCardTextures=[];
+    const cardArtFor=item=>{
+      const family=String(item.cardFamily||item.campaignLabel||"Rare Gold").toLowerCase();
+      if(/icon|legend|record breaker|award winner|futties winner/.test(family))return cardBlack;
+      if(/team of the year|team of the season|tournament|hero|ones to watch|birthday|scream|futties|motm|squad builder|green team|movember/.test(family))return cardBlue;
+      if(/silver/.test(family))return cardSilver;
+      if(/bronze/.test(family))return cardBronze;
+      return cardArt;
+    };
     function drawCardVariant(item,fields,final,flag,crest){
       const canvas=document.createElement("canvas");canvas.width=1024;canvas.height=1490;const ctx=canvas.getContext("2d");
-      if(cardArt.image)ctx.drawImage(cardArt.image,0,0,1024,1490);
+      const selectedArt=cardArtFor(item);if(selectedArt.image)ctx.drawImage(selectedArt.image,0,0,1024,1490);
       else{const g=ctx.createLinearGradient(0,0,1024,1490);g.addColorStop(0,"#b88a35");g.addColorStop(.5,"#1a2633");g.addColorStop(1,"#9d712b");ctx.fillStyle=g;ctx.fillRect(0,0,1024,1490);}
       ctx.save();ctx.beginPath();ctx.moveTo(0,110);ctx.lineTo(180,0);ctx.lineTo(844,0);ctx.lineTo(1024,110);ctx.lineTo(1024,1220);ctx.lineTo(512,1490);ctx.lineTo(0,1220);ctx.closePath();ctx.clip();
       const visible=new Set(fields);
