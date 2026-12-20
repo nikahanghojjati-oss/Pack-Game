@@ -15,7 +15,9 @@ export function createStadiumStage() {
   const camera = new THREE.PerspectiveCamera(43, 1, 0.1, 900);
   camera.position.set(0, 5.4, 18.5);
   camera.lookAt(0, 7.4, 52.5);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" }); }
+  catch (error) { console.warn("WebGL is unavailable; using the accessible pack fallback.", error); return { ready: Promise.resolve(false), resetPack(){}, openPack: async()=>{} }; }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;

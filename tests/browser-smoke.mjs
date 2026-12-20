@@ -134,7 +134,7 @@ try {
   };
   await page.goto("http://127.0.0.1:4173", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() =>
-    document.querySelector("#load-status")?.textContent === "FIFA 17 archive ready",
+    document.querySelector("#load-status")?.textContent === "READY TO PLAY",
     null, { timeout: 120000 }
   );
   await page.evaluate(() => {
@@ -190,9 +190,9 @@ try {
   assert.equal(await page.locator("#tier").count(), 0, "Bronze and Silver pack selector must not exist");
   assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\+/);
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
-  assert.equal(await page.locator("#stadium-scene").count(), 0, "the game must not load or display the unwanted 3D stadium");
-  assert.equal(await page.locator(".pack-visual").isVisible(), true, "the pack must be visible before opening");
-  assert.equal(await page.locator("#stadium-scene canvas").count(), 0);
+  assert.equal(await page.locator("#stadium-scene").count(), 1, "the original 3D stadium stage must be mounted");
+  await page.locator("#stadium-scene canvas").waitFor({ state: "attached", timeout: 15000 });
+  assert.equal(await page.locator("#stadium-scene canvas").count(), 1, "the WebGL stadium canvas must be present");
   assert.equal(await page.locator("#guess-chips-0 img").count(), 3);
   assert.equal(await page.locator("#guess-chips-1 img").count(), 3);
 
@@ -210,8 +210,7 @@ try {
         assert.equal(await page.locator("#round-label").textContent(), `SET ${setIndex + 1} · CARD ${cardInSet + 1} / 10`);
       }
       await page.locator("#open-pack").click();
-      await page.waitForFunction(() => getComputedStyle(document.querySelector(".pack-visual")).animationName === "pack-open", null, { timeout: 3000 });
-      await page.locator("#clue-area").waitFor({ state: "visible" });
+      await page.locator("#clue-area").waitFor({ state: "visible", timeout: 12000 });
       await page.locator("#live-card-wrap .reveal-card.card-live").waitFor({ state: "visible" });
       await page.evaluate(() => { window.__packGameSubmitLog = []; });
 
@@ -365,7 +364,7 @@ try {
   }
 
   assert.deepEqual(identity404s, [], "all flags and club crests used in the browser run must load locally");
-  console.log(`PASS: ${browserName} completed ${browserName === "chromium" ? "a full first-to-three match" : "the complete six-clue card flow"}, verified the supported 3D stadium or accessible fallback, timed reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
+  console.log(`PASS: ${browserName} completed ${browserName === "chromium" ? "a full first-to-three match" : "the complete six-clue card flow"}, verified the original 3D stadium canvas or accessible fallback, timed reveal, guess chips, card rendering, and Gold/Special 75+ eligibility.`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

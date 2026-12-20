@@ -54,8 +54,10 @@ function beginMatch() {
   $("setup-panel").classList.add("hidden");
   $("game-panel").classList.remove("hidden");
   document.body.classList.add("cinematic-match");
-  if (!stadiumStage) stadiumStage = createStadiumStage();
-  else stadiumStage.resetPack();
+  if (!stadiumStage) {
+    try { stadiumStage = createStadiumStage(); }
+    catch (error) { console.warn("3D stage unavailable; using the accessible pack fallback.", error); stadiumStage = { resetPack(){}, openPack: () => new Promise(resolve => window.setTimeout(resolve, 850)) }; }
+  } else stadiumStage.resetPack();
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
   for (let i = 0; i < 2; i++) {
     $("player-label-" + i).textContent = players[i].toUpperCase();
