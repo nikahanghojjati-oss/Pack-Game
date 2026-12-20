@@ -95,6 +95,7 @@ function prepareRound() {
 async function openPack() {
   const button = $("open-pack");
   button.disabled = true;
+  stadiumStage?.unlockAudio?.();
   let revealed = false;
   const revealClue = () => {
     if (revealed) return;
