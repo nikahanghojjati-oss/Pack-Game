@@ -468,6 +468,9 @@ export function createSpecialPlayerStage() {
       }
       stepChunks(dt);stepFlags(dt);stepClubCoin();
       panoSphere.position.copy(camera.position);
+      if(clubEffectsStart>=0&&elapsed-clubEffectsStart<2.6){
+        for(const side of [-1,1])if(Math.random()<.9){const a=Math.random()*Math.PI*.8+Math.PI*.1;emitSpark(side*5,.18,-6,Math.cos(a)*side*(1+Math.random()),2.8+Math.random()*2.4,Math.sin(a)*1.2,[1,.78,.38],.55+Math.random()*.8,.7+Math.random()*.7);}
+      }
       stepSparks(dt);stepConfetti(dt);if(document.visibilityState==="visible") renderScene();
     }
     // Compile and warm the visible scene before the user opens the pack. The original
