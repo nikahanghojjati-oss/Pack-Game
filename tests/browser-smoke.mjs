@@ -212,6 +212,7 @@ try {
       await page.locator("#open-pack").click();
       await page.waitForFunction(() => getComputedStyle(document.querySelector(".pack-visual")).animationName === "pack-open", null, { timeout: 3000 });
       await page.locator("#clue-area").waitFor({ state: "visible" });
+      await page.locator("#live-card-wrap .reveal-card.card-live").waitFor({ state: "visible" });
       await page.evaluate(() => { window.__packGameSubmitLog = []; });
 
       const nikGuess = page.locator("#guess-input-0");
