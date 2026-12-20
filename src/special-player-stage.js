@@ -102,6 +102,29 @@ export function createSpecialPlayerStage() {
     const packLight=new T.PointLight(0xffc457,1.5,9,2);packLight.position.set(0,1.3,-.4);scene.add(packLight);
 
     const cardGlow=new T.PointLight(0xffd16b,0,10,2);cardGlow.position.set(0,2,-1.8);scene.add(cardGlow);
+    const crack=new T.Mesh(new T.PlaneGeometry(.16,2.5),new T.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));
+    crack.position.set(-.12,1.9,-1.52);scene.add(crack);
+    const pillar=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));
+    pillar.position.set(-.12,5,-1.55);scene.add(pillar);
+    const chunks=[];
+    {
+      const qw=(W+.12)/2,qh=(H+.12)/2;
+      [[0,0],[1,0],[0,1],[1,1]].forEach(([qx,qy])=>{
+        const g=new T.Group();
+        const edge=new T.Mesh(new T.BoxGeometry(qw,qh,D),gold);edge.castShadow=true;g.add(edge);
+        const pg=new T.PlaneGeometry(qw,qh),uv=pg.attributes.uv;
+        for(let k=0;k<uv.count;k++)uv.setXY(k,qx*.5+uv.getX(k)*.5,qy*.5+uv.getY(k)*.5);
+        const face=new T.Mesh(pg,packMat);face.position.z=D/2+.012;g.add(face);
+        g.visible=false;scene.add(g);
+        chunks.push({mesh:g,offset:new T.Vector3((qx-.5)*qw,(qy-.5)*qh,0),velocity:new T.Vector3(),spin:new T.Vector3(),age:0});
+      });
+      for(let k=0;k<6;k++){
+        const geo=new T.BoxGeometry(.24,.17,.025),uv=geo.attributes.uv,ox=Math.random()*.8,oy=Math.random()*.8;
+        for(let j=0;j<uv.count;j++)uv.setXY(ox+uv.getX(j)*.2,oy+uv.getY(j)*.2);
+        const chip=new T.Mesh(geo,packMat);chip.visible=false;scene.add(chip);
+        chunks.push({mesh:chip,offset:new T.Vector3((Math.random()-.5)*W,(Math.random()-.5)*H,0),velocity:new T.Vector3(),spin:new T.Vector3(),age:0,small:true});
+      }
+    }
     const clock=new T.Clock();
     let opening=null;
     const resize=()=>{
@@ -111,19 +134,71 @@ export function createSpecialPlayerStage() {
       camera.lookAt(0,2.15,-1.2);camera.updateProjectionMatrix();
     };
     const observer=new ResizeObserver(resize);observer.observe(host);resize();
+    const clamp01=x=>Math.max(0,Math.min(1,x));
+    const smooth=x=>{x=clamp01(x);return x*x*(3-2*x);};
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    function explodePack(){
+      pack.updateMatrixWorld();
+      chunks.forEach(q=>{
+        q.mesh.position.copy(pack.localToWorld(q.offset.clone()));
+        q.mesh.quaternion.copy(pack.quaternion);
+        q.mesh.scale.setScalar(1);
+        const out=q.offset.clone().applyQuaternion(pack.quaternion);out.y*=.6;
+        const speed=q.small?4+Math.random()*3:2.6+Math.random()*.8;
+        q.velocity.copy(out.normalize().multiplyScalar(speed));
+        q.velocity.z+=q.small?2:.5;q.velocity.y+=q.small?2:.3;
+        const spin=q.small?10:1.4;
+        q.spin.set((Math.random()-.5)*spin,(Math.random()-.5)*spin,(Math.random()-.5)*spin);
+        q.age=0;q.mesh.visible=true;
+      });
+    }
+    function stepChunks(dt){
+      chunks.forEach(q=>{
+        if(!q.mesh.visible)return;
+        q.age+=dt;
+        if(q.small||q.age>.45)q.velocity.y-=(q.small?9.8:5)*dt;
+        q.mesh.position.addScaledVector(q.velocity,dt);
+        q.mesh.rotation.x+=q.spin.x*dt;q.mesh.rotation.y+=q.spin.y*dt;q.mesh.rotation.z+=q.spin.z*dt;
+        if(q.mesh.position.y<.03){q.mesh.position.y=.03;q.velocity.y*=-.32;q.velocity.x*=.55;q.velocity.z*=.55;q.spin.multiplyScalar(.5);}
+        if(q.age>1.4){const k=Math.max(0,1-(q.age-1.4)/.5);q.mesh.scale.setScalar(k>0?k:0);if(k<=0)q.mesh.visible=false;}
+      });
+    }
     function frameLoop(){
       if(!alive)return;
       requestAnimationFrame(frameLoop);
-      const t=clock.getElapsedTime();
-      if(!opening){pack.rotation.y=Math.sin(t*.38)*.025;pack.position.y=1.78+Math.sin(t*.75)*.025;}
+      const now=performance.now(),dt=Math.min(.05,clock.getDelta());
+      const t=opening?Math.max(0,(now-opening.started)/1000):0;
       if(opening){
-        const p=Math.min(1,(performance.now()-opening.started)/1450),e=1-Math.pow(1-p,3);
-        pack.rotation.y=e*Math.PI*2.1;pack.rotation.x=Math.sin(p*Math.PI)*.12;
-        pack.scale.setScalar(Math.max(.001,1-e*.985));
-        pack.position.y=1.78+Math.sin(p*Math.PI)*.75;
-        packLight.intensity=2+Math.sin(p*Math.PI)*16;cardGlow.intensity=Math.sin(p*Math.PI)*13;
-        if(p>=1){pack.visible=false;pack.scale.setScalar(1);opening.resolve();opening=null;}
+        // Match the Special Player camera move: low pitch-side approach, then a close-up of the pack.
+        const A=new T.Vector3(2.6,1,7.6),B=new T.Vector3(1.1,.95,6.4),C=new T.Vector3(.55,1,5.1),Dcam=new T.Vector3(0,1.05,6.6);
+        const lookStand=new T.Vector3(.4,3.2,-30),lookPack=new T.Vector3(0,1.6,-1.2),lookRest=new T.Vector3(0,2.15,-1.2);
+        if(t<1.6){const k=smooth(t/1.6);camera.position.lerpVectors(A,B,k);camera.lookAt(lookStand.clone().lerp(lookPack,smooth(clamp01((t-.7)/.9))));}
+        else if(t<3.7){const k=smooth((t-1.6)/2.1);camera.position.lerpVectors(B,C,k);camera.lookAt(lookPack);}
+        else {const k=smooth((t-3.7)/1.1);camera.position.lerpVectors(C,Dcam,k);camera.lookAt(new T.Vector3(0,1.45,-1.2).lerp(lookRest,k));}
+        const fall=clamp01((t-.9)/.75),fk=1-Math.pow(1-fall,3);
+        pack.visible=t>=.9&&t<3.7;
+        if(pack.visible){
+          pack.position.set(0,lerp(9,1.78,fk)+Math.sin(t*1.7)*.05*fall,-1.2);
+          pack.rotation.set(-.12+(1-fk)*.9,.72*(1-smooth((t-2.2)/1.3)*.45)+Math.sin(t*.6)*.06+(1-fk)*1.6,(1-fk)*.5);
+          pack.scale.setScalar(1+.035*Math.sin(t*16)*clamp01((t-2.25)/.2));
+        }
+        const charge=smooth((t-2.3)/1.4);
+        packMat.emissive.setRGB(.45*charge,.27*charge,.08*charge);
+        packMat.emissiveIntensity=charge*.9;
+        crack.material.opacity=clamp01((t-2.4)/.18)*(1-clamp01((t-3.55)/.15));
+        crack.scale.x=.05+charge*.12;
+        pillar.material.opacity=clamp01((t-2.4)/.45)*(1-clamp01((t-3.55)/.18))*.7;
+        pillar.scale.set(.25+charge*.7,18*smooth((t-2.4)/.45),1);
+        packLight.intensity=1.5+charge*12;
+        cardGlow.intensity=charge*5;
+        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();pack.visible=false;pillar.material.opacity=0;crack.material.opacity=0;}
+        if(t>=4.15){opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
+      }else{
+        pack.visible=true;pack.position.set(0,1.78+Math.sin(clock.elapsedTime*.75)*.025,-1.2);
+        pack.rotation.y=Math.sin(clock.elapsedTime*.38)*.025;
+        packMat.emissiveIntensity=0;crack.material.opacity=0;pillar.material.opacity=0;
       }
+      stepChunks(dt);
       panoSphere.position.copy(camera.position);
       renderer.render(scene,camera);
     }
@@ -131,13 +206,16 @@ export function createSpecialPlayerStage() {
     api={
       resetPack(){
         opening=null;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
-        pack.position.set(0,1.78,-1.2);packLight.intensity=1.5;cardGlow.intensity=0;
+        pack.position.set(0,1.78,-1.2);packMat.emissiveIntensity=0;packLight.intensity=1.5;cardGlow.intensity=0;
+        crack.material.opacity=0;pillar.material.opacity=0;chunks.forEach(q=>{q.mesh.visible=false;q.mesh.scale.setScalar(1);});
+        camera.position.set(0,1.05,6.6);camera.lookAt(0,2.15,-1.2);
       },
       openPack(){
         if(opening)return opening.promise;
-        pack.visible=true;
+        chunks.forEach(q=>q.mesh.visible=false);
+        pack.visible=true;pack.position.set(0,9,-1.2);pack.rotation.set(-.8,.72,.5);pack.scale.setScalar(1);
         let resolve;const promise=new Promise(done=>resolve=done);
-        opening={started:performance.now(),promise,resolve};return promise;
+        opening={started:performance.now(),promise,resolve,burst:false};return promise;
       },
       dispose(){alive=false;observer.disconnect();renderer.dispose();}
     };
