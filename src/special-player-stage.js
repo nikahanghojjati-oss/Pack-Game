@@ -41,8 +41,15 @@ export function createSpecialPlayerStage() {
     const fill=new T.DirectionalLight(0xffe5c2,.42); fill.position.set(18,12,8); scene.add(fill);
 
     const loader=new T.TextureLoader();
+    // Match Special Player's off-main-thread image decode on Chromium/Firefox.
+    // Safari keeps the native Three.js image path because its ImageBitmap flip handling differs.
+    const bitmapOK=typeof createImageBitmap==="function"&&!/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
     const load=(name)=>new Promise((resolve,reject)=>loader.load(asset(name),t=>{
-      t.colorSpace=T.SRGBColorSpace; resolve(t);
+      t.colorSpace=T.SRGBColorSpace;
+      if(!bitmapOK||!t.image){resolve(t);return;}
+      createImageBitmap(t.image,{imageOrientation:"flipY"}).then(bitmap=>{
+        t.image=bitmap;t.flipY=false;t.needsUpdate=true;resolve(t);
+      }).catch(()=>resolve(t));
     },undefined,reject));
     const [pano,left,right,plate,grass,boardSource,packArt]=await Promise.all([
       load("stadium_soft_V1.jpg"),load("stand_left_soft_V1.jpg"),load("stand_right_soft_V1.jpg"),
@@ -50,7 +57,8 @@ export function createSpecialPlayerStage() {
     ]);
     // Keep the original high-detail stand plates crisp at oblique viewing angles.
     const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-    for(const t of [pano,left,right,plate,grass]){t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=aniso;}
+    for(const t of [pano,left,right,plate]){t.generateMipmaps=false;t.minFilter=T.LinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=1;}
+    grass.generateMipmaps=true;grass.minFilter=T.LinearMipmapLinearFilter;grass.magFilter=T.LinearFilter;grass.anisotropy=renderer.capabilities.getMaxAnisotropy();
     // Three fictional, license-free sponsor brands are selected for each pack opening.
     const brandPool=["NORTHSTAR ATHLETIC","STRIDEWORKS","FIELDHOUSE LAB","KINETIC SPORT","ORBITAL GEAR","APEX ELEVEN","PITCHCRAFT","VELOFORGE","CROWNLINE SPORT","RALLYFORM","MOTION THEORY","BLUEPEAK ATHLETIC"];
     const adCanvases=[0,1,2].map(()=>{const c=document.createElement("canvas");c.width=1024;c.height=256;return c;});
