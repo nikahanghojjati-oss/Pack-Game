@@ -106,8 +106,16 @@ async function openPack() {
     $("guess-input-0").focus();
   };
   try {
-    if (stadiumStage) { await stadiumStage.ready; await stadiumStage.openPack(); }
-    else await new Promise(resolve => window.setTimeout(resolve, 850));
+    if (stadiumStage) {
+      await stadiumStage.ready;
+      // The clue clock must never be held hostage by a stalled GPU animation.
+      // The 3D sequence normally resolves in ~4.2 s; 6.5 s is a hard fallback
+      // for browsers whose requestAnimationFrame/WebGL pipeline is throttled.
+      await Promise.race([
+        stadiumStage.openPack(),
+        new Promise(resolve => window.setTimeout(resolve, 6500))
+      ]);
+    } else await new Promise(resolve => window.setTimeout(resolve, 850));
   } catch (error) {
     console.warn("3D pack opening fell back to the clue reveal.", error);
   }
