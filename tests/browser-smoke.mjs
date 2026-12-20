@@ -9,6 +9,15 @@ const pool = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fifa17/fifa17-game
 const goldItems = pool.filter(item => Number.isInteger(item.overall) && item.overall >= 75);
 if (goldItems.length < 30) throw new Error("Gold pool does not contain 30 test items.");
 
+function expectedSpecialPlayerArtwork(item) {
+  const family = String(item.cardFamily || item.campaignLabel || "Rare Gold").toLowerCase();
+  if (/icon|legend|record breaker|award winner|futties winner/.test(family)) return "./visual-assets/special-player/card_black.jpg";
+  if (/team of the year|team of the season|tournament|hero|ones to watch|birthday|scream|futties|motm|squad builder|green team|movember/.test(family)) return "./visual-assets/special-player/card_blue.jpg";
+  if (/silver/.test(family)) return "./visual-assets/special-player/card_silver.jpg";
+  if (/bronze/.test(family)) return "./visual-assets/special-player/card_bronze.jpg";
+  return "./visual-assets/special-player/card_gold.jpg";
+}
+
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -357,7 +366,7 @@ try {
       const adNames = await page.locator("#stadium-scene").getAttribute("data-ad-brands");
       assert.equal(adNames.split("|").length, 3, "each pack opening selects exactly three stadium sponsor brands");
       assert.equal(new Set(adNames.split("|")).size, 3, "the three stadium sponsor brands must be distinct");
-      assert.equal(await page.locator("#result-area .card-bg").getAttribute("src"), "./visual-assets/special-player/card_gold.jpg", "the original Special Player gold artwork must be used beneath the card data");
+      assert.equal(await page.locator("#result-area .card-bg").getAttribute("src"), expectedSpecialPlayerArtwork(goldItems[cardIndex]), "the matching original Special Player tier artwork must be used beneath the card data");
       await page.waitForFunction(() =>
         [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
       );
