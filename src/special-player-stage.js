@@ -523,14 +523,14 @@ export function createSpecialPlayerStage() {
       unlockAudio(){audioFX.unlock();},
       setCard(item,fields,final=false,stageIndex=0,stageFields=[]){return setCardData(item,fields,final,stageIndex,stageFields);},
       resetPack(){
-        if(opening?.timer)clearTimeout(opening.timer);opening=null;host.dataset.openingStatus="idle";host.dataset.cardVisible="false";cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparksActive=false;sparkState.forEach(q=>q.life=0);confettiActive=false;confState.forEach(q=>{q.on=false;q.frozen=false;});confState.forEach((q,i)=>{dummy.scale.set(0,0,0);dummy.updateMatrix();confetti.setMatrixAt(i,dummy.matrix);});confetti.instanceMatrix.needsUpdate=true;roofFlags.forEach(f=>{f.target=0;f.drop=0;f.mesh.visible=false;f.mesh.scale.y=.001;});clubCoin.visible=false;clubCoinActive=false;clubEffectsStart=-1;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
+        const interrupted=opening;if(interrupted?.timer)clearTimeout(interrupted.timer);opening=null;interrupted?.resolve?.();host.dataset.openingStatus="idle";host.dataset.cardVisible="false";cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparksActive=false;sparkState.forEach(q=>q.life=0);confettiActive=false;confState.forEach(q=>{q.on=false;q.frozen=false;});confState.forEach((q,i)=>{dummy.scale.set(0,0,0);dummy.updateMatrix();confetti.setMatrixAt(i,dummy.matrix);});confetti.instanceMatrix.needsUpdate=true;roofFlags.forEach(f=>{f.target=0;f.drop=0;f.mesh.visible=false;f.mesh.scale.y=.001;});clubCoin.visible=false;clubCoinActive=false;clubEffectsStart=-1;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
         pack.position.set(0,1.78,-1.2);packMat.emissiveIntensity=0;packLight.intensity=1.5;cardGlow.intensity=0;
         crack.material.opacity=0;pillar.material.opacity=0;chunks.forEach(q=>{q.mesh.visible=false;q.mesh.scale.setScalar(1);});
         camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);
       },
       openPack(){
-        audioFX.unlock();audioFX.play("whoosh");
         if(opening)return opening.promise;
+        audioFX.unlock();audioFX.play("whoosh");
         shuffleBrands();
         chunks.forEach(q=>q.mesh.visible=false);
         pack.visible=true;pack.position.set(0,9,-1.2);pack.rotation.set(-.8,.72,.5);pack.scale.setScalar(1);
