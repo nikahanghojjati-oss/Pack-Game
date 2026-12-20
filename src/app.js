@@ -1,5 +1,5 @@
 import { buildPlayablePlayerIndex, suggestPlayablePlayers, foldPlayerName } from "./player-autocomplete.mjs";
-import { createStadiumStage } from "./stadium-stage.js";
+import { createSpecialPlayerStage } from "./special-player-stage.js";
 import {
   createMatch, startRound, revealNextClue, submitGuess,
   finishMatchIfReady, advanceToNextSet, advanceStage, clueValue, filterPlayableItems, CLUE_STAGES, STAGE_TIME_MS, GUESS_CHIPS
@@ -55,7 +55,7 @@ function beginMatch() {
   $("game-panel").classList.remove("hidden");
   document.body.classList.add("cinematic-match");
   if (!stadiumStage) {
-    try { stadiumStage = createStadiumStage(); }
+    try { stadiumStage = createSpecialPlayerStage(); }
     catch (error) { console.warn("3D stage unavailable; using the accessible pack fallback.", error); stadiumStage = { resetPack(){}, openPack: () => new Promise(resolve => window.setTimeout(resolve, 850)) }; }
   } else stadiumStage.resetPack();
   $("tier-label").textContent = `${tier.toUpperCase()} PACK`;
@@ -106,7 +106,7 @@ async function openPack() {
     $("guess-input-0").focus();
   };
   try {
-    if (stadiumStage) await stadiumStage.openPack();
+    if (stadiumStage) { await stadiumStage.ready; await stadiumStage.openPack(); }
     else await new Promise(resolve => window.setTimeout(resolve, 850));
   } catch (error) {
     console.warn("3D pack opening fell back to the clue reveal.", error);
