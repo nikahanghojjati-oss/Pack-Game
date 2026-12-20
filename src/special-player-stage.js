@@ -455,14 +455,15 @@ export function createSpecialPlayerStage() {
     // Compile and warm the visible scene before the user opens the pack. The original
     // Special Player renderer does this deliberately: lazy shader compilation on the
     // first burst is a major source of the hitch the user sees.
-    const hiddenChunks=chunks.map(q=>q.mesh.visible);
-    chunks.forEach(q=>{q.mesh.visible=true;});
+    const warmObjects=[...chunks.map(q=>q.mesh),cardGroup,cardAura,rayMesh,clubCoin,confetti,sparkPoints,crack,pillar,...roofFlags.map(f=>f.mesh),...beams];
+    const warmVisibility=warmObjects.map(o=>o.visible);
+    warmObjects.forEach(o=>{o.visible=true;});
     try {
       if(renderer.compileAsync) await renderer.compileAsync(scene,camera);
       else renderer.compile(scene,camera);
       renderScene();
     } catch(error) { console.warn("Scene shader warm-up fell back to lazy compilation.",error); }
-    chunks.forEach((q,i)=>{q.mesh.visible=hiddenChunks[i];});
+    warmObjects.forEach((o,i)=>{o.visible=warmVisibility[i];});
     frameLoop();
     api={
       setCard(item,fields,final=false,stageIndex=0,stageFields=[]){return setCardData(item,fields,final,stageIndex,stageFields);},
