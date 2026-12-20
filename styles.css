@@ -154,3 +154,55 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .leaderboard-column h3{font:800 20px 'Barlow Condensed',sans-serif;line-height:1.15;margin:0 0 12px}
 .leaderboard-column .leaderboard-empty{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
 @media(max-width:680px){.leaderboard-grid{grid-template-columns:1fr}.leaderboard-column{padding:16px}}
+
+
+/* Stable 2D match presentation: no 3D stadium, no glass blur, visible animated pack. */
+#stadium-scene { display:none !important; }
+.cinematic-match .panel,
+.cinematic-match .topbar,
+.cinematic-match .scoreboard,
+.cinematic-match .round-topline,
+.cinematic-match .clue-area { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+.cinematic-match .pack-visual {
+  opacity:1 !important;
+  visibility:visible !important;
+  animation:none;
+  transform:none;
+}
+.cinematic-match .pack-visual.opening {
+  animation:pack-open .68s cubic-bezier(.2,.8,.2,1) forwards !important;
+}
+.cinematic-match .pack-stage {
+  position:relative;
+  inset:auto;
+  min-height:calc(100vh - 220px);
+  justify-content:flex-start;
+  padding:34px 12px 270px;
+  gap:0;
+  background:radial-gradient(ellipse at 50% 28%,rgba(35,65,91,.7),rgba(5,8,13,0) 58%);
+  pointer-events:auto;
+}
+.cinematic-match .pack-stage .pack-visual {
+  flex:0 0 auto;
+  width:min(220px,48vw);
+  height:auto;
+  aspect-ratio:220 / 300;
+  margin:0 auto;
+}
+.cinematic-match .pack-stage h2 { margin:18px 0 4px; }
+.cinematic-match .pack-stage p { margin:4px 0 14px; }
+.cinematic-match .pack-stage .primary-button { pointer-events:auto; }
+.cinematic-match .clue-area {
+  background:rgba(5,10,18,.97);
+  box-shadow:0 14px 36px #0008;
+}
+.cinematic-match .result-area {
+  background:rgba(5,10,18,.94);
+  border:1px solid #9c844d77;
+  border-radius:14px;
+}
+@media(max-width:620px) {
+  .cinematic-match .app-shell { padding:10px 12px 16px; }
+  .cinematic-match .pack-stage { min-height:calc(100svh - 185px); padding-top:24px; padding-bottom:310px; }
+  .cinematic-match .pack-stage .pack-visual { width:min(190px,52vw); }
+}
