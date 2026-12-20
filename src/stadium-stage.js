@@ -80,6 +80,35 @@ export function createStadiumStage() {
     let opening = null;
     let alive = true;
     const clock = new THREE.Clock();
+    const pitchReady = new Promise(resolve => loader.load(ROOT + "chamber-men/assets/grass_color_V2_1k.webp", texture => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(20, 31);
+      const pitch = new THREE.Mesh(new THREE.PlaneGeometry(68,105),
+        new THREE.MeshStandardMaterial({map:texture,color:new THREE.Color(.78,.9,.78),roughness:.94}));
+      pitch.rotation.x = -Math.PI/2;
+      pitch.position.set(0,.015,52.5);
+      pitch.receiveShadow = true;
+      scene.add(pitch);
+      const chalk = new THREE.LineBasicMaterial({color:0xe8eee5,transparent:true,opacity:.82});
+      const addLine = (points,closed=false) => {
+        const geometry = new THREE.BufferGeometry().setFromPoints(points.map(([x,z])=>new THREE.Vector3(x,.055,z)));
+        const line = closed ? new THREE.LineLoop(geometry,chalk) : new THREE.Line(geometry,chalk);
+        scene.add(line);
+      };
+      const rect = (x,z,w,d) => addLine([[-w/2,z-d/2],[w/2,z-d/2],[w/2,z+d/2],[-w/2,z+d/2]],true);
+      rect(0,52.5,68,105);
+      addLine([[-34,52.5],[34,52.5]]);
+      const circle = (cx,cz,r) => addLine(Array.from({length:81},(_,i)=>[cx+Math.cos(i/80*Math.PI*2)*r,cz+Math.sin(i/80*Math.PI*2)*r]));
+      circle(0,52.5,9.15);
+      rect(0,8.25,40.32,16.5);
+      rect(0,96.75,40.32,16.5);
+      rect(0,2.75,18.32,5.5);
+      rect(0,102.25,18.32,5.5);
+      circle(0,11,9.15);
+      circle(0,94,9.15);
+      resolve(true);
+    },undefined,()=>resolve(false)));
     const bowlReady = new Promise(resolve => {
       const gltf = new GLTFLoader();
       gltf.setMeshoptDecoder(MeshoptDecoder);
@@ -152,7 +181,7 @@ export function createStadiumStage() {
       },
       dispose() { alive=false; observer.disconnect(); renderer.dispose(); host.replaceChildren(); }
     };
-    return Promise.all([panoReady,bowlReady]).then(([p,b])=>p&&b);
+    return Promise.all([panoReady,pitchReady,bowlReady]).then(([p,field,b])=>p&&field&&b);
   }).catch(error => {
     console.warn("The 3D stadium module could not initialize; the match remains playable.",error);
     return false;
