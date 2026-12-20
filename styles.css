@@ -53,7 +53,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cinematic-match .pack-stage{background:transparent}
 
 .scene-fallback #stadium-scene{display:none}
-.scene-fallback .pack-visual{opacity:1;visibility:visible;animation:none!important}
+.scene-fallback .pack-visual{opacity:1;visibility:visible}
 .scene-fallback .pack-stage{background:linear-gradient(180deg,transparent,#05080d55)}
 
 /* Cinematic match layout: keep the 3D card unobstructed and anchor the clue HUD low. */
