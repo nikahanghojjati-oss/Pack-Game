@@ -303,10 +303,10 @@ export function createSpecialPlayerStage() {
         pillar.scale.set(.25+charge*.7,18*smooth((t-2.4)/.45),1);
         packLight.intensity=1.5+charge*12;
         cardGlow.intensity=charge*5;
-        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.86,-1.2);cardGroup.rotation.set(0,Math.PI,0);cardGroup.scale.setScalar(.88);cardAura.material.opacity=.42;pillar.material.opacity=0;crack.material.opacity=0;}
+        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.86,-1.2);cardGroup.rotation.set(0,0,0);cardGroup.scale.setScalar(.88);cardAura.material.opacity=.42;pillar.material.opacity=0;crack.material.opacity=0;}
         if(t>=4.15){camera.position.set(0,1.05,6.6);camera.lookAt(0,2.15,-1.2);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
       }else{
-        if(cardGroup.visible){cardGroup.rotation.y=Math.PI+Math.sin(elapsed*.55)*.08;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardShine.material.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardShine.material.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;}
+        if(cardGroup.visible){cardGroup.rotation.y=Math.sin(elapsed*.55)*.08;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardShine.material.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardShine.material.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;}
         pack.visible=!cardGroup.visible;pack.position.set(0,1.78+Math.sin(elapsed*.75)*.025,-1.2);
         pack.rotation.y=Math.sin(elapsed*.38)*.025;
         packMat.emissiveIntensity=0;crack.material.opacity=0;pillar.material.opacity=0;
