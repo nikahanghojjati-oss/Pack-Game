@@ -226,6 +226,25 @@ export function createSpecialPlayerStage() {
     const rayMesh=new T.Mesh(new T.PlaneGeometry(8,8),new T.MeshBasicMaterial({map:rayTexture,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0,toneMapped:false,side:T.DoubleSide}));rayMesh.position.set(0,1.9,-1.52);scene.add(rayMesh);
     const beams=[-1,1].map(side=>{const m=new T.Mesh(new T.PlaneGeometry(.32,18),new T.MeshBasicMaterial({color:0xffe2a0,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,side:T.DoubleSide}));m.position.set(side*3.1,8,-2.2);m.rotation.z=side*.12;scene.add(m);return m;});
     const fountainLights=[-1,1].map(side=>{const l=new T.PointLight(0xffd98a,0,8,2);l.position.set(side*6,.25,-6);scene.add(l);return l;});
+    // Five large, gently rippling roof flags are part of the original stadium reveal.
+    const flagMaterial=new T.MeshStandardMaterial({color:0xffffff,side:T.DoubleSide,roughness:.82,metalness:0});
+    const roofFlags=[-25,-12.5,0,12.5,25].map(x=>{
+      const geo=new T.PlaneGeometry(9,6,12,18);geo.translate(0,-3,0);
+      const mesh=new T.Mesh(geo,flagMaterial);mesh.position.set(x,19.8,-40);mesh.scale.y=.001;mesh.visible=false;mesh.castShadow=true;scene.add(mesh);
+      return {mesh,base:geo.attributes.position.array.slice(),drop:0,target:0};
+    });
+    let activeFlagTexture=null;
+    function stepFlags(dt){
+      roofFlags.forEach((f,i)=>{
+        if(!f.mesh.visible&&f.target<=0)return;
+        f.drop+=(f.target-f.drop)*Math.min(1,dt*2.6);
+        f.mesh.scale.y=Math.max(.001,f.drop);
+        const a=f.mesh.geometry.attributes.position;
+        for(let j=0;j<a.count;j++){const x=f.base[j*3],y=f.base[j*3+1],d=-y/6;a.array[j*3+2]=(Math.sin(x*.9+elapsed*2.2+i)*.5+Math.sin(y*.6+elapsed*1.6+i*.5)*.35)*d;}
+        a.needsUpdate=true;f.mesh.geometry.computeVertexNormals();
+        if(f.target===0&&f.drop<.02){f.mesh.visible=false;f.drop=0;}
+      });
+    }
     const cardCache=new Map();
     function imageFor(src){
       if(!src)return Promise.resolve(null);
@@ -263,7 +282,10 @@ export function createSpecialPlayerStage() {
     async function setCardData(item,fields=[],final=false,stageIndex=0,stageFields=[]){
       host.dataset.cardMesh="updating";host.dataset.cardStage=final?"final":String(stageIndex);
       const clubId=String(item.sourceClubId||"");
-      const [flag,crest]=await Promise.all([imageFor("fifa17-identity/nations/"+cardSlug(item.nation)+".png"),imageFor(clubId?(clubId==="112658"?"fifa17-identity/icons/icon-legend.png":"fifa17-identity/clubs/"+clubId+".png"):null)]);
+      const [flag,crest]=await Promise.all([imageFor("fifa17-identity/nations/"+cardSlug(item.nation||item.nationName)+".png"),imageFor(clubId?(clubId==="112658"?"fifa17-identity/icons/icon-legend.png":"fifa17-identity/clubs/"+clubId+".png"):null)]);
+      const nationShown=final||fields.includes("nation");
+      roofFlags.forEach(f=>{f.target=nationShown&&flag?1:0;if(f.target)f.mesh.visible=true;});
+      if(nationShown&&flag){if(!activeFlagTexture){activeFlagTexture=new T.Texture(flag);activeFlagTexture.colorSpace=T.SRGBColorSpace;activeFlagTexture.needsUpdate=true;}else if(activeFlagTexture.image!==flag){activeFlagTexture.dispose();activeFlagTexture=new T.Texture(flag);activeFlagTexture.colorSpace=T.SRGBColorSpace;activeFlagTexture.needsUpdate=true;}flagMaterial.map=activeFlagTexture;flagMaterial.needsUpdate=true;}
       const key=String(item.drawId||item.sourceItemId||item.playerName||item.overall)+"|"+clubId+"|"+String(item.nation||"");
       if(key!==preparedCardKey){
         preparedCardTextures.forEach(tx=>tx.dispose());preparedCardTextures=[];
@@ -402,7 +424,7 @@ export function createSpecialPlayerStage() {
         pack.rotation.y=Math.sin(elapsed*.38)*.025;
         packMat.emissiveIntensity=0;crack.material.opacity=0;pillar.material.opacity=0;
       }
-      stepChunks(dt);
+      stepChunks(dt);stepFlags(dt);
       panoSphere.position.copy(camera.position);
       stepSparks(dt);stepConfetti(dt);if(document.visibilityState==="visible") renderScene();
     }
@@ -421,7 +443,7 @@ export function createSpecialPlayerStage() {
     api={
       setCard(item,fields,final=false,stageIndex=0,stageFields=[]){return setCardData(item,fields,final,stageIndex,stageFields);},
       resetPack(){
-        opening=null;cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparkState.forEach(q=>q.life=0);confState.forEach(q=>q.on=false);pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
+        opening=null;cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparkState.forEach(q=>q.life=0);confState.forEach(q=>q.on=false);confState.forEach((q,i)=>{dummy.scale.set(0,0,0);dummy.updateMatrix();confetti.setMatrixAt(i,dummy.matrix);});confetti.instanceMatrix.needsUpdate=true;roofFlags.forEach(f=>{f.target=0;f.drop=0;f.mesh.visible=false;f.mesh.scale.y=.001;});pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
         pack.position.set(0,1.78,-1.2);packMat.emissiveIntensity=0;packLight.intensity=1.5;cardGlow.intensity=0;
         crack.material.opacity=0;pillar.material.opacity=0;chunks.forEach(q=>{q.mesh.visible=false;q.mesh.scale.setScalar(1);});
         camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);
@@ -434,7 +456,7 @@ export function createSpecialPlayerStage() {
         let resolve;const promise=new Promise(done=>resolve=done);
         opening={started:elapsed,promise,resolve,burst:false};return promise;
       },
-      dispose(){alive=false;observer.disconnect();renderer.dispose();pmrem?.dispose();environmentTexture?.dispose();sceneTarget.dispose();bloomA.forEach(t=>t.dispose());bloomB.forEach(t=>t.dispose());sparkGeo.dispose();sparkMat.dispose();confGeo.dispose();confMat.dispose();rayTexture.dispose();quadGeometry.dispose();brightPass.dispose();blurPass.dispose();compositePass.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();}
+      dispose(){alive=false;observer.disconnect();renderer.dispose();pmrem?.dispose();environmentTexture?.dispose();sceneTarget.dispose();bloomA.forEach(t=>t.dispose());bloomB.forEach(t=>t.dispose());sparkGeo.dispose();sparkMat.dispose();confGeo.dispose();confMat.dispose();rayTexture.dispose();flagMaterial.dispose();activeFlagTexture?.dispose();roofFlags.forEach(f=>f.mesh.geometry.dispose());beams.forEach(b=>{b.geometry.dispose();b.material.dispose();});fountainLights.forEach(l=>scene.remove(l));rayMesh.geometry.dispose();rayMesh.material.dispose();confetti.dispose();quadGeometry.dispose();brightPass.dispose();blurPass.dispose();compositePass.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();}
     };
     return true;
   }).catch(error=>{
