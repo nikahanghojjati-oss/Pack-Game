@@ -469,6 +469,11 @@ export function createSpecialPlayerStage() {
       }
       const t=opening?Math.max(0,performance.now()/1000-opening.started):0;
       if(opening){
+        // Restore the reference scene's timed landing, charge and fracture cues.
+        // These are one-shot cues, so a delayed frame or a manual skip cannot replay them.
+        if(t>=1.65&&!opening.sounds.land){opening.sounds.land=true;audioFX.play("land");}
+        if(t>=2.3&&!opening.sounds.charge){opening.sounds.charge=true;audioFX.play("charge");}
+        if(t>=2.4&&!opening.sounds.crack){opening.sounds.crack=true;audioFX.play("crack");}
         // Match the Special Player camera move: low pitch-side approach, then a close-up of the pack.
         if(t<1.6){const k=smooth(t/1.6);camera.position.lerpVectors(camA,camB,k);lookTemp.copy(lookStand).lerp(lookPack,smooth(clamp01((t-.7)/.9)));camera.lookAt(lookTemp);}
         else if(t<3.7){const k=smooth((t-1.6)/2.1);camera.position.lerpVectors(camB,camC,k);camera.lookAt(lookPack);}
