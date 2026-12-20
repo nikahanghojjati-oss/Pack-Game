@@ -183,7 +183,7 @@ export function createSpecialPlayerStage() {
     const hdrAvailable=renderer.extensions.has("EXT_color_buffer_float")||renderer.extensions.has("EXT_color_buffer_half_float");
     const targetType=hdrAvailable?T.HalfFloatType:T.UnsignedByteType;
     const sceneTarget=new T.WebGLRenderTarget(4,4,{format:T.RGBAFormat,type:targetType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true,stencilBuffer:false,samples:renderer.capabilities.isWebGL2?4:0});
-    const bloomA=[],bloomB=[],bloomLevels=4;
+    const bloomA=[],bloomB=[],bloomLevels=4;let bloomDiv=2,bloomPasses=4;
     const rtOpts={format:T.RGBAFormat,type:targetType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false,stencilBuffer:false};
     for(let i=0;i<bloomLevels;i++){bloomA.push(new T.WebGLRenderTarget(4,4,rtOpts));bloomB.push(new T.WebGLRenderTarget(4,4,rtOpts));}
     const quadScene=new T.Scene(),quadCamera=new T.OrthographicCamera(-1,1,1,-1,0,1),quadGeometry=new T.PlaneGeometry(2,2);
@@ -206,8 +206,8 @@ export function createSpecialPlayerStage() {
     function renderScene(){
       renderer.setRenderTarget(sceneTarget);renderer.render(scene,camera);
       brightPass.uniforms.source.value=sceneTarget.texture;fullscreen(brightPass,bloomA[0]);
-      for(let i=0;i<bloomLevels;i++){const src=i?bloomA[i-1]:bloomA[0];blurPass.uniforms.source.value=src.texture;blurPass.uniforms.direction.value.set(1/Math.max(1,bloomA[i].width),0);fullscreen(blurPass,bloomB[i]);blurPass.uniforms.source.value=bloomB[i].texture;blurPass.uniforms.direction.value.set(0,1/Math.max(1,bloomA[i].height));fullscreen(blurPass,bloomA[i]);}
-      compositePass.uniforms.source.value=sceneTarget.texture;bloomA.forEach((rt,i)=>compositePass.uniforms["b"+i].value=rt.texture);compositePass.uniforms.flash.value=burstFlash;fullscreen(compositePass,null);renderer.setRenderTarget(null);
+      for(let i=0;i<bloomPasses;i++){const src=i?bloomA[i-1]:bloomA[0];blurPass.uniforms.source.value=src.texture;blurPass.uniforms.direction.value.set(1/Math.max(1,bloomA[i].width),0);fullscreen(blurPass,bloomB[i]);blurPass.uniforms.source.value=bloomB[i].texture;blurPass.uniforms.direction.value.set(0,1/Math.max(1,bloomA[i].height));fullscreen(blurPass,bloomA[i]);}
+      compositePass.uniforms.source.value=sceneTarget.texture;for(let i=0;i<4;i++)compositePass.uniforms["b"+i].value=bloomA[Math.min(i,bloomPasses-1)].texture;compositePass.uniforms.flash.value=burstFlash;fullscreen(compositePass,null);renderer.setRenderTarget(null);
     }
     // Additive HDR sparks (the source scene's 4,000-particle field).
     const SPARKS=4000,sparkGeo=new T.BufferGeometry(),sparkPos=new Float32Array(SPARKS*3),sparkCol=new Float32Array(SPARKS*3),sparkSize=new Float32Array(SPARKS),sparkAlpha=new Float32Array(SPARKS);
@@ -366,7 +366,7 @@ export function createSpecialPlayerStage() {
     let opening=null, elapsed=0, lastFrame=performance.now(), pixelRatio=Math.min(window.devicePixelRatio||1,1.1);
     let viewW=1,viewH=1,perfFrames=0,perfMs=0;
     const cardPosition=new T.Vector3(0,1.86,-1.2),lookRest=new T.Vector3(0,2.15,-1.2);
-    let bandTop=.9,bandBottom=-.9;
+    let bandTop=.9,bandBottom=-.9,qualityStep=0;
     const resize=()=>{
       const w=viewW=Math.max(1,host.clientWidth),h=viewH=Math.max(1,host.clientHeight);
       const hostRect=host.getBoundingClientRect(),topRect=host.parentElement?.querySelector(".round-topline")?.getBoundingClientRect(),bottomRect=host.parentElement?.querySelector("#clue-area")?.getBoundingClientRect();
@@ -379,7 +379,7 @@ export function createSpecialPlayerStage() {
       const tanH=Math.tan(camera.fov*Math.PI/360);
       lookRest.copy(cardPosition).add(new T.Vector3(0,-(bandTop+bandBottom)/2*tanH*dist-.05,0));
       renderer.setPixelRatio(pixelRatio);renderer.setSize(w,h,false);
-      const pw=Math.max(1,Math.floor(w*pixelRatio)),ph=Math.max(1,Math.floor(h*pixelRatio));sceneTarget.setSize(pw,ph);bloomA.forEach((rt,i)=>{const div=2*Math.pow(2,i);rt.setSize(Math.max(1,pw/div|0),Math.max(1,ph/div|0));bloomB[i].setSize(Math.max(1,pw/div|0),Math.max(1,ph/div|0));});sparkMat.uniforms.scale.value=ph;
+      const pw=Math.max(1,Math.floor(w*pixelRatio)),ph=Math.max(1,Math.floor(h*pixelRatio));sceneTarget.setSize(pw,ph);bloomA.forEach((rt,i)=>{const div=bloomDiv*Math.pow(2,i);rt.setSize(Math.max(1,pw/div|0),Math.max(1,ph/div|0));bloomB[i].setSize(Math.max(1,pw/div|0),Math.max(1,ph/div|0));});sparkMat.uniforms.scale.value=ph;
       camera.aspect=w/h;camera.position.set(0,1.05,6.6);
       camera.lookAt(lookRest);camera.updateProjectionMatrix();
     };
@@ -423,8 +423,16 @@ export function createSpecialPlayerStage() {
       perfFrames++;perfMs+=Math.min(rawDt,.1)*1000;
       if(perfFrames>=90){
         const avg=perfMs/perfFrames;
-        if(!opening&&avg>23&&pixelRatio>.85){pixelRatio=Math.max(.85,pixelRatio-.15);resize();}
-        else if(!opening&&avg<15&&pixelRatio<Math.min(window.devicePixelRatio||1,1.25)){pixelRatio=Math.min(Math.min(window.devicePixelRatio||1,1.25),pixelRatio+.05);resize();}
+        if(!opening){
+          const next=avg>31?Math.min(3,qualityStep+1):avg<16?Math.max(0,qualityStep-1):qualityStep;
+          if(next!==qualityStep){
+            qualityStep=next;
+            bloomPasses=[4,3,2,1][qualityStep];bloomDiv=[2,2,4,4][qualityStep];
+            const base=Math.min(window.devicePixelRatio||1,1.25);
+            pixelRatio=Math.min(base,[1.25,1.1,.98,.85][qualityStep]);
+            resize();
+          }
+        }
         perfFrames=0;perfMs=0;
       }
       const t=opening?Math.max(0,elapsed-opening.started):0;
