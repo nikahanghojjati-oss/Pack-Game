@@ -251,7 +251,7 @@ export function createSpecialPlayerStage() {
       const topPx=topRect?Math.max(0,topRect.bottom-hostRect.top+8):8;
       const bottomPx=bottomRect&&!bottomRect.width? h-8 : bottomRect&&bottomRect.height>0?Math.min(h,bottomRect.top-hostRect.top-8):h-8;
       bandTop=1-2*topPx/h;bandBottom=1-2*Math.max(topPx+100,bottomPx)/h;
-      const band=Math.max(.28,bandTop-bandBottom),dist=Math.hypot(6.6,1.05-cardPosition.y,7.8);
+      const band=Math.max(.28,bandTop-bandBottom),dist=Math.hypot(1.05-cardPosition.y,7.8);
       const fov=Math.max(2*Math.atan(3.5/(dist*band*.96))*180/Math.PI,38);
       camera.fov=Math.min(105,fov);
       const tanH=Math.tan(camera.fov*Math.PI/360);
