@@ -414,6 +414,18 @@ export function createSpecialPlayerStage() {
     }
     const camA=new T.Vector3(2.6,1,7.6),camB=new T.Vector3(1.1,.95,6.4),camC=new T.Vector3(.55,1,5.1),camD=new T.Vector3(0,1.05,6.6);
     const lookStand=new T.Vector3(.4,3.2,-30),lookPack=new T.Vector3(0,1.6,-1.2),lookTemp=new T.Vector3();
+    function finishOpening(){
+      if(!opening)return;
+      const current=opening;
+      if(!current.burst){
+        current.burst=true;audioFX.play("boom");explodePack();sparkBurst(560);confettiBurst(240);
+      }
+      pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.86,-1.2);cardGroup.rotation.set(0,0,0);cardGroup.scale.setScalar(1.04);
+      cardAura.material.opacity=.42;rayMesh.material.opacity=.48;camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);
+      packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;
+      clearTimeout(current.timer);opening=null;host.dataset.openingStatus="complete";current.resolve();
+      try{renderScene();}catch(error){console.warn("Final card render deferred to the next animation frame.",error);}
+    }
     function frameLoop(){
       if(!alive)return;
       requestAnimationFrame(frameLoop);
@@ -435,7 +447,7 @@ export function createSpecialPlayerStage() {
         }
         perfFrames=0;perfMs=0;
       }
-      const t=opening?Math.max(0,elapsed-opening.started):0;
+      const t=opening?Math.max(0,performance.now()/1000-opening.started):0;
       if(opening){
         // Match the Special Player camera move: low pitch-side approach, then a close-up of the pack.
         if(t<1.6){const k=smooth(t/1.6);camera.position.lerpVectors(camA,camB,k);lookTemp.copy(lookStand).lerp(lookPack,smooth(clamp01((t-.7)/.9)));camera.lookAt(lookTemp);}
@@ -460,7 +472,7 @@ export function createSpecialPlayerStage() {
         cardGlow.intensity=charge*5;
         if(t>=3.7&&!opening.burst){opening.burst=true;audioFX.play("boom");explodePack();sparkBurst(560);confettiBurst(240);pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.22,-1.2);cardGroup.rotation.set(0,Math.PI,0);cardGroup.scale.setScalar(.28);cardAura.material.opacity=.62;rayMesh.material.opacity=.9;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);pillar.material.opacity=0;crack.material.opacity=0;}
         const reveal=smooth((t-3.7)/1.1);if(cardGroup.visible){const e=1-Math.pow(1-reveal,3);cardGroup.position.y=lerp(1.22,1.86,e)+Math.sin(t*2.4)*.025*(1-reveal);cardGroup.rotation.y=Math.PI*(1-e)+Math.sin(t*1.7)*.035*(1-reveal);cardGroup.scale.setScalar(lerp(.28,1.04,e));cardAura.material.opacity=.62-.2*reveal;rayMesh.material.opacity=.9-.35*reveal;}
-        if(t>=4.8){audioFX.play("flash");camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
+        if(t>=4.8){audioFX.play("flash");finishOpening();}
       }else{
         if(cardGroup.visible){cardGroup.rotation.y=Math.sin(elapsed*.55)*.08;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardShine.material.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardShine.material.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;rayMesh.rotation.z=elapsed*.055;rayMesh.material.opacity=.48+Math.sin(elapsed*.9)*.08;const fxAge=clubEffectsStart<0?99:elapsed-clubEffectsStart,fxFade=1-smooth(fxAge/2.6);beams.forEach((b,i)=>{b.material.opacity=fxFade*Math.max(0,.22+Math.sin(elapsed*.8+i)*.12);});fountainLights.forEach(l=>l.intensity=fxFade*(.8+Math.sin(elapsed*2)*.5));}
         pack.visible=!cardGroup.visible;pack.position.set(0,1.78+Math.sin(elapsed*.75)*.025,-1.2);
@@ -491,7 +503,7 @@ export function createSpecialPlayerStage() {
       unlockAudio(){audioFX.unlock();},
       setCard(item,fields,final=false,stageIndex=0,stageFields=[]){return setCardData(item,fields,final,stageIndex,stageFields);},
       resetPack(){
-        opening=null;cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparksActive=false;sparkState.forEach(q=>q.life=0);confettiActive=false;confState.forEach(q=>{q.on=false;q.frozen=false;});confState.forEach((q,i)=>{dummy.scale.set(0,0,0);dummy.updateMatrix();confetti.setMatrixAt(i,dummy.matrix);});confetti.instanceMatrix.needsUpdate=true;roofFlags.forEach(f=>{f.target=0;f.drop=0;f.mesh.visible=false;f.mesh.scale.y=.001;});clubCoin.visible=false;clubCoinActive=false;clubEffectsStart=-1;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
+        if(opening?.timer)clearTimeout(opening.timer);opening=null;host.dataset.openingStatus="idle";cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparksActive=false;sparkState.forEach(q=>q.life=0);confettiActive=false;confState.forEach(q=>{q.on=false;q.frozen=false;});confState.forEach((q,i)=>{dummy.scale.set(0,0,0);dummy.updateMatrix();confetti.setMatrixAt(i,dummy.matrix);});confetti.instanceMatrix.needsUpdate=true;roofFlags.forEach(f=>{f.target=0;f.drop=0;f.mesh.visible=false;f.mesh.scale.y=.001;});clubCoin.visible=false;clubCoinActive=false;clubEffectsStart=-1;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
         pack.position.set(0,1.78,-1.2);packMat.emissiveIntensity=0;packLight.intensity=1.5;cardGlow.intensity=0;
         crack.material.opacity=0;pillar.material.opacity=0;chunks.forEach(q=>{q.mesh.visible=false;q.mesh.scale.setScalar(1);});
         camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);
@@ -503,7 +515,7 @@ export function createSpecialPlayerStage() {
         chunks.forEach(q=>q.mesh.visible=false);
         pack.visible=true;pack.position.set(0,9,-1.2);pack.rotation.set(-.8,.72,.5);pack.scale.setScalar(1);
         let resolve;const promise=new Promise(done=>resolve=done);
-        opening={started:elapsed,promise,resolve,burst:false,sounds:{}};return promise;
+        host.dataset.openingStatus="opening";opening={started:performance.now()/1000,promise,resolve,burst:false,sounds:{},timer:window.setTimeout(finishOpening,6500)};return promise;
       },
       dispose(){alive=false;observer.disconnect();audioFX.dispose();preparedCardTextures.forEach(tx=>tx.dispose());renderer.dispose();pmrem?.dispose();environmentTexture?.dispose();sceneTarget.dispose();bloomA.forEach(t=>t.dispose());bloomB.forEach(t=>t.dispose());sparkGeo.dispose();sparkMat.dispose();confGeo.dispose();confMat.dispose();rayTexture.dispose();flagMaterial.dispose();activeFlagTexture?.dispose();roofFlags.forEach(f=>f.mesh.geometry.dispose());beams.forEach(b=>{b.geometry.dispose();b.material.dispose();});fountainLights.forEach(l=>scene.remove(l));rayMesh.geometry.dispose();rayMesh.material.dispose();confetti.dispose();quadGeometry.dispose();brightPass.dispose();blurPass.dispose();compositePass.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();cardFaceMat.dispose();cardGold.dispose();cardShine.material.dispose();cardAura.material.dispose();clubCoinTexture?.dispose();clubCoin.geometry.dispose();clubCoinSide.dispose();clubCoinFace.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();[pano,left,right,plate,grass,packArt,cardArt,cardBlue,cardBlack,cardSilver,cardBronze].forEach(t=>t.dispose());}
     };
