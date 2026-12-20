@@ -190,26 +190,10 @@ try {
   assert.equal(await page.locator("#tier").count(), 0, "Bronze and Silver pack selector must not exist");
   assert.match(await page.locator("#pool-summary").textContent(), /Gold and Special.*75\+/);
   assert.equal(await page.locator("#round-label").textContent(), "SET 1 · CARD 1 / 10");
-  await page.waitForFunction(() => document.querySelector("#stadium-scene canvas") || document.querySelector("#stadium-scene")?.dataset.sceneError, null, { timeout: 30000 });
-  const webgl = await page.locator("#stadium-scene canvas").count()
-    ? await page.locator("#stadium-scene canvas").evaluate(canvas => Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")))
-    : false;
-  const rendererMode = await page.locator("#stadium-scene").getAttribute("data-renderer-mode");
-  const browserFallback = (browserName !== "chromium" && !webgl) ||
-    (browserName === "chromium" && rendererMode === "software-fallback");
-  assert.ok(webgl || browserFallback, "Hardware WebGL must initialize the 3D stadium; software-rendered/headless browsers use the accessible fallback to keep gameplay responsive");
-  if (webgl) {
-    if (browserName === "chromium") {
-      assert.equal(rendererMode, "hardware-accelerated-3d");
-    }
-    await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.stadiumModelReady === "true", null, { timeout: 30000 });
-    assert.equal(await page.locator("#stadium-scene").getAttribute("data-stadium-model-ready"), "true", "the detailed 3D stadium bowl must load before the match is considered ready");
-    await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardCanvasActive === "true", null, { timeout: 10000 });
-    await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.cardTextureReady === "true", null, { timeout: 10000 });
-    assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-canvas-active"), "true");
-  } else {
-    console.log(`${browserName} runner has WebGL disabled; validating the accessible gameplay fallback.`);
-  }
+  assert.equal(await page.locator("#stadium-scene").count(), 0, "the game must not load or display the unwanted 3D stadium");
+  assert.equal(await page.locator("#pack-visual").count(), 0, "pack art remains the visible native CSS presentation");
+  assert.equal(await page.locator(".pack-visual").isVisible(), true, "the pack must be visible before opening");
+  assert.equal(await page.locator("#stadium-scene canvas").count(), 0);
   assert.equal(await page.locator("#guess-chips-0 img").count(), 3);
   assert.equal(await page.locator("#guess-chips-1 img").count(), 3);
 
@@ -299,7 +283,6 @@ try {
           await advanceToStage(stage);
           assert.match(await page.locator("#clue-title").textContent(), new RegExp("Stage " + stage + " of 6"));
         }
-        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-stage"), "5");
         assert.match(await page.locator("#clue-title").textContent(), /Stage 5 of 6 · Fifth random stat \+ club badge/);
         if (goldItems[cardIndex].sourceClubId) {
           assert.equal(await page.locator("#clue-list .clue-club-badge").count(), 1);
@@ -317,7 +300,6 @@ try {
         await page.locator("#guess-input-1").fill(goldItems[cardIndex].playerName);
         await clickGuessButton(1);
         assert.match(await page.locator("#result-area").textContent(), /1 points/);
-        assert.equal(await page.locator("#stadium-scene").getAttribute("data-card-final"), "true");
       } else if (cardIndex === 1) {
         await advanceToStage(2);
         await page.locator("#guess-input-0").fill("not the player");
