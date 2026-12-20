@@ -223,6 +223,7 @@ try {
       await page.locator("#open-pack").click();
       await page.locator("#clue-area").waitFor({ state: "visible", timeout: 25000 });
       await page.locator("#live-card-wrap .reveal-card.card-live").waitFor({ state: "visible" });
+      if (cardIndex === 0 && setIndex === 0) await page.screenshot({ path: path.join(process.cwd(), "pack-game-stage-preview.png"), fullPage: false, timeout: 60000, animations: "disabled" });
       await page.evaluate(() => { window.__packGameSubmitLog = []; });
 
       const nikGuess = page.locator("#guess-input-0");
