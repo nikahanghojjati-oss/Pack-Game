@@ -429,7 +429,7 @@ export function createSpecialPlayerStage() {
         q.mesh.position.addScaledVector(q.velocity,dt);
         q.mesh.rotation.x+=q.spin.x*dt;q.mesh.rotation.y+=q.spin.y*dt;q.mesh.rotation.z+=q.spin.z*dt;
         if(q.mesh.position.y<.03){q.mesh.position.y=.03;q.velocity.y*=-.32;q.velocity.x*=.55;q.velocity.z*=.55;q.spin.multiplyScalar(.5);}
-        if(q.age>1.4){const k=Math.max(0,1-(q.age-1.4)/.5);q.mesh.scale.setScalar(k>0?k:0);if(k<=0)q.mesh.visible=false;}
+        if(q.age>1.4){const k=Math.max(0,1-(q.age-1.4)/.5);q.mesh.scale.multiplyScalar(k>0?Math.pow(k,dt*6):0);if(k<=0)q.mesh.visible=false;}
       });
     }
     const camA=new T.Vector3(2.6,1,7.6),camB=new T.Vector3(1.1,.95,6.4),camC=new T.Vector3(.55,1,5.1),camD=new T.Vector3(0,1.05,6.6);
