@@ -199,3 +199,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .cinematic-match .pack-stage { min-height:calc(100svh - 185px); padding-top:24px; padding-bottom:310px; }
   .cinematic-match .pack-stage .pack-visual { width:min(190px,52vw); }
 }
+
+
+/* Live player card: visible in the centre while clues progressively unlock its details. */
+.cinematic-match .live-card-wrap {
+  position:absolute;
+  z-index:2;
+  top:66px;
+  left:50%;
+  width:min(260px,34vw);
+  aspect-ratio:600 / 840;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.cinematic-match .live-card-wrap .reveal-card {
+  width:100%;
+  height:100%;
+  margin:0;
+  animation:card-reveal .48s cubic-bezier(.18,.72,.22,1) both;
+}
+.cinematic-match .live-card-wrap .card-name { display:none; }
+.cinematic-match .live-card-wrap .card-stats { opacity:.92; }
+.cinematic-match .clue-area { max-height:38vh; }
+@media(max-width:620px) {
+  .cinematic-match .live-card-wrap { top:58px; width:min(190px,44vw); }
+  .cinematic-match .clue-area { max-height:40vh; }
+}
