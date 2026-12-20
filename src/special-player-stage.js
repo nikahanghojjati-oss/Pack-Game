@@ -484,6 +484,7 @@ export function createSpecialPlayerStage() {
     warmObjects.forEach((o,i)=>{o.visible=warmVisibility[i];});
     frameLoop();
     api={
+      unlockAudio(){audioFX.unlock();},
       setCard(item,fields,final=false,stageIndex=0,stageFields=[]){return setCardData(item,fields,final,stageIndex,stageFields);},
       resetPack(){
         opening=null;cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparkState.forEach(q=>q.life=0);confState.forEach(q=>q.on=false);confState.forEach((q,i)=>{dummy.scale.set(0,0,0);dummy.updateMatrix();confetti.setMatrixAt(i,dummy.matrix);});confetti.instanceMatrix.needsUpdate=true;roofFlags.forEach(f=>{f.target=0;f.drop=0;f.mesh.visible=false;f.mesh.scale.y=.001;});clubCoin.visible=false;clubCoinActive=false;clubEffectsStart=-1;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
@@ -510,6 +511,7 @@ export function createSpecialPlayerStage() {
   return {
     ready,
     resetPack(){api?.resetPack();},
+    unlockAudio(){api?.unlockAudio?.();},
     setCard(item,fields,final=false,stageIndex=0,stageFields=[]){return api?.setCard?.(item,fields,final,stageIndex,stageFields);},
     async openPack(){await ready;return api?.openPack?.();},
     dispose(){alive=false;api?.dispose?.();}
