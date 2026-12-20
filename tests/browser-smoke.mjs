@@ -342,7 +342,7 @@ try {
       assert.equal((await page.locator("#result-area .card-name").textContent()).trim(), goldItems[cardIndex].playerName);
       assert.equal(await page.locator("#result-area .card-stat").count(), 6);
       assert.equal(await page.locator("#result-area .reveal-card").isVisible(), true, "the original Special Player card must be visible in the round result");
-      assert.match(await page.locator("#result-area .card-bg").getAttribute("src"), /visual-assets\\/special-player\\/card_gold\\.jpg/);
+      assert.ok((await page.locator("#result-area .card-bg").getAttribute("src")).includes("visual-assets/special-player/card_gold.jpg"));
       await page.waitForFunction(() =>
         [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
       );
