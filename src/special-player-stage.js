@@ -57,6 +57,7 @@ export function createSpecialPlayerStage() {
       const pool=brandPool.slice();
       for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
       activeBrands=pool.slice(0,3);
+      host.dataset.adBrands=activeBrands.join("|");
       activeBrands.forEach((name,index)=>{
         const c=adCanvases[index],ctx=c.getContext("2d");
         const g=ctx.createLinearGradient(0,0,0,256);g.addColorStop(0,"#25201a");g.addColorStop(.5,"#090b10");g.addColorStop(1,"#211a11");
