@@ -24,7 +24,7 @@ export function createSpecialPlayerStage() {
     renderer.toneMapping=hasCustomTone?5:T.LinearToneMapping;
     renderer.toneMappingExposure=.9;
     // The panorama and stands are baked-lit; keep realtime shadows disabled for stable frame pacing.
-    renderer.shadowMap.enabled=false;
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
     host.replaceChildren(renderer.domElement);
     renderer.domElement.style.cssText="display:block;width:100%;height:100%";
     renderer.domElement.setAttribute("aria-hidden","true");
@@ -35,7 +35,7 @@ export function createSpecialPlayerStage() {
     camera.lookAt(0,2.15,-1.2);
     scene.add(new T.HemisphereLight(0xdceaff,0x31502b,1.05));
     const sun=new T.DirectionalLight(0xfff4e4,1.35);
-    sun.position.set(-36,79,49); sun.target.position.set(0,0,-10); sun.castShadow=false;
+    sun.position.set(-36,79,49); sun.target.position.set(0,0,-10); sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:10,far:320});sun.shadow.bias=-.0004;sun.shadow.normalBias=.06;
     
     scene.add(sun,sun.target);
     const fill=new T.DirectionalLight(0xffe5c2,.42); fill.position.set(18,12,8); scene.add(fill);
@@ -55,6 +55,10 @@ export function createSpecialPlayerStage() {
       load("stadium_soft_V1.jpg"),load("stand_left_soft_V1.jpg"),load("stand_right_soft_V1.jpg"),
       load("stand_soft_V1.jpg"),load("grass.jpg"),load("board.jpg"),load("pack.webp"),load("card_gold.jpg")
     ]);
+    // The source Special Player stage bakes its stadium panorama into a PMREM environment
+    // so the pack, card edge and metallic foil reflect the actual stadium lighting.
+    let pmrem=null,environmentTexture=null;
+    try{pmrem=new T.PMREMGenerator(renderer);pmrem.compileEquirectangularShader();const env=pano.clone();env.mapping=T.EquirectangularReflectionMapping;env.colorSpace=T.SRGBColorSpace;environmentTexture=pmrem.fromEquirectangular(env).texture;scene.environment=environmentTexture;scene.environmentIntensity=.82;env.dispose();}catch(error){console.warn("PMREM stadium reflections unavailable; using direct lights.",error);}
     // Keep the original high-detail stand plates crisp at oblique viewing angles.
     const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     for(const t of [pano,left,right,plate]){t.generateMipmaps=false;t.minFilter=T.LinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=1;}
@@ -110,7 +114,13 @@ export function createSpecialPlayerStage() {
 
     grass.wrapS=grass.wrapT=T.MirroredRepeatWrapping;
     grass.repeat.set(110/2.4,110/2.4);
-    const grassMat=new T.MeshStandardMaterial({map:grass,color:0xf0f5e8,roughness:.94,metalness:0,transparent:true,depthWrite:true});
+    const grassMat=new T.MeshStandardMaterial({map:grass,color:0xc9d9b4,roughness:.92,metalness:0,transparent:true,depthWrite:true});
+    grassMat.onBeforeCompile=shader=>{
+      shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\\nvarying vec3 vPackWorld;")
+        .replace("#include <worldpos_vertex>","#include <worldpos_vertex>\\nvPackWorld=(modelMatrix*vec4(transformed,1.)).xyz;");
+      shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>\\nvarying vec3 vPackWorld;")
+        .replace("#include <map_fragment>","#include <map_fragment>\\nfloat stripe=smoothstep(.46,.54,abs(fract(vPackWorld.x/11.+.25)-.5)*2.);diffuseColor.rgb*=mix(1.07,.88,stripe);float edge=length(vPackWorld.xz-cameraPosition.xz);diffuseColor.a*=1.-smoothstep(26.,46.,edge);");
+    };
     const ground=new T.Mesh(new T.PlaneGeometry(110,110),grassMat);
     ground.rotation.x=-Math.PI/2; ground.position.y=0; ground.receiveShadow=true; scene.add(ground);
 
@@ -280,8 +290,8 @@ export function createSpecialPlayerStage() {
       perfFrames++;perfMs+=Math.min(rawDt,.1)*1000;
       if(perfFrames>=90){
         const avg=perfMs/perfFrames;
-        if(avg>23&&pixelRatio>.85){pixelRatio=Math.max(.85,pixelRatio-.15);resize();}
-        else if(avg<15&&pixelRatio<Math.min(window.devicePixelRatio||1,1.25)){pixelRatio=Math.min(Math.min(window.devicePixelRatio||1,1.25),pixelRatio+.05);resize();}
+        if(!opening&&avg>23&&pixelRatio>.85){pixelRatio=Math.max(.85,pixelRatio-.15);resize();}
+        else if(!opening&&avg<15&&pixelRatio<Math.min(window.devicePixelRatio||1,1.25)){pixelRatio=Math.min(Math.min(window.devicePixelRatio||1,1.25),pixelRatio+.05);resize();}
         perfFrames=0;perfMs=0;
       }
       const t=opening?Math.max(0,elapsed-opening.started):0;
@@ -326,7 +336,7 @@ export function createSpecialPlayerStage() {
     try {
       if(renderer.compileAsync) await renderer.compileAsync(scene,camera);
       else renderer.compile(scene,camera);
-      renderer.render(scene,camera);
+      renderScene();
     } catch(error) { console.warn("Scene shader warm-up fell back to lazy compilation.",error); }
     chunks.forEach((q,i)=>{q.mesh.visible=hiddenChunks[i];});
     frameLoop();
@@ -346,7 +356,7 @@ export function createSpecialPlayerStage() {
         let resolve;const promise=new Promise(done=>resolve=done);
         opening={started:elapsed,promise,resolve,burst:false};return promise;
       },
-      dispose(){alive=false;observer.disconnect();renderer.dispose();sceneTarget.dispose();bloomA.forEach(t=>t.dispose());bloomB.forEach(t=>t.dispose());sparkGeo.dispose();sparkMat.dispose();confGeo.dispose();confMat.dispose();rayTexture.dispose();quadGeometry.dispose();brightPass.dispose();blurPass.dispose();compositePass.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();}
+      dispose(){alive=false;observer.disconnect();renderer.dispose();pmrem?.dispose();environmentTexture?.dispose();sceneTarget.dispose();bloomA.forEach(t=>t.dispose());bloomB.forEach(t=>t.dispose());sparkGeo.dispose();sparkMat.dispose();confGeo.dispose();confMat.dispose();rayTexture.dispose();quadGeometry.dispose();brightPass.dispose();blurPass.dispose();compositePass.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();}
     };
     return true;
   }).catch(error=>{
