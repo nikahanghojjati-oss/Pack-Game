@@ -116,10 +116,10 @@ export function createSpecialPlayerStage() {
     grass.repeat.set(110/2.4,110/2.4);
     const grassMat=new T.MeshStandardMaterial({map:grass,color:0xc9d9b4,roughness:.92,metalness:0,transparent:true,depthWrite:true});
     grassMat.onBeforeCompile=shader=>{
-      shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\\nvarying vec3 vPackWorld;")
-        .replace("#include <worldpos_vertex>","#include <worldpos_vertex>\\nvPackWorld=(modelMatrix*vec4(transformed,1.)).xyz;");
-      shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>\\nvarying vec3 vPackWorld;")
-        .replace("#include <map_fragment>","#include <map_fragment>\\nfloat stripe=smoothstep(.46,.54,abs(fract(vPackWorld.x/11.+.25)-.5)*2.);diffuseColor.rgb*=mix(1.07,.88,stripe);float edge=length(vPackWorld.xz-cameraPosition.xz);diffuseColor.a*=1.-smoothstep(26.,46.,edge);");
+      shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vPackWorld;")
+        .replace("#include <worldpos_vertex>","#include <worldpos_vertex>\nvPackWorld=(modelMatrix*vec4(transformed,1.)).xyz;");
+      shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vPackWorld;")
+        .replace("#include <map_fragment>","#include <map_fragment>\nfloat stripe=smoothstep(.46,.54,abs(fract(vPackWorld.x/11.+.25)-.5)*2.);diffuseColor.rgb*=mix(1.07,.88,stripe);float edge=length(vPackWorld.xz-cameraPosition.xz);diffuseColor.a*=1.-smoothstep(26.,46.,edge);");
     };
     const ground=new T.Mesh(new T.PlaneGeometry(110,110),grassMat);
     ground.rotation.x=-Math.PI/2; ground.position.y=0; ground.receiveShadow=true; scene.add(ground);
