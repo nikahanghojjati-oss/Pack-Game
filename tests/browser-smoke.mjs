@@ -347,8 +347,14 @@ try {
       assert.equal(stadiumAds, 1, "the stadium remains a single WebGL canvas while ad brands are rendered as textures");
       const cardBounds = await page.locator("#result-area .reveal-card").boundingBox();
       const viewport = page.viewportSize();
+      if (cardIndex === 0) {
+        await page.screenshot({ path: path.join(process.cwd(), "pack-game-card-preview.png"), fullPage: false, timeout: 60000, animations: "disabled" });
+      }
       assert.ok(cardBounds && cardBounds.x >= 0 && cardBounds.y >= 0 && cardBounds.x + cardBounds.width <= viewport.width + 1 && cardBounds.y + cardBounds.height <= viewport.height + 1,
         "the complete player card must fit inside the viewport");
+      const adNames = await page.locator("#stadium-scene").getAttribute("data-ad-brands");
+      assert.equal(adNames.split("|").length, 3, "each pack opening selects exactly three stadium sponsor brands");
+      assert.equal(new Set(adNames.split("|")).size, 3, "the three stadium sponsor brands must be distinct");
       assert.equal(await page.locator("#result-area .card-bg").count(), 0, "the redesigned card must not reuse the old card artwork");
       await page.waitForFunction(() =>
         [...document.querySelectorAll("#result-area .reveal-card img")].every(img => img.complete && img.naturalWidth > 0)
