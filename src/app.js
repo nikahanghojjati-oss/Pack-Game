@@ -165,6 +165,8 @@ function renderClues() {
   if (clueChanged) {
     const liveCard = $("live-card-wrap");
     liveCard.innerHTML = renderCard(state.round.item, { stage: state.round.clueIndex + 1 });
+    const visibleFields = state.round.clueStages.slice(0, state.round.clueIndex + 1).flatMap(clue => clue.fields || []);
+    stadiumStage?.setCard?.(state.round.item, visibleFields, false)?.catch?.(error => console.warn("3D card texture update failed.", error));
     liveCard.classList.remove("hidden");
   }
   const stage = state.round.clueIndex + 1;
@@ -376,6 +378,8 @@ function showRoundResult(message) {
   $("result-area").classList.remove("hidden");
   const summary = finishMatchIfReady(state.match);
   const item = state.round.item;
+  const finalFields = state.round.clueStages.flatMap(clue => clue.fields || []);
+  stadiumStage?.setCard?.(item, finalFields, true)?.catch?.(error => console.warn("Final 3D card texture update failed.", error));
   let setMessage = "";
   if (summary.setComplete) {
     if (summary.setResult.tied) {
