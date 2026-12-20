@@ -21,6 +21,7 @@ on:
       - "src/**"
       - "data/fifa17/fifa17-game-pool.json"
       - "data/fifa17/fifa17-75plus-campaign-template-map.json"
+      - "visual-assets/special-player/**"
       - "visual-assets/fifa17-card-templates/**"
       - "visual-assets/fifa17-identity/**"
       - "tests/browser-smoke.mjs"
