@@ -223,7 +223,7 @@ try {
       await page.locator("#open-pack").click();
       await page.locator("#clue-area").waitFor({ state: "visible", timeout: 25000 });
       await page.locator("#live-card-wrap .reveal-card.card-live").waitFor({ state: "visible" });
-      await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.openingStatus === "complete" && document.querySelector("#stadium-scene")?.dataset.cardMesh === "ready" && document.querySelector("#stadium-scene")?.dataset.cardStage === "1", null, { timeout: 12000 });
+      await page.waitForFunction(() => document.querySelector("#stadium-scene")?.dataset.openingStatus === "complete" && document.querySelector("#stadium-scene")?.dataset.cardVisible === "true" && document.querySelector("#stadium-scene")?.dataset.cardMesh === "ready" && document.querySelector("#stadium-scene")?.dataset.cardStage === "1", null, { timeout: 12000 });
       if (cardIndex === 0 && setIndex === 0) await page.screenshot({ path: path.join(process.cwd(), "pack-game-stage-preview.png"), fullPage: false, timeout: 60000, animations: "disabled" });
       await page.evaluate(() => { window.__packGameSubmitLog = []; });
 
