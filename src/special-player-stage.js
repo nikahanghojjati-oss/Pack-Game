@@ -187,33 +187,53 @@ export function createSpecialPlayerStage() {
       cardCache.set(src,p);return p;
     }
     const cardSlug=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-    async function setCardData(item,fields=[],final=false){
-      host.dataset.cardMesh="updating";host.dataset.cardStage=final?"final":String(fields.length);
-      const clubId=String(item.sourceClubId||"");
-      const [flag,crest]=await Promise.all([imageFor("fifa17-identity/nations/"+cardSlug(item.nation)+".png"),imageFor(clubId?(clubId==="112658"?"fifa17-identity/icons/icon-legend.png":"fifa17-identity/clubs/"+clubId+".png"):null)]);
-      const ctx=cardCtx;ctx.clearRect(0,0,1024,1490);
+    let preparedCardKey="",preparedCardTextures=[];
+    function drawCardVariant(item,fields,final,flag,crest){
+      const canvas=document.createElement("canvas");canvas.width=1024;canvas.height=1490;const ctx=canvas.getContext("2d");
       if(cardArt.image)ctx.drawImage(cardArt.image,0,0,1024,1490);
-      else {const g=ctx.createLinearGradient(0,0,1024,1490);g.addColorStop(0,"#b88a35");g.addColorStop(.5,"#1a2633");g.addColorStop(1,"#9d712b");ctx.fillStyle=g;ctx.fillRect(0,0,1024,1490);}
+      else{const g=ctx.createLinearGradient(0,0,1024,1490);g.addColorStop(0,"#b88a35");g.addColorStop(.5,"#1a2633");g.addColorStop(1,"#9d712b");ctx.fillStyle=g;ctx.fillRect(0,0,1024,1490);}
       ctx.save();ctx.beginPath();ctx.moveTo(0,110);ctx.lineTo(180,0);ctx.lineTo(844,0);ctx.lineTo(1024,110);ctx.lineTo(1024,1220);ctx.lineTo(512,1490);ctx.lineTo(0,1220);ctx.closePath();ctx.clip();
       const visible=new Set(fields);
       ctx.textAlign="left";ctx.fillStyle="#fff4d6";ctx.shadowColor="#17100a";ctx.shadowBlur=12;
       ctx.font="900 142px Arial";ctx.fillText(final||visible.has("overall")?String(item.overall):"—",92,300);
       ctx.font="800 54px Arial";ctx.fillStyle="#f3d18a";ctx.fillText(final||visible.has("position")?String(item.position||""):"—",100,416);
       if(flag&&(final||visible.has("nation"))){ctx.shadowBlur=8;ctx.drawImage(flag,88,476,112,72);}
-      if(crest&&(final||visible.has("club"))){ctx.fillStyle="#f7f5ed";ctx.beginPath();ctx.roundRect(86,468,118,118,16);ctx.fill();ctx.drawImage(crest,101,483,88,88);}
+      if(crest&&(final||visible.has("club"))){ctx.fillStyle="#f7f5ed";ctx.beginPath();ctx.roundRect(86,650,118,118,16);ctx.fill();ctx.drawImage(crest,101,665,88,88);}
       ctx.textAlign="center";ctx.shadowBlur=0;ctx.fillStyle="#fff0c1";ctx.font="900 66px Arial";ctx.fillText(final?String(item.playerName||"").toUpperCase():"PLAYER",512,890,820);
-      ctx.fillStyle="rgba(5,12,20,.88)";ctx.fillRect(112,990,800,370);
-      ctx.strokeStyle="#e4bd68";ctx.lineWidth=3;ctx.strokeRect(112,990,800,370);
-      const source=item.goalkeeperStats||item.faceStats||{};
-      const order=item.goalkeeperStats?["DIV","HAN","KIC","REF","SPD","POS"]:["PAC","SHO","PAS","DRI","DEF","PHY"];
-      const keeperAlias={PAC:"DIV",SHO:"HAN",PAS:"KIC",DRI:"REF",DEF:"SPD",PHY:"POS"};
-      const labels=["PAC","SHO","PAS","DRI","DEF","PHY"];
-      order.forEach((key,i)=>{const x=i<3?170:570,y=1060+(i%3)*90,raw=source[key]??source[labels[i]]??source[keeperAlias[key]]??"—";
-        const shown=final||visible.has(key)||visible.has(labels[i]);
+      ctx.fillStyle="rgba(5,12,20,.88)";ctx.fillRect(112,990,800,370);ctx.strokeStyle="#e4bd68";ctx.lineWidth=3;ctx.strokeRect(112,990,800,370);
+      const source=item.goalkeeperStats||item.faceStats||{},keeper=Boolean(item.goalkeeperStats&&!item.faceStats);
+      const order=keeper?["DIV","HAN","KIC","REF","SPD","POS"]:["PAC","SHO","PAS","DRI","DEF","PHY"];
+      const aliases={DIV:"PAC",HAN:"SHO",KIC:"PAS",REF:"DRI",SPD:"DEF",POS:"PHY"};
+      order.forEach((key,i)=>{const x=i<3?170:570,y=1060+(i%3)*90,alias=aliases[key],raw=source[key]??source[key.toLowerCase()]??source[alias]??"—";
+        const shown=final||visible.has(key)||visible.has(alias);
         ctx.textAlign="left";ctx.font="800 46px Arial";ctx.fillStyle="#f3e7ce";ctx.fillText(key,x,y);
         ctx.textAlign="right";ctx.font="900 58px Arial";ctx.fillStyle=shown?"#ffe1a0":"#9ba3ad";ctx.fillText(shown?String(raw):"·",x+250,y);
       });
-      ctx.restore();cardTexture.needsUpdate=true;host.dataset.cardMesh="ready";
+      ctx.restore();
+      const tx=new T.CanvasTexture(canvas);tx.colorSpace=T.SRGBColorSpace;tx.repeat.set(1/2.2,1/3.2);tx.offset.set(.5,.5);tx.anisotropy=aniso;tx.generateMipmaps=true;tx.minFilter=T.LinearMipmapLinearFilter;tx.magFilter=T.LinearFilter;
+      return tx;
+    }
+    async function setCardData(item,fields=[],final=false,stageIndex=0,stageFields=[]){
+      host.dataset.cardMesh="updating";host.dataset.cardStage=final?"final":String(stageIndex);
+      const clubId=String(item.sourceClubId||"");
+      const [flag,crest]=await Promise.all([imageFor("fifa17-identity/nations/"+cardSlug(item.nation)+".png"),imageFor(clubId?(clubId==="112658"?"fifa17-identity/icons/icon-legend.png":"fifa17-identity/clubs/"+clubId+".png"):null)]);
+      const key=String(item.drawId||item.sourceItemId||item.playerName||item.overall)+"|"+clubId+"|"+String(item.nation||"");
+      if(key!==preparedCardKey){
+        preparedCardTextures.forEach(tx=>tx.dispose());preparedCardTextures=[];
+        const stages=Array.from({length:7},(_,i)=>stageFields[i]?.fields||stageFields[i]||[]);
+        for(let i=0;i<7;i++){
+          const tx=drawCardVariant(item,stages[i],false,flag,crest);preparedCardTextures.push(tx);
+          try{renderer.initTexture(tx);}catch(error){console.warn("Card texture will upload on first use.",error);}
+          if(i<6)await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+        }
+        preparedCardTextures.push(drawCardVariant(item,stages[6],true,flag,crest));
+        try{renderer.initTexture(preparedCardTextures[7]);}catch(error){}
+        preparedCardKey=key;
+      }
+      const index=final?7:Math.max(0,Math.min(6,stageIndex));
+      cardFaceMat.map=preparedCardTextures[index];cardBackMat.map=preparedCardTextures[index];
+      cardFaceMat.needsUpdate=true;cardBackMat.needsUpdate=true;
+      host.dataset.cardMesh="ready";
     }
 
 
@@ -352,7 +372,7 @@ export function createSpecialPlayerStage() {
     chunks.forEach((q,i)=>{q.mesh.visible=hiddenChunks[i];});
     frameLoop();
     api={
-      setCard(item,fields,final=false){return setCardData(item,fields,final);},
+      setCard(item,fields,final=false,stageIndex=0,stageFields=[]){return setCardData(item,fields,final,stageIndex,stageFields);},
       resetPack(){
         opening=null;cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparkState.forEach(q=>q.life=0);confState.forEach(q=>q.on=false);pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
         pack.position.set(0,1.78,-1.2);packMat.emissiveIntensity=0;packLight.intensity=1.5;cardGlow.intensity=0;
@@ -377,7 +397,7 @@ export function createSpecialPlayerStage() {
   return {
     ready,
     resetPack(){api?.resetPack();},
-    setCard(item,fields,final=false){return api?.setCard?.(item,fields,final);},
+    setCard(item,fields,final=false,stageIndex=0,stageFields=[]){return api?.setCard?.(item,fields,final,stageIndex,stageFields);},
     async openPack(){await ready;return api?.openPack?.();},
     dispose(){alive=false;api?.dispose?.();}
   };
