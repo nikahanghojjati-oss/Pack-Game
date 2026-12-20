@@ -236,7 +236,8 @@ export function createSpecialPlayerStage() {
     const resize=()=>{
       const w=viewW=Math.max(1,host.clientWidth),h=viewH=Math.max(1,host.clientHeight);
       renderer.setPixelRatio(pixelRatio);renderer.setSize(w,h,false);
-      camera.aspect=w/h;camera.fov=w<700?47:40;camera.position.set(0,1.05,6.6);
+      const pw=Math.max(1,Math.floor(w*pixelRatio)),ph=Math.max(1,Math.floor(h*pixelRatio));sceneTarget.setSize(pw,ph);bloomA.forEach((rt,i)=>{const div=2*Math.pow(2,i);rt.setSize(Math.max(1,pw/div|0),Math.max(1,ph/div|0));bloomB[i].setSize(Math.max(1,pw/div|0),Math.max(1,ph/div|0));});sparkMat.uniforms.scale.value=ph;
+      camera.aspect=w/h;camera.fov=w<700?44:38;camera.position.set(0,1.05,6.6);
       camera.lookAt(0,2.15,-1.2);camera.updateProjectionMatrix();
     };
     const observer=new ResizeObserver(resize);observer.observe(host);resize();
@@ -305,17 +306,17 @@ export function createSpecialPlayerStage() {
         pillar.scale.set(.25+charge*.7,18*smooth((t-2.4)/.45),1);
         packLight.intensity=1.5+charge*12;
         cardGlow.intensity=charge*5;
-        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.86,-1.2);cardGroup.rotation.set(0,0,0);cardGroup.scale.setScalar(.88);cardAura.material.opacity=.42;pillar.material.opacity=0;crack.material.opacity=0;}
+        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();sparkBurst(560);confettiBurst(240);pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.86,-1.2);cardGroup.rotation.set(0,0,0);cardGroup.scale.setScalar(1.04);cardAura.material.opacity=.42;rayMesh.material.opacity=.76;beams.forEach(b=>b.material.opacity=.8);fountainLights.forEach(l=>l.intensity=4);pillar.material.opacity=0;crack.material.opacity=0;}
         if(t>=4.15){camera.position.set(0,1.05,6.6);camera.lookAt(0,2.15,-1.2);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
       }else{
-        if(cardGroup.visible){cardGroup.rotation.y=Math.sin(elapsed*.55)*.08;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardShine.material.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardShine.material.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;}
+        if(cardGroup.visible){cardGroup.rotation.y=Math.sin(elapsed*.55)*.08;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardShine.material.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardShine.material.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;rayMesh.rotation.z=elapsed*.055;rayMesh.material.opacity=.48+Math.sin(elapsed*.9)*.08;beams.forEach((b,i)=>{b.material.opacity=Math.max(0,.2+Math.sin(elapsed*.8+i)*.12);});fountainLights.forEach(l=>l.intensity=.8+Math.sin(elapsed*2)*.5);}
         pack.visible=!cardGroup.visible;pack.position.set(0,1.78+Math.sin(elapsed*.75)*.025,-1.2);
         pack.rotation.y=Math.sin(elapsed*.38)*.025;
         packMat.emissiveIntensity=0;crack.material.opacity=0;pillar.material.opacity=0;
       }
       stepChunks(dt);
       panoSphere.position.copy(camera.position);
-      if(document.visibilityState==="visible") renderer.render(scene,camera);
+      stepSparks(dt);stepConfetti(dt);if(document.visibilityState==="visible") renderScene();
     }
     // Compile and warm the visible scene before the user opens the pack. The original
     // Special Player renderer does this deliberately: lazy shader compilation on the
@@ -332,7 +333,7 @@ export function createSpecialPlayerStage() {
     api={
       setCard(item,fields,final=false){return setCardData(item,fields,final);},
       resetPack(){
-        opening=null;cardGroup.visible=false;cardAura.material.opacity=0;pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
+        opening=null;cardGroup.visible=false;cardAura.material.opacity=0;rayMesh.material.opacity=0;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);sparkState.forEach(q=>q.life=0);confState.forEach(q=>q.on=false);pack.visible=true;pack.rotation.set(0,0,0);pack.scale.setScalar(1);
         pack.position.set(0,1.78,-1.2);packMat.emissiveIntensity=0;packLight.intensity=1.5;cardGlow.intensity=0;
         crack.material.opacity=0;pillar.material.opacity=0;chunks.forEach(q=>{q.mesh.visible=false;q.mesh.scale.setScalar(1);});
         camera.position.set(0,1.05,6.6);camera.lookAt(0,2.15,-1.2);
@@ -345,7 +346,7 @@ export function createSpecialPlayerStage() {
         let resolve;const promise=new Promise(done=>resolve=done);
         opening={started:elapsed,promise,resolve,burst:false};return promise;
       },
-      dispose(){alive=false;observer.disconnect();renderer.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();}
+      dispose(){alive=false;observer.disconnect();renderer.dispose();sceneTarget.dispose();bloomA.forEach(t=>t.dispose());bloomB.forEach(t=>t.dispose());sparkGeo.dispose();sparkMat.dispose();confGeo.dispose();confMat.dispose();rayTexture.dispose();quadGeometry.dispose();brightPass.dispose();blurPass.dispose();compositePass.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();}
     };
     return true;
   }).catch(error=>{
