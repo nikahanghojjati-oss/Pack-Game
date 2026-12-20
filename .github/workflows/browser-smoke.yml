@@ -9,6 +9,7 @@ on:
       - "data/fifa17/fifa17-game-pool.json"
       - "data/fifa17/fifa17-75plus-campaign-template-map.json"
       - "visual-assets/fifa17-card-templates/**"
+      - "visual-assets/special-player/**"
       - "visual-assets/fifa17-identity/**"
       - "tests/browser-smoke.mjs"
       - ".github/workflows/browser-smoke.yml"
@@ -57,6 +58,7 @@ jobs:
         with:
           name: pack-game-${{ matrix.browser }}-smoke
           path: |
+            pack-game-stage-preview.png
             pack-game-card-preview.png
             pack-game-match-result.png
           if-no-files-found: ignore
