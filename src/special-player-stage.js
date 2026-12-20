@@ -194,6 +194,15 @@ export function createSpecialPlayerStage() {
     const compositePass=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{source:{value:null},b0:{value:null},b1:{value:null},b2:{value:null},b3:{value:null},strength:{value:.72},flash:{value:0}},vertexShader:quadVertex,fragmentShader:"uniform sampler2D source,b0,b1,b2,b3;uniform float strength,flash;varying vec2 vUv;vec3 filmic(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}void main(){vec3 c=texture2D(source,vUv).rgb;vec3 b=texture2D(b0,vUv).rgb*.52+texture2D(b1,vUv).rgb*.72+texture2D(b2,vUv).rgb*.92+texture2D(b3,vUv).rgb*1.12;c=filmic((c+b*strength)*(1.+flash*1.6)+vec3(1.,.82,.55)*flash*.28);c=pow(c,vec3(1./2.2));gl_FragColor=vec4(c,1.);}"});
     const fullscreen=(material,target)=>{quad.material=material;renderer.setRenderTarget(target);renderer.render(quadScene,quadCamera);};
     let burstFlash=0;
+    // The original scene synthesizes its pack SFX in Web Audio (no external music or files).
+    const audioFX=(()=>{
+      let ctx=null,master=null,noise=null;
+      function unlock(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.42;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;master.connect(comp);comp.connect(ctx.destination);noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=noise.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=.96*b+.04*w;d[i]=w*.65+b*1.8;}}if(ctx.state==="suspended")ctx.resume();}catch(error){console.warn("Pack audio unavailable.",error);}}
+      function tone(f0,f1,dur,volume=.16,type="sine",delay=0){if(!ctx||!master)return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.04);}
+      function hiss(dur=.35,volume=.12,low=300,high=2400,delay=0){if(!ctx||!noise)return;const t=ctx.currentTime+delay,src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=noise;filter.type="bandpass";filter.frequency.setValueAtTime(low,t);filter.frequency.exponentialRampToValueAtTime(high,t+dur);filter.Q.value=.7;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(filter);filter.connect(g);g.connect(master);src.start(t);src.stop(t+dur+.03);}
+      function play(name){try{if(!ctx||ctx.state!=="running")return;switch(name){case"whoosh":hiss(.8,.14,180,2100);break;case"land":tone(90,38,.34,.24,"sine");hiss(.16,.12,80,420,.02);break;case"charge":tone(110,460,.8,.12,"sawtooth");break;case"crack":hiss(.22,.2,900,5200);tone(680,180,.16,.08,"triangle");break;case"boom":tone(58,28,.65,.3,"sine");hiss(.55,.2,45,700);break;case"clue":tone(520,760,.18,.1,"triangle");break;case"nation":tone(640,980,.24,.11,"sine");tone(820,1180,.3,.08,"sine",.11);break;case"club":tone(520,780,.28,.12,"triangle");tone(780,1120,.34,.1,"sine",.13);hiss(.18,.08,2200,6200,.05);break;case"flash":tone(180,980,.65,.16,"sawtooth");hiss(.45,.15,800,6200);break;}}catch(error){console.warn("Pack sound cue failed.",error);}}
+      return{unlock,play};
+    })();
     function renderScene(){
       renderer.setRenderTarget(sceneTarget);renderer.render(scene,camera);
       brightPass.uniforms.source.value=sceneTarget.texture;fullscreen(brightPass,bloomA[0]);
@@ -265,7 +274,7 @@ export function createSpecialPlayerStage() {
       cardCache.set(src,p);return p;
     }
     const cardSlug=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-    let preparedCardKey="",preparedCardTextures=[];
+    let preparedCardKey="",preparedCardTextures=[],playedCardCues=new Set();
     const cardArtFor=item=>{
       const family=String(item.cardFamily||item.campaignLabel||"Rare Gold").toLowerCase();
       if(/icon|legend|record breaker|award winner|futties winner/.test(family))return cardBlack;
@@ -304,13 +313,15 @@ export function createSpecialPlayerStage() {
       const clubId=String(item.sourceClubId||"");
       const [flag,crest]=await Promise.all([imageFor("fifa17-identity/nations/"+cardSlug(item.nation||item.nationName)+".png"),imageFor(clubId?(clubId==="112658"?"fifa17-identity/icons/icon-legend.png":"fifa17-identity/clubs/"+clubId+".png"):null)]);
       if(crest&&!clubCoinTexture){const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d");x.fillStyle="#111216";x.beginPath();x.arc(256,256,245,0,Math.PI*2);x.fill();x.strokeStyle="#f2d07b";x.lineWidth=22;x.stroke();x.fillStyle="#f7f5ed";x.beginPath();x.arc(256,256,174,0,Math.PI*2);x.fill();x.drawImage(crest,128,112,256,288);clubCoinTexture=new T.CanvasTexture(c);clubCoinTexture.colorSpace=T.SRGBColorSpace;clubCoinTexture.anisotropy=aniso;clubCoinFace.map=clubCoinTexture;clubCoinFace.needsUpdate=true;try{renderer.initTexture(clubCoinTexture);}catch(error){}}
-      if(fields.includes("club")&&!clubCoinActive&&crest){clubCoinActive=true;clubCoin.visible=true;clubCoinStart=elapsed;sparkBurst(220);confettiBurst(180);beams.forEach(b=>b.material.opacity=.85);fountainLights.forEach(l=>l.intensity=4);}
+      if(fields.includes("overall")&&!playedCardCues.has("overall")){playedCardCues.add("overall");audioFX.play("clue");}
+      if(fields.includes("nation")&&!playedCardCues.has("nation")){playedCardCues.add("nation");audioFX.play("nation");}
+      if(fields.includes("club")&&!playedCardCues.has("club")){playedCardCues.add("club");audioFX.play("club");clubCoinActive=true;clubCoin.visible=true;clubCoinStart=elapsed;sparkBurst(220);confettiBurst(180);beams.forEach(b=>b.material.opacity=.85);fountainLights.forEach(l=>l.intensity=4);}
       const nationShown=final||fields.includes("nation");
       roofFlags.forEach(f=>{f.target=nationShown&&flag?1:0;if(f.target)f.mesh.visible=true;});
       if(nationShown&&flag){if(!activeFlagTexture){activeFlagTexture=new T.Texture(flag);activeFlagTexture.colorSpace=T.SRGBColorSpace;activeFlagTexture.needsUpdate=true;}else if(activeFlagTexture.image!==flag){activeFlagTexture.dispose();activeFlagTexture=new T.Texture(flag);activeFlagTexture.colorSpace=T.SRGBColorSpace;activeFlagTexture.needsUpdate=true;}flagMaterial.map=activeFlagTexture;flagMaterial.needsUpdate=true;}
       const key=String(item.drawId||item.sourceItemId||item.playerName||item.overall)+"|"+clubId+"|"+String(item.nation||"");
       if(key!==preparedCardKey){
-        preparedCardTextures.forEach(tx=>tx.dispose());preparedCardTextures=[];
+        playedCardCues.clear();preparedCardTextures.forEach(tx=>tx.dispose());preparedCardTextures=[];
         const stages=Array.from({length:7},(_,i)=>stageFields[i]?.fields||stageFields[i]||[]);
         for(let i=0;i<7;i++){
           const tx=drawCardVariant(item,stages[i],false,flag,crest);preparedCardTextures.push(tx);
@@ -439,9 +450,9 @@ export function createSpecialPlayerStage() {
         pillar.scale.set(.25+charge*.7,18*smooth((t-2.4)/.45),1);
         packLight.intensity=1.5+charge*12;
         cardGlow.intensity=charge*5;
-        if(t>=3.7&&!opening.burst){opening.burst=true;explodePack();sparkBurst(560);confettiBurst(240);pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.22,-1.2);cardGroup.rotation.set(0,Math.PI,0);cardGroup.scale.setScalar(.28);cardAura.material.opacity=.62;rayMesh.material.opacity=.9;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);pillar.material.opacity=0;crack.material.opacity=0;}
+        if(t>=3.7&&!opening.burst){opening.burst=true;audioFX.play("boom");explodePack();sparkBurst(560);confettiBurst(240);pack.visible=false;cardGroup.visible=true;cardGroup.position.set(0,1.22,-1.2);cardGroup.rotation.set(0,Math.PI,0);cardGroup.scale.setScalar(.28);cardAura.material.opacity=.62;rayMesh.material.opacity=.9;beams.forEach(b=>b.material.opacity=0);fountainLights.forEach(l=>l.intensity=0);pillar.material.opacity=0;crack.material.opacity=0;}
         const reveal=smooth((t-3.7)/1.1);if(cardGroup.visible){const e=1-Math.pow(1-reveal,3);cardGroup.position.y=lerp(1.22,1.86,e)+Math.sin(t*2.4)*.025*(1-reveal);cardGroup.rotation.y=Math.PI*(1-e)+Math.sin(t*1.7)*.035*(1-reveal);cardGroup.scale.setScalar(lerp(.28,1.04,e));cardAura.material.opacity=.62-.2*reveal;rayMesh.material.opacity=.9-.35*reveal;}
-        if(t>=4.8){camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
+        if(t>=4.8){audioFX.play("flash");camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);opening.resolve();opening=null;packMat.emissiveIntensity=0;packLight.intensity=0;cardGlow.intensity=0;}
       }else{
         if(cardGroup.visible){cardGroup.rotation.y=Math.sin(elapsed*.55)*.08;cardGroup.position.y=1.86+Math.sin(elapsed*.9)*.025;cardShine.material.uniforms.sweep.value=(elapsed*.34)%2.4-.7;cardShine.material.uniforms.time.value=elapsed;cardAura.rotation.z=elapsed*.035;cardAura.material.opacity=.3+Math.sin(elapsed*1.3)*.08;rayMesh.rotation.z=elapsed*.055;rayMesh.material.opacity=.48+Math.sin(elapsed*.9)*.08;beams.forEach((b,i)=>{b.material.opacity=Math.max(0,.2+Math.sin(elapsed*.8+i)*.12);});fountainLights.forEach(l=>l.intensity=.8+Math.sin(elapsed*2)*.5);}
         pack.visible=!cardGroup.visible;pack.position.set(0,1.78+Math.sin(elapsed*.75)*.025,-1.2);
@@ -474,12 +485,13 @@ export function createSpecialPlayerStage() {
         camera.position.set(0,1.05,6.6);camera.lookAt(lookRest);
       },
       openPack(){
+        audioFX.unlock();audioFX.play("whoosh");
         if(opening)return opening.promise;
         shuffleBrands();
         chunks.forEach(q=>q.mesh.visible=false);
         pack.visible=true;pack.position.set(0,9,-1.2);pack.rotation.set(-.8,.72,.5);pack.scale.setScalar(1);
         let resolve;const promise=new Promise(done=>resolve=done);
-        opening={started:elapsed,promise,resolve,burst:false};return promise;
+        opening={started:elapsed,promise,resolve,burst:false,sounds:{}};return promise;
       },
       dispose(){alive=false;observer.disconnect();renderer.dispose();pmrem?.dispose();environmentTexture?.dispose();sceneTarget.dispose();bloomA.forEach(t=>t.dispose());bloomB.forEach(t=>t.dispose());sparkGeo.dispose();sparkMat.dispose();confGeo.dispose();confMat.dispose();rayTexture.dispose();flagMaterial.dispose();activeFlagTexture?.dispose();roofFlags.forEach(f=>f.mesh.geometry.dispose());beams.forEach(b=>{b.geometry.dispose();b.material.dispose();});fountainLights.forEach(l=>scene.remove(l));rayMesh.geometry.dispose();rayMesh.material.dispose();confetti.dispose();quadGeometry.dispose();brightPass.dispose();blurPass.dispose();compositePass.dispose();adTextures.forEach(t=>t.dispose());adMaterials.forEach(m=>m.dispose());cardTexture.dispose();clubCoinTexture?.dispose();clubCoin.geometry.dispose();clubCoinSide.dispose();clubCoinFace.dispose();rayTex.dispose();cardFaceGeo.dispose();cardEdge.geometry.dispose();}
     };
