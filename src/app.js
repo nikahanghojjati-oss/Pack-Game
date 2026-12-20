@@ -117,7 +117,7 @@ async function openPack() {
       // for browsers whose requestAnimationFrame/WebGL pipeline is throttled.
       await Promise.race([
         stadiumStage.openPack(),
-        new Promise(resolve => window.setTimeout(resolve, 6500))
+        new Promise(resolve => window.setTimeout(resolve, 12000))
       ]);
     } else await new Promise(resolve => window.setTimeout(resolve, 850));
   } catch (error) {
